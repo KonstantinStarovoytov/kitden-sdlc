@@ -2,7 +2,7 @@
 
 Run `python scripts/release_bump.py ROOT X.Y.Z [--choice CHOICE]`. X.Y.Z must be the next minor
 or the next patch of the version in pyproject.toml, or the next major when CHOICE (the owner's
-choice in release prep) is `major`: the agent's own pick is never a major. It edits the eight
+choice in release prep) is `major`: the agent's own pick is never a major. It edits the six
 version places, uv.lock, and the ROADMAP heading and date. Nothing is written unless every place
 can be found.
 """
@@ -26,8 +26,6 @@ PLACES = [
     ("plugins/kitden/plugin.json", r'(?m)^(  "version": ")(\d+\.\d+\.\d+)(")', 1),
     # server.json has the top version and packages[0].version, two matches.
     ("server.json", r'(?m)^(\s+"version": ")(\d+\.\d+\.\d+)(")', 2),
-    ("install.sh", r'(?m)^(KITDEN_VERSION=")(\d+\.\d+\.\d+)(")', 1),
-    ("install.ps1", r'(?m)^(\$KitdenVersion = ")(\d+\.\d+\.\d+)(")', 1),
     # The kitden package block in uv.lock, so `uv sync --locked` keeps working.
     ("uv.lock", r'(?m)^(name = "kitden"\nversion = ")(\d+\.\d+\.\d+)(")', 1),
 ]
