@@ -24,8 +24,6 @@ FILES = {
     "plugins/kitden/.claude-plugin/plugin.json": PLUGIN,
     "plugins/kitden/plugin.json": PLUGIN,
     "server.json": SERVER,
-    "install.sh": '#!/bin/sh\nKITDEN_VERSION="0.8.0"\nuv tool install "kitden==$KITDEN_VERSION"\n',
-    "install.ps1": '$KitdenVersion = "0.8.0"\nuv tool install "kitden==$KitdenVersion"\n',
     "uv.lock": (
         'version = 1\n\n[[package]]\nname = "other"\nversion = "0.8.0"\n\n'
         '[[package]]\nname = "kitden"\nversion = "0.8.0"\nsource = { editable = "." }\n'
@@ -40,6 +38,17 @@ def make_root(tmp_path: Path, roadmap: str = ROADMAP) -> Path:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(roadmap if name == "ROADMAP.md" else text)
     return tmp_path
+
+
+def test_bump_writes_every_place_on_a_tree_without_install_files(tmp_path):
+    root = make_root(tmp_path)
+    assert not (root / "install.sh").exists() and not (root / "install.ps1").exists()
+    bump(root, "0.9.0", today=TODAY)
+    for name in FILES:
+        if name not in ("uv.lock", "ROADMAP.md"):
+            assert "0.8.0" not in (root / name).read_text()
+    assert 'name = "kitden"\nversion = "0.9.0"' in (root / "uv.lock").read_text()
+    assert "### 0.9.0" in (root / "ROADMAP.md").read_text()
 
 
 def test_next_versions():
@@ -76,8 +85,6 @@ def test_bump_sets_eight_places(tmp_path):
     server = json.loads(read("server.json"))
     assert server["version"] == "0.9.0"
     assert server["packages"][0]["version"] == "0.9.0"
-    assert 'KITDEN_VERSION="0.9.0"' in read("install.sh")
-    assert '$KitdenVersion = "0.9.0"' in read("install.ps1")
     lock = read("uv.lock")
     assert 'name = "kitden"\nversion = "0.9.0"' in lock
     assert 'name = "other"\nversion = "0.8.0"' in lock
@@ -116,7 +123,7 @@ def test_cli_refuses_other_version(tmp_path, capsys):
 
 def test_cli_refuses_missing_place(tmp_path, capsys):
     root = make_root(tmp_path)
-    (root / "install.sh").write_text("nothing\n")
+    (root / "server.json").write_text("nothing\n")
     assert main([str(root), "0.9.0"]) == 1
-    assert "install.sh" in capsys.readouterr().out
+    assert "server.json" in capsys.readouterr().out
     assert 'version = "0.8.0"' in (root / "pyproject.toml").read_text()

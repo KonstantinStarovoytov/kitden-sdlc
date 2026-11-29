@@ -12,7 +12,7 @@ and steps get missed:
 - The Homebrew bump PR waits for a merge that gets forgotten. Merged with the button, it
   publishes no bottles (this happened on 0.7.0).
 - Publishing to the MCP Registry needs a GitHub login in a browser every time.
-- The version sits in eight files, and only one of them is checked against the tag.
+- The version sits in six places, and only one of them is checked against the tag.
 - The product description exists in four different wordings (PyPI, `server.json`,
   marketplace, plugin), and Glama shows another one.
 - The Claude plugin directory reads `main`, so it picked up two later `main` commits as "0.7.2"
@@ -111,10 +111,10 @@ publish to PyPI.
 A script in kitden-sdlc, run by Kitden's `release.yml` on every PR and on every tag, with the
 data in Kitden:
 
-- **Version.** The same `X.Y.Z` in all eight places listed in development.md: `pyproject.toml`,
-  `src/kitden/__init__.py`, both `plugin.json` files, both versions in `server.json`,
-  `install.sh`, `install.ps1`. On a tag it must also equal the tag. Kitden's
-  `tests/unit/test_release_files.py` already checks that the eight match, and `release.yml`
+- **Version.** The same `X.Y.Z` in all six places listed in development.md: `pyproject.toml`,
+  `src/kitden/__init__.py`, both `plugin.json` files, and both versions in `server.json`.
+  On a tag it must also equal the tag. Kitden's
+  `tests/unit/test_release_files.py` already checks that the six match, and `release.yml`
   already compares the tag with `pyproject.toml`. The check reuses those and does not repeat
   them.
 - **Descriptions.** One file in Kitden, `listing.toml`, holds each wording once:
@@ -294,7 +294,7 @@ links. The job fails if PyPI, the GitHub release, the registry or the `release` 
    - the hand-check list: the real-client checks from development.md "Check before a
      release" that this release's changes touch.
 3. **bump** (no model): refuses a version that is not the next minor or patch, then sets it
-   in all eight places, moves ROADMAP's "### Not released yet" under the version and sets
+   in all six places, moves ROADMAP's "### Not released yet" under the version and sets
    "Last updated".
 4. **record** (no model): runs Kitden's own `scripts/record_readme.py` and
    `scripts/record_scenes.py` for the listed scenes. Builder: find out whether they run on a
