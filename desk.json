@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-02T00:16:38Z",
+  "updated": "2026-12-02T03:36:51Z",
   "repo": "KonstantinStarovoytov/kitden",
   "overall": "amber",
   "lights": [
@@ -33,14 +33,14 @@
       "id": "queue",
       "name": "Queue",
       "state": "amber",
-      "why": "Something has waited 4.4 days for you."
+      "why": "Something has waited 4.5 days for you."
     }
   ],
   "use": {
     "issues_from_others": 0,
     "pulls_from_others": 0,
     "stars": 1,
-    "downloads": 2615
+    "downloads": 2631
   },
   "waiting": [
     {
@@ -48,7 +48,7 @@
       "title": "Claude Code: strictPluginOnlyCustomization can lock out skills folder loading",
       "url": "https://github.com/KonstantinStarovoytov/kitden/issues/236",
       "do": "Put `confirmed` on it, or close it with `false-alarm`.",
-      "days": 4.4
+      "days": 4.5
     }
   ],
   "week": [
@@ -298,55 +298,55 @@
   },
   "bench": {
     "gate": {
-      "sha": "79799aca21d7cce93f2378897d44bbe5b0c7ef37",
-      "at": "2026-12-02T00:16:28Z",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002",
+      "sha": "20d4f5f12dc1d5c147eed808fe0090c2da7efae9",
+      "at": "2026-12-02T00:30:52Z",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876",
       "state": "green",
       "steps": [
         {
           "name": "Lint",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Types",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Tests",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Real keyring",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929794"
         },
         {
           "name": "Start-up time",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Workflow security",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Dependency audit",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655226"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Release check",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655395"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         },
         {
           "name": "Package",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46774593002/job/143096655395"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46778146876/job/143108929531"
         }
       ]
     },
@@ -1645,9 +1645,9 @@
         {
           "id": "homebrew",
           "name": "Homebrew",
-          "state": "amber",
+          "state": "green",
           "listed": false,
-          "version": "0.13.0",
+          "version": "1.0.0",
           "at": null,
           "url": "https://github.com/konstantinstarovoytov/homebrew-tap",
           "note": null
@@ -1700,7 +1700,7 @@
     "upstream": {
       "confirmed": 0,
       "unconfirmed": 1,
-      "watcher_days": 1.0,
+      "watcher_days": 1.2,
       "url": "https://github.com/KonstantinStarovoytov/kitden/issues?q=is%3Aissue+is%3Aopen+label%3Aclient-change"
     },
     "use": {
