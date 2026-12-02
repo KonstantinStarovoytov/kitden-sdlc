@@ -64,17 +64,23 @@ checked 2026-11-12):
   and `title` (§5E); tool names are at most 64 characters (§5C).
 - Tell Anthropic about material changes; they may trigger a new review (§3H).
 
-Warnings on the Review tab for v0.9.0 (commit 39f8440), read 2026-11-14. The check said
-"Validation has warnings", "Directory policy has warnings" and "Security scan passed". None
-of them stopped the version: it passed and waits for a reviewer.
+Findings on the Versions tab for v1.0.0 (commit 20d4f5f), read 2026-12-02. The state was
+"Scan passed": validation "Passed with warnings: 3 notes", "Meets directory policy, with
+warnings", and the security scan passed. None of them stopped the version: the publish request
+is recorded and waits for an Anthropic reviewer, and this version has not been live yet.
 
-- **Unrecognized field in plugin.json** (warning, 2 findings). The page says to check the
-  spelling against the plugins reference, or remove the field, unless it is a listing field
-  that only the directory reads, such as `privacyPolicyUrl`. The two fields were not opened
-  when this was read.
-- **Field from another tool's manifest** (warning, `.claude-plugin/plugin.json`, `icon`). The
-  directory reads `icon` for the listing and Claude Code ignores it at load time. The page
-  says no action is needed.
+The scheduled check found the commit by itself. It scanned the newest commit on `main` (one
+merge after the `v1.0.0` tag), not the tag.
+
+- **Unrecognized field in plugin.json** (policy warning, `documentationUrl` and
+  `privacyPolicyUrl`). Both are listing fields that only the directory reads; Claude Code
+  ignores them at load time. For 0.13.0 the page said no action is needed for either.
+- **Field from another tool's manifest** (policy warning, `.claude-plugin/plugin.json`,
+  `icon`). The directory reads `icon` for the listing and Claude Code ignores it at load time.
+  The page says to keep it.
+- **Icon isn't at `.claude-plugin/icon.png`** (note, first seen 2026-12-02). The page says to
+  move the icon to `.claude-plugin/icon.png` and set `icon` in `plugin.json` to that path. It
+  is at `plugins/kitden/icon.png` with `"icon": "./icon.png"`. Not moved yet.
 - **agent-plugins manifest detected** (note, `plugin.json`, `$schema`). The root
   `plugins/kitden/plugin.json` is in the agent-plugins.org format. Claude reads only
   `.claude-plugin/plugin.json` and ignores the other one.
