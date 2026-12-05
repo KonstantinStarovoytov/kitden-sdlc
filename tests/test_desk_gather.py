@@ -1257,6 +1257,71 @@ def test_a_line_without_tests_is_read_again_only_among_the_newest_nights():
     assert night_jobs(70 + nights) not in api.asked  # the 15th
 
 
+def old_line(run_id, night, jobs):
+    """A nightly line read before the jobs kept their tests."""
+    return {"id": run_id, "attempt": 1, "unread_logs": 0, "tries": 0, "workflow": "nightly.yml",
+            "night": night, "sha": SHA_A, "version": "0.9.2",
+            "url": f"https://github.com/{REPO}/actions/runs/{run_id}", "jobs": jobs}
+
+
+def old_job(name, state, **extra):
+    return {"name": name, "state": state, "url": None, "failed_step": None, "startup": "grey",
+            **extra}
+
+
+def test_a_green_night_read_before_the_tests_were_kept_is_read_again_so_a_test_comes_and_goes():
+    # Red on 4 Dec, green on 5 Dec (read before the jobs kept their tests), red on 6 Dec.
+    known = [old_line(70, "2026-12-04", [old_job("browser", "red", tests={
+                 "state": "known", "failed": [FAILED_TEST]})]),
+             old_line(71, "2026-12-05", [old_job("browser", "green")])]
+    answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": [
+                   history_run(70 + i, f"2026-12-0{4 + i}T02:37:00Z") for i in range(3)]},
+               night_jobs(71): {"jobs": [stepped_job("browser", 711, "success")]},
+               night_jobs(72): {"jobs": [stepped_job("browser", 721, "failure")]}}
+    api = LogApi(answers, logs={f"repos/{REPO}/actions/jobs/721/logs": CHROMIUM})
+    history = desk_gather.update_history(api, pyproject, REPO, known)
+    assert f"repos/{REPO}/actions/jobs/711/logs" not in api.asked  # a green night needs no log
+    found = desk_gather.desk_tests.tests(history, None, datetime(2026, 12, 6, 7, tzinfo=UTC))
+    entry = found["failed"][0]
+    assert [night["state"] for night in entry["nights"]] == ["red", "green", "red"]
+    assert entry["label"] == "comes-and-goes"
+
+
+def test_lines_read_again_for_their_tests_leave_room_for_the_new_runs(monkeypatch):
+    monkeypatch.setattr(desk_gather, "NEW_RUNS", 5)
+    nights = desk_gather.desk_bench.NIGHTS
+    known = [old_line(100 + i, f"2026-11-{2 + i:02}", [old_job("engines (webkit)", "red")])
+             for i in range(nights)]  # 2 to 15 Nov; 16 Nov is new
+    answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": [
+        history_run(100 + i, f"2026-11-{2 + i:02}T02:37:00Z") for i in range(nights + 1)]}}
+    for i in range(nights + 1):
+        answers[night_jobs(100 + i)] = {"jobs": [stepped_job("engines (webkit)", 900 + i,
+                                                           "failure")]}
+    api = LogApi(answers, logs={})
+    desk_gather.update_history(api, pyproject, REPO, known)
+    read = [address for address in api.asked if address.endswith("filter=latest&per_page=100")]
+    # The new night and the release first, then the oldest of the last 14 nights (2 Nov is
+    # past them).
+    assert read == [night_jobs(80), night_jobs(100 + nights), night_jobs(101),
+                    night_jobs(102), night_jobs(103)]
+
+
+def test_a_line_read_again_for_its_tests_keeps_its_start_up_times_and_version():
+    times = {"first": 0.7, "complete": 0.9, "demo": 0.2}
+    mac = "systems (macos-latest, 3.14)"
+    known = [old_line(70, "2026-11-16", [old_job(mac, "green", startup="green", times=times)])]
+    job = {**measuring_job(mac, 701), "steps": [{"name": "Run uv run pytest -q",
+                                                 "conclusion": "success"},
+                                                {"name": STEP, "conclusion": "success"}]}
+    api, fetched = LogApi(with_jobs([job])), []
+    history = desk_gather.update_history(api, fetched.append, REPO, known)
+    line = next(line for line in history if line["id"] == 70)
+    assert line["jobs"][0]["times"] == times and line["version"] == "0.9.2"
+    assert line["jobs"][0]["tests"] == {"state": "known", "failed": []}
+    assert f"repos/{REPO}/actions/jobs/701/logs" not in api.asked and fetched == []
+    assert [address for address in api.asked if "/runs/70/" in address] == [night_jobs(70)]
+
+
 def test_a_release_line_gets_no_tests():
     job = stepped_job("build (macos-latest)", 801, "failure", step="Run uv run pytest -q")
     answers = {**BENCH, night_jobs(80): {"jobs": [job]}}
