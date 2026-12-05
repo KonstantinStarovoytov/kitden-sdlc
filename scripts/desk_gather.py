@@ -19,6 +19,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import desk_bench
+import desk_tests
 import map_text
 import release_stores
 from count_reviews import REPO, SINCE_DAYS, GhNumbersApi, collect, write_numbers
@@ -379,6 +380,7 @@ def _map_stale(api, fetch: Fetch, root: Path) -> list[str]:
 
 HISTORY_RUNS = 30  # the newest scheduled runs of each nightly workflow looked at each day
 NEW_RUNS = 20  # at most this many runs read in full each day: a first day fills the rest later
+TESTED = "nightly.yml"  # the one workflow whose jobs keep their failed tests
 RELEASE = "release.yml"  # its build and startup jobs measure the start-up on every release tag
 PYPROJECT = "https://raw.githubusercontent.com/{repo}/{sha}/pyproject.toml"
 # Kitden's CPU and memory by release, written for this page by its use.yml (measure-use.py).
@@ -402,41 +404,57 @@ def _version(fetch: Fetch, repo: str, workflow: str, run: dict) -> str | None:
 
 
 def _read_run(api, fetch: Fetch, repo: str, workflow: str, run: dict, tries: int = 0) -> dict:
-    """One run in full: its jobs, the version it measured, and the start-up times the log of
-    each job that measures them printed. A log that cannot be read leaves that job without
-    times, and the line counts it, so a later day tries again."""
+    """One run in full: its jobs, the version it measured, the start-up times the log of each
+    job that measures them printed, and, on a nightly, the failed tests of each job that runs
+    tests. A job's log is read once for both. A log that cannot be read leaves that job without
+    times (and its tests unknown), and the line counts it, so a later day tries again."""
     jobs = _dicts(api.pages(f"repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest"
                             "&per_page=100", "jobs"))
-    times, unread = {}, 0
+    times, tests, unread = {}, {}, 0
     for job in jobs:
         part, _args = desk_bench.job_parts(job.get("name", ""))
-        if part not in desk_bench.MEASURING or not isinstance(job.get("id"), int):
-            continue
-        if desk_bench._step_state(job, desk_bench.STARTUP_STEP) not in ("green", "red"):
-            continue
-        log = _read(f"log of {job['name']}",
-                    lambda j=job: api.log(f"repos/{repo}/actions/jobs/{j['id']}/logs"))
-        if log is None:
-            unread += 1
-            continue
-        found = desk_bench.startup_times(log)
-        if found:
-            times[job["name"]] = found
+        log = None
+        measures = part in desk_bench.MEASURING and desk_bench._step_state(
+            job, desk_bench.STARTUP_STEP) in ("green", "red")
+        wanted = measures or (workflow == TESTED and desk_tests.needs_log(job))
+        if wanted and isinstance(job.get("id"), int):
+            log = _read(f"log of {job['name']}",
+                        lambda j=job: api.log(f"repos/{repo}/actions/jobs/{j['id']}/logs"))
+            if log is None:
+                unread += 1
+            elif measures:
+                found = desk_bench.startup_times(log)
+                if found:
+                    times[job["name"]] = found
+        found_tests = desk_tests.job_tests(job, log) if workflow == TESTED else None
+        if found_tests is not None and isinstance(job.get("name"), str):
+            tests[job["name"]] = found_tests
     return desk_bench.record(workflow, run, jobs, _version(fetch, repo, workflow, run), times,
-                             unread=unread, tries=tries + (1 if unread else 0))
+                             unread=unread, tries=tries + (1 if unread else 0), tests=tests)
 
 
 def _runs(api, address: str, field: str) -> list[dict]:
     return _read(field, lambda: _dicts(page_items(api.get(address), "workflow_runs"))) or []
 
 
-def _again(line: dict | None, run: dict) -> bool:
+def _lacks_tests(line: dict) -> bool:
+    """Whether a red job of a part that runs tests has no `tests`: a line read before they were
+    kept."""
+    return any(job.get("state") == "red" and "tests" not in job
+               and desk_bench.job_parts(job.get("name", ""))[0] in desk_tests.TEST_STEPS
+               for job in line.get("jobs") or [] if isinstance(job, dict))
+
+
+def _again(line: dict | None, run: dict, recent: bool = False) -> bool:
     """A run read before that is read again: re-run since (a newer attempt), or with a log that
-    could not be read, until LOG_TRIES days have tried."""
+    could not be read, until LOG_TRIES days have tried, or (`recent`: one of the newest nights
+    of the nightly listing) with a red job that has no failed tests kept yet."""
     if line is None:
         return True
     attempt = run.get("run_attempt")
     if isinstance(attempt, int) and attempt > (line.get("attempt") or 1):
+        return True
+    if recent and _lacks_tests(line):
         return True
     return bool(line.get("unread_logs")) and (line.get("tries") or 0) < desk_bench.LOG_TRIES
 
@@ -444,13 +462,19 @@ def _again(line: dict | None, run: dict) -> bool:
 def update_history(api, fetch: Fetch, repo: str, history: list[dict]) -> list[dict]:
     """The history with the runs it does not hold yet, or must read again (_again): the nightly
     workflows' scheduled runs on main, and release.yml's runs on a release tag. The oldest
-    first, at most NEW_RUNS of them; a run that cannot be read is left for the next day."""
+    first, at most NEW_RUNS of them; a run that cannot be read is left for the next day. A recent
+    nightly line with a red job and no failed tests yet is one of those to read again."""
     known = {line.get("id"): line for line in history if isinstance(line, dict)}
-    waiting = []
+    waiting, recent = [], set()
     for workflow, _parts in NIGHTLY:
         address = (f"repos/{repo}/actions/workflows/{workflow}/runs?branch={BRANCH}"
                    f"&event=schedule&status=completed&per_page={HISTORY_RUNS}")
-        waiting += [(workflow, run) for run in _runs(api, address, f"history ({workflow})")]
+        runs = _runs(api, address, f"history ({workflow})")
+        waiting += [(workflow, run) for run in runs]
+        if workflow == TESTED:
+            newest = sorted((run for run in runs if isinstance(run.get("id"), int)),
+                            key=lambda run: run.get("created_at") or "")[-desk_bench.NIGHTS:]
+            recent = {run["id"] for run in newest}
     # Each release tag's own build, found by its tag: in the list of all push runs an old tag's
     # run is soon past the first page. Only tags with no line yet, or a log to read again, are
     # looked up.
@@ -465,7 +489,8 @@ def update_history(api, fetch: Fetch, repo: str, history: list[dict]) -> list[di
                    "&event=push&status=completed&per_page=1")
         waiting += [(RELEASE, run) for run in _runs(api, address, f"build of {tag['name']}")]
     waiting = [(workflow, run) for workflow, run in waiting
-               if isinstance(run.get("id"), int) and _again(known.get(run["id"]), run)]
+               if isinstance(run.get("id"), int)
+               and _again(known.get(run["id"]), run, run["id"] in recent)]
     new = []
     for workflow, run in sorted(waiting, key=lambda item: item[1].get("created_at") or "")[
             :NEW_RUNS]:

@@ -147,10 +147,12 @@ def _step_state(job: dict, step_name: str) -> str | None:
 
 
 def record(workflow: str, run: dict, jobs: list[dict], version: str | None,
-           startup: dict[str, dict[str, float]], unread: int = 0, tries: int = 0) -> dict:
+           startup: dict[str, dict[str, float]], unread: int = 0, tries: int = 0,
+           tests: dict[str, dict] | None = None) -> dict:
     """One line of the history for a finished run. `startup` maps a job's name to the times its
-    log printed; `unread` counts the measuring jobs whose log could not be read, so the line is
-    read again later (`tries` times so far)."""
+    log printed, `tests` to its failed tests (desk_tests.job_tests); `unread` counts the jobs
+    whose log could not be read, so the line is read again later (`tries` times so far)."""
+    tests = tests or {}
     return {
         "id": run["id"],
         "attempt": run.get("run_attempt") if isinstance(run.get("run_attempt"), int) else 1,
@@ -169,6 +171,7 @@ def record(workflow: str, run: dict, jobs: list[dict], version: str | None,
                 "failed_step": _failed_step(job),
                 "startup": _step_state(job, STARTUP_STEP),
                 **({"times": startup[job["name"]]} if job.get("name") in startup else {}),
+                **({"tests": tests[job["name"]]} if job.get("name") in tests else {}),
             }
             for job in jobs if isinstance(job, dict)
         ],
