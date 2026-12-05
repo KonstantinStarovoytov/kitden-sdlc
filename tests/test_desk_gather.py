@@ -1204,6 +1204,16 @@ def test_a_green_job_has_no_failed_tests_and_its_log_is_not_asked_for():
     assert BROWSER_LOG not in api.asked
 
 
+def test_a_red_job_whose_test_step_was_skipped_is_not_run_and_its_log_is_not_asked_for():
+    install = {**stepped_job("browser", 702, "failure", step="Install Chromium"),
+               "steps": [{"name": "Install Chromium", "conclusion": "failure"},
+                         {"name": "The browser tests", "conclusion": "skipped"}]}
+    api = LogApi(with_jobs([install]))
+    history = desk_gather.update_history(api, pyproject, REPO, [])
+    assert browser(history)["tests"] == {"state": "not-run", "failed": []}
+    assert BROWSER_LOG not in api.asked
+
+
 def test_a_red_job_whose_log_cannot_be_read_is_unknown_and_read_again():
     answers = with_jobs([stepped_job("browser", 702, "failure")])
     history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])

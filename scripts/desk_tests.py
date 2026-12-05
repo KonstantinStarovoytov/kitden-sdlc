@@ -8,7 +8,14 @@ and its leg is grey.
 
 - `failed_tests` reads the test names pytest printed in the summary of the failed step.
 - `needs_log` says whether a job is one whose log the caller should fetch.
-- `job_tests` gives a job's state ("known", "unknown", "not-run") and the tests that failed.
+- `job_tests` gives a job's state and the tests that failed (at most MAX_TESTS, with `cut`
+  when there were more):
+  - a green job whose test step is green: "known", none failed;
+  - a red job whose test step was skipped: "not-run" (a setup step failed), and no log;
+  - a job that failed or was cancelled, with its test step there and not skipped: from the
+    log, "known" only when pytest's totals line counts as many failures and errors as the
+    summary names, else "unknown";
+  - any other job, and one with no step of that name: "unknown".
 - `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
   label, its last nights and its case; the red jobs whose failed step names no test; and the
   red jobs whose tests could not be read, ten entries in all. The counts the page states (page
@@ -41,6 +48,8 @@ BRACKETS = re.compile(r"\[[^\]]*\]$")  # the parameters: "[chromium]"
 # pytest's last line: "1 failed, 158 passed, 3221 deselected in 350.97s (0:05:50)"
 TOTALS = re.compile(r"^\S+ (?:=+ )?(?=[\d, a-z]*\b(?:failed|passed|errors?)\b)"
                     r"(?:\d+ [a-z]+(?:, )?)+ in \d+(?:\.\d+)?s\b")
+# The numbers of the totals line that have a summary line each: "1 failed", "2 errors".
+SUMMED = re.compile(r"\b(\d+) (?:failed|errors?)\b")
 
 
 def _failed_part(lines: list[str]) -> list[str]:
@@ -63,47 +72,70 @@ def _name(line: str) -> str | None:
 
 
 def failed_tests(log: str) -> tuple[list[str], bool]:
-    """The tests the failed step's part of the log names, in order, each once (at most
-    MAX_TESTS); and whether that part has pytest's totals line. A setup step that failed or
-    timed out names no test and has no totals."""
+    """The tests the failed step's part of the log names, in order, each once; and whether that
+    part is complete: it has pytest's totals line, and the failures and errors the totals count
+    are as many as the summary lines that name a test. A setup step that failed or timed out
+    names no test and has no totals; a file pytest could not collect is an error with no test's
+    name, so a part with one is not complete."""
     lines = desk_bench.ESCAPES.sub("", log).split("\n")
     names: list[str] = []
-    complete = False
+    named = counted = 0
+    totals = False
     for line in _failed_part(lines):
         name = _name(line)
         if name is not None:
+            named += 1  # a test that fails and then errors at teardown has two lines, as in totals
             if name not in names:
                 names.append(name)
-        elif TOTALS.match(line):
-            complete = True
-    return names[:MAX_TESTS], complete
+        elif (found := TOTALS.match(line)):
+            totals = True
+            counted += sum(int(n) for n in SUMMED.findall(found.group(0)))
+    return names, totals and counted == named
+
+
+def _test_step(job: dict, part: str) -> dict | None:
+    return next((s for s in job.get("steps") or []
+                 if isinstance(s, dict) and s.get("name") == TEST_STEPS[part]), None)
+
+
+def _from_log(job: dict, step: dict | None) -> bool:
+    """Whether the job's tests are read from its log: its test step is there and was not
+    skipped, and the job failed or was cancelled (a step cut short ran some tests), or the step
+    itself failed."""
+    if step is None or step.get("conclusion") == "skipped":
+        return False
+    return (desk_bench.state(job.get("conclusion")) == "red"
+            or job.get("conclusion") == "cancelled"
+            or desk_bench.state(step.get("conclusion")) == "red")
 
 
 def needs_log(job: dict) -> bool:
-    """Whether the job is one that runs tests and failed: the one case its log is read for."""
+    """Whether the job's tests are read from its log, so the caller should fetch it."""
     part = desk_bench.job_parts(job.get("name", ""))[0]
-    return part in TEST_STEPS and desk_bench.state(job.get("conclusion")) == "red"
+    return part in TEST_STEPS and _from_log(job, _test_step(job, part))
 
 
 def job_tests(job: dict, log: str | None) -> dict | None:
-    """{"state", "failed"} for a job of a part in TEST_STEPS, else None. `job` is GitHub's job
-    and `log` its log, or None when it was not read. The state follows the test step's own
-    conclusion; a test step that did not run is not-run when the job failed (a setup step did)."""
+    """{"state", "failed"} for a job of a part in TEST_STEPS, else None; with "cut": True when
+    more than MAX_TESTS failed. `job` is GitHub's job and `log` its log, or None when it was not
+    read. The states are in this module's first lines."""
     part = desk_bench.job_parts(job.get("name", ""))[0]
     if part not in TEST_STEPS:
         return None
-    red = desk_bench.state(job.get("conclusion")) == "red"
-    step = desk_bench._step_state(job, TEST_STEPS[part])
-    if step == "green":
-        names = failed_tests(log)[0] if red and log is not None else []
-        return {"state": KNOWN, "failed": names}
-    if step == "red":
-        if log is None:
+    step = _test_step(job, part)
+    if _from_log(job, step):
+        names, complete = failed_tests(log) if log is not None else ([], False)
+        if not complete:
             return {"state": UNKNOWN, "failed": []}
-        names, complete = failed_tests(log)
-        return {"state": KNOWN, "failed": names} if complete \
-            else {"state": UNKNOWN, "failed": []}
-    return {"state": NOT_RUN if red else UNKNOWN, "failed": []}
+        return {"state": KNOWN, "failed": names[:MAX_TESTS],
+                **({"cut": True} if len(names) > MAX_TESTS else {})}
+    red = desk_bench.state(job.get("conclusion")) == "red"
+    if step is not None and step.get("conclusion") == "skipped" and red:
+        return {"state": NOT_RUN, "failed": []}
+    if step is not None and desk_bench.state(job.get("conclusion")) == "green" \
+            and desk_bench.state(step.get("conclusion")) == "green":
+        return {"state": KNOWN, "failed": []}
+    return {"state": UNKNOWN, "failed": []}
 
 
 # --- Last night's failed tests ---
@@ -144,6 +176,7 @@ def _read_tests(job: dict) -> dict | None:
         return None
     found = job["tests"]
     if isinstance(found, dict) and found.get("state") in (KNOWN, UNKNOWN, NOT_RUN) \
+            and found.get("cut", False) in (True, False) \
             and isinstance(found.get("failed"), list) \
             and all(isinstance(name, str) and TEST.fullmatch(name) for name in found["failed"]):
         return found
@@ -159,14 +192,17 @@ def _leg_of(job: dict) -> str | None:
 
 def _leg_state(line: dict, match, test: str) -> str:
     """Red when the test failed in the leg's job, green when that job's tests are known without
-    it, grey when the job is missing or its tests were not read or did not run."""
+    it, grey when the job is missing or its tests were not read or did not run, or its list was
+    cut and the test is not in it."""
     states = []
     for job in desk_bench._jobs(line, match):
         found = _read_tests(job)
         if found is None or found["state"] != KNOWN:
             states.append("grey")
+        elif test in found["failed"]:
+            states.append("red")
         else:
-            states.append("red" if test in found["failed"] else "green")
+            states.append("grey" if found.get("cut") else "green")
     return desk_bench.worst(states) if states else "grey"
 
 

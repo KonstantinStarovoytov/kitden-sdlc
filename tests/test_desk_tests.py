@@ -135,15 +135,39 @@ def test_a_path_that_does_not_match_is_dropped():
 
 
 def test_a_test_named_twice_is_named_once():
-    text = built(f"FAILED {ONE}[firefox] - boom", f"FAILED {ONE}[chromium] - boom", totals())
+    text = built(f"FAILED {ONE}[firefox] - boom", f"FAILED {ONE}[chromium] - boom",
+                 totals("2 failed in 3.10s"))
     assert failed_tests(text) == ([ONE], True)
 
 
-def test_sixty_names_give_fifty():
+def test_sixty_names_give_fifty_and_say_the_list_was_cut():
     lines = [f"FAILED tests/test_x.py::test_{n:02} - boom" for n in range(60)]
     names, complete = failed_tests(built(*lines, totals("60 failed in 9.00s")))
-    assert names == [f"tests/test_x.py::test_{n:02}" for n in range(MAX_TESTS)]
-    assert complete
+    assert names == [f"tests/test_x.py::test_{n:02}" for n in range(60)] and complete
+    red = job("systems (macos-latest, 3.13)", steps=[step(PYTEST_STEP, "failure")])
+    assert job_tests(red, built(*lines, totals("60 failed in 9.00s"))) == {
+        "state": KNOWN, "failed": [f"tests/test_x.py::test_{n:02}" for n in range(MAX_TESTS)],
+        "cut": True}
+
+
+def test_a_collection_error_is_counted_by_pytest_but_names_no_test():
+    # pytest names a file it could not collect without "::", and its totals count the error.
+    broken = "ERROR tests/browser/test_broken.py"
+    assert failed_tests(built(broken, totals("1 error in 0.05s"))) == ([], False)
+    text = built(f"FAILED {ONE} - boom", broken, totals("1 failed, 2 passed, 1 error in 0.05s"))
+    assert failed_tests(text) == ([ONE], False)
+
+
+def test_a_test_that_fails_and_then_errors_at_teardown_is_counted_twice_and_complete():
+    # As pytest 9.2 prints it: two summary lines, and both in the totals.
+    text = built(f"FAILED {ONE} - assert False", f"ERROR {ONE} - RuntimeError: teardown",
+                 totals("1 failed, 1 passed, 13 warnings, 1 error in 0.02s"))
+    assert failed_tests(text) == ([ONE], True)
+
+
+def test_totals_that_count_more_than_the_names_read_are_not_complete():
+    text = built(f"FAILED {ONE} - boom", totals("3 failed, 2 passed in 3.10s"))
+    assert failed_tests(text) == ([ONE], False)
 
 
 def test_a_green_step_in_a_red_job_still_names_the_failed_tests_of_another_step():
@@ -169,10 +193,12 @@ def test_a_green_test_step_in_a_red_job_reads_the_log_when_it_is_given():
     assert job_tests(red, text) == {"state": KNOWN, "failed": [ONE]}
 
 
-def test_a_green_test_step_in_a_red_job_without_a_log_is_known_with_no_failure():
+def test_a_green_test_step_in_a_red_job_without_a_log_is_unknown():
+    # Later steps of systems run pytest too: without the log, what failed there is not known.
     red = job("systems (macos-latest, 3.13)", steps=[
         step(PYTEST_STEP, "success"), step(STARTUP_STEP, "failure")])
-    assert job_tests(red, None) == {"state": KNOWN, "failed": []}
+    assert needs_log(red)
+    assert job_tests(red, None) == {"state": UNKNOWN, "failed": []}
 
 
 def test_a_red_test_step_with_a_log_that_has_totals_is_known():
@@ -191,15 +217,35 @@ def test_a_red_test_step_without_a_log_is_unknown():
 
 
 def test_a_test_step_that_did_not_run_in_a_red_job_is_not_run():
-    install = job("engines (firefox)", steps=[step("Install Firefox", "failure")])
+    install = job("engines (firefox)", steps=[step("Install Firefox", "failure"),
+                                              step(BROWSER_STEP, "skipped")])
     assert job_tests(install, None) == {"state": NOT_RUN, "failed": []}
     assert job_tests(install, built(f"FAILED {ONE}", totals())) == {"state": NOT_RUN, "failed": []}
 
 
-def test_a_skipped_or_cancelled_test_step_in_a_red_job_is_not_run():
-    for conclusion in ("skipped", "cancelled"):
-        red = job("browser", steps=[step(BROWSER_STEP, conclusion)])
-        assert job_tests(red, None) == {"state": NOT_RUN, "failed": []}
+def test_a_red_job_whose_test_step_is_not_there_by_name_is_unknown():
+    # Kitden renamed the step, or added a flag to it.
+    renamed = job("systems (ubuntu-latest, 3.13)",
+                  steps=[step("Run uv run pytest -q -x", "failure")])
+    assert not needs_log(renamed)
+    assert job_tests(renamed, None) == {"state": UNKNOWN, "failed": []}
+    assert job_tests(renamed, built(f"FAILED {ONE}", totals())) == {"state": UNKNOWN, "failed": []}
+
+
+def test_a_test_step_stopped_by_the_jobs_time_limit_or_a_cancel_is_read_from_the_log():
+    for conclusion in ("timed_out", "cancelled"):
+        stopped = job("engines (webkit)", conclusion, [step(BROWSER_STEP, "cancelled")])
+        assert needs_log(stopped)
+        assert job_tests(stopped, built(f"FAILED {ONE}", totals())) == {
+            "state": KNOWN, "failed": [ONE]}
+        assert job_tests(stopped, built(f"FAILED {ONE}")) == {"state": UNKNOWN, "failed": []}
+        assert job_tests(stopped, None) == {"state": UNKNOWN, "failed": []}
+
+
+def test_a_red_job_whose_test_step_was_skipped_needs_no_log():
+    install = job("engines (firefox)", steps=[step("Install Firefox", "failure"),
+                                              step(BROWSER_STEP, "skipped")])
+    assert not needs_log(install)
 
 
 def test_a_test_step_that_did_not_run_in_a_job_that_is_not_red_is_unknown():
@@ -212,7 +258,7 @@ def test_a_test_step_that_did_not_run_in_a_job_that_is_not_red_is_unknown():
 
 def test_the_real_install_failure_is_not_run():
     install_failed = [step("Run uv sync --locked", "success"),
-                      step("Install Firefox", "failure")]
+                      step("Install Firefox", "failure"), step(BROWSER_STEP, "skipped")]
     got = job_tests(job("engines (firefox)", "failure", steps=install_failed),
                     log("install-firefox-1-dec"))
     assert got == {"state": NOT_RUN, "failed": []}
@@ -223,15 +269,16 @@ def test_a_part_that_has_no_test_step_gives_none():
     assert job_tests(job("test", "success"), None) is None
 
 
-def test_a_job_needs_its_log_when_it_has_a_test_step_and_is_red():
-    assert needs_log(job("systems (macos-latest, 3.13)"))
-    assert needs_log(job("browser", "timed_out"))
-    assert needs_log(job("engines (webkit)", "startup_failure"))
-    assert needs_log(job("clients (ubuntu-latest)", "action_required"))
-    assert not needs_log(job("browser", "success"))
-    assert not needs_log(job("browser", "cancelled"))
+def test_a_job_needs_its_log_when_it_is_red_and_its_test_step_ran():
+    assert needs_log(job("systems (macos-latest, 3.13)", steps=[step(PYTEST_STEP, "failure")]))
+    assert needs_log(job("browser", "timed_out", [step(BROWSER_STEP, "cancelled")]))
+    assert needs_log(job("clients (ubuntu-latest)", steps=[step("The contract tests", "success"),
+                                                          step("Keep the files", "failure")]))
+    assert not needs_log(job("engines (webkit)", "startup_failure"))  # no step ran
+    assert not needs_log(job("browser", "success", [step(BROWSER_STEP, "success")]))
+    assert not needs_log(job("browser", "cancelled", [step(BROWSER_STEP, "skipped")]))
     assert not needs_log(job("browser", None))
-    assert not needs_log(job("use", "failure"))
+    assert not needs_log(job("use", "failure", [step("Run uv run pytest -q", "failure")]))
 
 
 # --- tests and cases: last night's failed tests, and the cases of each tab ---
@@ -318,6 +365,30 @@ def test_the_night_of_1_dec_gives_each_test_its_kind_case_and_run():
     assert found["failed"][1]["case"] is None  # no case in the index
     assert legs(found["failed"][1]) == [
         ("Chromium", "green"), ("Chrome", "grey"), ("Firefox", "grey"), ("WebKit", "red")]
+
+
+def test_webkit_stopped_at_a_collection_error_is_grey_beside_a_red_chromium():
+    webkit = job_tests(job("engines (webkit)", steps=[step(BROWSER_STEP, "failure")]),
+                       built("ERROR tests/browser/test_broken.py", totals("1 error in 0.05s")))
+    assert webkit == {"state": UNKNOWN, "failed": []}
+    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
+                                                "engines (webkit)": webkit})], INDEX, NOW)
+    assert legs(found["failed"][0]) == [
+        ("Chromium", "red"), ("Chrome", "green"), ("Firefox", "green"), ("WebKit", "grey")]
+    assert found["unread"] == [{"leg": "WebKit", "url": JOB_URL.format(7, 13)}]
+
+
+def test_a_test_left_out_of_a_cut_list_is_grey_in_that_leg_never_green():
+    z = "tests/browser/test_a.py::test_z"  # first by name, so it is not past the ten entries
+    many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(MAX_TESTS)]
+    found = night_tests([line(7, "2026-12-01", {
+        "browser": known(z), "engines (webkit)": {"state": KNOWN, "failed": many, "cut": True}})],
+        INDEX, NOW)
+    entry = next(entry for entry in found["failed"] if entry["test"] == z)
+    assert legs(entry) == [
+        ("Chromium", "red"), ("Chrome", "green"), ("Firefox", "green"), ("WebKit", "grey")]
+    webkit = next(entry for entry in found["failed"] if entry["test"] == many[0])
+    assert legs(webkit)[3] == ("WebKit", "red")
 
 
 def test_a_test_red_in_all_four_legs_is_everywhere():
