@@ -155,9 +155,12 @@ def test_a_red_platform_blocks_and_says_which():
 
 
 def reads(start: str, end: str, name: str) -> set[str]:
-    """The keys the page reads from `name` (as in `name.key`) between `start` and `end`."""
+    """The keys the page's code reads from `name` (as in `name.key`) between `start` and `end`;
+    a `//` comment is not code."""
+    assert start in PAGE, f"index.html has no {start!r} any more: point this test at its code"
     part = PAGE.split(start, 1)[1].split(end, 1)[0]
-    return set(re.findall(rf"\b{name}\.(\w+)", part))
+    code = re.sub(r"(^|\s)//.*$", "", part, flags=re.M)
+    return set(re.findall(rf"\b{name}\.(\w+)", code))
 
 
 @needs_node

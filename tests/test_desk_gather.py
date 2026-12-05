@@ -1235,7 +1235,8 @@ def test_a_red_job_that_measures_the_start_up_has_its_log_read_once():
     history = desk_gather.update_history(api, pyproject, REPO, [])
     assert api.asked.count(f"repos/{REPO}/actions/jobs/701/logs") == 1
     found = next(line for line in history if line["id"] == 70)["jobs"][0]
-    assert found["times"]["first"] == 0.8 and "tests" in found
+    assert found["times"]["first"] == 0.8
+    assert found["tests"] == {"state": "known", "failed": [FAILED_TEST]}
 
 
 def test_a_line_without_tests_is_read_again_only_among_the_newest_nights():
@@ -1323,10 +1324,15 @@ def test_a_line_read_again_for_its_tests_keeps_its_start_up_times_and_version():
 
 
 def test_a_release_line_gets_no_tests():
-    job = stepped_job("build (macos-latest)", 801, "failure", step="Run uv run pytest -q")
-    answers = {**BENCH, night_jobs(80): {"jobs": [job]}}
+    # A job named as a nightly part, with its test step, keeps no tests on a release.
+    jobs = [stepped_job("build (macos-latest)", 801, "failure", step="Run uv run pytest -q"),
+            stepped_job("systems (macos-latest, 3.14)", 802, "success",
+                        step="Run uv run pytest -q")]
+    answers = {**BENCH, night_jobs(80): {"jobs": jobs}}
     history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])
     release = next(line for line in history if line["id"] == 80)
+    assert [job["name"] for job in release["jobs"]] == [
+        "build (macos-latest)", "systems (macos-latest, 3.14)"]
     assert all("tests" not in job for job in release["jobs"])
 
 

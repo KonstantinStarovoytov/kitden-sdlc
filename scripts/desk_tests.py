@@ -12,9 +12,9 @@ and its leg is grey.
   when there were more):
   - a green job whose test step is green: "known", none failed;
   - a red job whose test step was skipped: "not-run" (a setup step failed), and no log;
-  - a job that failed or was cancelled, with its test step there and not skipped: from the
-    log, "known" only when pytest's totals line counts as many failures and errors as the
-    summary names, else "unknown";
+  - a job that failed or was cancelled, or whose test step failed, with that step there and
+    not skipped: from the log, "known" only when pytest's totals line counts as many failures
+    and errors as the summary names, else "unknown";
   - any other job, and one with no step of that name: "unknown".
 - `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
   label, its last nights and its case; the red jobs whose failed step names no test; and the
@@ -177,7 +177,7 @@ def _read_tests(job: dict) -> dict | None:
         return None
     found = job["tests"]
     if isinstance(found, dict) and found.get("state") in (KNOWN, UNKNOWN, NOT_RUN) \
-            and found.get("cut", False) in (True, False) \
+            and isinstance(found.get("cut", False), bool) \
             and isinstance(found.get("failed"), list) \
             and all(isinstance(name, str) and TEST.fullmatch(name) for name in found["failed"]):
         return found

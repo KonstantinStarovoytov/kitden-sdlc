@@ -24,6 +24,7 @@ STEP = re.compile(r"^\| \d+ \| ([^|]+?) \| ([^|]+?) \|$")  # no bar inside a cel
 NO_TEST_YET = "No test yet"
 HAND = "## By hand"
 TEST_FOLDER = "tests/browser/"
+MAX_TABS = 40  # Kitden has 9; a document with more is not one this reads, and desk.json stays small
 
 
 def _capital(why: str) -> str:
@@ -46,9 +47,9 @@ def _read_line(line: str, case: dict) -> bool:
 
 def index(text: str) -> dict | None:
     """The tabs and the cases of the document, or None when its shape is not the one this reads:
-    no tab, a tab with no numbers line, numbers that do not agree with the cases and bullets
-    found, a test named twice, or a case with no test, no why or no steps. The hand cases after
-    "## By hand" are not read."""
+    no tab or more than MAX_TABS, a tab with no numbers line, numbers that do not agree with the
+    cases and bullets found, a test named twice, or a case with no test, no why or no steps. The
+    hand cases after "## By hand" are not read."""
     tabs: list[dict] = []
     read: list[dict] = []  # every case, in order
     found: list[int] = []  # per tab: the cases found
@@ -58,6 +59,8 @@ def index(text: str) -> dict | None:
         if line == HAND:
             break
         if (tab := TAB.match(line)):
+            if len(tabs) == MAX_TABS:
+                return None
             tabs.append({"name": tab.group(1), "tested": None, "none": 0})
             found.append(0)
             bullets.append(0)

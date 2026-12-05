@@ -3,7 +3,7 @@ which tab and feature it belongs to and show its steps. The fixture is a cut of 
 document, kept as it is, so the reader is proved on the real format."""
 from pathlib import Path
 
-from desk_cases import index
+from desk_cases import MAX_TABS, index
 
 FIXTURES = Path(__file__).parent / "fixtures" / "desk_cases"
 TEXT = (FIXTURES / "test-cases.md").read_text(encoding="utf-8")
@@ -133,3 +133,9 @@ def test_a_case_under_no_test_yet_is_not_read():
     text = TEXT.replace("<summary><b>Groups and plugins</b> · 7</summary>",
                         "<summary><b>No test yet</b> · 7</summary>")
     assert index(text) is None
+
+
+def test_a_document_with_more_tabs_than_kitden_could_have_is_not_read():
+    tab = "## Tab {}\n\n0 cases with a test.\n"
+    assert index("".join(tab.format(n) for n in range(MAX_TABS))) is not None
+    assert index("".join(tab.format(n) for n in range(MAX_TABS + 1))) is None

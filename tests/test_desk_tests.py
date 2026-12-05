@@ -425,6 +425,24 @@ def test_red_then_green_then_red_comes_and_goes():
     assert entry["since"] is None
 
 
+def test_the_failed_tests_come_everywhere_first_then_some_then_comes_and_goes():
+    z, a, b = (f"tests/browser/test_order.py::test_{name}" for name in "zab")
+    history = [line(1, "2026-11-29", {"browser": known(b)}),
+               line(2, "2026-11-30"),
+               line(3, "2026-12-01", {"browser": known(z, a, b),
+                                      **dict.fromkeys(PAGE_LEGS[1:], known(z))})]
+    found = night_tests(history, INDEX, NOW)
+    assert [(entry["test"], entry["label"]) for entry in found["failed"]] == [
+        (z, "everywhere"), (a, "some"), (b, "comes-and-goes")]
+
+
+def test_the_nights_stop_at_fourteen_on_a_longer_history():
+    entry = night_tests(chromium_nights(*"r" * 15), INDEX, NOW)["failed"][0]
+    assert len(entry["nights"]) == 14
+    assert entry["nights"][0]["night"] == "2026-11-18"  # the second of the 15 lines
+    assert entry["red_nights"] == 14
+
+
 def test_red_three_nights_running_says_since_the_first():
     entry = night_tests(chromium_nights(*"grrr"), INDEX, NOW)["failed"][0]
     assert entry["label"] == "some"
@@ -479,6 +497,13 @@ def test_tests_of_another_shape_in_the_history_are_unknown():
         found = night_tests([line(7, "2026-12-01", {"browser": odd})], INDEX, NOW)
         assert found["failed"] == [] and found["steps"] == []
         assert found["unread"] == [{"leg": "Chromium", "url": JOB_URL.format(7, 8)}]
+
+
+def test_a_cut_of_another_shape_in_the_history_is_unknown():
+    for odd in (1, 0, "yes", None):
+        found = night_tests([line(7, "2026-12-01", {"browser": {**known(CHROMIUM), "cut": odd}})],
+                            INDEX, NOW)
+        assert found["failed"] == [] and found["count"]["least"] is True
 
 
 def test_fifty_tests_in_four_browsers_give_ten_entries_and_the_rest_counted():

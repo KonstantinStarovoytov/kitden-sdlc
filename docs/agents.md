@@ -75,7 +75,9 @@ page. Besides the lights and what waits, `desk.json` has a `bench`
 - **What failed:** the failed tests of the newest `nightly.yml` run, from `bench.tests`
   ([desk_tests.py](../scripts/desk_tests.py)): each with its test case, the places it ran, and a
   label (for example "A bug in the page", "Comes and goes", "Step failed"). The page shows it
-  only when something is red, and at most ten tests.
+  only when a test, a step or a job failed, and at most ten entries (tests, failed steps and
+  jobs not read). When a job's tests were not read, or more than 50 failed in one job, the count
+  of failed tests says "At least".
 - **Test cases by tab:** from `bench.cases`: Kitden's `docs/test-cases.md`, read by
   [desk_cases.py](../scripts/desk_cases.py) into an index, one dot per test case (has a test,
   has none yet, failed last night). It is strict: when a tab's numbers do not agree with the
@@ -98,20 +100,22 @@ The runs and times come from `history.json` on the `numbers` branch, which the m
 keeps: each day it reads the scheduled runs of `nightly.yml`, `latest-deps.yml` and `use.yml`
 and the runs of `release.yml` on a release tag that it does not hold yet, at most 20 a day, the
 oldest first, with the logs of the jobs that measure the start-up (only the numbers are read
-from them) and the logs of the red jobs whose test step failed (only the names of the failed
-tests are read, from pytest's summary lines). A run that was re-run since is read again, and so is one whose log could not be
-read, on up to 3 days. It keeps every release and the newest 120 nightly runs. A red job keeps the names of its failed
-tests under `tests`: a state of known, unknown or not-run, and at most 50 names. The first days
-it reads the red jobs of the last 14 nights again, within the same limit of runs. Kitden's
+from them) and the logs of the red jobs of `nightly.yml` that ran tests (only the names of the
+failed tests are read, from pytest's summary lines). A run that was re-run since is read again,
+and so is one whose log could not be read, on up to 3 days. It keeps every release and the
+newest 120 nightly runs. Every job of `nightly.yml` of a part that runs tests keeps its tests in
+`tests`: a state of known, unknown or not-run, at most 50 names of failed tests, and `cut` when
+there were more. A job's tests are known only when pytest's totals count as many failures and
+errors as the names read. The lines of the last 14 nights that have no `tests` are read again,
+within the same limit of runs and after the new ones, keeping their start-up times. Kitden's
 `docs/test-cases.md` is read from raw.githubusercontent.com at the commit of the newest nightly
-run. The names of tests and the texts of a test case are the one kind of text on the desk that
-comes from a document in Kitden: they are cut to a length in Python, the page puts them in as
-text, and no link is built from them. As in desk.py, a
-newest run older than yesterday is grey, and a red row keeps its first red night through grey
-nights. The page's headline is red when a check on main (the build, or the Works light) or a
-supported platform is red; amber when anything else needs a look, a red Clients, Bugs, Agents
-or Queue light included; grey when a part that blocks a release was not read. Links go only to
-github.com and to the stores.
+run. The names of failed tests come from a log, and the texts of a test case from a document,
+both in Kitden: they are cut to a length in Python, the page puts them in as text, and no link
+is built from them. As in desk.py, a newest run older than yesterday is grey, and a red row
+keeps its first red night through grey nights. The page's headline is red when a check on main
+(the build, or the Works light) or a supported platform is red; amber when anything else needs a
+look, a red Clients, Bugs, Agents or Queue light included; grey when a part that blocks a
+release was not read. Links go only to github.com and to the stores.
 
 A light is the worst thing the read facts prove: bad news that was read always wins, and grey
 means something was not read and nothing bad was found. A red or amber light also says what it
