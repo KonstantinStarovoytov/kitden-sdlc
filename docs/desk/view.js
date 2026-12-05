@@ -114,10 +114,16 @@ export function ticks(text) {
 /** A piece that is a link when the address may be one, else the text alone. */
 export const linked = (text, url) => (href(url) ? { text, href: href(url) } : text);
 
+/** The year, month and day of "2026-11-16" or a full time; null when it is no date. */
+const dateOf = text => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(line(text));
+  return m && MONTHS[+m[2] - 1] ? m : null;
+};
+
 /** "16 Nov" for "2026-11-16" or a full time; the text as it is when it is no date. */
 export function day(text) {
-  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(line(text));
-  return m && MONTHS[+m[2] - 1] ? `${+m[3]} ${MONTHS[+m[2] - 1]}` : line(text);
+  const m = dateOf(text);
+  return m ? `${+m[3]} ${MONTHS[+m[2] - 1]}` : line(text);
 }
 
 /** "16 Nov 2026, 16:26 UTC". */
@@ -388,7 +394,8 @@ const okCase = c => c === null || (isObject(c) && [c.tab, c.title, c.why].every(
 const okTest = e => isText(e.test) && isText(e.kind) && LABELS.includes(e.label) && okCase(e.case)
   && every(e.legs, l => isText(l.label) && isText(l.state) && textOrNull(l.url))
   && every(e.nights, n => textOrNull(n.night) && isText(n.state))
-  && isCount(e.red_nights) && textOrNull(e.since);
+  && e.legs.some(l => l.state === 'red') && isCount(e.red_nights) && e.red_nights <= e.nights.length
+  && (e.since === null || (isText(e.since) && dateOf(e.since) !== null));
 const okStep = s => textOrNull(s.leg) && textOrNull(s.step) && [true, false, null].includes(s.ran)
   && textOrNull(s.url);
 const okTests = t => isObject(t) && textOrNull(t.run) && isCount(t.more)
@@ -404,8 +411,11 @@ const greyLeg = e => e.legs.some(l => l.state !== 'red' && l.state !== 'green');
 function someWords(e) {
   const red = redLegs(e).map(l => nameOf(l.label));
   if (red.length === 1 || red.length === 2) return `${greyLeg(e) ? 'In' : 'Only'} ${red.join(' and ')}`;
-  return e.kind === 'page' ? `In ${red.length} of ${e.legs.length} browsers` : `On ${red.length} of ${e.legs.length} systems`;
+  return ofLegs(e);
 }
+/** "In 3 of 4 browsers" for a page test, "On 3 of 8 systems" for the rest. */
+const ofLegs = e => (e.kind === 'page' ? `In ${redLegs(e).length} of ${e.legs.length} browsers`
+  : `On ${redLegs(e).length} of ${e.legs.length} systems`);
 
 /** A test's name in words: "tests/x.py::test_a_scan_works" is "A scan works". */
 const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_/, '').replaceAll('_', ' '))) || '?';
@@ -413,13 +423,14 @@ const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_
 function testEntry(e) {
   const page = e.kind === 'page';
   const c = e.case;
-  const read = greyLeg(e) ? ' that was read' : '';
+  const grey = greyLeg(e);
+  const read = grey ? ' that was read' : '';
   const said = e.label === 'everywhere' ? `${page ? 'Fails in every browser' : 'Fails on every system'}${read}`
     : e.label === 'comes-and-goes' ? `${someWords(e)}, ${e.red_nights} of the last ${Math.min(e.nights.length, NIGHTS)} nights` : '';
   const steps = c ? c.steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) })) : [];
   return {
     tone: TONES[e.label],
-    label: e.label === 'everywhere' ? (page ? 'A bug in the page' : 'Fails everywhere')
+    label: e.label === 'everywhere' ? (page ? 'A bug in the page' : grey ? ofLegs(e) : 'Fails everywhere')
       : e.label === 'comes-and-goes' ? 'Comes and goes' : someWords(e),
     where: c ? line(c.tab) : line(e.test).split('::')[0],
     title: c ? line(c.title) : words(e.test),
@@ -436,7 +447,7 @@ const plainEntry = { label: '', where: '', why: [], note: '', nights: null, step
 /** A red job whose failed step names no test; its leg links to the job. */
 const stepEntry = s => ({
   ...plainEntry, tone: 'plain', label: 'Step failed', title: nameOf(s.leg),
-  why: [`"${nameOf(s.step)}" failed.${s.ran === false ? ' The tests did not run there.' : ''}`],
+  why: [`${line(s.step) ? `"${line(s.step)}" failed.` : 'No failed step is named.'}${s.ran === false ? ' The tests did not run there.' : ''}`],
   legs: [{ label: nameOf(s.leg), state: 'red', url: href(s.url) }],
 });
 /** A red job whose tests could not be read: grey, never "none failed". */
@@ -453,10 +464,13 @@ function sentences(failed) {
   const said = [];
   const say = (n, one, many) => { if (n) said.push(n === 1 ? one : `${figure(n)} ${many}`); };
   say(of('everywhere', e => e.kind === 'page').length, 'One is a bug in the page.', 'are bugs in the page.');
-  say(of('everywhere', e => e.kind !== 'page').length, 'One fails everywhere.', 'fail everywhere.');
-  const only = some.length === 1 && greyLeg(some[0]) ? '' : 'only ';
-  say(some.length, red.length === 1 ? `One fails ${only}in ${nameOf(red[0].label)}.` : 'One fails only in some places.',
-    'fail only in some places.');
+  say(of('everywhere', e => e.kind !== 'page' && !greyLeg(e)).length, 'One fails everywhere.', 'fail everywhere.');
+  say(of('everywhere', e => e.kind !== 'page' && greyLeg(e)).length, 'One fails on every system that was read.',
+    'fail on every system that was read.');
+  // "only" when every leg of the entries counted was read.
+  const only = some.some(greyLeg) ? '' : 'only ';
+  say(some.length, red.length === 1 ? `One fails ${only}in ${nameOf(red[0].label)}.` : `One fails ${only}in some places.`,
+    `fail ${only}in some places.`);
   say(of('comes-and-goes').length, 'One comes and goes.', 'come and go.');
   return said;
 }

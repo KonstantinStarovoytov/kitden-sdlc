@@ -579,7 +579,7 @@ def test_a_job_whose_tests_were_not_read_is_a_grey_entry_with_a_link_to_the_job(
     assert view["failed"]["run"] == "https://github.com/KonstantinStarovoytov/kitden/actions/runs/7"
     assert view["failed"]["more"] == ""
     assert view["head"]["text"] == "3 tests failed last night."
-    assert view["says"] == f"3 fail only in some places. {STORES}"
+    assert view["says"] == f"3 fail in some places. {STORES}"  # Chrome and Firefox not read
 
 
 @needs_node
@@ -677,6 +677,13 @@ def _broken_tests():
         {**good, "failed": [{**first, "nights": None}]},
         {**good, "steps": [{**step, "ran": "yes"}]},
         {**good, "unread": [{"leg": ["Chrome"], "url": None}]},
+        {**good, "failed": [{**first, "since": ""}]},
+        {**good, "failed": [{**first, "since": "garbage"}]},
+        {**good, "failed": [{**first, "since": "2026-13-01"}]},
+        {**good, "failed": [{**first, "legs": []}]},
+        {**good, "failed": [{**first, "legs": [{**leg, "state": "grey"}
+                                               for leg in first["legs"]]}]},
+        {**good, "failed": [{**first, "red_nights": 20}]},
     ]
 
 
@@ -749,3 +756,87 @@ def test_a_test_that_comes_and_goes_with_a_leg_not_read_says_in():
     assert flake["label"] == "Comes and goes"
     assert flake["note"].startswith("In WebKit, ")
     assert flake["note"] == "In WebKit, 2 of the last 3 nights"
+
+
+# --- Entries written by hand: the words for each mix of red and grey legs ---
+
+PAGE_NAMES = ["Chromium", "Chrome", "Firefox", "WebKit"]
+
+
+def hand_entry(label, states, kind="page", test="tests/x.py::test_x"):
+    """A failed test's entry as desk_tests.py writes it; "r", "g" and "-" are red, green, grey."""
+    names = PAGE_NAMES if kind == "page" else [f"System {n}" for n in range(len(states))]
+    word = {"r": "red", "g": "green", "-": "grey"}
+    nights = [{"night": "2026-11-29", "state": "red"}, {"night": "2026-11-30", "state": "green"},
+              {"night": "2026-12-01", "state": "red"}]
+    return {"test": test, "kind": kind, "case": None, "label": label,
+            "legs": [{"label": name, "state": word[state], "url": None}
+                     for name, state in zip(names, states, strict=True)],
+            "nights": nights, "red_nights": 2, "since": None}
+
+
+def by_hand(*entries):
+    d = night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})])
+    d["bench"]["tests"] = {**d["bench"]["tests"], "failed": list(entries), "steps": [],
+                           "unread": [], "more": 0}
+    return seen(d)
+
+
+def said(*entries):
+    return by_hand(*entries)["says"].removesuffix(f" {STORES}")
+
+
+@needs_node
+def test_two_of_each_label_are_counted_in_one_sentence_each():
+    bug, unit = hand_entry("everywhere", "rrrr"), hand_entry("everywhere", "rrrrrrrr", "unit")
+    flake = hand_entry("comes-and-goes", "rgg-")
+    assert said(bug, bug, unit, unit, flake, flake) == (
+        "2 are bugs in the page. 2 fail everywhere. 2 come and go.")
+
+
+@needs_node
+def test_a_unit_test_red_on_every_system_that_was_read_says_so():
+    unit = hand_entry("everywhere", "rr------", "unit")
+    view = by_hand(unit)
+    entry = view["failed"]["entries"][0]
+    assert (entry["tone"], entry["label"]) == ("bad", "On 2 of 8 systems")
+    assert entry["note"] == "Fails on every system that was read"
+    assert said(unit) == "One fails on every system that was read."
+    assert said(unit, unit) == "2 fail on every system that was read."
+    everywhere = hand_entry("everywhere", "rrrrrrrr", "unit")
+    assert said(unit, everywhere) == (
+        "One fails everywhere. One fails on every system that was read.")
+
+
+@needs_node
+def test_a_bug_in_the_page_with_a_leg_not_read_is_still_a_bug_in_the_page():
+    bug = hand_entry("everywhere", "rr--")
+    entry = by_hand(bug)["failed"]["entries"][0]
+    assert entry["label"] == "A bug in the page"
+    assert said(bug) == "One is a bug in the page."
+
+
+@needs_node
+def test_some_places_say_only_when_every_leg_was_read():
+    read, grey = hand_entry("some", "rrgg"), hand_entry("some", "rrg-")
+    assert said(read) == "One fails only in some places."
+    assert said(grey) == "One fails in some places."
+    assert said(read, read, read) == "3 fail only in some places."
+    assert said(read, grey, read) == "3 fail in some places."
+
+
+@needs_node
+def test_three_red_browsers_with_one_not_read_are_in_3_of_4_browsers():
+    entry = by_hand(hand_entry("some", "-rrr"))["failed"]["entries"][0]
+    assert entry["label"] == "In 3 of 4 browsers"
+
+
+@needs_node
+def test_a_step_with_no_name_says_no_failed_step_is_named():
+    d = night([DEC_1])
+    d["bench"]["tests"]["steps"][0]["step"] = None
+    step = next(e for e in seen(d)["failed"]["entries"] if e["label"] == "Step failed")
+    assert step["why"] == ["No failed step is named. The tests did not run there."]
+    d["bench"]["tests"]["steps"][0]["ran"] = True
+    step = next(e for e in seen(d)["failed"]["entries"] if e["label"] == "Step failed")
+    assert step["why"] == ["No failed step is named."]
