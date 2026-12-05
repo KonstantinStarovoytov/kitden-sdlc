@@ -70,9 +70,10 @@ Gateway        ●●●●●●●●●●●◌◌◌◌◌◌◌◌        
 
 The headline says the number when tests failed in a row that blocks a release: "2 test cases
 failed last night." (or "2 tests failed last night." when one of them is not a case). The
-line under it sums the labels: "One is a bug in the page. One fails only in WebKit, now and
-then." That line stands before today's sentence about the stores, in the same paragraph. The
-headline's colour follows the same rules as today.
+line under it sums the labels: "One is a bug in the page. One comes and goes." That line
+stands before today's sentence about the stores, in the same paragraph. On a night with more
+failures than the panel shows, the line does not sum the labels: the headline's number, counted
+before the cut, says it. The headline's colour follows the same rules as today.
 
 The Nightly rows keep their names, cells, strips and Run links. A red row no longer lists
 "job: step" under it: What failed says it.
@@ -176,7 +177,9 @@ pure module turns its text into an index:
 
 The index must agree with the document: in each tab the cases found with a test equal N and
 the bullets equal M. If one tab does not agree, or the file cannot be read, the whole index is
-"not read". Kitden's own test (`tests/unit/test_test_cases_doc.py`) already keeps the cases
+"not read". The same holds for a case with no `**Why:**`, no `**Test:**` or no steps, a case
+outside a feature, a test named by two cases, and a numbered step row that is not exactly a
+step and an expect. Kitden's own test (`tests/unit/test_test_cases_doc.py`) already keeps the cases
 and the browser tests one to one.
 
 A failed test of kind page is matched to its case by file name and test name. A page test
@@ -191,8 +194,18 @@ are not known or did not run.
 | Label | Rule | Words |
 | --- | --- | --- |
 | everywhere | red in every leg that is not grey, and at least two legs are not grey | page: "A bug in the page" · else: "Fails everywhere" |
-| comes and goes | not everywhere; in a leg where it is red now, it went from red to green at least once in the last 14 nights | "Comes and goes" |
+| comes and goes | not everywhere; over the legs where it is red now, the last 14 nights have a red night with a green night after it | "Comes and goes" |
 | some | the rest | "Only WebKit", "Only Chrome and WebKit", then "In 3 of 4 browsers", "On 3 of 8 systems" |
+
+The nights of a test are counted over the legs where it is red now: a night is red when it
+failed in any of them, green when all of them are known without it, else grey. The label is
+read from this one strip, the same strip the page draws, so the label and the strip agree.
+
+"Only" and "every" are said only when every leg of the test was read. With a grey leg the
+words claim less: "In WebKit" and "In Chrome and WebKit" for "Only …"; "On 2 of 8 systems"
+for "Fails everywhere"; "Fails in every browser that was read" and "Fails on every system
+that was read" in the quiet line. "A bug in the page" stays: two browsers that were read and
+both failed are enough for it.
 
 "Comes and goes" claims no cause. A fix that broke again reads the same, and that is true to
 the words.
@@ -209,12 +222,16 @@ than a day, nothing is shown as failed and the page says the night was not read.
 
 ## desk.json
 
-`bench` gets two keys, both built in `desk_bench.py` from the history and the index, with no
-network and no clock:
+`bench` gets two keys, both built in `desk_tests.py` from the history and the index, with no
+network and no clock (`desk_gather.py` passes them to `desk_bench.bench`; `desk_bench.py` does
+not import `desk_tests.py`, which uses its constants):
 
 - `tests`: `night`, `run`, `failed` (per test: `test`, `kind`, `case` or null, `legs`, `label`,
   `nights`, `red_nights`, `since`), `steps` (the "Step failed" entries: `leg`, `step`, whether
-  the tests ran, `url`), `more`, and `unread` (red jobs whose tests are not known).
+  the tests ran, `url`), `more`, and `unread` (red jobs whose tests are not known). The lists
+are cut to 10 entries in all, so two numbers are counted before the cut: `count` (the failed
+tests of kind page or unit, and those of them with a case) for the headline, and `tabs` (the
+failed cases of each tab) for the dots.
 - `cases`: `read`, `tabs` (`name`, `tested`, `none`, `failed`), and the address of the
   document at that commit.
 
@@ -255,9 +272,11 @@ from other people land there after the owner merges them.
   `<b>` and `<code>` elements made by `make`; every other mark stays as typed.
 - No link is built from these texts. Links go to the run, the job, and the document at the
   commit, all made from the repository's name and values GitHub gave.
-- Lengths are cut in `desk_bench.py`: a title 200 characters, a why 300, a step or expect
+- Lengths are cut in `desk_tests.py`: a title 200 characters, a why 300, a step or expect
   400, 20 steps, a test's name 200.
-- A test's path is kept only when it matches `tests/[\w/.-]+::[\w:]+`.
+- A test's path is kept only when it matches `tests/[\w/.-]+::[\w:]+`. `history.json` is a
+  file on a branch: a job whose `tests` there has another shape or another kind of name is
+  read as "not known".
 - The CSP does not change.
 
 ## Tests
