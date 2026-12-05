@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-05T15:56:40Z",
+  "updated": "2026-12-05T23:45:39Z",
   "repo": "KonstantinStarovoytov/kitden",
   "overall": "green",
   "lights": [
@@ -46,22 +46,22 @@
     {
       "agent": "claude",
       "name": "Claude reviewer",
-      "runs": 67,
-      "failed": 1,
-      "did": 32,
-      "agreed": 0,
-      "disagreed": 1,
-      "no_answer": 1
-    },
-    {
-      "agent": "luna",
-      "name": "Luna reviewer",
-      "runs": 67,
+      "runs": 66,
       "failed": 1,
       "did": 31,
       "agreed": 0,
       "disagreed": 1,
-      "no_answer": 2
+      "no_answer": 0
+    },
+    {
+      "agent": "luna",
+      "name": "Luna reviewer",
+      "runs": 66,
+      "failed": 1,
+      "did": 30,
+      "agreed": 0,
+      "disagreed": 1,
+      "no_answer": 1
     },
     {
       "agent": "watcher",
@@ -83,14 +83,14 @@
     }
   ],
   "review": {
-    "clean": 117,
-    "fixed": 50,
+    "clean": 119,
+    "fixed": 52,
     "days_to_merge": 0.0
   },
   "found_by": [
     {
       "month": "2026-12",
-      "review": 2,
+      "review": 4,
       "nightly": 2,
       "tester": null,
       "watcher": 0,
@@ -205,12 +205,12 @@
     "agents": [
       {
         "agent": "claude",
-        "runs": 67,
+        "runs": 66,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
         "agent": "luna",
-        "runs": 67,
+        "runs": 66,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
@@ -267,55 +267,55 @@
   },
   "bench": {
     "gate": {
-      "sha": "8af8a89961c467c01ca84a1423c9bcf4e5fd43d0",
-      "at": "2026-12-04T14:08:37Z",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162",
+      "sha": "137853a403e7eb479011d0837c0fe123b051f00c",
+      "at": "2026-12-05T21:59:42Z",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501",
       "state": "green",
       "steps": [
         {
           "name": "Lint",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Types",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Tests",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Real keyring",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096565006"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734634"
         },
         {
           "name": "Start-up time",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Workflow security",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Dependency audit",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Release check",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         },
         {
           "name": "Package",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47349116162/job/145096564639"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47573583501/job/145841734324"
         }
       ]
     },
@@ -1688,7 +1688,7 @@
     "upstream": {
       "confirmed": 0,
       "unconfirmed": 0,
-      "watcher_days": 0.7,
+      "watcher_days": 1.0,
       "url": "https://github.com/KonstantinStarovoytov/kitden/issues?q=is%3Aissue+is%3Aopen+label%3Aclient-change"
     },
     "use": {
@@ -1919,6 +1919,80 @@
             "high": 47.161
           },
           "commit": "e7e5e31"
+        }
+      ]
+    },
+    "tests": {
+      "night": "2026-12-05",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47512684302",
+      "failed": [],
+      "steps": [],
+      "unread": [],
+      "more": 0,
+      "count": {
+        "tests": 0,
+        "cases": 0,
+        "least": false
+      },
+      "tabs": {}
+    },
+    "cases": {
+      "read": true,
+      "url": "https://github.com/KonstantinStarovoytov/kitden/blob/8af8a89961c467c01ca84a1423c9bcf4e5fd43d0/docs/test-cases.md",
+      "tabs": [
+        {
+          "name": "Overview",
+          "tested": 10,
+          "none": 4,
+          "failed": 0
+        },
+        {
+          "name": "Every page",
+          "tested": 13,
+          "none": 2,
+          "failed": 0
+        },
+        {
+          "name": "Library",
+          "tested": 31,
+          "none": 8,
+          "failed": 0
+        },
+        {
+          "name": "Context",
+          "tested": 76,
+          "none": 2,
+          "failed": 0
+        },
+        {
+          "name": "Gateway",
+          "tested": 11,
+          "none": 8,
+          "failed": 0
+        },
+        {
+          "name": "Catalog and sources",
+          "tested": 5,
+          "none": 0,
+          "failed": 0
+        },
+        {
+          "name": "Apply and Undo",
+          "tested": 9,
+          "none": 5,
+          "failed": 0
+        },
+        {
+          "name": "Update and agents",
+          "tested": 2,
+          "none": 1,
+          "failed": 0
+        },
+        {
+          "name": "Not about the page",
+          "tested": 4,
+          "none": 0,
+          "failed": 0
         }
       ]
     }
