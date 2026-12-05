@@ -19,7 +19,8 @@ FEATURE = re.compile(r"^<summary><b>(.+)</b> · \d+</summary>$")
 CASE = re.compile(r"^<summary>[A-Z]+\d+\. (.+)</summary>$")  # the ID is not kept
 WHY = re.compile(r"^\*\*Why:\*\* (.+)<br>$")
 TEST = re.compile(r"^\*\*Test:\*\* `(\w+\.py(?:::\w+){1,2})`<br>$")  # file::name or ::Class::name
-STEP = re.compile(r"^\| \d+ \| (.+) \| (.+) \|$")
+ROW = re.compile(r"^\| \d+ \|")  # a step row; the header and "|---|" rows are not
+STEP = re.compile(r"^\| \d+ \| ([^|]+?) \| ([^|]+?) \|$")  # no bar inside a cell
 NO_TEST_YET = "No test yet"
 HAND = "## By hand"
 TEST_FOLDER = "tests/browser/"
@@ -29,14 +30,18 @@ def _capital(why: str) -> str:
     return why[:1].upper() + why[1:]
 
 
-def _read_line(line: str, case: dict) -> None:
-    """Add what a line of a case holds: its why, its test or a step."""
+def _read_line(line: str, case: dict) -> bool:
+    """Add what a line of a case holds: its why, its test or a step. False for a step row that
+    is not exactly a step and what to expect (a stray bar in a cell would be read wrong)."""
     if (why := WHY.match(line)):
         case["why"] = _capital(why.group(1))
     elif (test := TEST.match(line)):
         case["key"] = TEST_FOLDER + test.group(1)
     elif (step := STEP.match(line)):
         case["steps"].append([step.group(1), step.group(2)])
+    elif ROW.match(line):
+        return False
+    return True
 
 
 def index(text: str) -> dict | None:
@@ -74,8 +79,8 @@ def index(text: str) -> dict | None:
             found[-1] += 1
         elif feature == NO_TEST_YET:
             bullets[-1] += line.startswith("- ")
-        elif case is not None:
-            _read_line(line, case)
+        elif case is not None and not _read_line(line, case):
+            return None
     if not tabs:
         return None
     for tab, count, bullet in zip(tabs, found, bullets, strict=True):

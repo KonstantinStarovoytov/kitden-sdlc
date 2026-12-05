@@ -111,3 +111,25 @@ def test_a_test_named_twice_is_not_read():
 def test_a_text_with_no_tab_is_not_read():
     assert index("") is None
     assert index("# Test cases\n\nNo tabs here.\n") is None
+
+
+def test_a_step_row_with_a_stray_bar_is_not_read():
+    text = TEXT.replace("| 6 | Press Tab | Focus is on **Turn off superpowers** |",
+                        "| 6 | Press | Tab | Focus is on **Turn off superpowers** |")
+    assert index(text) is None
+
+
+def test_a_step_row_with_a_missing_cell_is_not_read():
+    assert index(TEXT.replace("| 4 | Press Space | The group is closed |",
+                              "| 4 | Press Space |")) is None
+
+
+def test_a_case_before_the_first_feature_of_its_tab_is_not_read():
+    text = TEXT.replace('<details>\n<summary><b>Groups and plugins</b> · 7</summary>\n\n', "")
+    assert index(text) is None
+
+
+def test_a_case_under_no_test_yet_is_not_read():
+    text = TEXT.replace("<summary><b>Groups and plugins</b> · 7</summary>",
+                        "<summary><b>No test yet</b> · 7</summary>")
+    assert index(text) is None
