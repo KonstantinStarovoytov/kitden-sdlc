@@ -73,7 +73,10 @@ failed last night." (or "2 tests failed last night." when one of them is not a c
 line under it sums the labels: "One is a bug in the page. One comes and goes." That line
 stands before today's sentence about the stores, in the same paragraph. On a night with more
 failures than the panel shows, the line does not sum the labels: the headline's number, counted
-before the cut, says it. The headline's colour follows the same rules as today.
+before the cut, says it. When a browser's or a system's tests are not known, or a job's list
+was cut at 50, the number is a lower bound and the headline says so: "At least 3 tests failed
+last night.", and "and at least 41 more" under the entries. The headline's colour follows the
+same rules as today.
 
 The Nightly rows keep their names, cells, strips and Run links. A red row no longer lists
 "job: step" under it: What failed says it.
@@ -130,11 +133,18 @@ Each part has one step that runs its tests: `Run uv run pytest -q` in `systems`,
 tests` in `browser` and `engines`, `The contract tests` in `clients`. What the desk knows
 about a job's tests comes from that step's conclusion, which GitHub gives with the job:
 
-| The test step | The job's tests |
+| The job and its test step | The job's tests |
 | --- | --- |
-| passed | known, none failed, even when a later step turned the job red |
-| failed | read from the log: known with the totals line, not known without it (the job ran past its time limit) or when the log cannot be read |
-| did not run: a step before it failed, or the job was stopped | did not run |
+| the job is green and the step passed | known, none failed |
+| the job is red and the step failed, or was stopped by the job's time limit or a cancel | read from the log: known when pytest's totals count as many failures and errors as the names read; else not known |
+| the job is red and the step passed | read from the log too, since a later step can run pytest (the keyring steps of `systems`): known, none failed, when the step that failed printed nothing of pytest; known with its names when its totals agree; else not known |
+| the job is red and the step was skipped: a step before it failed | did not run; no log is read |
+| no step of that name, in a green or a red job | not known |
+| the log is needed and cannot be read | not known |
+
+"Not known" is never good news: such a job's place is grey for every test, and the page says
+"Could not read which tests failed in WebKit." A collection error is one such case: pytest
+counts it in the totals and names no test.
 
 - Only the failed step's part of the log is read. Kitden's "Tests set aside" step prints the
   same lines and never turns the job red.
@@ -147,16 +157,20 @@ about a job's tests comes from that step's conclusion, which GitHub gives with t
   (`unread_logs`, `LOG_TRIES`).
 
 Each job of a history line gets `tests`: one of the three states (known, not known, did not
-run) and, when known, the failed tests (`tests/…::name`, at most 50). A green job needs no
-log.
+run) and, when known, the failed tests (`tests/…::name`, at most 50). When more than 50
+failed, the job's `tests` says the list was cut: a test that is not in a cut list is grey in
+that place, not green. A green job needs no log.
 
 The red jobs of `latest-deps.yml` ("Newest dependencies") and `use.yml` ("CPU and memory") give
 a "Step failed" entry from the step's name. Their logs are not read.
 
-On the first day the lines already in `history.json` have no `tests`. The desk reads the red
-jobs of the last 14 nights again, within the daily limit (`NEW_RUNS`), so "Comes and goes"
-has its history from the start. `_again` in `desk_gather.py` needs this as a new reason to
-read a line again. GitHub keeps logs for 90 days.
+On the first day the lines already in `history.json` have no `tests`. The desk reads the
+last 14 nights again, the green ones too, within the daily limit (`NEW_RUNS`) and after the
+new runs, so "Comes and goes" and "red since" have their history from the start: a green
+night that stayed grey would hide that a test passed in between. A line read again for this
+keeps its start-up times, so a green night costs one call and no log. `_again` in
+`desk_gather.py` needs this as a new reason to read a line again. GitHub keeps logs for 90
+days.
 
 ### The cases: `docs/test-cases.md` in Kitden
 
@@ -231,7 +245,7 @@ not import `desk_tests.py`, which uses its constants):
   the tests ran, `url`), `more`, and `unread` (red jobs whose tests are not known). The lists
 are cut to 10 entries in all, so two numbers are counted before the cut: `count` (the failed
 tests of kind page or unit, and those of them with a case) for the headline, and `tabs` (the
-failed cases of each tab) for the dots.
+failed cases of each tab) for the dots. `count.least` is true when the number is a lower bound.
 - `cases`: `read`, `tabs` (`name`, `tested`, `none`, `failed`), and the address of the
   document at that commit.
 
@@ -254,6 +268,13 @@ the page needs no second read. Only failed cases carry text; the dots need numbe
 - `docs/owner.md` and `docs/agents.md` say what the two panels mean.
 
 ## Limits
+
+- The red dots and the third number of Test cases by tab count the failed cases that were
+  read. On a night when a browser was not read they can be too few; What failed says which
+  browser was not read.
+- A later pytest step that is cut off before pytest prints its summary (the keyring step of
+  `systems` at the job's time limit) leaves no summary line; the job then reads "Step failed"
+  and its tests as known. Kitden's nights have not had this case.
 
 - pytest's summary does not name skipped tests. Two cases are skipped where the browser has
   no view transitions; there the leg counts as green. Such a case failing in every browser
