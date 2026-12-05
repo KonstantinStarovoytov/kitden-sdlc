@@ -15,6 +15,9 @@ and its leg is grey.
   - a job that failed or was cancelled, or whose test step failed, with that step there and
     not skipped: from the log, "known" only when pytest's totals line counts as many failures
     and errors as the summary names, else "unknown";
+  - but a red job whose test step is green, with its log read, and whose failed step printed
+    nothing of pytest (no summary line, no totals): "known", none failed, as that step ran no
+    tests (a node or start-up step);
   - any other job, and one with no step of that name: "unknown".
 - `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
   label, its last nights and its case; the red jobs whose failed step names no test; and the
@@ -94,6 +97,12 @@ def failed_tests(log: str) -> tuple[list[str], bool]:
     return names, totals and counted == named
 
 
+def _pytest_printed(log: str) -> bool:
+    """Whether the failed step's part of the log has a pytest summary line or totals line."""
+    lines = desk_bench.ESCAPES.sub("", log).split("\n")
+    return any(NAMED.match(line) or TOTALS.match(line) for line in _failed_part(lines))
+
+
 def _test_step(job: dict, part: str) -> dict | None:
     return next((s for s in job.get("steps") or []
                  if isinstance(s, dict) and s.get("name") == TEST_STEPS[part]), None)
@@ -125,6 +134,8 @@ def job_tests(job: dict, log: str | None) -> dict | None:
         return None
     step = _test_step(job, part)
     if _from_log(job, step):
+        if log is not None and step.get("conclusion") == "success" and not _pytest_printed(log):
+            return {"state": KNOWN, "failed": []}  # the tests passed; the failed step ran none
         names, complete = failed_tests(log) if log is not None else ([], False)
         if not complete:
             return {"state": UNKNOWN, "failed": []}

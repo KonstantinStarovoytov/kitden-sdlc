@@ -105,9 +105,10 @@ failed tests are read, from pytest's summary lines). A run that was re-run since
 and so is one whose log could not be read, on up to 3 days. It keeps every release and the
 newest 120 nightly runs. Every job of `nightly.yml` of a part that runs tests keeps its tests in
 `tests`: a state of known, unknown or not-run, at most 50 names of failed tests, and `cut` when
-there were more. A job's tests are known only when pytest's totals count as many failures and
-errors as the names read. The lines of the last 14 nights that have no `tests` are read again,
-within the same limit of runs and after the new ones, keeping their start-up times. Kitden's
+there were more. A red job's tests are known only when pytest's totals count as many failures
+and errors as the names read, or when its test step passed and the step that failed printed
+nothing of pytest. The lines of the last 14 nights that have no `tests` are read again, within
+the same limit of runs and after the new ones, keeping their start-up times. Kitden's
 `docs/test-cases.md` is read from raw.githubusercontent.com at the commit of the newest nightly
 run. The names of failed tests come from a log, and the texts of a test case from a document,
 both in Kitden: they are cut to a length in Python, the page puts them in as text, and no link

@@ -476,6 +476,54 @@ def test_a_red_job_at_another_step_with_green_tests_is_a_step_that_ran_and_a_gre
     assert entry["legs"][4]["state"] == "red" and entry["label"] == "some"
 
 
+NODE_STEP = "Run node --test tests/frontend/*.test.mjs"
+
+
+def node_log(*lines):
+    """A systems job's log: pytest passed, then the node step failed with `lines`."""
+    return (f"{TIME} ##[group]Run uv run pytest -q\n{TIME} 3 passed in 1.00s\n"
+            f"{TIME} ##[group]{NODE_STEP}\n"
+            + "".join(f"{TIME} {line}\n" for line in lines)
+            + f"{TIME} ##[error]Process completed with exit code 1.\n")
+
+
+def node_job(name="systems (macos-latest, 3.13)"):
+    return job(name, steps=[step(PYTEST_STEP, "success"), step(NODE_STEP, "failure")])
+
+
+def test_a_red_step_that_runs_no_tests_after_green_tests_is_known_with_none_failed():
+    mac = "systems (macos-latest, 3.13)"
+    found = job_tests(node_job(mac), node_log("not ok 3 - the tray closes", "# fail 1"))
+    assert found == {"state": KNOWN, "failed": []}
+    night = night_tests([line(7, "2026-12-01", {"systems (ubuntu-latest, 3.13)": known(UNIT),
+                                                mac: found}, steps={mac: NODE_STEP})],
+                        INDEX, NOW)
+    assert night["steps"] == [{"leg": "macOS · arm64, Python 3.13", "step": NODE_STEP,
+                               "ran": True, "url": JOB_URL.format(7, 0)}]
+    assert night["failed"][0]["legs"][0]["state"] == "green" and night["unread"] == []
+
+
+def test_a_red_step_after_green_tests_without_its_log_is_unknown():
+    assert job_tests(node_job(), None) == {"state": UNKNOWN, "failed": []}
+
+
+def test_a_red_step_after_green_tests_that_names_tests_without_totals_is_unknown():
+    text = node_log(f"FAILED {ONE} - boom")
+    assert job_tests(node_job(), text) == {"state": UNKNOWN, "failed": []}
+
+
+def test_a_red_test_step_whose_part_has_no_pytest_output_is_unknown():
+    red = job("systems (macos-latest, 3.13)", steps=[step(PYTEST_STEP, "failure")])
+    assert job_tests(red, built("Killed", error=True)) == {"state": UNKNOWN, "failed": []}
+
+
+def test_the_real_keyring_timeout_is_still_not_run():
+    keyring = job("systems (ubuntu-latest, 3.13)", "failure", [
+        step("A keyring on the session bus (Ubuntu)", "failure"), step(PYTEST_STEP, "skipped")])
+    assert failed_tests(log("keyring-4-dec")) == ([], False)
+    assert job_tests(keyring, log("keyring-4-dec")) == {"state": NOT_RUN, "failed": []}
+
+
 def test_a_red_job_of_the_newest_dependencies_is_a_step_whose_tests_were_not_read():
     deps = record("latest-deps.yml", run(20, "2026-12-01", workflow="latest-deps.yml"),
                   [bench_job("test", "failure", 1, None, 20)], "0.9.2", {})
