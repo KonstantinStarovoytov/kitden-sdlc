@@ -296,8 +296,8 @@ logs showed the first gives the same page with less to build and to keep.
 ## Left to the builder
 
 - The names of the new module and functions, and how the log is cut to the failed step (the
-  logs have `##[group]Run <command>` before each step and `##[error]Process completed` after
-  the failed one).
+  logs have `##[group]Run <command>` before each step and a `##[error]` line after the failed
+  one: "Process completed with exit code 1." or "The action '…' has timed out").
 - The exact words of the line under the headline, from the examples above.
 - The page's CSS for the dots and the entries, in the look the page has.
 
