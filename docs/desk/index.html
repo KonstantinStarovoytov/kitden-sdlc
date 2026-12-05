@@ -45,7 +45,7 @@ body{margin:0;background:var(--out);color:var(--ink);font-family:var(--sans);fon
 h1,h2,h3{margin:0;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
 p{margin:0}
 a{color:var(--route);text-underline-offset:3px;text-decoration-thickness:1px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--route);outline-offset:2px;border-radius:6px}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--route);outline-offset:2px;border-radius:6px}
 code,.mono{font-family:var(--mono)}
 code{font-size:.88em;background:var(--inset);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
 .quiet{font-size:12px;color:var(--ink-3)}
@@ -91,7 +91,7 @@ code{font-size:.88em;background:var(--inset);padding:1px 5px;border-radius:5px;o
 .note.amber{border-color:color-mix(in srgb,var(--lamp-warn) 40%,var(--wire));background:var(--lamp-warn-soft)}
 
 /* --- the release in flight --- */
-.release.failed{border-color:color-mix(in srgb,var(--lamp-bad) 45%,var(--wire))}
+.release.failed,.panel.failed{border-color:color-mix(in srgb,var(--lamp-bad) 45%,var(--wire))}
 .rsteps{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:14px 18px 0;font-size:13px}
 .rstep{display:inline-flex;align-items:center;gap:7px;color:var(--ink-3);white-space:nowrap}
 .rstep .m{width:14px;text-align:center;font-weight:700;line-height:1}
@@ -152,7 +152,41 @@ a.store:hover{background:var(--inset)}
 .row .run{font-size:12px;text-align:right}
 .detail{grid-column:1/-1;display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--ink-2)}
 .detail .since{color:var(--lamp-bad);font-weight:500}
-.detail ul{margin:0;padding-left:18px}
+
+/* --- what failed last night --- */
+.tag.bad{color:var(--lamp-bad);border-color:color-mix(in srgb,var(--lamp-bad) 40%,var(--wire));background:color-mix(in srgb,var(--lamp-bad) 10%,var(--panel))}
+.tag.warn{color:var(--lamp-warn);border-color:color-mix(in srgb,var(--lamp-warn) 40%,var(--wire));background:var(--lamp-warn-soft)}
+ul.rows.fails > li{padding:16px 18px;gap:9px}
+.fails h3{font-size:16px;font-weight:600;letter-spacing:-.01em;line-height:1.3;overflow-wrap:anywhere}
+.fails .why{color:var(--ink-2)}
+.legs{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px}
+.leg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--ink-2);text-decoration:none}
+a.leg:hover{text-decoration:underline}
+.leg.red{color:var(--lamp-bad);font-weight:600}
+/* Red is a square, so it differs from green by shape too. */
+.legs .s.red,.legs .s.red::after{border-radius:2px}
+summary{cursor:pointer;color:var(--route);font-size:13px;width:fit-content}
+.fsteps{overflow-x:auto;margin-top:8px;border:1px solid var(--wire);border-radius:8px}
+.fsteps table{min-width:520px}
+.fsteps th,.fsteps td,.fsteps th:first-child,.fsteps td:first-child,.fsteps th:last-child,.fsteps td:last-child{text-align:left;white-space:normal;vertical-align:top;padding:8px 10px}
+.fsteps th:first-child{width:1%}
+.fsteps tr:last-child td{border-bottom:0}
+.fmore{padding:12px 18px;border-top:1px solid var(--wire);font-size:13px}
+
+/* --- test cases by tab: one dot per case --- */
+.totals{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px 28px;padding:16px 18px 6px;color:var(--ink-2)}
+.totals b{font-size:26px;font-weight:650;letter-spacing:-.02em;color:var(--ink);font-variant-numeric:tabular-nums}
+.totals b.red{color:var(--lamp-bad)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;padding:4px 18px 10px;font-size:12px;color:var(--ink-3)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.tabs{padding:0 18px 14px}
+.tab{display:grid;grid-template-columns:150px minmax(0,1fr) 70px;align-items:start;gap:4px 14px;padding:9px 0;border-top:1px solid var(--wire);font-size:13px}
+.tab .name{font-weight:500}
+.tab .n{text-align:right;color:var(--ink-3);font-variant-numeric:tabular-nums}
+.dots{display:flex;flex-wrap:wrap;gap:4px;padding-top:4px}
+.dot{display:block;flex:none;width:11px;height:11px;border-radius:50%;background:var(--lamp-on)}
+.dot.none{background:transparent;border:1.5px dashed var(--lamp-off)}
+.dot.red{background:var(--lamp-bad);border-radius:2px}
 
 /* --- start-up by release --- */
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 18px 6px}
@@ -205,6 +239,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
   .row{grid-template-columns:1fr auto}
   .row .name,.row .cells{grid-column:1/-1}
   .row .strip{grid-column:1} .row .run{grid-column:2}
+  .tab{grid-template-columns:1fr} .tab .n{text-align:left}
 }
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
@@ -236,19 +271,20 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
 <script type="module" blocking="render">
 // view.js?v= is the start of view.js's SHA-256 (tests/test_desk_page.py checks it), so a
 // browser never runs this page with an older view.js from its cache.
-import { view, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=dea3312c6279';
+import { view, figure, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=dea3312c6279';
 document.documentElement.dataset.started = 'yes';
 
 const main = document.getElementById('main');
 const SVG = 'http://www.w3.org/2000/svg';
 
-// Every piece goes in as text. A piece: a node, a string, {code}, {text, href}, or a list.
+// Every piece goes in as text. A piece: a node, a string, {code}, {b}, {text, href}, or a list.
 function put(el, piece) {
   if (piece === null || piece === undefined || piece === '') return el;
   if (Array.isArray(piece)) { piece.forEach(p => put(el, p)); return el; }
   if (piece instanceof Node) { el.append(piece); return el; }
   if (typeof piece === 'string') { el.append(document.createTextNode(piece)); return el; }
   if ('code' in piece) { el.append(make('code', {}, piece.code)); return el; }
+  if ('b' in piece) { el.append(make('b', {}, piece.b)); return el; }
   if ('href' in piece) { el.append(make('a', { href: piece.href, rel: 'noopener noreferrer' }, piece.text)); return el; }
   el.append(document.createTextNode(String(piece.text ?? '')));
   return el;
@@ -275,6 +311,10 @@ const sock = (state, big) => {
 const panel = (title, aside, ...body) => make('div', { class: 'panel' },
   make('div', { class: 'bar' }, make('div', { class: 't' }, title), aside || ''), ...body);
 const WORD = { green: 'passed', red: 'failed', grey: 'no finished run', none: 'did not run', empty: '' };
+// A row of nights, the newest on the right; a night with a run links to it.
+const nightStrip = nights => make('span', { class: 'strip', role: 'img', 'aria-label': `The last ${nights.filter(n => n.state !== 'empty').length} nights` },
+  ...nights.map(n => (n.url ? make('a', { class: n.state, href: n.url, rel: 'noopener noreferrer', title: `${n.night}: ${WORD[n.state]}`, 'aria-hidden': 'true', tabindex: '-1' })
+    : make('span', { class: n.state, title: n.night ? `${n.night}: ${WORD[n.state]}` : undefined }))));
 
 // --- The start-up chart ---
 
@@ -459,6 +499,57 @@ function trendPanel(u, c, first) {
   return p;
 }
 
+// --- What failed last night: one block per failed test, step or job not read ---
+
+function failedPanel(f) {
+  const ul = make('ul', { class: 'rows fails' });
+  f.entries.forEach(e => {
+    const li = make('li');
+    if (e.label || e.where) li.append(make('div', { class: 'wrap' },
+      e.label ? make('span', { class: `tag${e.tone === 'bad' || e.tone === 'warn' ? ` ${e.tone}` : ''}` }, e.label) : '',
+      e.where ? make('span', { class: 'quiet' }, e.where) : ''));
+    li.append(make('h3', {}, e.title));
+    if (e.why.length) li.append(make('p', { class: 'why' }, e.why));
+    // Each leg: a red one is a square and its name is red; a leg with a job links to it.
+    const legs = make('div', { class: 'legs' }, ...e.legs.map(l => (l.url
+      ? make('a', { class: `leg ${l.state}`, href: l.url, rel: 'noopener noreferrer', 'aria-label': l.state === 'grey' ? undefined : `${l.label}: ${WORD[l.state]}` }, sock(l.state), l.label)
+      : make('span', { class: `leg ${l.state}` }, sock(l.state), l.label))));
+    if (e.note) legs.append(make('span', { class: 'quiet' }, e.note));
+    if (e.nights) legs.append(nightStrip(e.nights));
+    li.append(legs);
+    if (e.steps.length) {
+      const body = make('tbody', {}, ...e.steps.map((s, i) => make('tr', {}, make('td', {}, String(i + 1)), make('td', {}, s.step), make('td', {}, s.expect))));
+      li.append(make('details', {}, make('summary', {}, e.show),
+        make('div', { class: 'fsteps' }, make('table', {},
+          make('thead', {}, make('tr', {}, make('th', { scope: 'col' }, '#'), make('th', { scope: 'col' }, 'Step'), make('th', { scope: 'col' }, 'Expect'))), body))));
+    }
+    ul.append(li);
+  });
+  const p = panel(make('h2', {}, 'What failed'), f.run ? make('span', { class: 'quiet' }, link("Last night's run", f.run)) : '', ul,
+    f.more ? make('p', { class: 'fmore' }, f.run ? link(f.more, f.run) : f.more) : '');
+  p.classList.add('failed');
+  return make('section', { 'aria-label': 'What failed' }, p);
+}
+
+// --- The test cases of each tab: one dot per case, the failed first ---
+
+function casesPanel(c) {
+  const bar = [make('h2', {}, 'Test cases by tab'), make('span', { class: 'quiet' }, 'one dot is one case')];
+  if (!c.read) return make('section', { 'aria-label': 'Test cases by tab' },
+    panel(...bar, make('p', { class: 'calm' }, sock('grey'), 'The test cases could not be read.')));
+  const t = c.totals;
+  const total = (n, words, red) => make('span', {}, make('b', { class: red ? 'red' : undefined }, figure(n)), ` ${words}`);
+  const key = (state, words) => make('span', {}, make('span', { class: `dot ${state}`, 'aria-hidden': 'true' }), words);
+  const tabs = make('div', { class: 'tabs' }, ...c.tabs.map(tab => make('div', { class: 'tab' },
+    make('span', { class: 'name' }, tab.name),
+    make('span', { class: 'dots', role: 'img', 'aria-label': tab.says }, ...tab.dots.map(d => make('span', { class: `dot ${d}` }))),
+    make('span', { class: 'n' }, tab.count))));
+  return make('section', { 'aria-label': 'Test cases by tab' }, panel(...bar,
+    make('div', { class: 'totals' }, total(t.tested, 'have a test'), total(t.none, 'have none yet'), t.failed ? total(t.failed, 'failed last night', true) : ''),
+    make('div', { class: 'legend' }, key('green', 'has a test'), key('none', 'no test yet'), t.failed ? key('red', 'failed last night') : ''),
+    tabs));
+}
+
 // --- The page ---
 
 function render(v) {
@@ -471,6 +562,8 @@ function render(v) {
   updated.className = 'updated';
   updated.replaceChildren(make('time', { title: v.updatedAt || undefined }, v.updated));
   main.querySelectorAll('section, .note, footer').forEach(e => e.remove());
+  // What failed last night goes first, above the release in flight.
+  if (v.failed) main.insertBefore(failedPanel(v.failed), document.getElementById('release'));
 
   const parts = [];
   if (v.old) parts.push(make('p', { class: 'note amber', role: 'status' }, 'The desk has not run for more than a day. ', link('Look at its runs', RUNS), '.'));
@@ -523,17 +616,14 @@ function render(v) {
         ? make('a', { href: c.url, rel: 'noopener noreferrer', 'aria-label': `${r.name}, ${c.label}: ${WORD[c.state] || c.state}` }, sock(c.state), c.label)
         : make('span', {}, sock(c.state), c.label)));
       if (r.startup) cells.append(make('a', { class: 'more', href: '#startup' }, 'Trend by release'));
-      const strip = make('span', { class: 'strip', role: 'img', 'aria-label': `The last ${r.nights.filter(n => n.state !== 'empty').length} nights` },
-        ...r.nights.map(n => (n.url ? make('a', { class: n.state, href: n.url, rel: 'noopener noreferrer', title: `${n.night}: ${WORD[n.state]}`, 'aria-hidden': 'true', tabindex: '-1' })
-          : make('span', { class: n.state, title: n.night ? `${n.night}: ${WORD[n.state]}` : undefined }))));
       const el = make('div', { class: `row${r.state === 'red' ? ' red' : ''}` },
-        make('span', { class: 'name' }, r.name), cells, strip,
+        make('span', { class: 'name' }, r.name), cells, nightStrip(r.nights),
         r.run ? make('a', { class: 'run', href: r.run, rel: 'noopener noreferrer', 'aria-label': `The newest run of ${r.name}` }, 'Run') : make('span'));
-      if (r.state === 'red') {
+      // Which tests failed is in What failed; here only since when and what it means.
+      if (r.state === 'red' && (r.since || r.means)) {
         const d = make('div', { class: 'detail' });
         if (r.since) d.append(make('span', { class: 'since' }, r.since));
         if (r.means) d.append(make('span', {}, r.means));
-        if (r.failed.length) d.append(make('ul', {}, ...r.failed.map(f => make('li', {}, f.job, `: ${f.step}`))));
         el.append(d);
       }
       return el;
@@ -545,6 +635,7 @@ function render(v) {
     parts.push(make('section', { 'aria-label': 'Nightly' },
       panel(make('h2', {}, `Nightly${v.bench.night ? ` · ${v.bench.night}` : ''}`), '', ...body)));
   }
+  parts.push(casesPanel(v.cases));
 
   if (v.startup) parts.push(make('section', { 'aria-label': 'Start-up time by release' }, startupPanel(v.startup)));
   if (v.use) v.use.charts.forEach((c, i) => parts.push(make('section', { 'aria-label': c.title }, trendPanel(v.use, c, i === 0))));

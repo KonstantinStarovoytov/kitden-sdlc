@@ -154,6 +154,30 @@ def test_a_red_platform_blocks_and_says_which():
     assert "failed" not in arm  # What failed says it
 
 
+def reads(start: str, end: str, name: str) -> set[str]:
+    """The keys the page reads from `name` (as in `name.key`) between `start` and `end`."""
+    part = PAGE.split(start, 1)[1].split(end, 1)[0]
+    return set(re.findall(rf"\b{name}\.(\w+)", part))
+
+
+@needs_node
+def test_the_page_reads_only_keys_the_view_gives():
+    red = "systems (ubuntu-24.04-arm, 3.14)"
+    bench = node("view", desk([night_line(1, "2026-11-16", {red: "failure"})]))["bench"]
+    row = next(r for r in bench["platforms"] if r["state"] == "red")
+    assert reads("const row = r => {", "return el;", "r") <= row.keys()  # a red row has no `failed`
+    view = seen(night(bug_and_flake()))
+    failed, entry = view["failed"], view["failed"]["entries"][0]
+    panel = ("function failedPanel(f) {", "\n}\n")
+    assert reads(*panel, "f") <= failed.keys() and reads(*panel, "e") <= entry.keys()
+    assert reads(*panel, "l") <= entry["legs"][0].keys()
+    assert reads(*panel, "s") <= entry["steps"][0].keys()
+    cases = view["cases"]
+    panel = ("function casesPanel(c) {", "\n}\n")
+    assert reads(*panel, "c") <= cases.keys() and reads(*panel, "t") <= cases["totals"].keys()
+    assert reads(*panel, "tab") <= cases["tabs"][0].keys()
+
+
 @needs_node
 def test_a_red_browser_engine_blocks_and_says_what_it_means():
     view = node("view", desk([night_line(1, "2026-11-16", {"engines (firefox)": "failure"})]))
