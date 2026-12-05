@@ -1,13 +1,14 @@
 # What you do
 
 Everything the agents leave to you, one row each. Each is a click on GitHub or a label. The
-daily page is [the desk page](https://konstantinstarovoytov.github.io/kitden-sdlc/desk/): what
-waits for you, where each release is published, main's checks, the nightly tests by system, the
-start-up time by release, bugs, upstream changes and the agents. It reads `desk.json` each time
-it opens, and keeps updating when `AGENTS_ENABLED` is off. From a Kitden release's pull request
-until the release is out, or when the last one failed, a strip at the top shows its steps, read
-from GitHub every minute while a step runs, else every five minutes. A red nightly test part
-also opens a `ci-failure` issue in Kitden, which notifies you.
+daily page is [the desk page](https://konstantinstarovoytov.github.io/kitden-sdlc/desk/): which
+tests failed last night, what waits for you, where each release is published, main's checks, the
+nightly tests by system, the test cases by tab, the start-up time by release, bugs, upstream
+changes and the agents. It reads `desk.json` each time it opens, and keeps updating when
+`AGENTS_ENABLED` is off. From a Kitden release's pull request until the release is out, or when
+the last one failed, a strip at the top shows its steps, read from GitHub every minute while a
+step runs, else every five minutes. A red nightly test part also opens a `ci-failure` issue in
+Kitden, which notifies you.
 
 | You want to | You do |
 |---|---|
@@ -19,7 +20,7 @@ also opens a `ci-failure` issue in Kitden, which notifies you.
 | Turn one down | close it |
 | Say a bot issue is real | put `confirmed` on it; it stays open until fixed |
 | Say a bot issue is wrong | close it with `false-alarm` |
-| A nightly test job is red | open its `ci-failure` issue; re-run the job if it failed by chance, or fix it; the issue closes itself. Do not close it by hand: while the part is red, the next day opens a new one |
+| A nightly test job is red | look at What failed on the desk first: it names each failed test and where it failed. "A bug in the page" needs a fix. "Comes and goes" is a test to steady or set aside. "Step failed" with "The tests did not run there." is a job to run again. Then open its `ci-failure` issue; re-run the job if it failed by chance, or fix it; the issue closes itself. Do not close it by hand: while the part is red, the next day opens a new one |
 | The desk says the workflow map is out of date | in kitden-sdlc: run `uv run python scripts/map_text.py --write`; what `uv run python scripts/map_text.py --check` still prints after that is a workflow file the map lacks or one it has that is gone: add it to `WF` in `docs/map/index.html`, or take it off, by hand; then open a pull request with the change |
 | Say a review was useful or wrong | 👍 or 👎 on the "Agent review" comment |
 | A reviewer gave no answer (the review comment says so) | push again, or re-run the "Agent review" run |

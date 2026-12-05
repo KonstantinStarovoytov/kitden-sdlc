@@ -1,0 +1,70 @@
+﻿2026-12-04T03:31:32.4967015Z Current runner version: '2.338.2'
+2026-12-04T03:31:32.4985847Z ##[group]Runner Image Provisioner
+2026-12-04T03:31:32.4986509Z Hosted Compute Agent
+2026-12-04T03:31:32.4987005Z Version: 20261111.635
+2026-12-04T03:31:32.4987458Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T03:31:35.8637664Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T03:31:35.8638266Z with:
+2026-12-04T03:31:35.8638611Z   persist-credentials: false
+2026-12-04T03:31:35.8638938Z   repository: KonstantinStarovoytov/kitden
+2026-12-04T03:31:35.8641440Z   token: ***
+2026-12-04T03:31:40.2825047Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-12-04T03:31:40.2825468Z with:
+2026-12-04T03:31:40.2825685Z   version: 0.10.10
+2026-12-04T03:31:40.2825935Z   activate-environment: false
+2026-12-04T03:31:40.2826199Z   no-project: false
+2026-12-04T03:31:44.1108630Z ##[group]Run uv sync --locked
+2026-12-04T03:31:44.1109066Z [36;1muv sync --locked[0m
+2026-12-04T03:31:44.1132862Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:31:44.1133249Z env:
+2026-12-04T03:31:44.1133553Z   KITDEN_BROWSER: firefox
+2026-12-04T03:31:44.5830124Z ##[group]Run uv run --with playwright==1.64.1 playwright install --with-deps firefox
+2026-12-04T03:31:44.5831291Z [36;1muv run --with playwright==1.64.1 playwright install --with-deps firefox[0m
+2026-12-04T03:31:44.5848696Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:31:44.5848978Z env:
+2026-12-04T03:31:44.5849302Z   KITDEN_BROWSER: firefox
+2026-12-04T03:32:44.3841564Z ##[group]Run uv run --with playwright==1.64.1 python -c "import playwright"
+2026-12-04T03:32:44.3842045Z [36;1muv run --with playwright==1.64.1 python -c "import playwright"[0m
+2026-12-04T03:32:44.3860313Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:32:44.3861236Z env:
+2026-12-04T03:32:44.3861527Z   KITDEN_BROWSER: firefox
+2026-12-04T03:32:44.4222287Z ##[group]Run uv run --with playwright==1.64.1 python -m pytest -m browser -q
+2026-12-04T03:32:44.4222802Z [36;1muv run --with playwright==1.64.1 python -m pytest -m browser -q[0m
+2026-12-04T03:32:44.4239919Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:32:44.4240308Z env:
+2026-12-04T03:32:44.4240534Z   KITDEN_BROWSER: firefox
+2026-12-04T03:39:08.6415669Z =========================== short test summary info ============================
+2026-12-04T03:39:08.6416320Z FAILED tests/browser/test_one_state.py::test_the_library_line_follows_an_apply - AssertionError: Locator expected to contain text 'In Claude Code's skill list: 2 skills'
+2026-12-04T03:39:08.6418398Z Actual value: PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market 
+2026-12-04T03:39:08.6419830Z Call log:
+2026-12-04T03:39:08.6420227Z   - Expect "to_contain_text" get_by_role("complementary", name="Details") with timeout 15000ms
+2026-12-04T03:39:08.6420793Z   - waiting for get_by_role("complementary", name="Details")
+2026-12-04T03:39:08.6421421Z     3 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-04T03:39:08.6421913Z       - unexpected value "PluginClose"
+2026-12-04T03:39:08.6422481Z     30 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-04T03:39:08.6424463Z        - unexpected value "PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market"
+2026-12-04T03:39:08.6425836Z 
+2026-12-04T03:39:08.6425945Z Aria snapshot:
+2026-12-04T03:39:08.6426233Z - complementary "Details":
+2026-12-04T03:39:08.6426500Z   - text: Plugin
+2026-12-04T03:39:08.6426738Z   - button "Close"
+2026-12-04T03:39:08.6427026Z   - heading "superpowers" [level=1]
+2026-12-04T03:39:08.6427291Z   - paragraph: demo-market
+2026-12-04T03:39:08.6427707Z   - term: State
+2026-12-04T03:39:08.6427980Z   - definition: "Off"
+2026-12-04T03:39:08.6428246Z   - term: Inside
+2026-12-04T03:39:08.6428471Z   - definition: 2 skills
+2026-12-04T03:39:08.6428697Z   - term: Clients
+2026-12-04T03:39:08.6429005Z   - definition: Claude Code, Cursor
+2026-12-04T03:39:08.6429269Z   - term: Comes from
+2026-12-04T03:39:08.6430167Z   - definition: All projects
+2026-12-04T03:39:08.6430456Z   - paragraph: It is off in Claude Code and Cursor.
+2026-12-04T03:39:08.6431020Z   - button "Add to Codex…"
+2026-12-04T03:39:08.6431342Z   - button "Turn on for all projects…"
+2026-12-04T03:39:08.6431607Z   - button "More"
+2026-12-04T03:39:08.6431850Z   - paragraph:
+2026-12-04T03:39:08.6432275Z     - text: "In Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat."
+2026-12-04T03:39:08.6432892Z     - 'button "Show in Context: In Claude Code''s skill list: Off · was 2 skills, 215 characters in your last chat."': Show in Context
+2026-12-04T03:39:08.6433365Z   - group: Technical details
+2026-12-04T03:39:08.6433658Z 1 failed, 163 passed, 3278 deselected in 382.82s (0:06:22)
+2026-12-04T03:39:09.3653342Z ##[error]Process completed with exit code 1.

@@ -110,6 +110,17 @@ def test_a_record_holds_each_jobs_state_failed_step_and_times():
     assert second["state"] == "grey" and second["times"] == {"first": 0.5}
 
 
+def test_a_record_carries_the_tests_of_the_jobs_named_and_of_no_other():
+    tests = {"state": "known", "failed": ["tests/a.py::test_a"]}
+    jobs = [job("browser", "failure", 1), job("use", "success", 2)]
+    first, second = record("nightly.yml", run(7, "2026-11-16"), jobs, "0.9.2", {},
+                           tests={"browser": tests})["jobs"]
+    assert first["tests"] == tests
+    assert "tests" not in second
+    assert all("tests" not in j for j in record("nightly.yml", run(7, "2026-11-16"), jobs,
+                                               "0.9.2", {})["jobs"])
+
+
 def test_merge_keeps_every_release_and_the_newest_nightly_runs():
     releases = [record("release.yml", run(100 + i, f"2026-10-{10 + i:02}"), [], f"0.{i}.0", {})
                 for i in range(3)]
@@ -388,3 +399,13 @@ def test_use_leaves_out_numbers_that_would_break_the_page():
 def test_use_is_none_when_not_read_or_empty():
     assert use_trend(None) is None and use_trend({"points": []}) is None
     assert use_trend({"points": "x"}) is None
+
+
+def test_the_bench_carries_the_failed_tests_and_the_cases_it_is_given():
+    args = {"gate_read": None, "newest": None, "seen": {}, "issues": None, "watch_days": None,
+            "repo": "KonstantinStarovoytov/kitden"}
+    found = desk_bench.bench([], NOW, **args, tests={"night": "2026-11-16"},
+                             cases={"read": False})
+    assert (found["tests"], found["cases"]) == ({"night": "2026-11-16"}, {"read": False})
+    found = desk_bench.bench([], NOW, **args)
+    assert found["tests"] is None and found["cases"] is None

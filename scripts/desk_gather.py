@@ -7,6 +7,11 @@ the other reads still run, and desk.py shows what needs the missing fact as grey
 are read once: the numbers files come from the same read (count_reviews.write_numbers), and
 when the reviews could not be read both files stay as they are. The command exits 0 whatever
 could not be read; it fails only when it cannot write its files.
+
+The bench (desk.json's `bench`) also holds last night's failed tests, read from the history, and
+the cases of each tab, read from Kitden's docs/test-cases.md at the newest night's commit
+(desk_cases.py, desk_tests.py). Without that document the failed tests are still shown, with
+no case.
 """
 
 import argparse
@@ -19,6 +24,8 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import desk_bench
+import desk_cases
+import desk_tests
 import map_text
 import release_stores
 from count_reviews import REPO, SINCE_DAYS, GhNumbersApi, collect, write_numbers
@@ -379,10 +386,13 @@ def _map_stale(api, fetch: Fetch, root: Path) -> list[str]:
 
 HISTORY_RUNS = 30  # the newest scheduled runs of each nightly workflow looked at each day
 NEW_RUNS = 20  # at most this many runs read in full each day: a first day fills the rest later
+TESTED = "nightly.yml"  # the one workflow whose jobs keep their failed tests
 RELEASE = "release.yml"  # its build and startup jobs measure the start-up on every release tag
 PYPROJECT = "https://raw.githubusercontent.com/{repo}/{sha}/pyproject.toml"
 # Kitden's CPU and memory by release, written for this page by its use.yml (measure-use.py).
 USE_CHART = "https://raw.githubusercontent.com/{repo}/use-numbers/chart.json"
+# Kitden's test cases, read at the commit of the newest nightly run.
+CASES = "https://raw.githubusercontent.com/{repo}/{sha}/docs/test-cases.md"
 GLAMA = "https://glama.ai/mcp/servers/KonstantinStarovoytov/kitden"
 # Only the latest version: the search lists every version, oldest first, 30 to a page.
 REGISTRY_LATEST = release_stores.REGISTRY + "&version=latest"
@@ -401,56 +411,97 @@ def _version(fetch: Fetch, repo: str, workflow: str, run: dict) -> str | None:
         fetch(PYPROJECT.format(repo=repo, sha=sha))))
 
 
-def _read_run(api, fetch: Fetch, repo: str, workflow: str, run: dict, tries: int = 0) -> dict:
-    """One run in full: its jobs, the version it measured, and the start-up times the log of
-    each job that measures them printed. A log that cannot be read leaves that job without
-    times, and the line counts it, so a later day tries again."""
+def _read_run(api, fetch: Fetch, repo: str, workflow: str, run: dict, tries: int = 0,
+              kept: dict | None = None) -> dict:
+    """One run in full: its jobs, the version it measured, the start-up times the log of each
+    job that measures them printed, and, on a nightly, the failed tests of each job that runs
+    tests. A job's log is read once for both. A log that cannot be read leaves that job without
+    times (and its tests unknown), and the line counts it, so a later day tries again. `kept` is
+    the run's line read before, of the same attempt: its version and each job's times are kept,
+    so no start-up log is read again."""
     jobs = _dicts(api.pages(f"repos/{repo}/actions/runs/{run['id']}/jobs?filter=latest"
                             "&per_page=100", "jobs"))
-    times, unread = {}, 0
+    old_times = {job["name"]: job["times"] for job in (kept or {}).get("jobs") or []
+                 if isinstance(job, dict) and isinstance(job.get("name"), str)
+                 and isinstance(job.get("times"), dict)}
+    times, tests, unread = {}, {}, 0
     for job in jobs:
         part, _args = desk_bench.job_parts(job.get("name", ""))
-        if part not in desk_bench.MEASURING or not isinstance(job.get("id"), int):
-            continue
-        if desk_bench._step_state(job, desk_bench.STARTUP_STEP) not in ("green", "red"):
-            continue
-        log = _read(f"log of {job['name']}",
-                    lambda j=job: api.log(f"repos/{repo}/actions/jobs/{j['id']}/logs"))
-        if log is None:
-            unread += 1
-            continue
-        found = desk_bench.startup_times(log)
-        if found:
-            times[job["name"]] = found
-    return desk_bench.record(workflow, run, jobs, _version(fetch, repo, workflow, run), times,
-                             unread=unread, tries=tries + (1 if unread else 0))
+        log = None
+        if job.get("name") in old_times:
+            times[job["name"]] = old_times[job["name"]]
+        measures = job.get("name") not in old_times and part in desk_bench.MEASURING \
+            and desk_bench._step_state(job, desk_bench.STARTUP_STEP) in ("green", "red")
+        wanted = measures or (workflow == TESTED and desk_tests.needs_log(job))
+        if wanted and isinstance(job.get("id"), int):
+            log = _read(f"log of {job['name']}",
+                        lambda j=job: api.log(f"repos/{repo}/actions/jobs/{j['id']}/logs"))
+            if log is None:
+                unread += 1
+            elif measures:
+                found = desk_bench.startup_times(log)
+                if found:
+                    times[job["name"]] = found
+        found_tests = desk_tests.job_tests(job, log) if workflow == TESTED else None
+        if found_tests is not None and isinstance(job.get("name"), str):
+            tests[job["name"]] = found_tests
+    version = (kept or {}).get("version")
+    if not isinstance(version, str):
+        version = _version(fetch, repo, workflow, run)
+    return desk_bench.record(workflow, run, jobs, version, times,
+                             unread=unread, tries=tries + (1 if unread else 0), tests=tests)
 
 
 def _runs(api, address: str, field: str) -> list[dict]:
     return _read(field, lambda: _dicts(page_items(api.get(address), "workflow_runs"))) or []
 
 
-def _again(line: dict | None, run: dict) -> bool:
-    """A run read before that is read again: re-run since (a newer attempt), or with a log that
-    could not be read, until LOG_TRIES days have tried."""
+def _lacks_tests(line: dict) -> bool:
+    """Whether a job of a part that runs tests, red or green, has no `tests`: a line read before
+    they were kept."""
+    return any("tests" not in job
+               and desk_bench.job_parts(job.get("name", ""))[0] in desk_tests.TEST_STEPS
+               for job in line.get("jobs") or [] if isinstance(job, dict))
+
+
+def _rerun(line: dict, run: dict) -> bool:
+    """Whether the run was run again since its line was read (a newer attempt)."""
+    attempt = run.get("run_attempt")
+    return isinstance(attempt, int) and attempt > (line.get("attempt") or 1)
+
+
+def _logs_left(line: dict) -> bool:
+    """Whether the line has a log that could not be read, and fewer than LOG_TRIES days tried."""
+    return bool(line.get("unread_logs")) and (line.get("tries") or 0) < desk_bench.LOG_TRIES
+
+
+def _again(line: dict | None, run: dict, recent: bool = False) -> bool:
+    """A run read before that is read again: re-run since, or with a log left to read, or
+    (`recent`: one of the newest NIGHTS nights of the nightly listing) with a job that runs
+    tests and has none kept yet."""
     if line is None:
         return True
-    attempt = run.get("run_attempt")
-    if isinstance(attempt, int) and attempt > (line.get("attempt") or 1):
-        return True
-    return bool(line.get("unread_logs")) and (line.get("tries") or 0) < desk_bench.LOG_TRIES
+    return _rerun(line, run) or _logs_left(line) or (recent and _lacks_tests(line))
 
 
 def update_history(api, fetch: Fetch, repo: str, history: list[dict]) -> list[dict]:
     """The history with the runs it does not hold yet, or must read again (_again): the nightly
-    workflows' scheduled runs on main, and release.yml's runs on a release tag. The oldest
-    first, at most NEW_RUNS of them; a run that cannot be read is left for the next day."""
+    workflows' scheduled runs on main, and release.yml's runs on a release tag. At most NEW_RUNS
+    of them, the oldest first; a run that cannot be read is left for the next day. The lines of
+    the last NIGHTS nights read before their jobs kept their tests are read again after every
+    other run, so they never push out a new night. A line read again of the same attempt keeps
+    its version and start-up times, and a log is read only for a job whose tests need it."""
     known = {line.get("id"): line for line in history if isinstance(line, dict)}
-    waiting = []
+    waiting, recent = [], set()
     for workflow, _parts in NIGHTLY:
         address = (f"repos/{repo}/actions/workflows/{workflow}/runs?branch={BRANCH}"
                    f"&event=schedule&status=completed&per_page={HISTORY_RUNS}")
-        waiting += [(workflow, run) for run in _runs(api, address, f"history ({workflow})")]
+        runs = _runs(api, address, f"history ({workflow})")
+        waiting += [(workflow, run) for run in runs]
+        if workflow == TESTED:
+            newest = sorted((run for run in runs if isinstance(run.get("id"), int)),
+                            key=lambda run: run.get("created_at") or "")[-desk_bench.NIGHTS:]
+            recent = {run["id"] for run in newest}
     # Each release tag's own build, found by its tag: in the list of all push runs an old tag's
     # run is soon past the first page. Only tags with no line yet, or a log to read again, are
     # looked up.
@@ -465,13 +516,26 @@ def update_history(api, fetch: Fetch, repo: str, history: list[dict]) -> list[di
                    "&event=push&status=completed&per_page=1")
         waiting += [(RELEASE, run) for run in _runs(api, address, f"build of {tag['name']}")]
     waiting = [(workflow, run) for workflow, run in waiting
-               if isinstance(run.get("id"), int) and _again(known.get(run["id"]), run)]
+               if isinstance(run.get("id"), int)
+               and _again(known.get(run["id"]), run, run["id"] in recent)]
+
+    def kept(run: dict) -> dict | None:
+        """The run's line read before, of the same attempt."""
+        line = known.get(run["id"])
+        return line if line is not None and not _rerun(line, run) else None
+
+    def only_tests(run: dict) -> bool:
+        line = kept(run)
+        return line is not None and not _logs_left(line)
+
     new = []
-    for workflow, run in sorted(waiting, key=lambda item: item[1].get("created_at") or "")[
+    for workflow, run in sorted(waiting, key=lambda item: (only_tests(item[1]),
+                                                           item[1].get("created_at") or ""))[
             :NEW_RUNS]:
         tries = (known.get(run["id"]) or {}).get("tries") or 0
-        line = _read(f"run {run['id']}",
-                     lambda w=workflow, r=run, n=tries: _read_run(api, fetch, repo, w, r, n))
+        before = kept(run)
+        line = _read(f"run {run['id']}", lambda w=workflow, r=run, n=tries, k=before:
+                     _read_run(api, fetch, repo, w, r, n, k))
         if line is not None:
             new.append(line)
     return desk_bench.merge(history, new)
@@ -568,6 +632,20 @@ def _watch_days(watch_log: list[dict] | None, now: datetime) -> float | None:
     return max(0.0, (now - max(days)).total_seconds() / 86400) if days else None
 
 
+def _tests_and_cases(fetch: Fetch, repo: str, history: list[dict],
+                     now: datetime) -> tuple[dict | None, dict]:
+    """Last night's failed tests and the cases of each tab. The document is read at the commit
+    of the newest nightly line; no such line, or no commit, means it is not read."""
+    nightly = [line for line in history if line.get("workflow") == TESTED]
+    sha = nightly[-1].get("sha") if nightly else None
+    if not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha)):
+        sha = None
+    index = None if sha is None else _read("test cases", lambda: desk_cases.index(
+        fetch(CASES.format(repo=repo, sha=sha))))
+    tests = _read("failed tests", lambda: desk_tests.tests(history, index, now))
+    return tests, desk_tests.cases(index, tests, repo, sha)
+
+
 def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
                now: datetime) -> dict:
     """desk.json's `bench`: every read on its own, a failed one None."""
@@ -578,13 +656,15 @@ def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
         "glama": _read("Glama", lambda: _glama(fetch)),
         "mcprush": _read("MCP Rush", lambda: _mcprush(fetch)),
     }
+    tests, cases = _tests_and_cases(fetch, repo, history, now)
     return desk_bench.bench(
         history, now,
         gate_read=_read("checks of main's push", lambda: _gate(api, repo, facts.checks)),
         newest=_read("newest release", lambda: _newest(api, repo)),
         seen=seen, issues=facts.issues, watch_days=_watch_days(facts.watch_log, now), repo=repo,
         use_chart=_read("CPU and memory chart",
-                        lambda: json.loads(fetch(USE_CHART.format(repo=repo)))))
+                        lambda: json.loads(fetch(USE_CHART.format(repo=repo)))),
+        tests=tests, cases=cases)
 
 
 # --- All the facts ---

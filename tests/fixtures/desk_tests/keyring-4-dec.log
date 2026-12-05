@@ -1,0 +1,55 @@
+﻿2026-12-04T03:31:32.3494659Z Current runner version: '2.338.2'
+2026-12-04T03:31:32.3518838Z ##[group]Runner Image Provisioner
+2026-12-04T03:31:32.3519739Z Hosted Compute Agent
+2026-12-04T03:31:32.3520351Z Version: 20261111.635
+2026-12-04T03:31:32.3521271Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-04T03:31:33.4832979Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-04T03:31:33.4834162Z with:
+2026-12-04T03:31:33.4834660Z   persist-credentials: false
+2026-12-04T03:31:33.4835271Z   repository: KonstantinStarovoytov/kitden
+2026-12-04T03:31:33.4839619Z   token: ***
+2026-12-04T03:31:35.6283818Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-12-04T03:31:35.6285395Z with:
+2026-12-04T03:31:35.6286215Z   version: 0.10.10
+2026-12-04T03:31:35.6287171Z   activate-environment: false
+2026-12-04T03:31:35.6288238Z   no-project: false
+2026-12-04T03:31:39.5878702Z ##[group]Run actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+2026-12-04T03:31:39.5879160Z with:
+2026-12-04T03:31:39.5879359Z   node-version: 25
+2026-12-04T03:31:39.5879595Z   package-manager-cache: false
+2026-12-04T03:31:39.5879868Z   check-latest: false
+2026-12-04T03:31:43.4863014Z ##[group]Run uv sync --locked
+2026-12-04T03:31:43.4863371Z [36;1muv sync --locked[0m
+2026-12-04T03:31:43.4900693Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:31:43.4901267Z env:
+2026-12-04T03:31:43.4901478Z   UV_PYTHON: 3.13
+2026-12-04T03:31:45.7425761Z ##[group]Run got="$(uv run python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+2026-12-04T03:31:45.7426401Z [36;1mgot="$(uv run python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"[0m
+2026-12-04T03:31:45.7426839Z [36;1mecho "Python $got"[0m
+2026-12-04T03:31:45.7427090Z [36;1mtest "$got" = "$WANTED"[0m
+2026-12-04T03:31:45.7461478Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:31:45.8296977Z ##[group]Run sudo apt-get update -q -o Acquire::Retries=3
+2026-12-04T03:31:45.8297444Z [36;1msudo apt-get update -q -o Acquire::Retries=3[0m
+2026-12-04T03:31:45.8297950Z [36;1msudo apt-get install -yq -o Acquire::Retries=3 libsecret-tools gnome-keyring dbus[0m
+2026-12-04T03:31:45.8331182Z shell: /usr/bin/bash -e {0}
+2026-12-04T03:31:45.8331438Z env:
+2026-12-04T03:31:57.5637496Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgraphene-1.0-0 amd64 1.10.8-5build1 [45.7 kB]
+2026-12-04T03:31:58.3206163Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-04T03:31:58.8625373Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-04T03:32:00.7879000Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-04T03:32:01.2011377Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-04T03:32:02.4468797Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-04T03:32:03.3335547Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-04T03:35:08.7422820Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libegl-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [135 kB]
+2026-12-04T03:35:10.9428088Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libegl1 amd64 1.7.0-3 [29.8 kB]
+2026-12-04T03:35:11.4945374Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 liborc-0.4-0t64 amd64 1:0.4.42-2 [285 kB]
+2026-12-04T03:35:15.8425517Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgstreamer-plugins-base1.0-0 amd64 1.28.2-1ubuntu0.3 [926 kB]
+2026-12-04T03:35:29.3096941Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgstreamer-gl1.0-0 amd64 1.28.2-1ubuntu0.3 [231 kB]
+2026-12-04T03:35:32.8791380Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libva2 amd64 2.23.0-1ubuntu1 [77.0 kB]
+2026-12-04T03:35:34.2521141Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libva-drm2 amd64 2.23.0-1ubuntu1 [7126 B]
+2026-12-04T03:35:34.4842740Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgstreamer-plugins-extra1.0-0 amd64 1.28.2-1ubuntu1.2 [513 kB]
+2026-12-04T03:35:42.5038485Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libharfbuzz-subset0 amd64 12.3.2-2 [497 kB]
+2026-12-04T03:35:49.7022330Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 libgles2 amd64 1.7.0-3 [17.5 kB]
+2026-12-04T03:35:50.0414658Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgtk-4-common all 4.22.4+ds-0ubuntu0.2 [1547 kB]
+2026-12-04T03:36:11.9479635Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgtk-4-1 amd64 4.22.4+ds-0ubuntu0.2 [3555 kB]
+2026-12-04T03:36:58.3371389Z ##[error]The action 'A keyring on the session bus (Ubuntu)' has timed out after 5 minutes.

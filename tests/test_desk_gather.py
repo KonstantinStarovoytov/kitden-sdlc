@@ -1162,3 +1162,269 @@ def test_a_release_with_a_line_is_not_looked_up_again():
     api = LogApi(BENCH)
     desk_gather.update_history(api, pyproject, REPO, known)
     assert HISTORY["release.yml"] not in api.asked
+
+
+# --- The failed tests of each nightly job ---
+
+
+CHROMIUM = (ROOT / "tests/fixtures/desk_tests/chromium-1-dec.log").read_text(encoding="utf-8")
+FAILED_TEST = ("tests/browser/test_codex_top_limit.py::"
+               "test_one_window_one_sentence_and_the_label_of_the_limit_set")
+BROWSER_LOG = f"repos/{REPO}/actions/jobs/702/logs"
+
+
+def stepped_job(name, job_id, conclusion, step="The browser tests"):
+    return {"id": job_id, "name": name, "conclusion": conclusion,
+            "html_url": f"https://github.com/{REPO}/actions/runs/1/job/{job_id}",
+            "steps": [{"name": step, "conclusion": conclusion}]}
+
+
+def with_jobs(jobs):
+    """BENCH with `jobs` as the jobs of nightly run 70."""
+    return {**BENCH, night_jobs(70): {"jobs": jobs}}
+
+
+def browser(history):
+    return next(job for line in history if line["id"] == 70 for job in line["jobs"]
+                if job["name"] == "browser")
+
+
+def test_a_red_job_gets_the_tests_its_log_names():
+    api = LogApi(with_jobs([stepped_job("browser", 702, "failure")]),
+                 logs={**LOGS, BROWSER_LOG: CHROMIUM})
+    history = desk_gather.update_history(api, pyproject, REPO, [])
+    assert browser(history)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
+    assert next(line for line in history if line["id"] == 70)["unread_logs"] == 0
+
+
+def test_a_green_job_has_no_failed_tests_and_its_log_is_not_asked_for():
+    api = LogApi(with_jobs([stepped_job("browser", 702, "success")]))
+    history = desk_gather.update_history(api, pyproject, REPO, [])
+    assert browser(history)["tests"] == {"state": "known", "failed": []}
+    assert BROWSER_LOG not in api.asked
+
+
+def test_a_red_job_whose_test_step_was_skipped_is_not_run_and_its_log_is_not_asked_for():
+    install = {**stepped_job("browser", 702, "failure", step="Install Chromium"),
+               "steps": [{"name": "Install Chromium", "conclusion": "failure"},
+                         {"name": "The browser tests", "conclusion": "skipped"}]}
+    api = LogApi(with_jobs([install]))
+    history = desk_gather.update_history(api, pyproject, REPO, [])
+    assert browser(history)["tests"] == {"state": "not-run", "failed": []}
+    assert BROWSER_LOG not in api.asked
+
+
+def test_a_red_job_whose_log_cannot_be_read_is_unknown_and_read_again():
+    answers = with_jobs([stepped_job("browser", 702, "failure")])
+    history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])
+    line = next(line for line in history if line["id"] == 70)
+    assert line["unread_logs"] == 1
+    assert browser(history)["tests"] == {"state": "unknown", "failed": []}
+    api = LogApi(answers, logs={**LOGS, BROWSER_LOG: CHROMIUM})
+    again = desk_gather.update_history(api, pyproject, REPO, history)
+    assert night_jobs(70) in api.asked
+    assert browser(again)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
+
+
+def test_a_red_job_that_measures_the_start_up_has_its_log_read_once():
+    job = {**measuring_job("systems (macos-latest, 3.14)", 701), "conclusion": "failure",
+           "steps": [{"name": STEP, "conclusion": "success"},
+                     {"name": "Run uv run pytest -q", "conclusion": "failure"}]}
+    log = LOG + CHROMIUM
+    api = LogApi(with_jobs([job]), logs={**LOGS, f"repos/{REPO}/actions/jobs/701/logs": log})
+    history = desk_gather.update_history(api, pyproject, REPO, [])
+    assert api.asked.count(f"repos/{REPO}/actions/jobs/701/logs") == 1
+    found = next(line for line in history if line["id"] == 70)["jobs"][0]
+    assert found["times"]["first"] == 0.8
+    assert found["tests"] == {"state": "known", "failed": [FAILED_TEST]}
+
+
+def test_a_line_without_tests_is_read_again_only_among_the_newest_nights():
+    def listing(count):
+        return [history_run(70 + i, f"2026-11-{16 - i:02}T02:37:00Z") for i in range(count)]
+
+    red = {"name": "engines (webkit)", "state": "red", "url": None, "failed_step": "x",
+           "startup": "grey"}
+    nights = desk_gather.desk_bench.NIGHTS
+    known = [{"id": 70 + i, "workflow": "nightly.yml", "night": f"2026-11-{16 - i:02}",
+              "jobs": [red]} for i in range(nights + 1)]
+    answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": listing(nights + 1)}}
+    for i in range(nights + 1):
+        answers[night_jobs(70 + i)] = {"jobs": [stepped_job("engines (webkit)", 900 + i,
+                                                           "failure")]}
+    api = LogApi(answers, logs={})
+    desk_gather.update_history(api, pyproject, REPO, known)
+    assert night_jobs(70) in api.asked and night_jobs(70 + nights - 1) in api.asked
+    assert night_jobs(70 + nights) not in api.asked  # the 15th
+
+
+def old_line(run_id, night, jobs):
+    """A nightly line read before the jobs kept their tests."""
+    return {"id": run_id, "attempt": 1, "unread_logs": 0, "tries": 0, "workflow": "nightly.yml",
+            "night": night, "sha": SHA_A, "version": "0.9.2",
+            "url": f"https://github.com/{REPO}/actions/runs/{run_id}", "jobs": jobs}
+
+
+def old_job(name, state, **extra):
+    return {"name": name, "state": state, "url": None, "failed_step": None, "startup": "grey",
+            **extra}
+
+
+def test_a_green_night_read_before_the_tests_were_kept_is_read_again_so_a_test_comes_and_goes():
+    # Red on 4 Dec, green on 5 Dec (read before the jobs kept their tests), red on 6 Dec.
+    known = [old_line(70, "2026-12-04", [old_job("browser", "red", tests={
+                 "state": "known", "failed": [FAILED_TEST]})]),
+             old_line(71, "2026-12-05", [old_job("browser", "green")])]
+    answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": [
+                   history_run(70 + i, f"2026-12-0{4 + i}T02:37:00Z") for i in range(3)]},
+               night_jobs(71): {"jobs": [stepped_job("browser", 711, "success")]},
+               night_jobs(72): {"jobs": [stepped_job("browser", 721, "failure")]}}
+    api = LogApi(answers, logs={f"repos/{REPO}/actions/jobs/721/logs": CHROMIUM})
+    history = desk_gather.update_history(api, pyproject, REPO, known)
+    assert f"repos/{REPO}/actions/jobs/711/logs" not in api.asked  # a green night needs no log
+    found = desk_gather.desk_tests.tests(history, None, datetime(2026, 12, 6, 7, tzinfo=UTC))
+    entry = found["failed"][0]
+    assert [night["state"] for night in entry["nights"]] == ["red", "green", "red"]
+    assert entry["label"] == "comes-and-goes"
+
+
+def test_lines_read_again_for_their_tests_leave_room_for_the_new_runs(monkeypatch):
+    monkeypatch.setattr(desk_gather, "NEW_RUNS", 5)
+    nights = desk_gather.desk_bench.NIGHTS
+    known = [old_line(100 + i, f"2026-11-{2 + i:02}", [old_job("engines (webkit)", "red")])
+             for i in range(nights)]  # 2 to 15 Nov; 16 Nov is new
+    answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": [
+        history_run(100 + i, f"2026-11-{2 + i:02}T02:37:00Z") for i in range(nights + 1)]}}
+    for i in range(nights + 1):
+        answers[night_jobs(100 + i)] = {"jobs": [stepped_job("engines (webkit)", 900 + i,
+                                                           "failure")]}
+    api = LogApi(answers, logs={})
+    desk_gather.update_history(api, pyproject, REPO, known)
+    read = [address for address in api.asked if address.endswith("filter=latest&per_page=100")]
+    # The new night and the release first, then the oldest of the last 14 nights (2 Nov is
+    # past them).
+    assert read == [night_jobs(80), night_jobs(100 + nights), night_jobs(101),
+                    night_jobs(102), night_jobs(103)]
+
+
+def test_a_line_read_again_for_its_tests_keeps_its_start_up_times_and_version():
+    times = {"first": 0.7, "complete": 0.9, "demo": 0.2}
+    mac = "systems (macos-latest, 3.14)"
+    known = [old_line(70, "2026-11-16", [old_job(mac, "green", startup="green", times=times)])]
+    job = {**measuring_job(mac, 701), "steps": [{"name": "Run uv run pytest -q",
+                                                 "conclusion": "success"},
+                                                {"name": STEP, "conclusion": "success"}]}
+    api, fetched = LogApi(with_jobs([job])), []
+    history = desk_gather.update_history(api, fetched.append, REPO, known)
+    line = next(line for line in history if line["id"] == 70)
+    assert line["jobs"][0]["times"] == times and line["version"] == "0.9.2"
+    assert line["jobs"][0]["tests"] == {"state": "known", "failed": []}
+    assert f"repos/{REPO}/actions/jobs/701/logs" not in api.asked and fetched == []
+    assert [address for address in api.asked if "/runs/70/" in address] == [night_jobs(70)]
+
+
+def test_a_release_line_gets_no_tests():
+    # A job named as a nightly part, with its test step, keeps no tests on a release.
+    jobs = [stepped_job("build (macos-latest)", 801, "failure", step="Run uv run pytest -q"),
+            stepped_job("systems (macos-latest, 3.14)", 802, "success",
+                        step="Run uv run pytest -q")]
+    answers = {**BENCH, night_jobs(80): {"jobs": jobs}}
+    history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])
+    release = next(line for line in history if line["id"] == 80)
+    assert [job["name"] for job in release["jobs"]] == [
+        "build (macos-latest)", "systems (macos-latest, 3.14)"]
+    assert all("tests" not in job for job in release["jobs"])
+
+
+# --- Last night's failed tests and the cases of each tab ---
+
+
+# A document of one tab and one case, in the form of Kitden's docs/test-cases.md.
+CASES_TEXT = """# Test cases
+
+## Overview
+
+1 cases with a test.
+
+<details>
+<summary><b>Limits</b> · 1</summary>
+
+<details>
+<summary>O1. One window says one sentence and the label of the limit</summary>
+
+**Why:** A person would read two answers.<br>
+**Test:** `test_codex_top_limit.py::test_one_window_one_sentence_and_the_label_of_the_limit_set`<br>
+**Browsers:** all four, every night
+
+| # | Step | Expect |
+|---|---|---|
+| 1 | Open Kitden | The limit line shows |
+
+</details>
+</details>
+"""
+CASES_AT = desk_gather.CASES.format(repo=REPO, sha=SHA_A)
+
+
+def red_browser_night(run_id=70, night="2026-11-16", sha=SHA_A):
+    """A nightly line whose browser job failed FAILED_TEST, the other jobs left out."""
+    return {"id": run_id, "workflow": "nightly.yml", "night": night, "sha": sha,
+            "url": f"https://github.com/{REPO}/actions/runs/{run_id}",
+            "jobs": [{"name": "browser", "state": "red", "failed_step": "The browser tests",
+                      "url": f"https://github.com/{REPO}/actions/runs/{run_id}/job/702",
+                      "tests": {"state": "known", "failed": [FAILED_TEST]}}]}
+
+
+def test_main_writes_the_failed_tests_and_the_cases(tmp_path, monkeypatch):
+    def fetch(url):
+        if url == CASES_AT:
+            return CASES_TEXT
+        return pyproject(url)
+
+    monkeypatch.setattr(desk_gather, "fetch_url", fetch)
+    api = LogApi({**ANSWERS, **with_jobs([stepped_job("browser", 702, "failure")])},
+                 logs={**LOGS, BROWSER_LOG: CHROMIUM})
+    argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
+    assert main(argv, api=api, now=NOW) == 0
+    bench = json.loads((tmp_path / "desk.json").read_text())["bench"]
+    entry = bench["tests"]["failed"][0]
+    assert entry["test"] == FAILED_TEST and entry["case"]["tab"] == "Overview"
+    assert bench["cases"] == {"read": True, "url": f"https://github.com/{REPO}/blob/{SHA_A}/"
+                              "docs/test-cases.md",
+                              "tabs": [{"name": "Overview", "tested": 1, "none": 0,
+                                        "failed": 1}]}
+
+
+def test_the_cases_are_read_at_the_newest_nightly_lines_commit():
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return CASES_TEXT if url.endswith("/docs/test-cases.md") else store_fetch(url)
+
+    history = [red_browser_night(69, "2026-11-15", "c" * 40), red_browser_night()]
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), history, NOW)
+    assert [url for url in asked if url.endswith("test-cases.md")] == [CASES_AT]
+    assert bench["cases"]["read"] is True
+    assert bench["tests"]["failed"][0]["case"]["title"].startswith("One window says")
+
+
+def test_cases_that_cannot_be_read_leave_the_failed_test_without_its_case(capsys):
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(),
+                                   [red_browser_night()], NOW)
+    assert bench["cases"] == {"read": False, "url": None, "tabs": []}
+    entry = bench["tests"]["failed"][0]
+    assert entry["test"] == FAILED_TEST and entry["case"] is None
+    assert "::warning::desk: could not read test cases" in capsys.readouterr().out
+
+
+def test_no_nightly_line_asks_for_no_cases():
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return store_fetch(url)
+
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
+    assert not any(url.endswith("test-cases.md") for url in asked)
+    assert bench["tests"] is None and bench["cases"]["read"] is False
