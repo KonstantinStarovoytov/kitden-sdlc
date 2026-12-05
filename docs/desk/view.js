@@ -397,10 +397,13 @@ const okTests = t => isObject(t) && textOrNull(t.run) && isCount(t.more)
   && every(t.unread, u => textOrNull(u.leg) && textOrNull(u.url));
 
 const redLegs = e => e.legs.filter(l => l.state === 'red');
-/** "Only WebKit", "Only Chrome and WebKit", "In 3 of 4 browsers", "On 3 of 8 systems". */
+// A leg that is neither red nor green was not read: "Only" and "every" are then not said.
+const greyLeg = e => e.legs.some(l => l.state !== 'red' && l.state !== 'green');
+/** "Only WebKit", "Only Chrome and WebKit", "In 3 of 4 browsers", "On 3 of 8 systems"; with a
+ * leg not read, "In WebKit" or "In Chrome and WebKit". */
 function someWords(e) {
   const red = redLegs(e).map(l => nameOf(l.label));
-  if (red.length === 1 || red.length === 2) return `Only ${red.join(' and ')}`;
+  if (red.length === 1 || red.length === 2) return `${greyLeg(e) ? 'In' : 'Only'} ${red.join(' and ')}`;
   return e.kind === 'page' ? `In ${red.length} of ${e.legs.length} browsers` : `On ${red.length} of ${e.legs.length} systems`;
 }
 
@@ -410,7 +413,8 @@ const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_
 function testEntry(e) {
   const page = e.kind === 'page';
   const c = e.case;
-  const said = e.label === 'everywhere' ? (page ? 'Fails in every browser' : 'Fails on every system')
+  const read = greyLeg(e) ? ' that was read' : '';
+  const said = e.label === 'everywhere' ? `${page ? 'Fails in every browser' : 'Fails on every system'}${read}`
     : e.label === 'comes-and-goes' ? `${someWords(e)}, ${e.red_nights} of the last ${Math.min(e.nights.length, NIGHTS)} nights` : '';
   const steps = c ? c.steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) })) : [];
   return {
@@ -450,7 +454,8 @@ function sentences(failed) {
   const say = (n, one, many) => { if (n) said.push(n === 1 ? one : `${figure(n)} ${many}`); };
   say(of('everywhere', e => e.kind === 'page').length, 'One is a bug in the page.', 'are bugs in the page.');
   say(of('everywhere', e => e.kind !== 'page').length, 'One fails everywhere.', 'fail everywhere.');
-  say(some.length, red.length === 1 ? `One fails only in ${nameOf(red[0].label)}.` : 'One fails only in some places.',
+  const only = some.length === 1 && greyLeg(some[0]) ? '' : 'only ';
+  say(some.length, red.length === 1 ? `One fails ${only}in ${nameOf(red[0].label)}.` : 'One fails only in some places.',
     'fail only in some places.');
   say(of('comes-and-goes').length, 'One comes and goes.', 'come and go.');
   return said;

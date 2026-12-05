@@ -711,3 +711,41 @@ def test_cases_of_another_shape_are_not_read_and_change_nothing_else(odd):
     assert view["cases"] == {"read": False, "url": None, "totals": None, "tabs": []}
     assert {k: v for k, v in view.items() if k != "cases"} == {
         k: v for k, v in good.items() if k != "cases"}
+
+
+UNREAD = {"state": "unknown", "failed": []}
+
+
+@needs_node
+def test_a_test_red_where_other_legs_were_not_read_says_in_not_only():
+    grey = {"engines (chrome)": UNREAD, "engines (firefox)": UNREAD}
+    view = seen(night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM), **grey})]))
+    entry = view["failed"]["entries"][0]
+    assert (entry["label"], entry["note"]) == ("In Chromium", "")
+    assert view["says"] == f"One fails in Chromium. {STORES}"
+    read = seen(night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})]))
+    assert read["failed"]["entries"][0]["label"] == "Only Chromium"
+    assert read["says"] == f"One fails only in Chromium. {STORES}"
+
+
+@needs_node
+def test_a_bug_in_the_page_with_legs_not_read_fails_in_every_browser_that_was_read():
+    two = {"browser": known(CHROMIUM), "engines (chrome)": known(CHROMIUM),
+           "engines (firefox)": UNREAD, "engines (webkit)": UNREAD}
+    bug = entry_of([nightly_line(7, "2026-12-01", two)])
+    assert bug["label"] == "A bug in the page"
+    assert bug["note"] == "Fails in every browser that was read"
+    four = entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(CHROMIUM)))])
+    assert four["note"] == "Fails in every browser"
+
+
+@needs_node
+def test_a_test_that_comes_and_goes_with_a_leg_not_read_says_in():
+    webkit = "engines (webkit)"
+    flake = entry_of([nightly_line(1, "2026-11-29", {webkit: known(CHROMIUM)}),
+                      nightly_line(2, "2026-11-30"),
+                      nightly_line(3, "2026-12-01", {webkit: known(CHROMIUM),
+                                                     "engines (chrome)": UNREAD})])
+    assert flake["label"] == "Comes and goes"
+    assert flake["note"].startswith("In WebKit, ")
+    assert flake["note"] == "In WebKit, 2 of the last 3 nights"
