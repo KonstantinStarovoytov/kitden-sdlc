@@ -602,7 +602,7 @@ def test_a_job_whose_tests_were_not_read_is_a_grey_entry_with_a_link_to_the_job(
     assert unread["legs"] == [{"label": "Chrome", "state": "grey", "url": JOB_URL.format(7, 11)}]
     assert view["failed"]["run"] == "https://github.com/KonstantinStarovoytov/kitden/actions/runs/7"
     assert view["failed"]["more"] == ""
-    assert view["head"]["text"] == "3 tests failed last night."
+    assert view["head"]["text"] == "At least 3 tests failed last night."  # Chrome not read
     assert view["says"] == f"3 fail in some places. {STORES}"  # Chrome and Firefox not read
 
 
@@ -680,6 +680,34 @@ def test_the_headline_counts_every_failed_test_not_only_the_ten_shown():
     assert seen(night(lines))["head"]["text"] == "50 tests failed last night."  # no case
 
 
+def counted(count, more=0):
+    d = night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})])
+    d["bench"]["tests"] = {**d["bench"]["tests"], "count": count, "more": more}
+    view = seen(d)
+    return view["head"]["text"], view["failed"]["more"]
+
+
+@needs_node
+def test_the_headline_says_at_least_when_a_leg_was_not_read_or_its_list_was_cut():
+    z = "tests/browser/test_a.py::test_z"
+    many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(desk_tests.MAX_TESTS)]
+    view = seen(night([nightly_line(7, "2026-12-01", {
+        "browser": known(z),
+        "engines (webkit)": {"state": "known", "failed": many, "cut": True}})]))
+    assert view["head"]["text"] == "At least 51 tests failed last night."
+    assert view["failed"]["more"] == "and at least 41 more"
+    assert counted({"tests": 1, "cases": 0, "least": True}) == (
+        "At least 1 test failed last night.", "")
+    assert counted({"tests": 2, "cases": 2, "least": True}, 1) == (
+        "At least 2 test cases failed last night.", "and at least 1 more")
+    assert counted({"tests": 1, "cases": 1, "least": True})[0] == (
+        "At least 1 test case failed last night.")
+    assert counted({"tests": 2, "cases": 2, "least": False}, 1) == (
+        "2 test cases failed last night.", "and 1 more")
+    # A desk.json written before `least` was kept says the count as it is.
+    assert counted({"tests": 3, "cases": 0})[0] == "3 tests failed last night."
+
+
 @needs_node
 def test_with_tests_left_out_the_line_under_the_headline_counts_no_labels():
     view = seen(night([nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*MANY)))]))
@@ -694,6 +722,7 @@ def _broken_tests():
         {**good, "steps": [*good["steps"], None]},
         {key: value for key, value in good.items() if key != "count"},
         {**good, "count": {"tests": "3", "cases": 1}}, {**good, "more": None},
+        {**good, "count": {**good["count"], "least": "yes"}},
         {**good, "failed": [{**first, "legs": [{**first["legs"][0], "label": 7}]}]},
         {**good, "failed": [{**first, "case": {**first["case"], "title": 5}}]},
         {**good, "failed": [{**first, "case": {**first["case"], "steps": [["one"]]}}]},

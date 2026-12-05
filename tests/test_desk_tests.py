@@ -544,7 +544,7 @@ def test_fifty_tests_with_a_case_each_are_counted_before_the_cap():
     found = night_tests([line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*MANY)))],
                         index, NOW)
     assert len(found["failed"]) == 10
-    assert found["count"] == {"tests": 50, "cases": 50}
+    assert found["count"] == {"tests": 50, "cases": 50, "least": False}
     assert found["tabs"] == {"Overview": 50}
     assert [tab["failed"] for tab in cases(index, found, REPO, SHA)["tabs"]] == [50, 0]
 
@@ -552,8 +552,9 @@ def test_fifty_tests_with_a_case_each_are_counted_before_the_cap():
 def test_the_counts_of_1_dec_are_what_failed_shows():
     found = night_tests([DEC_1], INDEX, NOW)
     assert found["count"] == {"tests": len(found["failed"]),
-                              "cases": sum(1 for e in found["failed"] if e["case"])}
-    assert found["count"] == {"tests": 3, "cases": 1}
+                              "cases": sum(1 for e in found["failed"] if e["case"]),
+                              "least": True}  # Chrome's tests were not read
+    assert found["count"] == {"tests": 3, "cases": 1, "least": True}
     assert found["tabs"] == {"Overview": 1}
 
 
@@ -562,10 +563,30 @@ def test_a_failed_contract_test_is_not_counted():
     found = night_tests([line(7, "2026-12-01", {"clients (macos-latest)": known(contract)})],
                         INDEX, NOW)
     assert [entry["kind"] for entry in found["failed"]] == ["clients"]
-    assert found["count"] == {"tests": 0, "cases": 0} and found["tabs"] == {}
+    assert found["count"] == {"tests": 0, "cases": 0, "least": False} and found["tabs"] == {}
 
 
 def test_a_unit_test_with_no_case_is_counted_as_a_test_not_a_case():
     found = night_tests([line(7, "2026-12-01", {"systems (macos-latest, 3.13)": known(UNIT)})],
                         INDEX, NOW)
-    assert found["count"] == {"tests": 1, "cases": 0} and found["tabs"] == {}
+    assert found["count"] == {"tests": 1, "cases": 0, "least": False} and found["tabs"] == {}
+
+
+def test_the_count_is_at_least_when_a_leg_of_last_night_was_not_read_or_was_cut():
+    z = "tests/browser/test_a.py::test_z"
+    many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(MAX_TESTS)]
+    cut = line(7, "2026-12-01", {"browser": known(z),
+                                 "engines (webkit)": {"state": KNOWN, "failed": many, "cut": True}})
+    assert night_tests([cut], INDEX, NOW)["count"] == {"tests": 51, "cases": 0, "least": True}
+    unread = {"state": UNKNOWN, "failed": []}
+    for leg in ("engines (chrome)", "systems (ubuntu-latest, 3.14)"):
+        found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM), leg: unread})],
+                            INDEX, NOW)
+        assert found["count"]["least"] is True, leg
+    old = line(7, "2026-12-01", {"browser": known(CHROMIUM)})
+    del old["jobs"][-1]["tests"]  # a job read before the tests were kept
+    assert night_tests([old], INDEX, NOW)["count"]["least"] is True
+    # Contract tests are not counted, so a contract job not read leaves the count whole.
+    clients = line(7, "2026-12-01", {"browser": known(CHROMIUM),
+                                     "clients (macos-latest)": unread})
+    assert night_tests([clients], INDEX, NOW)["count"]["least"] is False

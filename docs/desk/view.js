@@ -400,6 +400,7 @@ const okStep = s => textOrNull(s.leg) && textOrNull(s.step) && [true, false, nul
   && textOrNull(s.url);
 const okTests = t => isObject(t) && textOrNull(t.run) && isCount(t.more)
   && isObject(t.count) && isCount(t.count.tests) && isCount(t.count.cases)
+  && [undefined, true, false].includes(t.count.least)
   && every(t.failed, okTest) && every(t.steps, okStep)
   && every(t.unread, u => textOrNull(u.leg) && textOrNull(u.url));
 
@@ -477,16 +478,21 @@ function sentences(failed) {
 
 /** What failed: null when there is nothing to show or the tests are of another shape. `head` and
  * `said` count every failed test of the night (`count`); with tests left out of the list
- * (`more`), the labels of the list would say too few, so then there is no sentence per label. */
+ * (`more`), the labels of the list would say too few, so then there is no sentence per label.
+ * When a job's tests were not read or its list was cut (`count.least`; absent in a desk.json
+ * written before it was kept), the numbers are only the least: "At least 3 tests failed last
+ * night.", "and at least 41 more". */
 function whatFailed(t) {
   if (!okTests(t) || !(t.failed.length + t.steps.length + t.unread.length)) return null;
   const n = t.count.tests;
   const cases = t.count.cases === n;
+  const least = t.count.least === true;
+  const counted = count(n, cases ? 'test case' : 'test', cases ? 'test cases' : 'tests');
   return {
     run: href(t.run),
     entries: [...t.failed.map(testEntry), ...t.steps.map(stepEntry), ...t.unread.map(unreadEntry)],
-    more: t.more ? `and ${figure(t.more)} more` : '',
-    head: n ? `${count(n, cases ? 'test case' : 'test', cases ? 'test cases' : 'tests')} failed last night.` : '',
+    more: t.more ? `and ${least ? 'at least ' : ''}${figure(t.more)} more` : '',
+    head: n ? `${least ? 'At least ' : ''}${counted} failed last night.` : '',
     said: t.more ? [] : sentences(t.failed),
   };
 }

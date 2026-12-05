@@ -19,7 +19,8 @@ and its leg is grey.
 - `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
   label, its last nights and its case; the red jobs whose failed step names no test; and the
   red jobs whose tests could not be read, ten entries in all. The counts the page states (page
-  and unit tests failed, those with a case, and per tab) are over every failed test.
+  and unit tests failed, those with a case, and per tab) are over every failed test; they are
+  only the least when a page or unit job of the night was not read or its list was cut.
 - `cases` gives desk.json's `bench.cases`: each tab's numbers and the tests that failed in it.
 
 Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
@@ -296,15 +297,32 @@ def _other_steps(history: list[dict], today) -> list[dict]:
     return steps
 
 
-def _count(failed: list[dict]) -> tuple[dict, dict]:
+COUNTED_KINDS = ("page", "unit")  # the failed tests the headline counts
+
+
+def _least(newest: dict) -> bool:
+    """Whether the counts may be too small: a page or unit leg's job of the newest line has
+    tests not read, unknown, or cut."""
+    for job in newest.get("jobs") or []:
+        if KINDS.get(desk_bench.job_parts(job.get("name", ""))[0]) not in COUNTED_KINDS \
+                or not _leg_of(job):
+            continue
+        found = _read_tests(job)
+        if found is None or found["state"] == UNKNOWN or found.get("cut"):
+            return True
+    return False
+
+
+def _count(failed: list[dict], newest: dict) -> tuple[dict, dict]:
     """Over every failed test, before the cap: the page and unit tests and how many of them have
-    a case; and per tab, the failed tests whose case is in it."""
-    counted = [entry for entry in failed if entry["kind"] in ("page", "unit")]
+    a case, and whether those are only the least (_least); and per tab, the failed tests whose
+    case is in it."""
+    counted = [entry for entry in failed if entry["kind"] in COUNTED_KINDS]
     tabs: dict[str, int] = {}
     for entry in counted:
         if entry["case"]:
             tabs[entry["case"]["tab"]] = tabs.get(entry["case"]["tab"], 0) + 1
-    return {"tests": len(counted), "cases": sum(tabs.values())}, tabs
+    return {"tests": len(counted), "cases": sum(tabs.values()), "least": _least(newest)}, tabs
 
 
 def _cap(*groups: list[dict]) -> tuple[list[list[dict]], int]:
@@ -329,7 +347,7 @@ def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None
     newest = nightly[-1]
     failed = sorted((_entry(test, kind, nightly, cases) for kind, test in _failed(newest)),
                     key=lambda entry: (ORDER.index(entry["label"]), entry["test"]))
-    count, tabs = _count(failed)
+    count, tabs = _count(failed, newest)
     steps, unread = _red_jobs(newest)
     (failed, steps, unread), more = _cap(failed, steps + _other_steps(history, today), unread)
     return {"night": newest.get("night"), "run": newest.get("url"), "failed": failed,
