@@ -1,0 +1,46 @@
+﻿2026-12-01T19:55:10.2701400Z Current runner version: '2.338.2'
+2026-12-01T19:55:10.2719390Z ##[group]Runner Image Provisioner
+2026-12-01T19:55:10.2721200Z Hosted Compute Agent
+2026-12-01T19:55:10.2722190Z Version: 20261111.635
+2026-12-01T19:55:10.2723320Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-01T19:55:11.8823500Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+2026-12-01T19:55:11.8824990Z with:
+2026-12-01T19:55:11.8825670Z   persist-credentials: false
+2026-12-01T19:55:11.8827090Z   repository: KonstantinStarovoytov/kitden
+2026-12-01T19:55:11.8831050Z   token: ***
+2026-12-01T19:55:15.4792100Z ##[group]Run astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2
+2026-12-01T19:55:15.4792430Z with:
+2026-12-01T19:55:15.4792590Z   version: 0.10.10
+2026-12-01T19:55:15.4792870Z   activate-environment: false
+2026-12-01T19:55:15.4793070Z   no-project: false
+2026-12-01T19:55:23.1549920Z ##[group]Run uv sync --locked
+2026-12-01T19:55:23.1550630Z [36;1muv sync --locked[0m
+2026-12-01T19:55:23.1624820Z shell: /bin/bash -e {0}
+2026-12-01T19:55:23.1625610Z env:
+2026-12-01T19:55:23.1626060Z   KITDEN_BROWSER: webkit
+2026-12-01T19:55:24.4067190Z ##[group]Run uv run --with playwright==1.64.1 playwright install webkit
+2026-12-01T19:55:24.4067820Z [36;1muv run --with playwright==1.64.1 playwright install webkit[0m
+2026-12-01T19:55:24.4103480Z shell: /bin/bash -e {0}
+2026-12-01T19:55:24.4103730Z env:
+2026-12-01T19:55:24.4104010Z   KITDEN_BROWSER: webkit
+2026-12-01T19:55:42.3355570Z ##[group]Run uv run --with playwright==1.64.1 python -c "import playwright"
+2026-12-01T19:55:42.3357530Z [36;1muv run --with playwright==1.64.1 python -c "import playwright"[0m
+2026-12-01T19:55:42.3472880Z shell: /bin/bash -e {0}
+2026-12-01T19:55:42.3473170Z env:
+2026-12-01T19:55:42.3474710Z   KITDEN_BROWSER: webkit
+2026-12-01T19:55:42.6593340Z ##[group]Run uv run --with playwright==1.64.1 python -m pytest -m browser -q
+2026-12-01T19:55:42.6595170Z [36;1muv run --with playwright==1.64.1 python -m pytest -m browser -q[0m
+2026-12-01T19:55:42.6674090Z shell: /bin/bash -e {0}
+2026-12-01T19:55:42.6674550Z env:
+2026-12-01T19:55:42.6674970Z   KITDEN_BROWSER: webkit
+2026-12-01T20:04:43.5247160Z =========================== short test summary info ============================
+2026-12-01T20:04:43.5248880Z FAILED tests/browser/test_same_actions.py::test_with_a_project_picked_a_plugin_has_the_librarys_switches_on_context - AssertionError: Locator expected to have text '[]'
+2026-12-01T20:04:43.5254210Z Actual value: ['Follow all projects…'] 
+2026-12-01T20:04:43.5259860Z Call log:
+2026-12-01T20:04:43.5263650Z   - Expect "to_have_text" locator(".ctx-group[data-group=\"plugin:superpowers@demo-market\"]").locator(".ctx-gswitch") with timeout 15000ms
+2026-12-01T20:04:43.5264880Z   - waiting for locator(".ctx-group[data-group=\"plugin:superpowers@demo-market\"]").locator(".ctx-gswitch")
+2026-12-01T20:04:43.5269150Z     33 × locator resolved to 1 element
+2026-12-01T20:04:43.5272920Z ERROR tests/browser/test_live_details.py::test_details_of_a_thing_that_is_gone_close - Failed: The page had errors:
+2026-12-01T20:04:43.5273800Z Cannot destructure property 'content' from null or undefined value
+2026-12-01T20:04:43.5274410Z 1 failed, 158 passed, 3221 deselected, 1 error in 538.40s (0:08:58)
+2026-12-01T20:04:45.0716870Z ##[error]Process completed with exit code 1.
