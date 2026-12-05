@@ -453,7 +453,8 @@
       "2.1.334": "1e2e99a53b81b1bf1f8fc34c64d7d9ea1b29ceb1b19360125fc5106997adbce8",
       "2.1.333": "8414c295c75363031401b2e89a38d3bb7a5e84d9903de5a27ea639c82f7dd3ee",
       "2.1.335": "2ecc2ecd641bb043decf66aaeafb619edfea08887ed76d7eafad8f616c570cf5",
-      "2.1.336": "80cdcbd93ccea06554cd1e2dd36f24d7faa23e75862b46dc4fecb5cfa1b42681"
+      "2.1.336": "80cdcbd93ccea06554cd1e2dd36f24d7faa23e75862b46dc4fecb5cfa1b42681",
+      "2.1.337": "e3dd73b56e54652d2bef31d01db439ce484b37c0135005cfaa7d2e50977ac0af"
     },
     "cursor-changelog": {
       "": "e5b8f5c5c6ee09b9887426171dee28823bb5185e4c32b8ba55d6e5e58e1c7b42",
@@ -931,11 +932,11 @@
       "Auto-format code after edits": "999c5c213b1f8ea95b9cefa8010a64759181ec991c4157ae6b4569d1c2f187b2",
       "Block edits to protected files": "ae968a4d0dcdb1d71014480d7f1913e9b789aace3a84bc33c1abf9f46a0dc3fa",
       "Re-inject context after compaction": "43def6eec38ba0a0a2e5bd8ac64520037b477b4a47a7310ec5702c3c13cd633d",
-      "Audit configuration changes": "c96eacd8cc0725ebbd0d7db8f6d5302f648266fcfbe3fbc652522d9b9dd4fde7",
+      "Audit configuration changes": "2c28b9c6d3395d111b3c6a5841d4986a0f5ab3074ce24d0191e3bf53a5a57af2",
       "Reload environment when directory or files change": "a3600c6fab9e1df1d9fbcf787da51d210a3009542a9aaa5f421212f8158c7630",
       "Auto-approve specific permission prompts": "605f2ff398536e2042e1adba970d712e5559821042b1262bff3c0824f2b34e85",
       "How hooks work": "27316a033308624e6faa9ac24d3a1ebc5c7c2e218e656382b6d6cb4d9c360550",
-      "Combine results from multiple hooks": "b994a3ed61d9eab5e1462992144f3edb2ef074657aa938f75c4c8c1c61f0ecaf",
+      "Combine results from multiple hooks": "dbd58ec2a58343e8f5aef78527731371bf586f79f2aee48c80b4b3c308c54de8",
       "Read input and return output": "a21c60aa09a4c5f7be0c4835340d1898d8520ed3214e14ae11442ced2f61360e",
       "Filter hooks with matchers": "f61d77decd5622730e9dd485e1f7210b84cee4d0ece28c743e15ac9b395d3d69",
       "Configure hook location": "54946e1e69a747224dd894564021f1ea71e811bcad346607c4e0d193f4f6e16a",
@@ -1162,14 +1163,14 @@
       "Configuration": "2c23308891e41599a17cf0b00ed53611189e3ab97d3c5562c3bbc43a10a19f27",
       "Hook locations": "9ee71cf99eb82e37454fda000d019c330b0ff44f4d0a93586416d589dedc498d",
       "Matcher patterns": "5a8bc9a14e750f941b979224174b78ffec2b476b3b7b9bcc2c1d5d8b02926849",
-      "Hook handler fields": "54359bfcd9b47833e6783589dcf25ec34dc2a81efaa048091040ba150fd915e5",
+      "Hook handler fields": "f2a271af8ef8f60e1cb9459489a9e2e1b6e331b934b71382cc642400cb1a1b54",
       "Reference scripts by path": "7f64ede74ec8986ccb4e049f6f304e170a5c2368b6cd13bf3469e374cfa6b153",
       "Hooks in skills and agents": "325cd7f1fcd4c417ec77064a7cddd556a9ff83dbdd8437d2a183a4e02f3bc934",
       "The `/hooks` menu": "9a6814e743434695d5bda699e960d13bc03015dcbb241f98d2c12f17cf2a450e",
       "Disable or remove hooks": "cda08dafeac8c18a385263544b944fbd6a662bc1c3957825dd8a8af5fb13f1a1",
       "Hook input and output": "b312c9b5207390016483a2a8454fc63c74d76859814d5313a5c163a31264cd28",
       "Common input fields": "61f4fe9b506b1547f6e34759d02eb3fef8ff08dd4a859730d6e170eed167282b",
-      "Exit code output": "2bc48133d8af64500caaed206dd5530abc38ca037844ce18f153d43a58eaa658",
+      "Exit code output": "d8f6ad5d4da6da448dc830fc9c4d3ac23f2f11d92db7a9bc7af8705a88eb4999",
       "HTTP response handling": "5937f7b750977ff28f8d0c07cf5b3ea5ae230133d8b8076a5b5b673f47e3f101",
       "JSON output": "5c89b9a200157c879c63e9c2ebd067b84f443dcd9945b71fc2a3dda8b6c7b1fe",
       "Hook events": "2d2f4e4fe6f8132c751cfda4c4dd0951bb1495b69da788371e800914339e5541",
@@ -1193,7 +1194,7 @@
       "Stop": "f7d1bf4c1ded644ba4483c4f38af00ab53d1cfca355c8aaf959cc7b097fdac80",
       "StopFailure": "7cbc56684d0f970ed3c5724f6a9bea448333ea4884c9de55a2ae76732dcf99ab",
       "TeammateIdle": "1982e45b87f7984ffd4362b0c067bb80274457454e731c39ceb9e2de927fc570",
-      "ConfigChange": "a33df8befd812464198b37b1b0ee1087b42332a441172cab85f063c9e1ef80ff",
+      "ConfigChange": "cbbdfa26a546a5d83264a938d54a2564b6f45a30650c276bdfc5e2c9d1b1447b",
       "CwdChanged": "97b4de00503a9b112b2b3275ba2bc12dfbc4680c0441a06f1d4cd432caeddf72",
       "DirectoryAdded": "f2f1d04df49cdb03011f33575f323c05095a2228757bb6e9aeabfac82f10a00b",
       "FileChanged": "6f95204fb5b0ceb6553fde99156e5c80b6ac84606ca2fce2650f3be1f86d47fd",
@@ -1221,7 +1222,7 @@
       "Limitations": "758efa0c2c501140394bfabd6cbb139b092b5909d94b6a40e89952591ecfae8a",
       "Security considerations": "6e52ffe2eb32f24c3da41be6515e30d32f04893760a74418c599ff88970c5305",
       "Disclaimer": "eb4aa2ed02279296951965ddd3c2ad78d74a94ee282e7dbd495e0c0191e652d9",
-      "Workspace trust": "03fa38719d08012cf73fd9522df2b964afd387f27d9c80540a937b258e758c5b",
+      "Workspace trust": "3ccf2f6da836aba18f8e0706b18d2a05fc70d86f58cd1504258533077efd22f1",
       "Security best practices": "dc8aa93791cebdbb8664d41a278b78d454f4b8bedfb614febbb52feb8c1b447a",
       "Windows PowerShell tool": "1e1489d2730bae59ae73ab6072548c245d4420478a7ebce99a532f17d84c5da3",
       "Reference scripts by path in PowerShell hooks": "36f7b45975d63649ea0c3d0e1d319ece4d35c99b1b7473fdecb73a9643e1156c",
@@ -1526,7 +1527,7 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "4d02d5c45856fcde77c6a518b10e2eae29b046598f8815026a6331001c426dd3",
+      "Variables": "ab68ad657af1ecaf31197344447958bae7c653d2a3ac753aae7755ba4a80076c",
       "What the subprocess environment scrub removes": "9f7f94ae106a81bd71d3aa76cc781b23b9e195c413a5c23f41ecff7ace1dc0e7",
       "Features that need feature-flag fetching": "576d75b27d1be0ed8367c5659b3f2c4dfa6b577beae3dae912f28b73068ebce8",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
@@ -1650,8 +1651,8 @@
       "`resolveSettings()`": "586aa713ad541268276ffb05ba69fc942f5827d9bc2edae43620d25db1475e4a",
       "`matchDeniedModels()`": "e26132f1580c84d5a3390146239f7a4e2b96475fe11885479a8e16cb15fa1f98",
       "Types": "d3501a7dcfa1381a6da5936cfbc54568288cfa6d68304d6725d36311896e982c",
-      "`Options`": "aaa63f90572ae7c88e1cd95d1dac15efdaeb0ff6f8be4c24932333db76406c08",
-      "`Query` object": "4d260b0253ac49b364cbb9182a2ab8f4db4acfa441a3b961d3cc11463f15a6b8",
+      "`Options`": "67513ae16aa4cdf70120b01cb46fbbb115d00c55abef6e10dd213aa76b93d368",
+      "`Query` object": "251d44b974b6de1a230eac4e8e61d49e33374a30c20b96929efdd6d22238b9b2",
       "`WarmQuery`": "54842409cfce1a35efcae5155f8201dd7e912048d246ba376aafbfc2df7cdb01",
       "`SpareProcess`": "9f37be9cc3c94d71399cf41a4fd6ca17f4821f0a03ea0e0a9ccfa54ba569f156",
       "`SDKControlInitializeResponse`": "421cf7e9fbf52f760cc72e1b9901f62d5611cb8d69bdeedb6862ddeeed770e6c",
@@ -1888,19 +1889,19 @@
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
       "Deploy managed settings": "2ab0d92b3329916ed523d3266ba6ab609b380f04b77f2a68ce78c0e6392b3e4b",
       "Deploy a managed settings file": "ce817656ebf5bd3a2963bf52c2125f0fd7386ae6e0c4be7791bf9e3904946262",
-      "Choose a delivery mechanism": "6d946b4df1427c9c7383ffe188b1994bfe8cf2e10626468165d375fb82173bb4",
-      "Where and when a policy applies": "da827efac079720bfe24253efd938c5e3cc6b0842c823b7c2fd66010a6567816",
+      "Choose a delivery mechanism": "0f10139bb8d6b759733624e687e20e42d4d426e25af43e05fc0d18811b86425a",
+      "Where and when a policy applies": "6bb1f00a38adc7884483d63309f7aea5afe07be97f2aeccc0e15da02e7c62d8c",
       "Where each mechanism stores the policy": "04178ea3b48b1b54365c63341d7e814ff9677f4bc4dbc76a6e009cc6d1f95706",
       "Split a file-based policy across teams": "72b2b69018dfcaa6ecee089e625ec9f32422e93851fcb2ec23630033433a4050",
       "How Claude Code combines managed sources": "9faee42946dbe52530334b29af4d145dd01b5ca0f15c6d0e4e39a4afa5125ab4",
       "When an admin document counts as present": "b8f3019d0d6475b260190db78b3ac21da21fb0acfb56d34361da49af6caae5d6",
-      "Keys read from every admin source": "e03a368f873181f4d59c442dce83c74a305dae31857f3c3aaa11e6a6dbff7601",
+      "Keys read from every admin source": "39fd5fb5a5d06932f18f20aa3a6d261c4937b3561381d21a45ce61a09e0da12b",
       "Compose every managed source": "3c29eb4c3cdf8b40865e441b4e2be2c0a58bfd0940e4c098bfdc8a3b8fe77fde",
       "Compute the policy with a helper program": "22828b13ea03b72af98d94158828a72754755d08d2256b7285f87f842bbcf5df",
       "Let an embedding host add policy": "29a51eb460c048800fa815f502e0883b1ee3c21871b7a5783c71e9b3c0e285d3",
       "What a developer can change": "01195a5aaf7cd185b1af53e41c329b20991c34d0c9fbd76d96e9e8cfd7b706c4",
       "Check that a policy is in force": "91b27d7654b6e92ddbf6f4d073c29522936c7b3a5643c4f7fcde2d9a4f908548",
-      "Read the source in /status": "9d042f1232f42cfd6d3013334209e5f9fccd57756be46ef7dce5cfe6dcf62b2b",
+      "Read the source in /status": "181f6ca24d354036cacb3d731fd0e602c36f18bbf89c37480a45c48a4d009eae",
       "Find entries Claude Code dropped": "852f34fe07d6000f194682bb536c868cc6044cbbefeb54e57708cfd8341868b7",
       "Keys only a managed source can set": "031c7ac93436214ac6ac51317b5631a05e9e6cd612c340f18656ac2a9a0e9cc0",
       "Turn telemetry off for your organization": "9cea1da7aef2fc6bbdf0e67d9f9cea7312a8dcc087685d3ad31b89aa62259780",
@@ -1950,16 +1951,16 @@
     "https://learn.chatgpt.com/docs/plugins": 0,
     "https://learn.chatgpt.com/docs/build-skills": 0,
     "https://developers.openai.com/codex/config-reference": 0,
-    "https://cursor.com/docs/plugins": 3,
+    "https://cursor.com/docs/plugins": 4,
     "https://cursor.com/docs/context/skills": 0,
     "https://cursor.com/docs/context/rules": 0,
-    "https://cursor.com/help/customization/rules": 3,
+    "https://cursor.com/help/customization/rules": 4,
     "agent-docs-manifest": 0,
     "https://code.claude.com/docs/en/hooks-guide": 0,
-    "https://cursor.com/docs/hooks": 3,
-    "https://cursor.com/docs/mcp": 3,
-    "https://cursor.com/docs/rules": 3,
-    "https://cursor.com/docs/skills": 3,
+    "https://cursor.com/docs/hooks": 4,
+    "https://cursor.com/docs/mcp": 4,
+    "https://cursor.com/docs/rules": 4,
+    "https://cursor.com/docs/skills": 4,
     "https://developers.openai.com/plugins/build/plugins": 0,
     "https://learn.chatgpt.com/docs/config-file/config-reference": 0,
     "https://learn.chatgpt.com/docs/extend/mcp": 0,
@@ -1989,8 +1990,8 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 8,
-    "https://cursor.com/docs/subagents": 3,
+    "https://github.com/openai/codex/pull/39837": 9,
+    "https://cursor.com/docs/subagents": 4,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
     "https://code.claude.com/docs/en/sessions": 0,
@@ -3610,6 +3611,180 @@
       "why": "hook_items sets enabled to ON for every SubagentStop matcher group that dead_hook does not catch, and nothing in hook_items or the hook rules looks at the web-fetch subagent. The hook is only inactive for one built-in subagent, so the item state is partly wrong and Kitden has no way to show a per-subagent state, which is why this is not certain.",
       "fix": "Treat this as a known limit: in `src/kitden/clients/base.py` hook_items, add a note or hint on SubagentStop hooks outside managed settings that they do not run for the built-in web-fetch subagent. Do not switch the item to off, since it still runs for other subagents.",
       "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`Query` object",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "applyFlagSettings merges session-only settings at runtime",
+      "changed": "Settings can be merged into a session's flag settings layer at runtime, another way to give session-only settings that Kitden does not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still shows what the settings files say; the row's list of session-only sources omits this runtime method.",
+      "systems": "not checked",
+      "why": "The row already says session-only settings are not read, and the code reads only files. applyFlagSettings is another such source, so the row is incomplete but Kitden's output is unchanged. It also appears to be an SDK streaming-mode method, not the installed client's behavior.",
+      "fix": "Optionally mention runtime applyFlagSettings in the row's list of unread session-only sources; no code change is needed.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Hook handler fields",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "Hooks in the `hooks` key of settings files (2026-11-15)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/clients/base.py"
+      ],
+      "title": "Claude Code hooks: identical handlers run once, exec form with args",
+      "changed": "A handler defined in several settings files runs once, which affects how hooks from the `hooks` key of settings files are counted and shown.\nThe hooks key in settings files has handler fields (if, timeout, once, args, async, shell) described; the hook shape Kitden reads may include these.\nCommand hooks in the hooks key gain an exec form with an `args` array and an `onFailure` field, changing the shape of hook entries Kitden reads.\nHook handlers in the `hooks` key can use an exec form where `command` is only the executable and extra tokens go in `args`; a warning is logged when a bare name cont",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Hooks still list per file with correct on/off state; the only gap is that the row note does not mention that identical handlers run once or the exec-form `args` field.",
+      "systems": "not checked",
+      "why": "hook_items only reads `matcher`, `hooks` and `if` per group and never the handler's `args`, `command` or `onFailure`, so exec form does not change what it shows. The row's description of the hook shape is now incomplete.",
+      "fix": "Update the row and the comment above _hooks_rule/dead_hook in `src/kitden/clients/claude_code.py` and `base.py` to note exec form with `args` and that identical handlers across files run once. Optionally mark a duplicate item as the same handler.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Workspace trust",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "Hooks in the `hooks` key of settings files (2026-11-15)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/clients/base.py"
+      ],
+      "title": "Hooks from settings files wait for workspace trust",
+      "changed": "In interactive sessions hooks from every settings file, user ones too, do not run until the folder is trusted; in -p/SDK sessions the folder counts as trusted.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees hooks marked on in an untrusted folder and believes they run, but an interactive session does not run them until trust is accepted.",
+      "systems": "not checked",
+      "why": "hook_items sets Enabled.ON for every matcher that is not a dead_hook, and _apply_hooks_rule only handles disableAllHooks. The is_trusted result that scan computes per project is never applied to hooks.",
+      "fix": "In src/kitden/clients/claude_code.py scan, mark hooks from settings files as off or unknown in projects where is_trusted is false and the folder is not home or the config folder. Also handle user hooks for an untrusted folder, and note that -p/SDK sessions differ.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Choose a delivery mechanism",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: the `managed-settings.d/` folder, `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Managed settings can also come from the Windows HKCU registry",
+      "changed": "The doc names MDM profiles and the Windows HKLM registry as managed settings sources, plus server-managed settings and policyHelper; the row lists these as not read.\nAnother managed-settings source not read by Kitden: the Windows HKCU registry value.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "The row's list of managed sources Kitden does not read lacks the Windows registry (HKLM and HKCU), so the row is incomplete. Kitden's output is not shown to be wrong by this change.",
+      "systems": "Windows (and WSL for HKCU)",
+      "why": "The Windows registry was already unread by Kitden, so the gap existed before this change. The doc only names one more unread source (HKCU) and does not alter what scan(), _locks or _apply_org read.",
+      "fix": "Add the Windows HKLM and HKCU registry values to the 'Not read' list in the row, and in the comment above _locks/_apply_org in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Where and when a policy applies",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: the `managed-settings.d/` folder, `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "policyHelper entry takes effect at next launch",
+      "changed": "The doc states a policyHelper entry takes effect at next launch and runs when server-managed settings are removed; the row lists policyHelper as not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing visibly changes: Kitden still does not read policyHelper, and its row stays accurate, though the timing detail is new.",
+      "systems": "not checked",
+      "why": "The quote only states when a policyHelper entry takes effect. Kitden never reads policyHelper (scan reads only managed-settings.json and managed-mcp.json), so the row 'not read' remains true and nothing shown is wrong.",
+      "fix": "Optionally note in the row that a policyHelper entry takes effect at the next launch; no code change is needed.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Keys read from every admin source",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: the `managed-settings.d/` folder, `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Some managed keys read from every admin source",
+      "changed": "Managed settings from several admin sources (MDM policy, managed files) are read for some keys, while the row lists some managed sources as not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "The row's statement about unread managed sources may be incomplete, but no wrong value can be pointed at for the keys Kitden reads.",
+      "systems": "not checked",
+      "why": "The quote does not name the keys that are combined across sources, and the code (scan, _locks, _apply_org) reads a single managed file. The row's not-read list stays true, but the combined-source behaviour may need a note.",
+      "fix": "In src/kitden/clients/claude_code.py, check which keys are combined across admin sources; if strictPluginOnlyCustomization or enabledPlugins are among them, read the other managed sources too, or note the gap in the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Keys read from every admin source",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not handled: `strictKnownMarketplaces` and `blockedMarketplaces`, which can stop `@skills-dir` plugins; under the `hooks` lock, the frontmatter hooks of skills, commands and agents from blocked sources stop (the item itself still loads); skills from `--add-dir` folders and from MCP servers under the `skills` lock (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "disableDirectMcpSkills admin setting turns off MCP server skills",
+      "changed": "Skills from MCP servers are turned off by a managed setting, related to the row's note on MCP skills under the skills lock.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's row, which lists what it does not handle, does not mention the new disableDirectMcpSkills admin setting for MCP skills.",
+      "systems": "not checked",
+      "why": "The shown part of claude_code.py (_locks, _apply_org) never reads or shows MCP-server skills or disableDirectMcpSkills, so it shows nothing wrong. The row's list of unhandled keys is just incomplete.",
+      "fix": "Add disableDirectMcpSkills to the row's list of unhandled settings and to the comment above _locks in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Read the source in /status",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "The organization's `managed-settings.json` is in `/Library/Application Support/ClaudeCode/` on macOS and `/etc/claude-code/` on Linux, not in the home folder; one Kitden cannot read is a problem (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "title": "Managed settings can come from a drop-in directory",
+      "changed": "The doc says managed settings can come from a drop-in directory as well as managed-settings.json, so the file-only location may be incomplete.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "On a machine whose organization uses drop-in managed settings, Kitden may show plugins, skills, hooks or servers as on or editable while the organization has turned them off.",
+      "systems": "not checked",
+      "why": "scan() only reads managed-settings.json via MANAGED_SETTINGS under claude_managed_dir(), so drop-in files would be ignored. The quote only mentions drop-ins in passing, so whether they are a new or older feature and what they contain is a guess.",
+      "fix": "In src/kitden/clients/claude_code.py scan(), also read the drop-in directory next to managed-settings.json (once its name and merge order are confirmed in the docs) and merge it before computing _locks and org_plugins.",
+      "sure": false
+    },
+    {
+      "piece": "claude-code-changelog#2.1.337",
+      "client": "claude-code",
+      "title": "Mentions `owner/repo`",
+      "hint": true,
+      "changed": "The text of 2.1.337 has the word `owner/repo`.",
+      "version": "2.1.337",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "row": "A plugin's `git-subdir` source whose `url` is the short `owner/repo` form is cloned over SSH and fails without a GitHub SSH key; the https address works with none; Claude Code's docs describe a fall back to https for the short form, and this clone did not make it (2026-11-15, version 2.1.325, Linux)",
+      "files": [
+        ".claude-plugin/marketplace.json"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -3629,8 +3804,8 @@
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "fa4b40fbe351097b56f1d75a74b1c2846fbc0b35b154a0d1ccaefd8438074419",
-      "changed": "2026-12-04",
+      "hash": "39e44e6b0a7a0107aa4ed067cb0cc85875e938fb495716253f8105eeefa7243b",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/claude-directory": {
@@ -3639,13 +3814,13 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/loading": {
-      "hash": "1e6968aa39b43313e46c5aa2adefe0a8b3055e717db43efe8c3722c8a8a92cc1",
-      "changed": "2026-12-03",
+      "hash": "0491ee68dae24707c659336952df4d5089b4f4423b01e143dbf7217b1634571a",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/mcp": {
-      "hash": "c8e6559e8e74df49f5f22557d6dfb072c7ca8b169e1ff9f3f6346f3396cedc44",
-      "changed": "2026-12-04",
+      "hash": "6b8e71a4f3870d97412f0658a382773adbbe26b4a574d5afe03b1b9ca54f0645",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/install": {
@@ -3669,28 +3844,28 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/skills": {
-      "hash": "d1656e45eee7d7451e1047a3700542d88c979d89a57f7233982b8e87e4f07d96",
-      "changed": "2026-12-04",
+      "hash": "06897a6bf633eb41b1932461d5a66292a9875d367cee194920b826f07ca616e9",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/memory": {
-      "hash": "8c7ce902652a5b96604190ee13bbfed850281ea781bc1d81a71b901db9821936",
-      "changed": "2026-12-03",
+      "hash": "065d1d2d8603f9ca079a9a2e1655ef18d99a6752c9e94d23ab3650820bbf6937",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks-guide": {
-      "hash": "c148d4e15e708ad034013f52a2420a1022e66b4ee96477a0269efd2c01ca16d8",
-      "changed": "2026-12-04",
+      "hash": "99497148eb5119d15d122ba74b40bc7561f029909d47357532b59fc535f198fa",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks": {
-      "hash": "c256fd2dafbdc28922d995d006a2d8911c10afe86fda357393698e8d3f7b9420",
-      "changed": "2026-12-04",
+      "hash": "70e00c1703363f1aeea6a1f7e8feb3e8a0cf934cdb2a01a64bc8732ed1ca3f02",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/managed-settings": {
-      "hash": "433683d75157178733e6cabcb01fb16d33ee44d80fb6b782ae5488ff02676968",
-      "changed": "2026-12-04",
+      "hash": "ede9df693325a1d40de05148b60ba0b9ef3767c1ef354b06feeb754976ee2fa9",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/managed-mcp": {
@@ -3699,23 +3874,23 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "7230cfbf0c298ecbe12b1b4d72114b8e7244c08340dd54c01bbf09f188203586",
-      "changed": "2026-12-04",
+      "hash": "f18c0f1c9fe3717e95e980118ed87899884892e2e5e47047ca7cae4482620d12",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/org": {
-      "hash": "32b7f5d93c8b3275c2716ac9bf4f6da81110e12c2b02835cba9da6d4f56a3628",
-      "changed": "",
+      "hash": "5bad0770effc9ac687c5b8e5ea151dbd86d1135c645b9fb68f50b275d8e7dce7",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "7fa0db2211d8f79c5f21b82c02a013fd6f5161e3455a001940023bd37e3bf34e",
-      "changed": "2026-12-03",
+      "hash": "66d38fc08333d7a5514c25dcc5c9f9d9c88766e2ab951ea1f1356b7114baf6f9",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/sessions": {
-      "hash": "89cee604018abf27ae30435fe49b197e2428a24e663df9d4ba8f8b9f5595476f",
-      "changed": "2026-12-03",
+      "hash": "adcf67dfa5ce9d0e6454763600913816ba925c5b652ea54ebe72eb037a7a53ac",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/extend/mcp": {
@@ -3784,13 +3959,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "183919ea01edb92f029b44691838022de603d404f6591844e6196fec0bb23433",
-      "changed": "2026-12-04",
+      "hash": "5c327df7d42c1adf58eeb54c49dac3bd46d3843d839d667887064e5ab11db62e",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "56d7c19f0988f36eea6a30a04c868019ffc43c2d81ce8a94a4c54a20002cc29a",
-      "changed": "2026-12-04",
+      "hash": "d7e80c8deea38d9ba8ae45ed38c2c9a0dc2622b11336ca50752d070ed679346f",
+      "changed": "2026-12-05",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -3886,7 +4061,7 @@
   },
   "stale_week": "2026-W49",
   "feed": {
-    "day": "2026-12-03",
+    "day": "2026-12-04",
     "wait": [
       {
         "day": "2026-11-24",
@@ -3980,7 +4155,7 @@
         "sections": []
       },
       {
-        "day": "2026-12-02",
+        "day": "2026-12-04",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/claude-projects.md",
         "product": "claude-code",
@@ -3993,7 +4168,8 @@
           "Give custom roles access to Projects",
           "Members keep classic projects",
           "Turn Projects off",
-          "Classic projects"
+          "Classic projects",
+          "Move a chat or cloud session into a project"
         ]
       },
       {
@@ -4089,12 +4265,13 @@
         ]
       },
       {
-        "day": "2026-11-25",
+        "day": "2026-12-04",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/errors.md",
         "product": "claude-code",
         "sections": [
-          "Claude Code needs a recent sign-in"
+          "Claude Code needs a recent sign-in",
+          "The connection to Claude Code ended"
         ]
       },
       {
@@ -4342,6 +4519,55 @@
         "sections": [
           "Keep related images together"
         ]
+      },
+      {
+        "day": "2026-12-04",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/plugins/mods/test.md",
+        "product": "claude-code",
+        "sections": [
+          "Pass options to a test"
+        ]
+      },
+      {
+        "day": "2026-12-04",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/vs-code.md",
+        "product": "claude-code",
+        "sections": [
+          "Mermaid diagrams in responses",
+          "Turn the new look on or off",
+          "Toggle focus and open tabs on Windows"
+        ]
+      },
+      {
+        "day": "2026-12-04",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/build-plugins.md",
+        "product": "codex",
+        "sections": [
+          "Use the visual editor",
+          "Edit through a conversation",
+          "Test again"
+        ]
+      },
+      {
+        "day": "2026-12-04",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors.md",
+        "product": "codex",
+        "sections": [
+          "Manage dynamic tools"
+        ]
+      },
+      {
+        "day": "2026-12-04",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/models.md",
+        "product": "codex",
+        "sections": [
+          "GPT-5.6 Sol and Terra retirement"
+        ]
       }
     ],
     "dropped": 0,
@@ -4349,17 +4575,13 @@
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/claude-code-on-the-web",
-      "https://code.claude.com/docs/en/desktop-ios-simulator",
-      "https://code.claude.com/docs/en/fullscreen",
-      "https://code.claude.com/docs/en/headless",
-      "https://code.claude.com/docs/en/interactive-mode",
-      "https://code.claude.com/docs/en/plugins/mods/troubleshoot",
-      "https://code.claude.com/docs/en/plugins/publish",
-      "https://code.claude.com/docs/en/sandboxing",
-      "https://code.claude.com/docs/en/tools-reference",
-      "https://learn.chatgpt.com/docs/space/agents",
-      "https://learn.chatgpt.com/docs/space/pages"
+      "https://code.claude.com/docs/en/claude-projects",
+      "https://code.claude.com/docs/en/errors",
+      "https://code.claude.com/docs/en/plugins/mods/test",
+      "https://code.claude.com/docs/en/vs-code",
+      "https://learn.chatgpt.com/docs/build-plugins",
+      "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors",
+      "https://learn.chatgpt.com/docs/models"
     ]
   }
 }
