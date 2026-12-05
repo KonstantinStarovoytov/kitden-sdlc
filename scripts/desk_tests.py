@@ -11,7 +11,8 @@ and its leg is grey.
 - `job_tests` gives a job's state ("known", "unknown", "not-run") and the tests that failed.
 - `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
   label, its last nights and its case; the red jobs whose failed step names no test; and the
-  red jobs whose tests could not be read.
+  red jobs whose tests could not be read, ten entries in all. The counts the page states (page
+  and unit tests failed, those with a case, and per tab) are over every failed test.
 - `cases` gives desk.json's `bench.cases`: each tab's numbers and the tests that failed in it.
 
 Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
@@ -259,6 +260,17 @@ def _other_steps(history: list[dict], today) -> list[dict]:
     return steps
 
 
+def _count(failed: list[dict]) -> tuple[dict, dict]:
+    """Over every failed test, before the cap: the page and unit tests and how many of them have
+    a case; and per tab, the failed tests whose case is in it."""
+    counted = [entry for entry in failed if entry["kind"] in ("page", "unit")]
+    tabs: dict[str, int] = {}
+    for entry in counted:
+        if entry["case"]:
+            tabs[entry["case"]["tab"]] = tabs.get(entry["case"]["tab"], 0) + 1
+    return {"tests": len(counted), "cases": sum(tabs.values())}, tabs
+
+
 def _cap(*groups: list[dict]) -> tuple[list[list[dict]], int]:
     """The groups, in order, cut so that MAX_ENTRIES entries are left in all; and how many
     were cut."""
@@ -272,7 +284,8 @@ def _cap(*groups: list[dict]) -> tuple[list[list[dict]], int]:
 def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None:
     """desk.json's `bench.tests`: what failed in the newest nightly.yml line. `cases` is the index
     of the test cases (desk_cases.index), or None when it was not read. None when there is no
-    nightly line or the newest is older than NIGHT_DAYS, as the rows are grey then."""
+    nightly line or the newest is older than NIGHT_DAYS, as the rows are grey then. `count` and
+    `tabs` are counted before `failed`, `steps` and `unread` are cut to MAX_ENTRIES."""
     today = now.astimezone(UTC).date()
     nightly = [line for line in history if line.get("workflow") == "nightly.yml"]
     if desk_bench._old(nightly[-1] if nightly else None, today):
@@ -280,10 +293,11 @@ def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None
     newest = nightly[-1]
     failed = sorted((_entry(test, kind, nightly, cases) for kind, test in _failed(newest)),
                     key=lambda entry: (ORDER.index(entry["label"]), entry["test"]))
+    count, tabs = _count(failed)
     steps, unread = _red_jobs(newest)
     (failed, steps, unread), more = _cap(failed, steps + _other_steps(history, today), unread)
     return {"night": newest.get("night"), "run": newest.get("url"), "failed": failed,
-            "steps": steps, "unread": unread, "more": more}
+            "steps": steps, "unread": unread, "more": more, "count": count, "tabs": tabs}
 
 
 # --- The cases of each tab ---
@@ -291,13 +305,14 @@ def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None
 
 def cases(index: dict | None, tests: dict | None, repo: str, sha: str | None) -> dict:
     """desk.json's `bench.cases`: each tab's numbers and how many of last night's failed tests
-    are its cases, and the document at the night's commit. Not read without an index."""
+    are its cases (from `tests["tabs"]`, counted before the cap), and the document at the
+    night's commit. Not read without an index."""
     if index is None:
         return {"read": False, "url": None, "tabs": []}
-    tabs = [entry["case"]["tab"] for entry in (tests or {}).get("failed", []) if entry["case"]]
+    failed = (tests or {}).get("tabs") or {}
     url = CASES_URL.format(repo=repo, sha=sha) \
         if isinstance(sha, str) and desk_bench.COMMIT.fullmatch(sha) else None
     return {"read": True, "url": url,
             "tabs": [{"name": _cut(tab["name"], NAME_CUT), "tested": tab["tested"],
-                      "none": tab["none"], "failed": tabs.count(_cut(tab["name"], NAME_CUT))}
+                      "none": tab["none"], "failed": failed.get(_cut(tab["name"], NAME_CUT), 0)}
                      for tab in index["tabs"]]}

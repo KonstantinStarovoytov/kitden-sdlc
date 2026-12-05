@@ -459,3 +459,42 @@ def test_the_cases_of_each_tab_count_the_failed_tests_in_it():
 def test_the_cases_not_read_say_so():
     found = night_tests([DEC_1], INDEX, NOW)
     assert cases(None, found, REPO, SHA) == {"read": False, "url": None, "tabs": []}
+
+
+# --- The counts the page states: over every failed test, before the cap ---
+
+
+MANY = [f"tests/browser/test_many.py::test_{n:02}" for n in range(50)]
+
+
+def test_fifty_tests_with_a_case_each_are_counted_before_the_cap():
+    index = {"tabs": INDEX["tabs"],
+             "cases": {name: {**CASE, "title": f"Case {name[-2:]}"} for name in MANY}}
+    found = night_tests([line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*MANY)))],
+                        index, NOW)
+    assert len(found["failed"]) == 10
+    assert found["count"] == {"tests": 50, "cases": 50}
+    assert found["tabs"] == {"Overview": 50}
+    assert [tab["failed"] for tab in cases(index, found, REPO, SHA)["tabs"]] == [50, 0]
+
+
+def test_the_counts_of_1_dec_are_what_failed_shows():
+    found = night_tests([DEC_1], INDEX, NOW)
+    assert found["count"] == {"tests": len(found["failed"]),
+                              "cases": sum(1 for e in found["failed"] if e["case"])}
+    assert found["count"] == {"tests": 3, "cases": 1}
+    assert found["tabs"] == {"Overview": 1}
+
+
+def test_a_failed_contract_test_is_not_counted():
+    contract = "tests/contract/test_codex.py::test_codex_reads_its_skills"
+    found = night_tests([line(7, "2026-12-01", {"clients (macos-latest)": known(contract)})],
+                        INDEX, NOW)
+    assert [entry["kind"] for entry in found["failed"]] == ["clients"]
+    assert found["count"] == {"tests": 0, "cases": 0} and found["tabs"] == {}
+
+
+def test_a_unit_test_with_no_case_is_counted_as_a_test_not_a_case():
+    found = night_tests([line(7, "2026-12-01", {"systems (macos-latest, 3.13)": known(UNIT)})],
+                        INDEX, NOW)
+    assert found["count"] == {"tests": 1, "cases": 0} and found["tabs"] == {}
