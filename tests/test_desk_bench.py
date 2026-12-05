@@ -399,3 +399,13 @@ def test_use_leaves_out_numbers_that_would_break_the_page():
 def test_use_is_none_when_not_read_or_empty():
     assert use_trend(None) is None and use_trend({"points": []}) is None
     assert use_trend({"points": "x"}) is None
+
+
+def test_the_bench_carries_the_failed_tests_and_the_cases_it_is_given():
+    args = {"gate_read": None, "newest": None, "seen": {}, "issues": None, "watch_days": None,
+            "repo": "KonstantinStarovoytov/kitden"}
+    found = desk_bench.bench([], NOW, **args, tests={"night": "2026-11-16"},
+                             cases={"read": False})
+    assert (found["tests"], found["cases"]) == ({"night": "2026-11-16"}, {"read": False})
+    found = desk_bench.bench([], NOW, **args)
+    assert found["tests"] is None and found["cases"] is None

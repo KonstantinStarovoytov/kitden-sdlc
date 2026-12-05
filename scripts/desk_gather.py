@@ -7,6 +7,11 @@ the other reads still run, and desk.py shows what needs the missing fact as grey
 are read once: the numbers files come from the same read (count_reviews.write_numbers), and
 when the reviews could not be read both files stay as they are. The command exits 0 whatever
 could not be read; it fails only when it cannot write its files.
+
+The bench (desk.json's `bench`) also holds last night's failed tests, read from the history, and
+the cases of each tab, read from Kitden's docs/test-cases.md at the newest night's commit
+(desk_cases.py, desk_tests.py). Without that document the failed tests are still shown, with
+no case.
 """
 
 import argparse
@@ -19,6 +24,7 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import desk_bench
+import desk_cases
 import desk_tests
 import map_text
 import release_stores
@@ -385,6 +391,8 @@ RELEASE = "release.yml"  # its build and startup jobs measure the start-up on ev
 PYPROJECT = "https://raw.githubusercontent.com/{repo}/{sha}/pyproject.toml"
 # Kitden's CPU and memory by release, written for this page by its use.yml (measure-use.py).
 USE_CHART = "https://raw.githubusercontent.com/{repo}/use-numbers/chart.json"
+# Kitden's test cases, read at the commit of the newest nightly run.
+CASES = "https://raw.githubusercontent.com/{repo}/{sha}/docs/test-cases.md"
 GLAMA = "https://glama.ai/mcp/servers/KonstantinStarovoytov/kitden"
 # Only the latest version: the search lists every version, oldest first, 30 to a page.
 REGISTRY_LATEST = release_stores.REGISTRY + "&version=latest"
@@ -593,6 +601,20 @@ def _watch_days(watch_log: list[dict] | None, now: datetime) -> float | None:
     return max(0.0, (now - max(days)).total_seconds() / 86400) if days else None
 
 
+def _tests_and_cases(fetch: Fetch, repo: str, history: list[dict],
+                     now: datetime) -> tuple[dict | None, dict]:
+    """Last night's failed tests and the cases of each tab. The document is read at the commit
+    of the newest nightly line; no such line, or no commit, means it is not read."""
+    nightly = [line for line in history if line.get("workflow") == TESTED]
+    sha = nightly[-1].get("sha") if nightly else None
+    if not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha)):
+        sha = None
+    index = None if sha is None else _read("test cases", lambda: desk_cases.index(
+        fetch(CASES.format(repo=repo, sha=sha))))
+    tests = _read("failed tests", lambda: desk_tests.tests(history, index, now))
+    return tests, desk_tests.cases(index, tests, repo, sha)
+
+
 def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
                now: datetime) -> dict:
     """desk.json's `bench`: every read on its own, a failed one None."""
@@ -603,13 +625,15 @@ def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
         "glama": _read("Glama", lambda: _glama(fetch)),
         "mcprush": _read("MCP Rush", lambda: _mcprush(fetch)),
     }
+    tests, cases = _tests_and_cases(fetch, repo, history, now)
     return desk_bench.bench(
         history, now,
         gate_read=_read("checks of main's push", lambda: _gate(api, repo, facts.checks)),
         newest=_read("newest release", lambda: _newest(api, repo)),
         seen=seen, issues=facts.issues, watch_days=_watch_days(facts.watch_log, now), repo=repo,
         use_chart=_read("CPU and memory chart",
-                        lambda: json.loads(fetch(USE_CHART.format(repo=repo)))))
+                        lambda: json.loads(fetch(USE_CHART.format(repo=repo)))),
+        tests=tests, cases=cases)
 
 
 # --- All the facts ---

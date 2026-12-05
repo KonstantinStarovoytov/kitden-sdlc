@@ -1,17 +1,25 @@
-"""The failed tests of a nightly job, read from its log. No model, no network.
+"""The failed tests of a nightly job, read from its log, and last night's failed tests as the
+desk shows them. No model, no network.
 
-Pure: the caller (desk_gather.py) reads the log and passes it; nothing here reads the clock, a
-file or the network. A fact that was not read is never good news: a job whose tests could not be
-read is "unknown", not "known" with no failures.
+Pure: the caller (desk_gather.py) reads the log, the history and the test-case document and
+passes them; nothing here reads the clock, a file or the network. A fact that was not read is
+never good news: a job whose tests could not be read is "unknown", not "known" with no failures,
+and its leg is grey.
 
 - `failed_tests` reads the test names pytest printed in the summary of the failed step.
 - `needs_log` says whether a job is one whose log the caller should fetch.
 - `job_tests` gives a job's state ("known", "unknown", "not-run") and the tests that failed.
+- `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
+  label, its last nights and its case; the red jobs whose failed step names no test; and the
+  red jobs whose tests could not be read.
+- `cases` gives desk.json's `bench.cases`: each tab's numbers and the tests that failed in it.
 
-Every name here has passed the pattern TEST: a log's text is never shown as it is.
+Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
+texts come from Kitden's docs/test-cases.md and are cut to the lengths below.
 """
 
 import re
+from datetime import UTC, datetime
 
 import desk_bench
 
@@ -95,3 +103,201 @@ def job_tests(job: dict, log: str | None) -> dict | None:
         return {"state": KNOWN, "failed": names} if complete \
             else {"state": UNKNOWN, "failed": []}
     return {"state": NOT_RUN if red else UNKNOWN, "failed": []}
+
+
+# --- Last night's failed tests ---
+
+# The longest texts kept from Kitden's test-case document and its logs.
+NAME_CUT = 200  # a test's name, a tab's and a feature's
+TITLE_CUT = 200
+WHY_CUT = 300
+STEP_CUT = 400  # a step, and what it should show
+STEPS_CUT = 20  # steps kept per case
+MAX_ENTRIES = 10  # failed tests, failed steps and unread jobs together
+CASES_URL = "https://github.com/{repo}/blob/{sha}/docs/test-cases.md"
+EVERYWHERE, SOME, COMES_AND_GOES = "everywhere", "some", "comes-and-goes"
+ORDER = (EVERYWHERE, SOME, COMES_AND_GOES)
+# The legs of each kind, in the page's order: how the page names each, and its job.
+LEGS = {
+    "page": [("Chromium", desk_bench._is("browser")),
+             *((label, desk_bench._is("engines", leg)) for leg, label in desk_bench.ENGINES)],
+    "unit": [(f"{os_name} · {arch}, Python {py}", desk_bench._is("systems", runner, py))
+             for runner, os_name, arch in desk_bench.SYSTEMS for py in desk_bench.PYTHONS],
+    "clients": [(os_name, desk_bench._is("clients", runner))
+                for runner, os_name in desk_bench.CLIENT_SYSTEMS],
+}
+# The other nightly workflows: a red job of their row is a failed step, named by the row.
+STEP_ROWS = (("latest-deps.yml", "Newest dependencies", desk_bench._is("test")),
+             ("use.yml", "CPU and memory", desk_bench._is("use")))
+
+
+def _cut(text, length: int):
+    """The text, cut to `length` characters; None when it is not a text."""
+    return text[:length] if isinstance(text, str) else None
+
+
+def _read_tests(job: dict) -> dict | None:
+    """A job's tests from the history; None when it has none. The history is a file on a
+    branch: tests of another shape, or a name that is not a test's path, read as unknown."""
+    if "tests" not in job:
+        return None
+    found = job["tests"]
+    if isinstance(found, dict) and found.get("state") in (KNOWN, UNKNOWN, NOT_RUN) \
+            and isinstance(found.get("failed"), list) \
+            and all(isinstance(name, str) and TEST.fullmatch(name) for name in found["failed"]):
+        return found
+    return {"state": UNKNOWN, "failed": []}
+
+
+def _leg_of(job: dict) -> str | None:
+    """How the page names the leg a job is, or None for a job that is no leg."""
+    part, args = desk_bench.job_parts(job.get("name", ""))
+    legs = LEGS.get(KINDS.get(part), [])
+    return next((label for label, match in legs if match(part, args)), None)
+
+
+def _leg_state(line: dict, match, test: str) -> str:
+    """Red when the test failed in the leg's job, green when that job's tests are known without
+    it, grey when the job is missing or its tests were not read or did not run."""
+    states = []
+    for job in desk_bench._jobs(line, match):
+        found = _read_tests(job)
+        if found is None or found["state"] != KNOWN:
+            states.append("grey")
+        else:
+            states.append("red" if test in found["failed"] else "green")
+    return desk_bench.worst(states) if states else "grey"
+
+
+def _nights(nightly: list[dict], matches: list, test: str) -> list[dict]:
+    """The test's last NIGHTS nights over the legs where it is red now, oldest first."""
+    return [{"night": line.get("night"),
+             "state": desk_bench.worst(_leg_state(line, m, test) for m in matches)}
+            for line in nightly[-desk_bench.NIGHTS:]]
+
+
+def _label(legs: list[dict], nights: list[dict]) -> str:
+    """everywhere, comes-and-goes or some: the rules of the spec's table."""
+    seen = [leg["state"] for leg in legs if leg["state"] != "grey"]
+    if len(seen) >= 2 and all(state == "red" for state in seen):
+        return EVERYWHERE
+    states = [night["state"] for night in nights]
+    if any(state == "red" and "green" in states[i + 1:] for i, state in enumerate(states)):
+        return COMES_AND_GOES
+    return SOME
+
+
+def _case(case: dict | None) -> dict | None:
+    """A case with its texts cut to the lengths above, at most STEPS_CUT steps."""
+    if case is None:
+        return None
+    return {"tab": _cut(case["tab"], NAME_CUT), "feature": _cut(case["feature"], NAME_CUT),
+            "title": _cut(case["title"], TITLE_CUT), "why": _cut(case["why"], WHY_CUT),
+            "steps": [[_cut(step, STEP_CUT), _cut(expect, STEP_CUT)]
+                      for step, expect in case["steps"][:STEPS_CUT]]}
+
+
+def _entry(test: str, kind: str, nightly: list[dict], index: dict | None) -> dict:
+    """One failed test of the newest line: its legs, label, nights and case."""
+    newest = nightly[-1]
+    legs = [{"label": label, "state": _leg_state(newest, match, test),
+             "url": next((j.get("url") for j in desk_bench._jobs(newest, match)
+                          if j.get("url")), None)}
+            for label, match in LEGS[kind]]
+    red = [match for (_, match), leg in zip(LEGS[kind], legs, strict=True)
+           if leg["state"] == "red"]
+    nights = _nights(nightly, red, test)
+    since = desk_bench._since(
+        nightly, lambda line: desk_bench.worst(_leg_state(line, m, test) for m in red))
+    case = index["cases"].get(test) if index is not None and kind == "page" else None
+    return {"test": test[:NAME_CUT], "kind": kind, "case": _case(case), "legs": legs,
+            "label": _label(legs, nights), "nights": nights,
+            "red_nights": sum(night["state"] == "red" for night in nights),
+            "since": None if since == newest.get("night") else since}
+
+
+def _failed(newest: dict) -> set[tuple[str, str]]:
+    """(kind, test) of every test a leg's job of the newest line failed."""
+    found = set()
+    for job in newest.get("jobs") or []:
+        tests_read = _read_tests(job)
+        kind = KINDS.get(desk_bench.job_parts(job.get("name", ""))[0])
+        if _leg_of(job) and tests_read and tests_read["state"] == KNOWN:
+            found.update((kind, test) for test in tests_read["failed"])
+    return found
+
+
+def _red_jobs(newest: dict) -> tuple[list[dict], list[dict]]:
+    """The red jobs of the newest line that give no failed test: as steps (the failed step,
+    and whether the tests ran there) and as unread (their tests could not be read)."""
+    steps, unread = [], []
+    for job in newest.get("jobs") or []:
+        if job.get("state") != "red":
+            continue
+        leg = _leg_of(job) or job.get("name")
+        found = _read_tests(job)
+        if found and found["state"] == UNKNOWN:
+            unread.append({"leg": leg, "url": job.get("url")})
+        elif not (found and found["failed"] and _leg_of(job)):
+            ran = {KNOWN: True, NOT_RUN: False}.get(found["state"]) if found else None
+            steps.append({"leg": leg, "step": job.get("failed_step"), "ran": ran,
+                          "url": job.get("url")})
+    return steps, unread
+
+
+def _other_steps(history: list[dict], today) -> list[dict]:
+    """The red jobs of the newest latest-deps.yml and use.yml lines that are not old: their
+    logs are not read, so whether the tests ran is not known."""
+    steps = []
+    for workflow, name, match in STEP_ROWS:
+        lines = [line for line in history if line.get("workflow") == workflow]
+        newest = lines[-1] if lines else None
+        if desk_bench._old(newest, today):
+            continue
+        steps += [{"leg": name, "step": job.get("failed_step"), "ran": None, "url": job.get("url")}
+                  for job in desk_bench._jobs(newest, match) if job.get("state") == "red"]
+    return steps
+
+
+def _cap(*groups: list[dict]) -> tuple[list[list[dict]], int]:
+    """The groups, in order, cut so that MAX_ENTRIES entries are left in all; and how many
+    were cut."""
+    room, kept = MAX_ENTRIES, []
+    for group in groups:
+        kept.append(group[:room])
+        room -= len(kept[-1])
+    return kept, sum(map(len, groups)) - sum(map(len, kept))
+
+
+def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None:
+    """desk.json's `bench.tests`: what failed in the newest nightly.yml line. `cases` is the index
+    of the test cases (desk_cases.index), or None when it was not read. None when there is no
+    nightly line or the newest is older than NIGHT_DAYS, as the rows are grey then."""
+    today = now.astimezone(UTC).date()
+    nightly = [line for line in history if line.get("workflow") == "nightly.yml"]
+    if desk_bench._old(nightly[-1] if nightly else None, today):
+        return None
+    newest = nightly[-1]
+    failed = sorted((_entry(test, kind, nightly, cases) for kind, test in _failed(newest)),
+                    key=lambda entry: (ORDER.index(entry["label"]), entry["test"]))
+    steps, unread = _red_jobs(newest)
+    (failed, steps, unread), more = _cap(failed, steps + _other_steps(history, today), unread)
+    return {"night": newest.get("night"), "run": newest.get("url"), "failed": failed,
+            "steps": steps, "unread": unread, "more": more}
+
+
+# --- The cases of each tab ---
+
+
+def cases(index: dict | None, tests: dict | None, repo: str, sha: str | None) -> dict:
+    """desk.json's `bench.cases`: each tab's numbers and how many of last night's failed tests
+    are its cases, and the document at the night's commit. Not read without an index."""
+    if index is None:
+        return {"read": False, "url": None, "tabs": []}
+    tabs = [entry["case"]["tab"] for entry in (tests or {}).get("failed", []) if entry["case"]]
+    url = CASES_URL.format(repo=repo, sha=sha) \
+        if isinstance(sha, str) and desk_bench.COMMIT.fullmatch(sha) else None
+    return {"read": True, "url": url,
+            "tabs": [{"name": _cut(tab["name"], NAME_CUT), "tested": tab["tested"],
+                      "none": tab["none"], "failed": tabs.count(_cut(tab["name"], NAME_CUT))}
+                     for tab in index["tabs"]]}

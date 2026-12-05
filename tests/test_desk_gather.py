@@ -1253,3 +1253,97 @@ def test_a_release_line_gets_no_tests():
     history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])
     release = next(line for line in history if line["id"] == 80)
     assert all("tests" not in job for job in release["jobs"])
+
+
+# --- Last night's failed tests and the cases of each tab ---
+
+
+# A document of one tab and one case, in the form of Kitden's docs/test-cases.md.
+CASES_TEXT = """# Test cases
+
+## Overview
+
+1 cases with a test.
+
+<details>
+<summary><b>Limits</b> · 1</summary>
+
+<details>
+<summary>O1. One window says one sentence and the label of the limit</summary>
+
+**Why:** A person would read two answers.<br>
+**Test:** `test_codex_top_limit.py::test_one_window_one_sentence_and_the_label_of_the_limit_set`<br>
+**Browsers:** all four, every night
+
+| # | Step | Expect |
+|---|---|---|
+| 1 | Open Kitden | The limit line shows |
+
+</details>
+</details>
+"""
+CASES_AT = desk_gather.CASES.format(repo=REPO, sha=SHA_A)
+
+
+def red_browser_night(run_id=70, night="2026-11-16", sha=SHA_A):
+    """A nightly line whose browser job failed FAILED_TEST, the other jobs left out."""
+    return {"id": run_id, "workflow": "nightly.yml", "night": night, "sha": sha,
+            "url": f"https://github.com/{REPO}/actions/runs/{run_id}",
+            "jobs": [{"name": "browser", "state": "red", "failed_step": "The browser tests",
+                      "url": f"https://github.com/{REPO}/actions/runs/{run_id}/job/702",
+                      "tests": {"state": "known", "failed": [FAILED_TEST]}}]}
+
+
+def test_main_writes_the_failed_tests_and_the_cases(tmp_path, monkeypatch):
+    def fetch(url):
+        if url == CASES_AT:
+            return CASES_TEXT
+        return pyproject(url)
+
+    monkeypatch.setattr(desk_gather, "fetch_url", fetch)
+    api = LogApi({**ANSWERS, **with_jobs([stepped_job("browser", 702, "failure")])},
+                 logs={**LOGS, BROWSER_LOG: CHROMIUM})
+    argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
+    assert main(argv, api=api, now=NOW) == 0
+    bench = json.loads((tmp_path / "desk.json").read_text())["bench"]
+    entry = bench["tests"]["failed"][0]
+    assert entry["test"] == FAILED_TEST and entry["case"]["tab"] == "Overview"
+    assert bench["cases"] == {"read": True, "url": f"https://github.com/{REPO}/blob/{SHA_A}/"
+                              "docs/test-cases.md",
+                              "tabs": [{"name": "Overview", "tested": 1, "none": 0,
+                                        "failed": 1}]}
+
+
+def test_the_cases_are_read_at_the_newest_nightly_lines_commit():
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return CASES_TEXT if url.endswith("/docs/test-cases.md") else store_fetch(url)
+
+    history = [red_browser_night(69, "2026-11-15", "c" * 40), red_browser_night()]
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), history, NOW)
+    assert [url for url in asked if url.endswith("test-cases.md")] == [CASES_AT]
+    assert bench["cases"]["read"] is True
+    assert bench["tests"]["failed"][0]["case"]["title"].startswith("One window says")
+
+
+def test_cases_that_cannot_be_read_leave_the_failed_test_without_its_case(capsys):
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(),
+                                   [red_browser_night()], NOW)
+    assert bench["cases"] == {"read": False, "url": None, "tabs": []}
+    entry = bench["tests"]["failed"][0]
+    assert entry["test"] == FAILED_TEST and entry["case"] is None
+    assert "::warning::desk: could not read test cases" in capsys.readouterr().out
+
+
+def test_no_nightly_line_asks_for_no_cases():
+    asked = []
+
+    def fetch(url):
+        asked.append(url)
+        return store_fetch(url)
+
+    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
+    assert not any(url.endswith("test-cases.md") for url in asked)
+    assert bench["tests"] is None and bench["cases"]["read"] is False

@@ -10,10 +10,13 @@ is grey or None, never good news.
 - `merge` keeps the history (history.json on the `numbers` branch) to the newest KEEP_RUNS runs.
 - `bench` builds what the page shows: the checks of main's newest push, the nightly rows with
   their last NIGHTS nights, the start-up times by release and system, the stores, the bugs, the
-  upstream changes, and the CPU and memory by release from Kitden's chart.json.
+  upstream changes, and the CPU and memory by release from Kitden's chart.json; and last
+  night's failed tests and the cases of each tab, as desk_tests.py built them.
 
-Every text here is ours or a job's or step's name from Kitden's own workflows; titles written by
-a person or a model never reach this file.
+Every text here is ours or a job's or step's name from Kitden's own workflows, with one
+exception: a test's name, and a case's tab, feature, title, why and steps from Kitden's
+`docs/test-cases.md` at the night's commit (desk_tests.py). They are cut to a length there and
+the page puts them in as text.
 """
 
 import re
@@ -203,12 +206,13 @@ def _row_state(line: dict | None, match, key: str = "state") -> str:
         else "none"
 
 
-def _since(lines: list[dict], match, key: str) -> str | None:
-    """The night a red row turned red. As in desk.py, a grey night in between (no finished run,
-    or none of its jobs) proves no fix: the red keeps its first night; a green night ends it."""
+def _since(lines: list[dict], state_of) -> str | None:
+    """The night a red row (or test) turned red; `state_of` gives a line's state. As in desk.py,
+    a grey night in between (no finished run, or none of its jobs) proves no fix: the red keeps
+    its first night; a green night ends it."""
     since = None
     for line in reversed(lines):
-        found = _row_state(line, match, key)
+        found = state_of(line)
         if found == "green":
             break
         if found == "red":
@@ -216,12 +220,18 @@ def _since(lines: list[dict], match, key: str) -> str | None:
     return since
 
 
+def _old(newest: dict | None, today: date) -> bool:
+    """Whether the newest line is missing or older than NIGHT_DAYS: GitHub skipped a night, and
+    what it would show is grey."""
+    return newest is None or newest.get("night") is None or \
+        (today - date.fromisoformat(newest["night"])).days > NIGHT_DAYS
+
+
 def _row(group: str, name: str, cells: list[tuple[str, object]], lines: list[dict],
          now: date, key: str = "state") -> dict:
     """A row: its cells (label, match) now, its state, and its last NIGHTS nights."""
     newest = lines[-1] if lines else None
-    old = newest is None or newest.get("night") is None or \
-        (now - date.fromisoformat(newest["night"])).days > NIGHT_DAYS
+    old = _old(newest, now)
 
     def match_any(part, args):
         return any(m(part, args) for _, m in cells)
@@ -243,7 +253,8 @@ def _row(group: str, name: str, cells: list[tuple[str, object]], lines: list[dic
         "name": name,
         "state": row_state,
         "cells": out_cells,
-        "since": _since(lines, match_any, key) if row_state == "red" else None,
+        "since": _since(lines, lambda line: _row_state(line, match_any, key))
+        if row_state == "red" else None,
         "failed": failed,
         "night": newest.get("night") if newest else None,
         "url": newest.get("url") if newest else None,
@@ -501,8 +512,10 @@ def stores(newest: dict | None, seen: dict[str, dict | None]) -> dict:
 
 def bench(history: list[dict] | None, now: datetime, *, gate_read: dict | None,
           newest: dict | None, seen: dict[str, dict | None], issues: list[dict] | None,
-          watch_days: float | None, repo: str, use_chart: dict | None = None) -> dict:
-    """Everything the page shows beside the lights, as desk.json's `bench`."""
+          watch_days: float | None, repo: str, use_chart: dict | None = None,
+          tests: dict | None = None, cases: dict | None = None) -> dict:
+    """Everything the page shows beside the lights, as desk.json's `bench`. `tests` and
+    `cases` come from desk_tests.py as they are."""
     return {
         "gate": gate_read,
         "rows": rows(history or [], now),
@@ -511,5 +524,7 @@ def bench(history: list[dict] | None, now: datetime, *, gate_read: dict | None,
         "bugs": bugs(issues, repo),
         "upstream": upstream(issues, watch_days, repo),
         "use": use_trend(use_chart),
+        "tests": tests,
+        "cases": cases,
     }
 

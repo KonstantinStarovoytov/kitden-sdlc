@@ -1,8 +1,25 @@
 """The failed tests of a nightly job: read from pytest's summary lines in the job's log, and
-what a job's state says about its tests."""
+what a job's state says about its tests; then last night's failed tests as the desk shows them,
+and the cases of each tab."""
+import json
+from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from desk_tests import KNOWN, MAX_TESTS, NOT_RUN, UNKNOWN, failed_tests, job_tests, needs_log
+from desk_bench import job_parts, record
+from desk_tests import (
+    KNOWN,
+    MAX_TESTS,
+    NOT_RUN,
+    TEST_STEPS,
+    UNKNOWN,
+    cases,
+    failed_tests,
+    job_tests,
+    needs_log,
+)
+from desk_tests import tests as night_tests  # "tests" alone would be collected by pytest
+from tests.test_desk_bench import JOB_URL, RUN_URL, night_line, run
+from tests.test_desk_bench import job as bench_job
 
 FIXTURES = Path(__file__).parent / "fixtures" / "desk_tests"
 TIME = "2026-12-04T03:39:08.6415669Z"
@@ -215,3 +232,230 @@ def test_a_job_needs_its_log_when_it_has_a_test_step_and_is_red():
     assert not needs_log(job("browser", "cancelled"))
     assert not needs_log(job("browser", None))
     assert not needs_log(job("use", "failure"))
+
+
+# --- tests and cases: last night's failed tests, and the cases of each tab ---
+
+
+NOW = datetime(2026, 12, 2, 7, tzinfo=UTC)
+REPO = "KonstantinStarovoytov/kitden"
+SHA = "b" * 40
+CHROMIUM = ("tests/browser/test_codex_top_limit.py::"
+            "test_one_window_one_sentence_and_the_label_of_the_limit_set")
+WEBKIT = ["tests/browser/test_same_actions.py::"
+          "test_with_a_project_picked_a_plugin_has_the_librarys_switches_on_context",
+          "tests/browser/test_live_details.py::test_details_of_a_thing_that_is_gone_close"]
+UNIT = "tests/unit/test_scan.py::test_a_scan_reads_every_client"
+PAGE_LEGS = ["browser", "engines (chrome)", "engines (firefox)", "engines (webkit)"]
+CASE = {"tab": "Overview", "feature": "Limits", "title": "One window says one sentence",
+        "why": "A person would read two answers.", "steps": [["Open Kitden", "The line shows"]]}
+INDEX = {"tabs": [{"name": "Overview", "tested": 10, "none": 4},
+                  {"name": "Context", "tested": 76, "none": 2}],
+         "cases": {CHROMIUM: CASE}}
+
+
+def known(*names):
+    return {"state": KNOWN, "failed": list(names)}
+
+
+def line(run_id, night, red=None, steps=None, tests=True):
+    """A nightly line: `red` maps a job to its tests (and makes it red), `steps` a red job to the
+    step that failed. Every other job that runs tests passed them; with tests=False no job has
+    `tests`, as in the lines written before the history kept them."""
+    red, steps = red or {}, steps or {}
+    found = night_line(run_id, night, {name: "failure" for name in [*red, *steps]})
+    for job in found["jobs"]:
+        if tests and job_parts(job["name"])[0] in TEST_STEPS:
+            job["tests"] = red.get(job["name"], known())
+        if job["name"] in steps:
+            job["failed_step"] = steps[job["name"]]
+    return found
+
+
+def chromium_nights(*states):
+    """One line per state, the last on 1 Dec: "r" is CHROMIUM failed in the browser job, "g"
+    not."""
+    days = [(date(2026, 12, 1) - timedelta(days=len(states) - 1 - i)).isoformat()
+            for i in range(len(states))]
+    return [line(10 + i, day, {"browser": known(CHROMIUM)} if state == "r" else None)
+            for i, (day, state) in enumerate(zip(days, states, strict=True))]
+
+
+DEC_1 = line(7, "2026-12-01",
+             {"browser": known(CHROMIUM), "engines (webkit)": known(*WEBKIT),
+              "engines (chrome)": {"state": UNKNOWN, "failed": []},
+              "engines (firefox)": {"state": NOT_RUN, "failed": []}},
+             steps={"engines (firefox)": "Install Firefox"})
+
+
+def legs(entry):
+    return [(leg["label"], leg["state"]) for leg in entry["legs"]]
+
+
+def test_the_night_of_1_dec():
+    # Chromium and WebKit each failed their own test; Firefox did not install; Chrome's log
+    # was not read.
+    found = night_tests([DEC_1], INDEX, NOW)
+    by = {entry["test"].split("::")[1][:20]: entry for entry in found["failed"]}
+    chromium = by["test_one_window_one_"]
+    assert [(leg["label"], leg["state"]) for leg in chromium["legs"]] == [
+        ("Chromium", "red"), ("Chrome", "grey"), ("Firefox", "grey"), ("WebKit", "green")]
+    assert chromium["label"] == "some"
+    assert found["steps"] == [{"leg": "Firefox", "step": "Install Firefox", "ran": False,
+                               "url": JOB_URL.format(7, 12)}]
+    assert found["unread"] == [{"leg": "Chrome", "url": JOB_URL.format(7, 11)}]
+
+
+def test_the_night_of_1_dec_gives_each_test_its_kind_case_and_run():
+    found = night_tests([DEC_1], INDEX, NOW)
+    assert (found["night"], found["run"], found["more"]) == ("2026-12-01", RUN_URL.format(7), 0)
+    assert [entry["test"] for entry in found["failed"]] == [CHROMIUM, *sorted(WEBKIT)]
+    chromium = found["failed"][0]
+    assert chromium["kind"] == "page" and chromium["case"] == CASE
+    assert chromium["legs"][0]["url"] == JOB_URL.format(7, 8)
+    assert chromium["nights"] == [{"night": "2026-12-01", "state": "red"}]
+    assert (chromium["red_nights"], chromium["since"]) == (1, None)
+    assert found["failed"][1]["case"] is None  # no case in the index
+    assert legs(found["failed"][1]) == [
+        ("Chromium", "green"), ("Chrome", "grey"), ("Firefox", "grey"), ("WebKit", "red")]
+
+
+def test_a_test_red_in_all_four_legs_is_everywhere():
+    red = dict.fromkeys(PAGE_LEGS, known(CHROMIUM))
+    found = night_tests([line(7, "2026-12-01", red)], INDEX, NOW)
+    assert [entry["label"] for entry in found["failed"]] == ["everywhere"]
+
+
+def test_a_test_red_in_two_legs_with_two_grey_is_everywhere():
+    unread = {"state": UNKNOWN, "failed": []}
+    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
+                                          "engines (chrome)": known(CHROMIUM),
+                                          "engines (firefox)": unread,
+                                          "engines (webkit)": unread})], INDEX, NOW)
+    assert legs(found["failed"][0]) == [
+        ("Chromium", "red"), ("Chrome", "red"), ("Firefox", "grey"), ("WebKit", "grey")]
+    assert found["failed"][0]["label"] == "everywhere"
+
+
+def test_a_test_red_in_the_only_leg_that_is_not_grey_is_some():
+    unread = {"state": UNKNOWN, "failed": []}
+    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
+                                          **dict.fromkeys(PAGE_LEGS[1:], unread)})], INDEX, NOW)
+    assert found["failed"][0]["label"] == "some"
+
+
+def test_red_then_green_then_red_comes_and_goes():
+    found = night_tests(chromium_nights(*"ggrgr"), INDEX, NOW)
+    entry = found["failed"][0]
+    assert [n["state"][0] for n in entry["nights"]] == list("ggrgr")
+    assert entry["nights"][0]["night"] == "2026-11-27"
+    assert entry["label"] == "comes-and-goes"
+    assert entry["red_nights"] == 2
+    assert entry["since"] is None
+
+
+def test_red_three_nights_running_says_since_the_first():
+    entry = night_tests(chromium_nights(*"grrr"), INDEX, NOW)["failed"][0]
+    assert entry["label"] == "some"
+    assert entry["since"] == "2026-11-29"  # the first red night
+    assert entry["red_nights"] == 3
+
+
+def test_an_old_line_without_tests_is_a_grey_night_and_never_comes_and_goes():
+    history = [line(1, "2026-11-29", {"browser": known(CHROMIUM)}),
+               line(2, "2026-11-30", tests=False),
+               line(3, "2026-12-01", {"browser": known(CHROMIUM)})]
+    entry = night_tests(history, INDEX, NOW)["failed"][0]
+    assert [n["state"] for n in entry["nights"]] == ["red", "grey", "red"]
+    assert entry["label"] == "some"
+    assert entry["since"] == "2026-11-29"
+
+
+def test_a_red_job_at_another_step_with_green_tests_is_a_step_that_ran_and_a_green_leg():
+    mac = "systems (macos-latest, 3.13)"
+    found = night_tests([line(7, "2026-12-01", {"systems (ubuntu-latest, 3.13)": known(UNIT)},
+                        steps={mac: "Run node --test tests/js"})], INDEX, NOW)
+    assert found["steps"] == [{"leg": "macOS · arm64, Python 3.13",
+                               "step": "Run node --test tests/js", "ran": True,
+                               "url": JOB_URL.format(7, 0)}]
+    entry = found["failed"][0]
+    assert (entry["test"], entry["kind"], entry["case"]) == (UNIT, "unit", None)
+    assert entry["legs"][0] == {"label": "macOS · arm64, Python 3.13", "state": "green",
+                                "url": JOB_URL.format(7, 0)}
+    assert [leg["label"] for leg in entry["legs"]][4:6] == [
+        "Linux · x86_64, Python 3.13", "Linux · x86_64, Python 3.14"]
+    assert entry["legs"][4]["state"] == "red" and entry["label"] == "some"
+
+
+def test_a_red_job_of_the_newest_dependencies_is_a_step_whose_tests_were_not_read():
+    deps = record("latest-deps.yml", run(20, "2026-12-01", workflow="latest-deps.yml"),
+                  [bench_job("test", "failure", 1, None, 20)], "0.9.2", {})
+    found = night_tests([line(7, "2026-12-01"), deps], INDEX, NOW)
+    assert found["failed"] == [] and found["unread"] == []
+    assert found["steps"] == [{"leg": "Newest dependencies", "step": "Run uv run pytest -q",
+                               "ran": None, "url": JOB_URL.format(20, 1)}]
+
+
+def test_an_old_red_line_of_the_newest_dependencies_is_no_step():
+    deps = record("latest-deps.yml", run(20, "2026-11-29", workflow="latest-deps.yml"),
+                  [bench_job("test", "failure", 1, None, 20)], "0.9.2", {})
+    assert night_tests([line(7, "2026-12-01"), deps], INDEX, NOW)["steps"] == []
+
+
+def test_tests_of_another_shape_in_the_history_are_unknown():
+    for odd in ("known", {"state": "known"}, {"state": "fine", "failed": []},
+                known("../etc::x"), known(CHROMIUM, 7)):
+        found = night_tests([line(7, "2026-12-01", {"browser": odd})], INDEX, NOW)
+        assert found["failed"] == [] and found["steps"] == []
+        assert found["unread"] == [{"leg": "Chromium", "url": JOB_URL.format(7, 8)}]
+
+
+def test_fifty_tests_in_four_browsers_give_ten_entries_and_the_rest_counted():
+    many = [f"tests/browser/test_many.py::test_{n:02}" for n in range(50)]
+    found = night_tests([line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*many)))], INDEX, NOW)
+    assert len(found["failed"]) == 10 and found["more"] == 40
+    assert [entry["test"] for entry in found["failed"]] == many[:10]
+    assert len(json.dumps(found)) < 40_000
+
+
+def test_the_cap_leaves_steps_and_unread_after_the_failed_tests():
+    many = [f"tests/browser/test_many.py::test_{n:02}" for n in range(9)]
+    found = night_tests([line(7, "2026-12-01", {"browser": known(*many),
+                                          "engines (chrome)": {"state": UNKNOWN, "failed": []}},
+                        steps={"systems (macos-latest, 3.13)": "Run node --test tests/js"})],
+                  INDEX, NOW)
+    assert (len(found["failed"]), len(found["steps"]), found["unread"]) == (9, 1, [])
+    assert found["more"] == 1
+
+
+def test_a_long_title_long_steps_and_a_long_name_are_cut():
+    long_name = "tests/browser/test_long.py::test_" + "x" * 300
+    case = {**CASE, "title": "t" * 500, "why": "w" * 500,
+            "steps": [["s" * 500, "e" * 500]] * 30, "tab": "T" * 300, "feature": "f" * 300}
+    index = {"tabs": INDEX["tabs"], "cases": {long_name: case}}
+    found = night_tests([line(7, "2026-12-01", {"browser": known(long_name)})], index, NOW)
+    entry = found["failed"][0]
+    assert len(entry["test"]) == 200 and long_name.startswith(entry["test"])
+    assert len(entry["case"]["title"]) == 200 and len(entry["case"]["why"]) == 300
+    assert len(entry["case"]["steps"]) == 20
+    assert entry["case"]["steps"][0] == ["s" * 400, "e" * 400]
+    assert len(entry["case"]["tab"]) == 200 and len(entry["case"]["feature"]) == 200
+
+
+def test_a_newest_line_two_days_old_gives_none():
+    assert night_tests([line(7, "2026-11-30", {"browser": known(CHROMIUM)})], INDEX, NOW) is None
+    assert night_tests([], INDEX, NOW) is None
+
+
+def test_the_cases_of_each_tab_count_the_failed_tests_in_it():
+    found = night_tests([DEC_1], INDEX, NOW)
+    assert cases(INDEX, found, REPO, SHA) == {
+        "read": True, "url": f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md",
+        "tabs": [{"name": "Overview", "tested": 10, "none": 4, "failed": 1},
+                 {"name": "Context", "tested": 76, "none": 2, "failed": 0}]}
+    assert [tab["failed"] for tab in cases(INDEX, None, REPO, SHA)["tabs"]] == [0, 0]
+
+
+def test_the_cases_not_read_say_so():
+    found = night_tests([DEC_1], INDEX, NOW)
+    assert cases(None, found, REPO, SHA) == {"read": False, "url": None, "tabs": []}
