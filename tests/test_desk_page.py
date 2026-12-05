@@ -13,8 +13,12 @@ import pytest
 import count_reviews
 import desk_bench
 import desk_post
-from tests.test_desk_bench import night_line, use_chart, use_line, use_point
+import desk_tests
+from tests.test_desk_bench import JOB_URL, night_line, use_chart, use_line, use_point
 from tests.test_desk_post import DESK
+from tests.test_desk_tests import CASE, CHROMIUM, DEC_1, INDEX, PAGE_LEGS, REPO, SHA, known
+from tests.test_desk_tests import NOW as DEC_2
+from tests.test_desk_tests import line as nightly_line
 
 ROOT = Path(__file__).resolve().parent.parent
 VIEW = ROOT / "docs/desk/view.js"
@@ -41,7 +45,8 @@ const out = input.call === 'consts'
   ? Object.fromEntries(Object.entries(m).filter(([, v]) => typeof v !== 'function'))
   : input.call === 'release'
     ? await m.releaseNow(get, new Date(input.now)).catch(e => ({ error: e.message }))
-    : m.view(input.desk, new Date(input.now));
+    : input.call === 'marks' ? m.marks(input.desk)
+      : m.view(input.desk, new Date(input.now));
 process.stdout.write(JSON.stringify(out));
 """
 
@@ -56,11 +61,12 @@ def node(call: str, desk: dict | None = None, now: datetime = NOW):
 
 
 def pieces(value):
-    """Every piece in a view, however deep: strings, {code} and {text, href}."""
+    """Every piece in a view, however deep: strings, {code}, {b} and {text, href}."""
     if isinstance(value, list):
         for item in value:
             yield from pieces(item)
-    elif isinstance(value, dict) and not ({"text", "href"} >= value.keys() or "code" in value):
+    elif isinstance(value, dict) and not ({"text", "href"} >= value.keys() or "code" in value
+                                          or "b" in value):
         for item in value.values():
             yield from pieces(item)
     else:
@@ -106,13 +112,14 @@ GATE = {"sha": "f" * 40, "at": "2026-11-16T18:29:27Z", "state": "green",
 MAC = "systems (macos-latest, 3.14)"
 
 
-def desk(history=None, lights=GREEN_LIGHTS, seen=SEEN, gate=GATE, use_chart=None, **changes):
+def desk(history=None, lights=GREEN_LIGHTS, seen=SEEN, gate=GATE, use_chart=None, now=NOW,
+         tests=None, cases=None, **changes):
     """A desk.json the way desk_gather writes it, with a bench from `history`."""
     history = history if history is not None else [night_line(1, "2026-11-16"),
                                                    use_line(2, "2026-11-16")]
-    bench = desk_bench.bench(history, NOW, gate_read=gate, newest=NEWEST, seen=seen,
+    bench = desk_bench.bench(history, now, gate_read=gate, newest=NEWEST, seen=seen,
                              issues=[], watch_days=0.5, repo="KonstantinStarovoytov/kitden",
-                             use_chart=use_chart)
+                             use_chart=use_chart, tests=tests, cases=cases)
     return {**DESK, "updated": "2026-11-17T06:41:00Z", "lights": lights, "waiting": [],
             "bench": bench, **changes}
 
@@ -144,7 +151,7 @@ def test_a_red_platform_blocks_and_says_which():
     assert view["head"] == {"state": "red", "text": "Blocked: Linux · arm64 is red."}
     arm = next(r for r in view["bench"]["platforms"] if r["name"] == "Linux · arm64")
     assert arm["since"] == "Red since 15 Nov" and arm["means"] == desk_post.MEANS["systems"]
-    assert arm["failed"][0]["step"] == 'the step "Run uv run pytest -q" failed'
+    assert "failed" not in arm  # What failed says it
 
 
 @needs_node
@@ -425,3 +432,282 @@ def test_only_a_strip_where_something_runs_asks_github_every_minute():
     waiting = ["failed", "failed_stores", "pr_ready", "pr_draft", "pr_failed"]
     assert [release_of(c)["live"] for c in running] == [True] * len(running)
     assert [release_of(c)["live"] for c in waiting] == [False] * len(waiting)
+
+
+# --- What failed, and the test cases of each tab: desk_tests.py's two keys, read on 2 Dec ---
+
+OTHER = "tests/browser/test_groups.py::test_a_group_header_opens_and_closes"
+OTHER_CASE = {"tab": "Context", "feature": "Groups",
+              "title": "A group header opens and closes its group",
+              "why": "A person could not fold a group.",
+              "steps": [["Open **Context**", "The `group` folds"], ["Press Enter", "It opens"],
+                        ["Press Enter again", "It closes"]]}
+UNIT_X = "tests/unit/test_x.py::test_a_scan_reads_every_client"
+STORES = "Kitden 0.9.2 is the newest release, and every store has it."
+MANY = [f"tests/browser/test_many.py::test_{n:02}" for n in range(50)]
+
+
+def night(history, index=INDEX):
+    """A desk whose bench has the rows, the failed tests and the cases of `history`."""
+    found = desk_tests.tests(history, index, DEC_2)
+    return desk(history, now=DEC_2, tests=found,
+                cases=desk_tests.cases(index, found, REPO, SHA))
+
+
+def seen(d):
+    return node("view", d, DEC_2)
+
+
+def bug_and_flake():
+    """CHROMIUM fails in all four browsers last night; OTHER failed in Chromium on 29 Nov and
+    1 Dec, not on 30 Nov."""
+    return [nightly_line(1, "2026-11-29", {"browser": known(OTHER)}),
+            nightly_line(2, "2026-11-30"),
+            nightly_line(3, "2026-12-01", {"browser": known(CHROMIUM, OTHER),
+                                         **dict.fromkeys(PAGE_LEGS[1:], known(CHROMIUM))})]
+
+
+def entry_of(history, index=INDEX):
+    return seen(night(history, index))["failed"]["entries"][0]
+
+
+@needs_node
+def test_a_bug_in_the_page_and_one_that_comes_and_goes_are_said_under_the_headline():
+    view = seen(night(bug_and_flake(), {"tabs": INDEX["tabs"],
+                                        "cases": {CHROMIUM: CASE, OTHER: OTHER_CASE}}))
+    assert view["head"] == {"state": "red", "text": "2 test cases failed last night."}
+    assert view["says"] == f"One is a bug in the page. One comes and goes. {STORES}"
+
+
+@needs_node
+def test_a_bug_in_the_page_is_bad_and_fails_in_every_browser():
+    bug = entry_of(bug_and_flake())
+    assert (bug["tone"], bug["label"], bug["note"]) == ("bad", "A bug in the page",
+                                                        "Fails in every browser")
+    assert (bug["where"], bug["title"]) == ("Overview", "One window says one sentence")
+    assert bug["why"] == ["A person would read two answers."]
+    assert [(leg["label"], leg["state"]) for leg in bug["legs"]] == [
+        ("Chromium", "red"), ("Chrome", "red"), ("Firefox", "red"), ("WebKit", "red")]
+    assert bug["legs"][0]["url"] == JOB_URL.format(3, 8)
+    assert bug["nights"] is None
+    assert bug["steps"] == [{"step": ["Open Kitden"], "expect": ["The line shows"]}]
+    assert bug["show"] == "Show the 1 step"
+
+
+@needs_node
+def test_a_test_that_comes_and_goes_is_warn_with_its_own_nights():
+    index = {"tabs": INDEX["tabs"], "cases": {CHROMIUM: CASE, OTHER: OTHER_CASE}}
+    flake = seen(night(bug_and_flake(), index))["failed"]["entries"][1]
+    assert (flake["tone"], flake["label"]) == ("warn", "Comes and goes")
+    assert flake["note"] == "Only Chromium, 2 of the last 3 nights"
+    assert (flake["where"], flake["title"]) == ("Context", OTHER_CASE["title"])
+    assert len(flake["nights"]) == desk_bench.NIGHTS
+    assert [n["state"] for n in flake["nights"]][-3:] == ["red", "green", "red"]
+    assert flake["show"] == "Show the 3 steps"
+    assert flake["steps"][0] == {"step": ["Open ", {"b": "Context"}],
+                                 "expect": ["The ", {"code": "group"}, " folds"]}
+
+
+@needs_node
+def test_a_test_red_in_some_legs_is_plain_and_names_them():
+    def some(*red):
+        return entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(red, known(CHROMIUM)))])
+    webkit = some("engines (webkit)")
+    assert (webkit["tone"], webkit["label"], webkit["note"]) == ("plain", "Only WebKit", "")
+    assert some("engines (chrome)", "engines (webkit)")["label"] == "Only Chrome and WebKit"
+    assert some(*PAGE_LEGS[1:])["label"] == "In 3 of 4 browsers"
+    systems = [f"systems ({runner}, 3.14)"
+               for runner in ("macos-latest", "ubuntu-latest", "ubuntu-24.04-arm")]
+    unit = entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(systems, known(UNIT_X)))])
+    assert unit["label"] == "On 3 of 8 systems"
+
+
+@needs_node
+def test_a_unit_test_red_on_every_system_fails_everywhere():
+    systems = [job["name"] for job in night_line(7, "2026-12-01")["jobs"]
+               if job["name"].startswith("systems")]
+    view = seen(night([nightly_line(7, "2026-12-01", dict.fromkeys(systems, known(UNIT_X)))]))
+    unit = view["failed"]["entries"][0]
+    assert (unit["tone"], unit["label"], unit["note"]) == ("bad", "Fails everywhere",
+                                                           "Fails on every system")
+    assert view["says"] == f"One fails everywhere. {STORES}"
+    assert view["head"]["text"] == "1 test failed last night."
+
+
+@needs_node
+def test_a_unit_test_with_no_case_shows_its_file_and_its_name_in_words():
+    mac = "systems (macos-latest, 3.13)"
+    unit = entry_of([nightly_line(7, "2026-12-01", {mac: known(UNIT_X)})])
+    assert unit["where"] == "tests/unit/test_x.py"
+    assert unit["title"] == "A scan reads every client"
+    assert (unit["why"], unit["steps"], unit["show"]) == ([], [], "")
+
+
+@needs_node
+def test_red_since_is_added_to_the_note():
+    from tests.test_desk_tests import chromium_nights
+
+    steady = seen(night(chromium_nights(*"grrr")))
+    assert steady["failed"]["entries"][0]["note"] == "red since 29 Nov"
+    assert steady["head"]["text"] == "1 test case failed last night."
+    assert steady["says"] == f"One fails only in Chromium. {STORES}"
+    flake = entry_of(chromium_nights(*"rgrr"))
+    assert flake["note"] == "Only Chromium, 3 of the last 4 nights · red since 30 Nov"
+
+
+@needs_node
+def test_a_step_that_failed_says_so_and_whether_the_tests_ran_there():
+    view = seen(night([DEC_1]))
+    step = next(e for e in view["failed"]["entries"] if e["label"] == "Step failed")
+    assert (step["tone"], step["where"], step["title"]) == ("plain", "", "Firefox")
+    assert step["why"] == ['"Install Firefox" failed. The tests did not run there.']
+    assert step["legs"] == [{"label": "Firefox", "state": "red", "url": JOB_URL.format(7, 12)}]
+    ran = night([nightly_line(7, "2026-12-01",
+                            steps={"systems (macos-latest, 3.13)": "Run node --test tests/js"})])
+    assert seen(ran)["failed"]["entries"][0]["why"] == ['"Run node --test tests/js" failed.']
+    ran["bench"]["tests"]["steps"][0]["ran"] = None
+    assert seen(ran)["failed"]["entries"][0]["why"] == ['"Run node --test tests/js" failed.']
+
+
+@needs_node
+def test_a_job_whose_tests_were_not_read_is_a_grey_entry_with_a_link_to_the_job():
+    view = seen(night([DEC_1]))
+    unread = view["failed"]["entries"][-1]
+    assert (unread["tone"], unread["label"]) == ("grey", "")
+    assert unread["title"] == "Could not read which tests failed in Chrome."
+    assert unread["legs"] == [{"label": "Chrome", "state": "grey", "url": JOB_URL.format(7, 11)}]
+    assert view["failed"]["run"] == "https://github.com/KonstantinStarovoytov/kitden/actions/runs/7"
+    assert view["failed"]["more"] == ""
+    assert view["head"]["text"] == "3 tests failed last night."
+    assert view["says"] == f"3 fail only in some places. {STORES}"
+
+
+@needs_node
+def test_nothing_failed_shows_no_what_failed():
+    view = seen(night([nightly_line(7, "2026-12-01")]))
+    assert view["failed"] is None and view["says"] == STORES
+    assert node("view", desk())["failed"] is None  # a desk.json from before: no tests at all
+
+
+@needs_node
+def test_each_tab_has_its_dots_red_first_and_its_count():
+    cases = seen(night([DEC_1]))["cases"]
+    assert cases["read"] is True
+    assert cases["url"] == f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md"
+    assert cases["totals"] == {"tested": 86, "none": 6, "failed": 1}
+    overview, context = cases["tabs"]
+    assert overview["dots"] == ["red"] + ["green"] * 9 + ["none"] * 4
+    assert (overview["name"], overview["count"]) == ("Overview", "10 of 14")
+    assert overview["says"] == "10 of 14 cases have a test, 1 failed last night"
+    assert context["says"] == "76 of 78 cases have a test"
+
+
+@needs_node
+def test_cases_not_read_give_no_tabs_and_failed_tests_still_show_by_name():
+    view = seen(night([DEC_1], index=None))
+    assert view["cases"] == {"read": False, "url": None, "totals": None, "tabs": []}
+    assert view["failed"]["entries"][0]["where"] == "tests/browser/test_codex_top_limit.py"
+    assert node("view", desk())["cases"]["read"] is False  # a desk.json from before
+
+
+@needs_node
+def test_marks_make_bold_and_code_and_leave_every_other_mark_as_typed():
+    assert node("marks", "Click **Apply** in `tray`") == [
+        "Click ", {"b": "Apply"}, " in ", {"code": "tray"}]
+    for typed in ("[x](javascript:alert(1))", "<img src=x onerror=alert(1)>", "a * b",
+                  "an **open bold", "an `open tick", "****"):
+        assert node("marks", typed) == [typed]
+
+
+@needs_node
+def test_a_case_text_stays_text_and_no_link_is_made_from_it():
+    case = {**CASE, "title": "<img src=x onerror=alert(1)>",
+            "steps": [["[x](javascript:alert(1))", "<b>ok</b>"]]}
+    view = seen(night([DEC_1], {"tabs": INDEX["tabs"], "cases": {CHROMIUM: case}}))
+    entry = view["failed"]["entries"][0]
+    assert entry["title"] == "<img src=x onerror=alert(1)>"
+    assert entry["steps"] == [{"step": ["[x](javascript:alert(1))"], "expect": ["<b>ok</b>"]}]
+    assert all(ALLOWED.match(h) for h in hrefs(view) if h)
+
+
+@needs_node
+def test_a_job_address_off_github_gives_no_link():
+    d = night([DEC_1])
+    found = d["bench"]["tests"]
+    found["run"] = "https://evil.example/run"
+    found["failed"][0]["legs"][0]["url"] = "javascript:alert(1)"
+    found["steps"][0]["url"] = "https://evil.example/job"
+    found["unread"][0]["url"] = "https://github.com.evil.example/x"
+    d["bench"]["cases"]["url"] = "https://evil.example/doc"
+    view = seen(d)
+    entries = view["failed"]["entries"]
+    assert view["failed"]["run"] is None and entries[0]["legs"][0]["url"] is None
+    assert [e["legs"][0]["url"] for e in entries[-2:]] == [None, None]
+    assert view["cases"]["url"] is None
+    assert all(ALLOWED.match(h) for h in hrefs(view) if h)
+
+
+@needs_node
+def test_the_headline_counts_every_failed_test_not_only_the_ten_shown():
+    lines = [nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*MANY)))]
+    view = seen(night(lines, {"tabs": INDEX["tabs"], "cases": dict.fromkeys(MANY, CASE)}))
+    assert len(view["failed"]["entries"]) == 10 and view["failed"]["more"] == "and 40 more"
+    assert view["head"]["text"] == "50 test cases failed last night."
+    assert seen(night(lines))["head"]["text"] == "50 tests failed last night."  # no case
+
+
+@needs_node
+def test_with_tests_left_out_the_line_under_the_headline_counts_no_labels():
+    view = seen(night([nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(*MANY)))]))
+    assert view["says"] == STORES
+
+
+def _broken_tests():
+    good = desk_tests.tests([DEC_1], INDEX, DEC_2)
+    first, step = good["failed"][0], good["steps"][0]
+    return [
+        [], "failed", {**good, "failed": {}}, {**good, "failed": [None]},
+        {**good, "steps": [*good["steps"], None]},
+        {key: value for key, value in good.items() if key != "count"},
+        {**good, "count": {"tests": "3", "cases": 1}}, {**good, "more": None},
+        {**good, "failed": [{**first, "legs": [{**first["legs"][0], "label": 7}]}]},
+        {**good, "failed": [{**first, "case": {**first["case"], "title": 5}}]},
+        {**good, "failed": [{**first, "case": {**first["case"], "steps": [["one"]]}}]},
+        {**good, "failed": [{**first, "label": "constructor"}]},
+        {**good, "failed": [{**first, "nights": None}]},
+        {**good, "steps": [{**step, "ran": "yes"}]},
+        {**good, "unread": [{"leg": ["Chrome"], "url": None}]},
+    ]
+
+
+@needs_node
+@pytest.mark.parametrize("odd", _broken_tests())
+def test_failed_tests_of_another_shape_show_no_panel_and_change_nothing_else(odd):
+    d = night([DEC_1])
+    plain = seen({**d, "bench": {**d["bench"], "tests": None}})
+    view = seen({**d, "bench": {**d["bench"], "tests": odd}})
+    assert view["failed"] is None
+    assert view == plain
+
+
+def _broken_cases():
+    good = desk_tests.cases(INDEX, None, REPO, SHA)
+    tab = good["tabs"][0]
+    return [
+        [], {"read": True}, {**good, "read": "yes"}, {**good, "tabs": {}},
+        {**good, "tabs": [None]}, {**good, "url": 5},
+        {**good, "tabs": [{**tab, "tested": "10"}]}, {**good, "tabs": [{**tab, "none": -1}]},
+        {**good, "tabs": [{**tab, "failed": 11}]}, {**good, "tabs": [{**tab, "tested": 10**9}]},
+        {**good, "tabs": [{**tab, "name": 5}]},
+    ]
+
+
+@needs_node
+@pytest.mark.parametrize("odd", _broken_cases())
+def test_cases_of_another_shape_are_not_read_and_change_nothing_else(odd):
+    d = night([DEC_1])
+    good = seen(d)
+    view = seen({**d, "bench": {**d["bench"], "cases": odd}})
+    assert view["cases"] == {"read": False, "url": None, "totals": None, "tabs": []}
+    assert {k: v for k, v in view.items() if k != "cases"} == {
+        k: v for k, v in good.items() if k != "cases"}

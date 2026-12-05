@@ -5,10 +5,15 @@
 //
 // The page reads desk.json's `bench` (scripts/desk_bench.py): main's checks, the nightly rows,
 // the start-up times by release, the stores, the bugs and the upstream changes; and of desk.py's
-// facts the lights, what waits and the agents' week. MEANS is what desk_post.py's ci-failure
-// issues say a red part means; the test checks they are the same. Text is never HTML: a piece is
-// a string, {code} or {text, href}, and the page puts each in with textContent. A link goes only
-// to the hosts in LINKS: every title and `why` was written by a person or a model.
+// facts the lights, what waits and the agents' week; and desk_tests.py's last night's failed
+// tests and the test cases of each tab. MEANS is what desk_post.py's ci-failure issues say a red
+// part means; the test checks they are the same. Text is never HTML: a piece is a string, {code},
+// {b} or {text, href}, and the page puts each in with textContent. A link goes only to the hosts
+// in LINKS: every title and `why` was written by a person or a model.
+//
+// Some texts come from Kitden itself, as text: a failed test's name, from the job's log, and a
+// case's tab, title, why and steps, from Kitden's docs/test-cases.md. They are only ever
+// returned as text or as `marks` pieces; no link, HTML or attribute is made from them.
 
 export const DATA = 'https://raw.githubusercontent.com/KonstantinStarovoytov/kitden-sdlc/numbers/desk.json';
 export const DATA_PAGE = 'https://github.com/KonstantinStarovoytov/kitden-sdlc/blob/numbers/desk.json';
@@ -203,10 +208,6 @@ function bench(benchData) {
       since: isText(r.since) ? `Red since ${day(r.since)}` : '',
       means: s === 'red' ? (r.name === 'Start-up time' ? 'A start-up budget is missed on that system.'
         : r.name === 'Newest dependencies' ? MEANS_ELSE : own(MEANS, part) || MEANS_ELSE) : '',
-      failed: list(r.failed).map(f => ({
-        job: [linked(line(f.job) || '?', f.url)],
-        step: isText(f.step) ? `the step "${line(f.step)}" failed` : 'no failed step is named',
-      })),
       run: href(r.url),
       nights: strip(r.nights),
     };
@@ -353,14 +354,152 @@ function cards(desk, benchData) {
   };
 }
 
-/** The headline. Red only for what blocks: a supported platform, or a check on main (the gate,
+// --- What failed last night, and the test cases of each tab (desk_tests.py) ---
+//
+// desk.json says each label, count and state; here they only get their words. desk.json is a
+// file on a branch: tests or cases of another shape are not shown (What failed is absent, the
+// cases are "not read"), and the rest of the page is as it would be without them.
+
+const LABELS = ['everywhere', 'some', 'comes-and-goes'];
+const TONES = { everywhere: 'bad', some: 'plain', 'comes-and-goes': 'warn' };
+const MAX_CASES = 10000; // more dots than this is no document of Kitden's: not read
+const isCount = v => Number.isInteger(v) && v >= 0;
+const textOrNull = v => v === null || isText(v);
+const every = (v, ok) => Array.isArray(v) && v.every(x => isObject(x) && ok(x));
+const nameOf = v => line(v) || '?';
+
+/** "Click **Apply** in `tray`" as pieces: the bold part becomes {b}, the backticked one {code}.
+ * Any other mark, and a ** or a backtick left open, stays as typed. */
+export function marks(text) {
+  const s = line(text);
+  const out = [];
+  let at = 0;
+  for (const m of s.matchAll(/\*\*([^*]+)\*\*|`([^`]+)`/g)) {
+    if (m.index > at) out.push(s.slice(at, m.index));
+    out.push(m[1] !== undefined ? { b: m[1] } : { code: m[2] });
+    at = m.index + m[0].length;
+  }
+  if (at < s.length) out.push(s.slice(at));
+  return out;
+}
+
+const okCase = c => c === null || (isObject(c) && [c.tab, c.title, c.why].every(isText)
+  && Array.isArray(c.steps) && c.steps.every(p => Array.isArray(p) && p.length === 2 && p.every(isText)));
+const okTest = e => isText(e.test) && isText(e.kind) && LABELS.includes(e.label) && okCase(e.case)
+  && every(e.legs, l => isText(l.label) && isText(l.state) && textOrNull(l.url))
+  && every(e.nights, n => textOrNull(n.night) && isText(n.state))
+  && isCount(e.red_nights) && textOrNull(e.since);
+const okStep = s => textOrNull(s.leg) && textOrNull(s.step) && [true, false, null].includes(s.ran)
+  && textOrNull(s.url);
+const okTests = t => isObject(t) && textOrNull(t.run) && isCount(t.more)
+  && isObject(t.count) && isCount(t.count.tests) && isCount(t.count.cases)
+  && every(t.failed, okTest) && every(t.steps, okStep)
+  && every(t.unread, u => textOrNull(u.leg) && textOrNull(u.url));
+
+const redLegs = e => e.legs.filter(l => l.state === 'red');
+/** "Only WebKit", "Only Chrome and WebKit", "In 3 of 4 browsers", "On 3 of 8 systems". */
+function someWords(e) {
+  const red = redLegs(e).map(l => nameOf(l.label));
+  if (red.length === 1 || red.length === 2) return `Only ${red.join(' and ')}`;
+  return e.kind === 'page' ? `In ${red.length} of ${e.legs.length} browsers` : `On ${red.length} of ${e.legs.length} systems`;
+}
+
+/** A test's name in words: "tests/x.py::test_a_scan_works" is "A scan works". */
+const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_/, '').replaceAll('_', ' '))) || '?';
+
+function testEntry(e) {
+  const page = e.kind === 'page';
+  const c = e.case;
+  const said = e.label === 'everywhere' ? (page ? 'Fails in every browser' : 'Fails on every system')
+    : e.label === 'comes-and-goes' ? `${someWords(e)}, ${e.red_nights} of the last ${Math.min(e.nights.length, NIGHTS)} nights` : '';
+  const steps = c ? c.steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) })) : [];
+  return {
+    tone: TONES[e.label],
+    label: e.label === 'everywhere' ? (page ? 'A bug in the page' : 'Fails everywhere')
+      : e.label === 'comes-and-goes' ? 'Comes and goes' : someWords(e),
+    where: c ? line(c.tab) : line(e.test).split('::')[0],
+    title: c ? line(c.title) : words(e.test),
+    why: c ? marks(c.why) : [],
+    legs: e.legs.map(l => ({ label: nameOf(l.label), state: l.state === 'red' || l.state === 'green' ? l.state : 'grey', url: href(l.url) })),
+    note: [said, e.since === null ? '' : `red since ${day(e.since)}`].filter(Boolean).join(' · '),
+    nights: e.label === 'comes-and-goes' ? strip(e.nights) : null,
+    steps,
+    show: steps.length ? `Show the ${count(steps.length, 'step', 'steps')}` : '',
+  };
+}
+
+const plainEntry = { label: '', where: '', why: [], note: '', nights: null, steps: [], show: '' };
+/** A red job whose failed step names no test; its leg links to the job. */
+const stepEntry = s => ({
+  ...plainEntry, tone: 'plain', label: 'Step failed', title: nameOf(s.leg),
+  why: [`"${nameOf(s.step)}" failed.${s.ran === false ? ' The tests did not run there.' : ''}`],
+  legs: [{ label: nameOf(s.leg), state: 'red', url: href(s.url) }],
+});
+/** A red job whose tests could not be read: grey, never "none failed". */
+const unreadEntry = u => ({
+  ...plainEntry, tone: 'grey', title: `Could not read which tests failed in ${nameOf(u.leg)}.`,
+  legs: [{ label: nameOf(u.leg), state: 'grey', url: href(u.url) }],
+});
+
+/** The line under the headline: one sentence per label, in the order of the entries. */
+function sentences(failed) {
+  const of = (label, ok = () => true) => failed.filter(e => e.label === label && ok(e));
+  const some = of('some');
+  const red = some.length === 1 ? redLegs(some[0]) : [];
+  const said = [];
+  const say = (n, one, many) => { if (n) said.push(n === 1 ? one : `${figure(n)} ${many}`); };
+  say(of('everywhere', e => e.kind === 'page').length, 'One is a bug in the page.', 'are bugs in the page.');
+  say(of('everywhere', e => e.kind !== 'page').length, 'One fails everywhere.', 'fail everywhere.');
+  say(some.length, red.length === 1 ? `One fails only in ${nameOf(red[0].label)}.` : 'One fails only in some places.',
+    'fail only in some places.');
+  say(of('comes-and-goes').length, 'One comes and goes.', 'come and go.');
+  return said;
+}
+
+/** What failed: null when there is nothing to show or the tests are of another shape. `head` and
+ * `said` count every failed test of the night (`count`); with tests left out of the list
+ * (`more`), the labels of the list would say too few, so then there is no sentence per label. */
+function whatFailed(t) {
+  if (!okTests(t) || !(t.failed.length + t.steps.length + t.unread.length)) return null;
+  const n = t.count.tests;
+  const cases = t.count.cases === n;
+  return {
+    run: href(t.run),
+    entries: [...t.failed.map(testEntry), ...t.steps.map(stepEntry), ...t.unread.map(unreadEntry)],
+    more: t.more ? `and ${figure(t.more)} more` : '',
+    head: n ? `${count(n, cases ? 'test case' : 'test', cases ? 'test cases' : 'tests')} failed last night.` : '',
+    said: t.more ? [] : sentences(t.failed),
+  };
+}
+
+/** The test cases of each tab: one dot per case, the failed first, then those with a test, then
+ * those with none. */
+function testCases(c) {
+  const okTab = t => isText(t.name) && [t.tested, t.none, t.failed].every(isCount) && t.failed <= t.tested;
+  const sum = key => c.tabs.reduce((n, t) => n + t[key], 0);
+  if (!isObject(c) || c.read !== true || !textOrNull(c.url) || !every(c.tabs, okTab)
+    || sum('tested') + sum('none') > MAX_CASES) return { read: false, url: null, totals: null, tabs: [] };
+  const tabs = c.tabs.map(t => {
+    const of = `${figure(t.tested)} of ${figure(t.tested + t.none)}`;
+    return {
+      name: nameOf(t.name),
+      dots: [...Array(t.failed).fill('red'), ...Array(t.tested - t.failed).fill('green'), ...Array(t.none).fill('none')],
+      count: of,
+      says: `${of} cases have a test${t.failed ? `, ${figure(t.failed)} failed last night` : ''}`,
+    };
+  });
+  return { read: true, url: href(c.url), totals: { tested: sum('tested'), none: sum('none'), failed: sum('failed') }, tabs };
+}
+
+/** The headline. Red only for what blocks: a supported platform (with how many tests failed last
+ * night, when that is known), or a check on main (the gate,
  * or the Works light, which also reads the checks main requires). Amber for anything else that
  * needs a look: a light that is amber or red (a red Clients, Bugs, Agents or Queue light needs a
  * look, it does not block), compatibility, a store behind. Grey when a part that blocks was not
  * read; green otherwise. */
-function headline(g, b, st, desk) {
+function headline(g, b, st, desk, failedTests) {
   const red = b ? b.platforms.find(r => r.state === 'red') : null;
-  if (red) return { state: 'red', text: `Blocked: ${red.name} is red.` };
+  if (red) return { state: 'red', text: failedTests || `Blocked: ${red.name} is red.` };
   const works = lightOf(desk, 'works');
   if ((g && g.state === 'red') || (works && works.state === 'red')) return { state: 'red', text: 'A check on main failed.' };
   const lights = ['works', 'bugs', 'clients', 'agents', 'queue'].map(id => lightOf(desk, id)).filter(Boolean);
@@ -383,9 +522,12 @@ export function view(desk, now = new Date()) {
   const g = gate(benchData, now);
   const b = bench(benchData);
   const st = stores(benchData);
+  const f = whatFailed(benchData.tests);
   return {
-    head: headline(g, b, st, desk),
-    says: st ? st.says : '',
+    head: headline(g, b, st, desk, f ? f.head : ''),
+    says: [...(f ? f.said : []), st ? st.says : ''].filter(Boolean).join(' '),
+    failed: f && { run: f.run, entries: f.entries, more: f.more },
+    cases: testCases(benchData.cases),
     updated: known_ ? `Updated ${ago(updated, now)}` : 'Updated at an unknown time',
     updatedAt: known_ ? when(updated) : '',
     old: !known_ || now - updated > OLD_HOURS * 3600e3,
