@@ -1,0 +1,276 @@
+# What: every night, runs the tests where a pull request does not: on four systems and two
+# Pythons, and against the newest Claude Code and Codex, and in a real browser.
+# Why: the maintainer has one Mac, and nobody presses every button of the page before a release.
+# A break on Linux on ARM, an Intel Mac, Python 3.13, a new client version or in the page must
+# show here first, not at a user.
+#
+# No job here is a check on pull requests, and none holds a secret. A red job shows as one
+# `ci-failure` issue, opened by the desk in kitden-sdlc and closed when the job is green again.
+name: Nightly tests
+
+on:
+  schedule:
+    - cron: "37 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  # No `name:` on purpose: kitden-sdlc reads the runs as `systems (<os>, <python>)`.
+  systems:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, macos-15-intel, ubuntu-latest, ubuntu-24.04-arm]
+        python: ["3.13", "3.14"]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: "25"
+          package-manager-cache: false
+      - run: uv sync --locked
+      # UV_PYTHON wins over .python-version; stop if it did not.
+      - name: The tests use the Python of this run
+        env:
+          WANTED: ${{ matrix.python }}
+        run: |
+          got="$(uv run python -c 'import sys; print("%d.%d" % sys.version_info[:2])')"
+          echo "Python $got"
+          test "$got" = "$WANTED"
+      # Linux keeps server secrets in the desktop keyring through secret-tool.
+      - name: A keyring on the session bus (Ubuntu)
+        if: runner.os == 'Linux'
+        # When the Ubuntu mirrors are down, fail in minutes, not in half an hour.
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update -q -o Acquire::Retries=3
+          sudo apt-get install -yq -o Acquire::Retries=3 libsecret-tools gnome-keyring dbus
+      # No coverage floor here: that is the pull requests' job.
+      - run: uv run pytest -q
+      # One real round trip through secret-tool, with the bus where a desktop session has it
+      # ($XDG_RUNTIME_DIR/bus). The keyring is unlocked with a throwaway password; secret-tool
+      # runs once by itself first, so a broken keyring shows its own error, not Kitden's.
+      - name: The real keyring (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          XDG_RUNTIME_DIR="$(mktemp -d)"
+          export XDG_RUNTIME_DIR
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          dbus-daemon --session --address="$DBUS_SESSION_BUS_ADDRESS" --fork
+          printf 'kitden-ci' | gnome-keyring-daemon --unlock --components=secrets
+          sleep 1
+          dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
+            org.freedesktop.DBus.ListNames | grep -q org.freedesktop.secrets
+          printf 'ci' | secret-tool store --label=ci service kitden-ci account smoke
+          test "$(secret-tool lookup service kitden-ci account smoke)" = ci
+          secret-tool clear service kitden-ci account smoke
+          KITDEN_REAL_KEYRING=1 uv run pytest -q tests/unit/test_real_keyring.py -rs
+      # Release checks 17 to 21 against the real keyring. A step of its own, because the one
+      # above must stay the same as in release.yml; it starts its own bus and keyring the same
+      # way, unlocked with the same throwaway password.
+      - name: The real keyring, release checks (Ubuntu)
+        if: runner.os == 'Linux'
+        run: |
+          XDG_RUNTIME_DIR="$(mktemp -d)"
+          export XDG_RUNTIME_DIR
+          export DBUS_SESSION_BUS_ADDRESS="unix:path=$XDG_RUNTIME_DIR/bus"
+          dbus-daemon --session --address="$DBUS_SESSION_BUS_ADDRESS" --fork
+          printf 'kitden-ci' | gnome-keyring-daemon --unlock --components=secrets
+          sleep 1
+          dbus-send --session --print-reply --dest=org.freedesktop.DBus /org/freedesktop/DBus \
+            org.freedesktop.DBus.ListNames | grep -q org.freedesktop.secrets
+          KITDEN_REAL_KEYRING=1 uv run pytest -q tests/unit/test_real_secrets.py -rs
+      # Release checks 17 to 21 against the real Keychain, never the runner's login one: a
+      # keychain for this run in $RUNNER_TEMP, made the default, with a throwaway password and
+      # no lock timeout, so `security` never asks. The tests run with HOME in a sandbox; they
+      # make this keychain the list and the default there too, from KITDEN_CI_KEYCHAIN.
+      - name: The real Keychain (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          chain="$RUNNER_TEMP/kitden-ci.keychain-db"
+          security create-keychain -p kitden-ci "$chain"
+          security set-keychain-settings "$chain"
+          security unlock-keychain -p kitden-ci "$chain"
+          security list-keychains -d user -s "$chain"
+          security default-keychain -d user -s "$chain"
+          if ! security default-keychain -d user | grep -q kitden-ci.keychain-db; then
+            echo "::error::the keychain made for this run is not the default one"
+            exit 1
+          fi
+          KITDEN_REAL_KEYCHAIN=1 KITDEN_CI_KEYCHAIN="$chain" \
+            uv run pytest -q tests/unit/test_real_secrets.py -rs
+      # The page's own tests, in Node with a stand-in DOM.
+      - run: node --test tests/frontend/*.test.mjs
+      # The page opens within its time budgets (docs/development.md, Speed). The Intel Mac is
+      # slower and gets twice the budgets; a missed one still turns the job red there.
+      - run: uv run python scripts/measure-start.py
+        env:
+          KITDEN_START_BUDGET_SCALE: ${{ matrix.os == 'macos-15-intel' && '2' || '1' }}
+      # The tests in tests/set-aside.txt fail by chance; run them to see if they still do.
+      # This step never turns the job red.
+      - name: Tests set aside
+        continue-on-error: true
+        run: |
+          if ! grep -qv -e '^[[:space:]]*$' -e '^#' tests/set-aside.txt; then
+            echo "No test is set aside."
+            exit 0
+          fi
+          uv run pytest -q --set-aside=only | tee set-aside.log || true
+          tail -n 1 set-aside.log >> "$GITHUB_STEP_SUMMARY"
+
+  # No `name:` on purpose: kitden-sdlc reads the runs as `clients (<os>)`.
+  clients:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      DISABLE_AUTOUPDATER: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          # This job runs code from outside the repository, so its own steps write no cache.
+          enable-cache: false
+      # Also gives the contract tests the `kitden` command, which `uv run` finds.
+      - run: uv sync --locked
+      # The tests need no account; stop if this runner has one, so a pass means that. Before
+      # the install, because the Claude Code installer writes ~/.claude.json with no account.
+      - name: No account
+        run: |
+          if [ -e "$HOME/.claude.json" ] || [ -e "$HOME/.codex/auth.json" ]; then
+            echo "::error::this runner has a client account; the tests must run without one"
+            exit 1
+          fi
+      # The vendors' own installers, as their docs tell users. Not pinned on purpose: this job is
+      # here to meet each new client version before users do. It holds no secret and can only
+      # read. Both put their command in ~/.local/bin.
+      - name: Install the newest clients
+        run: |
+          set -o pipefail
+          curl -fsSL https://claude.ai/install.sh | bash ||
+            { echo "::error::Claude Code could not be installed"; exit 1; }
+          curl -fsSL https://chatgpt.com/codex/install.sh | sh ||
+            { echo "::error::Codex could not be installed"; exit 1; }
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      # The commands just installed, by their full path: never another copy on the runner.
+      - name: Which versions
+        run: |
+          for client in claude codex; do
+            if ! version="$("$HOME/.local/bin/$client" --version)"; then
+              echo "::error::$client could not be installed"
+              exit 1
+            fi
+            echo "- $client $version" >> "$GITHUB_STEP_SUMMARY"
+          done
+      # A missing client fails these tests here instead of skipping them. The files the clients
+      # write go to KITDEN_WRITTEN (tests/contract/test_written_files.py).
+      - name: The contract tests
+        env:
+          KITDEN_NEED_CLIENTS: "1"
+          KITDEN_WRITTEN: ${{ runner.temp }}/written
+        run: uv run pytest -m "contract and not signed_in" -q -rs
+      # On a red night, keep those files: a new fixture folder is made from them
+      # (tests/fixtures/README.md). They hold no secret: the runner has no account.
+      - name: Keep the files the clients wrote
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: written-files-${{ matrix.os }}
+          path: ${{ runner.temp }}/written
+          if-no-files-found: ignore
+          # Every file saved is a dotfile or sits in a dot-folder, left out unless asked for.
+          include-hidden-files: true
+          retention-days: 7
+
+  # The page on the demo sample, in a real Chromium (tests/browser).
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+      - run: uv sync --locked
+      # Playwright is not a project dependency: these steps add it for this run only, at the
+      # version the tests were written for, and fetch its Chromium with the system libraries.
+      - name: Install Chromium
+        # The system libraries come from the Ubuntu mirrors: seconds on a good night, minutes
+        # on a slow one. When the mirrors or the download are down, still fail in minutes.
+        timeout-minutes: 10
+        run: uv run --with playwright==1.64.1 playwright install --with-deps chromium
+      # Without Playwright the tests skip and the night looks green: stop here instead.
+      - name: Playwright imports
+        run: uv run --with playwright==1.64.1 python -c "import playwright"
+      - name: The browser tests
+        run: uv run --with playwright==1.64.1 python -m pytest -m browser -q
+
+  # The browser tests again, in Google Chrome, Firefox and WebKit, one engine a run
+  # (tests/browser/engines.py). No `name:` on purpose: kitden-sdlc reads the runs as
+  # `engines (<leg>)`, one part.
+  engines:
+    strategy:
+      fail-fast: false
+      matrix:
+        leg: [chrome, firefox, webkit]
+    runs-on: ${{ matrix.leg == 'webkit' && 'macos-latest' || 'ubuntu-latest' }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    env:
+      KITDEN_BROWSER: ${{ matrix.leg == 'chrome' && 'chromium' || matrix.leg }}
+      KITDEN_BROWSER_CHANNEL: ${{ matrix.leg == 'chrome' && 'chrome' || '' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+      - run: uv sync --locked
+      # The runner image has Google Chrome; Playwright drives it as it is.
+      - name: Google Chrome
+        if: matrix.leg == 'chrome'
+        run: google-chrome --version
+      - name: Install Firefox
+        if: matrix.leg == 'firefox'
+        # About 55 MB from the Ubuntu mirrors: 20 s on 2026-11-18, over 5 min on 2026-11-19.
+        timeout-minutes: 10
+        run: uv run --with playwright==1.64.1 playwright install --with-deps firefox
+      - name: Install WebKit
+        if: matrix.leg == 'webkit'
+        timeout-minutes: 5
+        run: uv run --with playwright==1.64.1 playwright install webkit
+      # Without Playwright the tests skip and the night looks green: stop here instead.
+      - name: Playwright imports
+        run: uv run --with playwright==1.64.1 python -c "import playwright"
+      - name: The browser tests
+        run: uv run --with playwright==1.64.1 python -m pytest -m browser -q
