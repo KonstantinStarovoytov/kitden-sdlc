@@ -11,7 +11,7 @@ do and its limits. Every workflow that runs an agent follows [RULES.md](../RULES
 | `luna` reviewer | the same | GPT-6 Luna | read in a sandbox with no network, answer with findings | see below | the same |
 | workflow check | a pull request changes `.github/workflows/` | none | run zizmor, actionlint and the rule checker | read only | none |
 | list check | a Kitden pull request changes `docs/clients.md` | none: a script, not an agent | read the doc page of each row it adds or changes, and warn | read only, no secret; 10 minutes; at most 20 pages, 40 exact words a row and 3 minutes of checking; never turns red for a page | none |
-| desk check | every Kitden pull request; it checks `docs/test-cases.md` and `.github/workflows/nightly.yml` when the pull request changes them | none: a script, not an agent | read the changed files from git as the desk does, and turn red when the desk could not read one | read only, no secret; 5 minutes; required on Kitden's main once the owner adds it to the ruleset | none |
+| desk check | every Kitden pull request; it checks `docs/test-cases.md` and `.github/workflows/nightly.yml` when the pull request changes them | none: a script, not an agent | take the changed files from git, read them as the desk reads them, and turn red when the desk could not read one | read only, no secret; 5 minutes; required on Kitden's main once the owner adds it to the ruleset | none |
 | the desk | every day at 06:41 UTC, or by hand | none | count reviews, read Kitden's facts, commit `numbers.md`, `numbers.json`, `desk.json`, `history.json` and `cases.json` to the `numbers` branch for the desk page; a second job opens a `ci-failure` issue in Kitden for each red nightly part, as Lantern | no model, no pull request code; 10 and 5 minutes, one run at a time | `AGENTS_ENABLED`, in kitden-sdlc, for the issue only: the numbers update without it |
 | client watcher | every day at 05:17 UTC, or by hand | Claude Sonnet 5.5 at effort medium, on `ANTHROPIC_API_KEY` | read client release notes and docs; a job without the model opens issues in Kitden as Lantern and commits the memory to the `watch` branch | 15 minutes per job, 60 model calls, one run at a time | `AGENTS_ENABLED` and `WATCH_LIVE`, in kitden-sdlc |
 | release prep | the owner runs it by hand in Kitden | Claude, the model Kitden's caller names | read the checkout and the release context; write the notes, the README, the guide, the policy files and the plugin README to one output folder; scripts check them, and the model gets one pass to fix what they find; jobs without the model set the version, record the README pictures and open the release pull request as the release app (a draft when a problem is left) | two agent jobs with the same read-only tools: 25 minutes and 60 turns, then 10 minutes and 15 turns; one run at a time; it does not start while a release pull request is open or three bot pull requests wait, and stops when the branch `prepare-vX.Y.Z` exists | `AGENTS_ENABLED`, in Kitden; started by hand |
@@ -224,9 +224,9 @@ Kitden's `desk-check.yml`, a copy of [the caller](../examples/desk-check.yml), c
 [desk-check.yml](../.github/workflows/desk-check.yml) on every pull request, forks too, so that
 Kitden's main can require it, as `desk-check / desk-reads`. It is a script, not an agent: when
 the pull request changes `docs/test-cases.md` or `.github/workflows/nightly.yml`,
-[desk_check.py](../scripts/desk_check.py) reads the file as the desk does, and the check is red
-with one line per problem. A file is changed when it differs between the merge's first parent
-and the merge; when neither is, the check passes in seconds. It holds no secret and only reads;
+[desk_check.py](../scripts/desk_check.py) reads the file as the desk reads it, and the check is
+red with one line per problem. A file is changed when it differs between the merge's first
+parent and the merge; when neither is, the check passes in seconds without setting up uv. It holds no secret and only reads;
 the files come from git, and nothing from the pull request runs.
 
 ## The client watcher

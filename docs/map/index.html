@@ -609,7 +609,7 @@ const WF = [
     steps:['Harden-Runner records every web address the job connects to|the script reads no page; uv fetches pyyaml',
      'Take `docs/test-cases.md` and `nightly.yml` from git, if changed|a file the pull request did not change is not checked',
      'Read each one as the desk does|red with one line per problem, on the file’s line',
-     'Pass in seconds when neither file changed|Kitden’s main requires it, so it has to finish every time']}]},
+     'With neither file changed, pass in seconds without uv|Kitden’s main requires it: no uv or pyyaml to fetch']}]},
  {id:'s-release-prep', r:'s', file:'release-prep.yml', kind:'reusable',
   trigger:'Called by Kitden’s `release-prep.yml`',
   calledBy:['k-release-prep'], model:true, stages:[['guard'],['prepare'],['agent'],['bump'],['check','record'],['fix'],['final-check'],['open-pr']],

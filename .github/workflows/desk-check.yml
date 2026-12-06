@@ -5,8 +5,10 @@
 # pull request is open, not as a grey panel the morning after.
 #
 # Reusable workflow. Needs no inputs and no secret. A script, not an agent: no model runs.
-# Kitden's main requires this check, so it runs on every pull request and passes in seconds
-# when neither file changed. It turns red only for what it finds in the two files.
+# Kitden's main requires this check, so it runs on every pull request. When neither file
+# changed it passes in seconds and fetches nothing but its actions and the two checkouts. When
+# one did, it also fetches uv and pyyaml: then it is red for what it finds in the files, or
+# when that fetch fails.
 name: Check what the desk reads
 
 on:
@@ -57,41 +59,55 @@ jobs:
           ref: ${{ job.workflow_sha }}
           path: .kitden-sdlc
           persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          version: "0.10.10"
-          enable-cache: false
       # A file changed when its blob at the merge's first parent (the base the head was made
       # from) and at the merge differ, a side with no such file included. Only a changed file
       # is checked, so a pull request that only edits the cases is not red for the nightly.
       # Each comes from git, not from the disk: the path could be a link to another file on
       # the runner. It goes to the temp folder, outside the checkout. A file the pull request
-      # deleted is written empty, so the script names it.
+      # deleted is written empty, so the script names it; a path that is not a file (a folder,
+      # a submodule) is an error here. The output `any` is only ever true or false.
       - name: Get the files the pull request changed
+        id: changed
         run: |
           if ! git rev-parse --verify --quiet "HEAD^1" > /dev/null; then
             echo "::error::the checkout has no parent: run this on a pull request's merge commit"
             exit 1
           fi
+          any=false
           take() { # path in Kitden, name in the temp folder
             before=$(git rev-parse --verify --quiet "HEAD^1:$1" || true)
             after=$(git rev-parse --verify --quiet "HEAD:$1" || true)
             if [ "$before" = "$after" ]; then
               return 0
             fi
-            if [ -n "$after" ]; then
+            any=true
+            if [ -z "$after" ]; then
+              : > "$RUNNER_TEMP/$2"
+            elif [ "$(git cat-file -t "HEAD:$1" 2> /dev/null)" = blob ]; then
               git show "HEAD:$1" > "$RUNNER_TEMP/$2"
             else
-              : > "$RUNNER_TEMP/$2"
+              echo "::error file=$1::the path is not a file."
+              exit 1
             fi
           }
           take docs/test-cases.md cases.md
           take .github/workflows/nightly.yml nightly.yml
-      # A flag only for a file the step above wrote; with neither, the script says so and
-      # passes. From the temp folder: uv runs a .venv/bin/python it finds in its folder or any
-      # folder above it, even with --no-project, and the pull request could bring one.
+          echo "any=$any" >> "$GITHUB_OUTPUT"
+          if [ "$any" = false ]; then
+            echo "Neither file changed: nothing to check."
+          fi
+      # Only when a file changed: with neither, nothing more is fetched.
+      - if: steps.changed.outputs.any == 'true'
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          enable-cache: false
+      # A flag only for a file the step above wrote. From the temp folder: uv runs a
+      # .venv/bin/python it finds in its folder or any folder above it, even with --no-project,
+      # and the pull request could bring one.
       # --no-config: no uv.toml may change where uv installs from.
       - name: Check the changed files
+        if: steps.changed.outputs.any == 'true'
         working-directory: ${{ runner.temp }}
         run: |
           set --
