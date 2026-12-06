@@ -117,6 +117,8 @@ kitden-sdlc's scripts/desk_bench.py first.
   sentence, and the sentence names the tab and, for a case, its ID from the document (`O1`),
   which is kept for this only. The reader keeps going after a problem where it can, so one run
   of the check names every problem it can find, at most 20.
+- It takes Windows line ends: a line's trailing carriage return is dropped, so a document
+  saved with them reads the same in the check and on the desk.
 
 The sentences, with the values of the example:
 
@@ -124,6 +126,7 @@ The sentences, with the values of the example:
 | --- | --- |
 | no `## ` tab before "## By hand" | `No tab was found.` |
 | more than 40 tabs | `More than 40 tabs.` |
+| a second tab of one name | `Overview: the tab is named twice.` |
 | a tab with no numbers line | `Overview: no line "N cases with a test · M with no test yet."` |
 | cases counted are not N | `Overview: the line says 11 cases with a test, the tab has 12.` |
 | bullets counted are not M | `Overview: the line says 4 with no test yet, "No test yet" has 5.` |
@@ -135,7 +138,8 @@ The sentences, with the values of the example:
 | a test named by two cases | `Overview, O3: its test is also the test of O1.` |
 | more than 2000 cases | `More than 2000 cases.` |
 
-The last row is new: it bounds the new file. The line number is the tab's numbers line for the
+The last row is new: it bounds the new file. A case with a bad row is named once, for the row,
+and not also for having no steps. The line number is the tab's numbers line for the
 two count rows, the tab's heading when there is no numbers line, the case's `<summary>` line
 for a case, the row's own line for a row, and 1 for the rest.
 
@@ -157,12 +161,20 @@ the night's failed tests, the repository and the night's commit:
            "none": ["**Connect** on a card for a client the gateway does not reach"]}]}
 ```
 
-- Texts are cut to the lengths `bench.tests` uses today (`TITLE_CUT`, `WHY_CUT`, `STEP_CUT`,
-  `STEPS_CUT`, `NAME_CUT`); a "No test yet" line is cut to `TITLE_CUT`.
+- A title, a why, a feature and a test's name are cut to the lengths `bench.tests` uses today
+  (`TITLE_CUT`, `WHY_CUT`, `NAME_CUT`). A step and what it should show keep 1000 characters and
+  a "No test yet" line 400: today's document has three expectations over 400 characters and one
+  line over 200. A text that is cut ends with `…`, so a cut text is never shown as the whole
+  one. A tab's name is cut as in `desk.json`, with no mark: the page compares the two.
+- A case with more than 20 steps keeps the first 19 and a last row `and N more steps` /
+  `See the document.`
+- A markdown link in a "No test yet" line is kept as its text only.
 - With no index the file is `{"sha": null, "tabs": []}`. So it is when the file would be over
   2,000,000 characters: the page must not load a file of any size, and the dots are then not
   buttons.
-- With today's document it is about 135 KB.
+- With today's document (166 cases) it is about 185 KB.
+- The two builders run guarded in the desk run, as the other readers do: a fault in one costs
+  the cases panel or this file, never the rest of the bench.
 
 ### `desk.json`
 
@@ -175,9 +187,9 @@ the night's failed tests, the repository and the night's commit:
 ```
 
 - `dots` has one letter per case with a test, in the document's order: `r` when the case's
-  test is among last night's failed page tests, else `g`. The failed tests are the same list
-  the tab's `failed` is counted from today (before the cut to 10 entries), so the number of
-  `r` is `failed`.
+  test is among last night's failed page tests, else `g`. A tab's `failed` number stays where
+  it is counted today (before the cut to 10 entries); the letters come from the same night's
+  failed tests, so the number of `r` is `failed`, and the page checks that it is.
 - A tab's `url` is the document's address with the heading's anchor as GitHub makes it: lower
   case; every character that is not a letter, a digit, a space, `-` or `_` dropped; each space
   a `-`. None when the document's address is None.
@@ -195,17 +207,22 @@ the night's failed tests, the repository and the night's commit:
   object, its `sha` is not `bench.cases.sha`, a tab's name differs, a tab's `cases` is not as
   long as `tested` or its `none` not as long as `none`, or a field has the wrong type. Per dot:
   `state` (`green`, `red`, `none`), `label` (`Has a test`, `Failed last night`, `No test yet`),
-  `where` (`Overview · Cards, worst first`; the tab alone for a hollow dot), `title`, `why`,
-  `steps` (pieces from `marks`, as a failed case's steps are today), `test` (the file's name
-  and its address through `href`, or null), `place` (`1 of 14`), and `says`, the dot's name for
-  a screen reader: the title, then the label.
+  `where` (`Overview · Cards, worst first`; the tab alone for a hollow dot), `title`, `name`
+  (the title as plain text), `why`, `steps` (pieces from `marks`, as a failed case's steps are
+  today), `test` (the file's name and its address through `href`, or null), `place`
+  (`1 of 14`), and `says`, the dot's name for a screen reader: the name, a comma, the label.
 - `index.html` loads `cases.json` after the desk is drawn, from the same folder as `desk.json`,
   with the same fetch options, and does not wait for it. Until it is there, and when it cannot
   be used, the dots are the spans they are today. When it can be used the dots become buttons.
 - The open case is drawn under the tab's row, with the steps in the table "What failed" uses.
   It is a region with a name, and focus goes to it when it opens and back to its dot when it
-  closes.
-- A dot's place to tap is at least 24 by 24 CSS pixels, at 375 px wide too.
+  closes. After `‹` or `›` focus stays on the arrow, and a line for screen readers says the new
+  case and its place.
+- Where the pointer is a finger (`pointer: coarse`) a dot's place to tap is 24 by 24 CSS
+  pixels, at 375 px wide too. With a mouse the dots keep their size and the button fills the
+  space between them.
+- Under 860 px wide a steps table, here and in "What failed", puts what a step should show
+  under the step, so nothing scrolls sideways on a phone.
 - The `?v=` in `index.html` follows `view.js`, as today.
 
 ## The check
@@ -213,10 +230,12 @@ the night's failed tests, the repository and the night's commit:
 ### The script
 
 `scripts/desk_check.py`, with no model and no network:
-`--cases <file>` and `--nightly <file>`, each optional. It prints one
+`--cases <file>` and `--nightly <file>`, at least one. It prints one
 `::error file=<path in Kitden>,line=<n>::<sentence>` per problem and ends with 1, or prints
-one line of what it read (`9 tabs, 165 cases with a test, 30 with none.`) and ends with 0. A
-file that is given and cannot be read, or a workflow that is not YAML, is a problem.
+one line per file of what it read (`9 tabs, 166 cases with a test, 30 with none.`) and ends
+with 0. A file that is given and cannot be read, a workflow that is not YAML, and a call with
+no file are problems. It reads a file's bytes as the desk run does, so the two see the same
+text.
 
 - The cases: `desk_cases.read`.
 - The nightly: a new pure function next to the names it checks, given the parsed workflow:
@@ -227,10 +246,12 @@ file that is given and cannot be read, or a workflow that is not YAML, is a prob
 | `desk_bench.SYSTEMS`, `PYTHONS` | `systems`' matrix `os` and `python`, the same values |
 | `desk_bench.CLIENT_SYSTEMS` | `clients`' matrix `os`, the same values |
 | `desk_bench.ENGINES` | `engines`' matrix `leg`, the same values |
+| the job names GitHub builds | the matrix's keys, in order: `os, python` / `os` / `leg`, with no `include`, `exclude` or other key |
 | `desk_tests.TEST_STEPS` values | in each job, a step of that name |
 | `desk_bench.STARTUP_STEP` | in `systems`, a step of that name |
 
-  A step's name is its `name:`, or `Run ` and its `run:` when it has none, as GitHub shows it.
+  A step's name is its `name:`, or `Run ` and the first line of its `run:` when it has none,
+  as GitHub shows it.
   A value the workflow has and the desk does not, and a value the desk has and the workflow
   does not, are both problems; so is a job. A new nightly job the desk does not know would be
   red with no row to show it.
@@ -245,7 +266,8 @@ file that is given and cannot be read, or a workflow that is not YAML, is a prob
 ### The workflow
 
 `.github/workflows/desk-check.yml`, name "Check what the desk reads": `on: workflow_call`, no
-inputs, no secret, no model, `contents: read`. It is built as `list-check.yml` is: it checks
+inputs, no secret, no model, `contents: read`, one job with the id `desk-reads`. It is built
+as `list-check.yml` is: it checks
 out the pull request without credentials, checks out kitden-sdlc at the commit the workflow
 file comes from, takes both files from git and not from the disk, and runs the script from the
 temp folder with `uv run --no-project --no-config --with pyyaml`.
@@ -254,12 +276,16 @@ It checks a file only when the pull request changed it (the merge commit's first
 against the merge). So after kitden-sdlc learns a new name, only the Kitden pull request that
 brings the name is checked against it, and a pull request that only edits the cases is not
 red for the nightly. When the pull request changed neither file it says so in one line and
-passes: main requires the check, so it has to finish on every pull request.
+passes: main requires the check, so it has to finish on every pull request. That path does
+not fetch uv or pyyaml, so most pull requests cannot be red because a download failed. A path
+that is there and is not a file is `the path is not a file.` and red.
 
 Unlike the list check it turns red: a document the desk cannot read is a fact, not a guess.
 
 `examples/desk-check.yml` is the caller, on every `pull_request`, with no `paths:` (a required
-check that does not run would leave a pull request waiting), calling `@main`. The map, the
+check that does not run would leave a pull request waiting), calling `@main`. Its job's id is
+`desk-check`: Kitden's list check already runs as `check / check`, and a required check needs
+a name of its own. The map, the
 README and RULES.md follow through `scripts/map_text.py --write`.
 
 ## In Kitden
@@ -277,8 +303,9 @@ A second, small pull request in Kitden, after this one is merged:
   with a new case, and that "Check what the desk reads" checks it.
 
 After that pull request is merged and the check has run once, main's ruleset in Kitden gets
-the check as required, under the name GitHub gives the run (the caller's job, then this
-workflow's job). The ruleset is the owner's: it is changed by him, or on his word.
+the check as required, under the name GitHub gives the run: `desk-check / desk-reads` (the
+caller's job, then this workflow's job). The ruleset is the owner's: it is changed by him, or
+on his word.
 
 The review agent reads Kitden's `AGENTS.md` on every pull request, so the two rules are
 checked by it; no prompt in kitden-sdlc changes.
@@ -297,6 +324,9 @@ checked by it; no prompt in kitden-sdlc changes.
 - The check is required and runs kitden-sdlc's script at its `main`: a broken script there
   stops every pull request in Kitden until it is mended.
 - A tab's link relies on GitHub's way of making anchors.
+- A pull request that edits Kitden's own caller file can change what the required check runs,
+  as with every required check there. The owner sees that file in the diff.
+- The check does not read the nightly's `on:`, and not the other workflows the desk reads.
 
 ## Safety
 
@@ -311,8 +341,8 @@ checked by it; no prompt in kitden-sdlc changes.
 
 - `tests/test_desk_cases.py`: the order lists and the bullets' texts on the fixture; each
   sentence of the table with its line number; `index` is None exactly when `read` has a
-  problem; two problems in one document are both named; Kitden's document at `24e93c1` reads
-  with no problem.
+  problem; two problems in one document are both named; Kitden's document at `76bc022`, kept
+  as a fixture, reads with no problem, and with Windows line ends reads the same.
 - `tests/test_desk_tests.py`: `dots` for a night with one failed case, in the document's
   order; the number of `r` is the tab's `failed`; a tab's anchor for "Catalog and sources" and
   for a name with a mark in it; `cases.json` for the fixture, its texts cut, and with no index.
@@ -324,7 +354,7 @@ checked by it; no prompt in kitden-sdlc changes.
   characters; an address that is not GitHub's gives null.
 - `tests/test_desk_check.py`: the script's lines and exit code for a good pair of files, for
   each row of the nightly table broken in a copy of Kitden's `nightly.yml`, for a job added to
-  it, and for a missing file; the keys of `TEST_STEPS`, `KINDS` and `MEANS` against
+  it, for a missing file and for no file; the keys of `TEST_STEPS`, `KINDS` and `MEANS` against
   `desk.NIGHTLY`. The workflow passes `scripts/check_agent_workflows.py`.
 - By eye, in the browser: open and close a case with the mouse and the keyboard, in dark, light
   and at 375 px wide, on a night with a red dot and on one without.
