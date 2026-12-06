@@ -1136,11 +1136,11 @@ def test_the_bench_reads_the_cpu_and_memory_chart_from_use_numbers():
             return json.dumps(chart)
         return store_fetch(url)
 
-    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
+    bench, _ = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
     assert bench["use"]["points"][0]["label"] == "0.9.2"
     assert desk_gather.USE_CHART == (
         "https://raw.githubusercontent.com/{repo}/use-numbers/chart.json")
-    assert desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(), [], NOW)[
+    assert desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(), [], NOW)[0][
         "use"] is None  # not read: no chart
 
 
@@ -1389,10 +1389,47 @@ def test_main_writes_the_failed_tests_and_the_cases(tmp_path, monkeypatch):
     bench = json.loads((tmp_path / "desk.json").read_text())["bench"]
     entry = bench["tests"]["failed"][0]
     assert entry["test"] == FAILED_TEST and entry["case"]["tab"] == "Overview"
-    assert bench["cases"] == {"read": True, "url": f"https://github.com/{REPO}/blob/{SHA_A}/"
-                              "docs/test-cases.md",
+    document = f"https://github.com/{REPO}/blob/{SHA_A}/docs/test-cases.md"
+    assert bench["cases"] == {"read": True, "sha": SHA_A, "url": document,
                               "tabs": [{"name": "Overview", "tested": 1, "none": 0,
-                                        "failed": 1}]}
+                                        "failed": 1, "dots": "r",
+                                        "url": f"{document}#overview"}]}
+    written = (tmp_path / "cases.json").read_text()
+    book = json.loads(written)
+    assert written == json.dumps(book, indent=1)
+    assert book == {"sha": SHA_A, "tabs": [{"name": "Overview", "cases": [{
+        "test": FAILED_TEST, "feature": "Limits",
+        "title": "One window says one sentence and the label of the limit",
+        "why": "A person would read two answers.",
+        "steps": [["Open Kitden", "The limit line shows"]],
+        "url": f"https://github.com/{REPO}/blob/{SHA_A}/tests/browser/test_codex_top_limit.py"}],
+        "none": []}]}
+
+
+def test_main_writes_the_empty_book_when_the_document_cannot_be_read(tmp_path, monkeypatch,
+                                                                     capsys):
+    def fetch(url):
+        if url == CASES_AT:
+            raise OSError("not found")
+        return pyproject(url)
+
+    monkeypatch.setattr(desk_gather, "fetch_url", fetch)
+    api = LogApi({**ANSWERS, **with_jobs([stepped_job("browser", 702, "failure")])},
+                 logs={**LOGS, BROWSER_LOG: CHROMIUM})
+    argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
+    assert main(argv, api=api, now=NOW) == 0
+    assert json.loads((tmp_path / "cases.json").read_text()) == {"sha": None, "tabs": []}
+    bench = json.loads((tmp_path / "desk.json").read_text())["bench"]
+    assert bench["cases"]["read"] is False and bench["tests"]["failed"][0]["case"] is None
+    assert "::warning::desk: could not read test cases" in capsys.readouterr().out
+
+
+def test_main_writes_the_empty_book_when_the_bench_cannot_be_read(tmp_path, monkeypatch):
+    monkeypatch.setattr(desk_gather, "read_bench", lambda *args: 1 / 0)
+    argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
+    assert main(argv, api=FakeApi(ANSWERS), now=NOW) == 0
+    assert json.loads((tmp_path / "desk.json").read_text())["bench"] is None
+    assert json.loads((tmp_path / "cases.json").read_text()) == {"sha": None, "tabs": []}
 
 
 def test_the_cases_are_read_at_the_newest_nightly_lines_commit():
@@ -1403,16 +1440,18 @@ def test_the_cases_are_read_at_the_newest_nightly_lines_commit():
         return CASES_TEXT if url.endswith("/docs/test-cases.md") else store_fetch(url)
 
     history = [red_browser_night(69, "2026-11-15", "c" * 40), red_browser_night()]
-    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), history, NOW)
+    bench, book = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), history, NOW)
+    assert book["sha"] == SHA_A and book["tabs"][0]["cases"][0]["test"] == FAILED_TEST
     assert [url for url in asked if url.endswith("test-cases.md")] == [CASES_AT]
     assert bench["cases"]["read"] is True
     assert bench["tests"]["failed"][0]["case"]["title"].startswith("One window says")
 
 
 def test_cases_that_cannot_be_read_leave_the_failed_test_without_its_case(capsys):
-    bench = desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(),
-                                   [red_browser_night()], NOW)
+    bench, book = desk_gather.read_bench(FakeApi(ANSWERS), store_fetch, REPO, read(),
+                                         [red_browser_night()], NOW)
     assert bench["cases"] == {"read": False, "url": None, "tabs": []}
+    assert book == {"sha": None, "tabs": []}
     entry = bench["tests"]["failed"][0]
     assert entry["test"] == FAILED_TEST and entry["case"] is None
     assert "::warning::desk: could not read test cases" in capsys.readouterr().out
@@ -1425,6 +1464,7 @@ def test_no_nightly_line_asks_for_no_cases():
         asked.append(url)
         return store_fetch(url)
 
-    bench = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
+    bench, book = desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [], NOW)
+    assert book == {"sha": None, "tabs": []}
     assert not any(url.endswith("test-cases.md") for url in asked)
     assert bench["tests"] is None and bench["cases"]["read"] is False

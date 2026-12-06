@@ -5,14 +5,19 @@ import json
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+import desk_cases
 from desk_bench import job_parts, record
 from desk_tests import (
     KNOWN,
+    MAX_BOOK,
     MAX_TESTS,
     NOT_RUN,
     TEST_STEPS,
     UNKNOWN,
+    anchor,
+    book,
     cases,
+    failed_cases,
     failed_tests,
     job_tests,
     needs_log,
@@ -296,9 +301,17 @@ UNIT = "tests/unit/test_scan.py::test_a_scan_reads_every_client"
 PAGE_LEGS = ["browser", "engines (chrome)", "engines (firefox)", "engines (webkit)"]
 CASE = {"tab": "Overview", "feature": "Limits", "title": "One window says one sentence",
         "why": "A person would read two answers.", "steps": [["Open Kitden", "The line shows"]]}
-INDEX = {"tabs": [{"name": "Overview", "tested": 10, "none": 4},
-                  {"name": "Context", "tested": 76, "none": 2}],
-         "cases": {CHROMIUM: CASE}}
+# In the reader's shape (desk_cases.index): each tab's keys in order and its "No test yet" lines.
+OVERVIEW_KEYS = [CHROMIUM, *(f"tests/browser/test_overview.py::test_{n}" for n in range(9))]
+CONTEXT_KEYS = [f"tests/browser/test_context.py::test_{n:02}" for n in range(76)]
+INDEX = {"tabs": [{"name": "Overview", "tested": 10, "none": 4, "cases": OVERVIEW_KEYS,
+                   "none_yet": [f"Not tested {n}" for n in range(4)]},
+                  {"name": "Context", "tested": 76, "none": 2, "cases": CONTEXT_KEYS,
+                   "none_yet": ["Not tested 4", "Not tested 5"]}],
+         "cases": {CHROMIUM: CASE,
+                   **{key: {**CASE, "title": key[-7:]} for key in OVERVIEW_KEYS[1:]},
+                   **{key: {**CASE, "tab": "Context", "title": key[-7:]}
+                      for key in CONTEXT_KEYS}}}
 
 
 def known(*names):
@@ -593,10 +606,15 @@ def test_a_newest_line_two_days_old_gives_none():
 
 def test_the_cases_of_each_tab_count_the_failed_tests_in_it():
     found = night_tests([DEC_1], INDEX, NOW)
-    assert cases(INDEX, found, REPO, SHA) == {
-        "read": True, "url": f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md",
-        "tabs": [{"name": "Overview", "tested": 10, "none": 4, "failed": 1},
-                 {"name": "Context", "tested": 76, "none": 2, "failed": 0}]}
+    document = f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md"
+    failed = failed_cases([DEC_1], INDEX, NOW)
+    assert failed == [CHROMIUM]  # the WebKit tests have no case
+    assert cases(INDEX, found, REPO, SHA, failed) == {
+        "read": True, "sha": SHA, "url": document,
+        "tabs": [{"name": "Overview", "tested": 10, "none": 4, "failed": 1,
+                  "dots": "r" + "g" * 9, "url": f"{document}#overview"},
+                 {"name": "Context", "tested": 76, "none": 2, "failed": 0,
+                  "dots": "g" * 76, "url": f"{document}#context"}]}
     assert [tab["failed"] for tab in cases(INDEX, None, REPO, SHA)["tabs"]] == [0, 0]
 
 
@@ -663,3 +681,120 @@ def test_the_count_is_at_least_when_a_leg_of_last_night_was_not_read_or_was_cut(
     clients = line(7, "2026-12-01", {"browser": known(CHROMIUM),
                                      "clients (macos-latest)": unread})
     assert night_tests([clients], INDEX, NOW)["count"]["least"] is False
+
+
+# --- The dots of each tab, and the cases' texts for cases.json ---
+
+
+FIXTURE_INDEX = desk_cases.index(
+    (Path(__file__).parent / "fixtures" / "desk_cases" / "test-cases.md").read_text(
+        encoding="utf-8"))
+THIRD = FIXTURE_INDEX["tabs"][0]["cases"][2]
+NIGHT = line(7, "2026-12-01", {"browser": known(THIRD)})
+
+
+def test_the_dots_are_in_the_documents_order_with_the_failed_case_red_in_its_place():
+    failed = failed_cases([NIGHT], FIXTURE_INDEX, NOW)
+    assert failed == [FIXTURE_INDEX["tabs"][0]["cases"][2]]
+    found = cases(FIXTURE_INDEX, night_tests([NIGHT], FIXTURE_INDEX, NOW), REPO, SHA, failed)
+    overview = found["tabs"][0]
+    assert overview["dots"] == "ggrggggggg" and overview["failed"] == 1
+    assert overview["url"] == f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md#overview"
+    assert found["sha"] == SHA
+
+
+def test_an_anchor_is_made_as_github_makes_it():
+    assert anchor("Catalog and sources") == "catalog-and-sources"
+    assert anchor("Apply & Undo (new)") == "apply--undo-new"
+    assert anchor("Hooks_and rules-2") == "hooks_and-rules-2"
+
+
+def test_the_number_of_red_dots_is_the_tabs_failed_on_a_real_night():
+    # Cases failed in two tabs and in two legs, one twice; with a unit test, a contract test
+    # and a page test that has no case, which are no dot.
+    overview, catalog = FIXTURE_INDEX["tabs"][0]["cases"], FIXTURE_INDEX["tabs"][1]["cases"]
+    night = line(7, "2026-12-01", {
+        "browser": known(overview[0], catalog[3], "tests/browser/test_none.py::test_no_case"),
+        "engines (webkit)": known(overview[0], overview[9]),
+        "systems (macos-latest, 3.13)": known(UNIT),
+        "clients (macos-latest)": known("tests/contract/test_codex.py::test_codex_reads")})
+    found_tests = night_tests([night], FIXTURE_INDEX, NOW)
+    failed = failed_cases([night], FIXTURE_INDEX, NOW)
+    assert failed == sorted([overview[0], overview[9], catalog[3]])
+    found = cases(FIXTURE_INDEX, found_tests, REPO, SHA, failed)
+    assert [tab["dots"].count("r") for tab in found["tabs"]] == [
+        tab["failed"] for tab in found["tabs"]] == [2, 1, 0]
+
+
+def test_failed_cases_are_none_with_no_index_or_no_night_of_the_last_day():
+    assert failed_cases([NIGHT], None, NOW) == []
+    old = line(7, "2026-11-30", {"browser": known(THIRD)})
+    assert failed_cases([old], FIXTURE_INDEX, NOW) == []
+    assert failed_cases([], FIXTURE_INDEX, NOW) == []
+
+
+def test_with_no_failed_cases_every_dot_is_green():
+    found = cases(FIXTURE_INDEX, None, REPO, SHA)
+    assert [tab["dots"] for tab in found["tabs"]] == ["g" * 10, "g" * 5, "g"]
+
+
+def test_with_no_full_commit_the_sha_and_every_url_are_none():
+    for sha in (None, "main", "abc1234", "B" * 40):
+        found = cases(FIXTURE_INDEX, None, REPO, sha)
+        assert found["sha"] is None and found["url"] is None, sha
+        assert all(tab["url"] is None for tab in found["tabs"]), sha
+
+
+def test_the_book_holds_each_tabs_cases_and_lines_with_no_test_yet():
+    found = book(FIXTURE_INDEX, REPO, SHA)
+    assert found["sha"] == SHA
+    assert [tab["name"] for tab in found["tabs"]] == [
+        "Overview", "Catalog and sources", "Context"]
+    overview = found["tabs"][0]
+    assert len(overview["cases"]) == 10 and len(overview["none"]) == 4
+    assert overview["none"][1] == "**Connect** on a card for a client the gateway does not reach"
+    first = overview["cases"][0]
+    key = FIXTURE_INDEX["tabs"][0]["cases"][0]
+    assert list(first) == ["test", "feature", "title", "why", "steps", "url"]
+    assert first["test"] == key
+    assert first["url"] == (f"https://github.com/{REPO}/blob/{SHA}"
+                            "/tests/browser/test_context_numbers.py")
+    assert first["title"] == FIXTURE_INDEX["cases"][key]["title"]
+    assert first["steps"] == FIXTURE_INDEX["cases"][key]["steps"]
+    assert [len(tab["cases"]) for tab in found["tabs"]] == [10, 5, 1]
+
+
+def test_the_books_texts_are_cut():
+    key = FIXTURE_INDEX["tabs"][0]["cases"][0]
+    long_case = {**FIXTURE_INDEX["cases"][key], "title": "t" * 500, "why": "w" * 500,
+                 "feature": "f" * 300, "steps": [["s" * 500, "e" * 500]] * 30}
+    tabs = [{**FIXTURE_INDEX["tabs"][0], "name": "N" * 300, "none_yet": ["x" * 500] * 4},
+            *FIXTURE_INDEX["tabs"][1:]]
+    index = {"tabs": tabs, "cases": {**FIXTURE_INDEX["cases"], key: long_case}}
+    first_tab = book(index, REPO, SHA)["tabs"][0]
+    first = first_tab["cases"][0]
+    assert len(first["title"]) == 200 and len(first["why"]) == 300
+    assert len(first["feature"]) == 200
+    assert len(first["steps"]) == 20 and first["steps"][0] == ["s" * 400, "e" * 400]
+    assert len(first_tab["name"]) == 200 and first_tab["none"] == ["x" * 200] * 4
+
+
+def test_the_book_is_empty_with_no_index_or_no_full_commit():
+    empty = {"sha": None, "tabs": []}
+    assert book(None, REPO, SHA) == empty
+    assert book(FIXTURE_INDEX, REPO, None) == empty
+    assert book(FIXTURE_INDEX, REPO, "abc1234") == empty
+
+
+def test_a_book_over_two_million_characters_is_empty():
+    keys = [f"tests/browser/test_big.py::test_{n:04}" for n in range(2000)]
+    big = {"tab": "Overview", "feature": "f" * 200, "title": "t" * 200, "why": "w" * 300,
+           "steps": [["s" * 400, "e" * 400]] * 20}
+    index = {"tabs": [{"name": "Overview", "tested": 2000, "none": 0, "cases": keys,
+                       "none_yet": []}],
+             "cases": dict.fromkeys(keys, big)}
+    assert MAX_BOOK == 2_000_000
+    assert book(index, REPO, SHA) == {"sha": None, "tabs": []}
+    small = {"tabs": [{**index["tabs"][0], "cases": keys[:50], "tested": 50}],
+             "cases": index["cases"]}
+    assert len(book(small, REPO, SHA)["tabs"][0]["cases"]) == 50

@@ -5,13 +5,13 @@
 #
 # Every day, no model: work out whether Kitden is healthy and what waits for the owner.
 # `measure` reads the facts, the reviews among them, and commits numbers.md, numbers.json,
-# desk.json and history.json (the nightly runs and the start-up times the desk page charts) to
-# the `numbers` branch, because `main` takes pull requests only; the desk page (docs/desk)
-# reads desk.json from there. `post` opens, rewrites or closes one `ci-failure` issue in
-# Kitden per red nightly test part. Two jobs, so that the job that writes to this repository
-# never holds the review app's key (RULES.md, rule 1). With AGENTS_ENABLED off the numbers and
-# the page still update, and no issue is posted. This workflow never runs a pull request's
-# code.
+# desk.json, history.json (the nightly runs and the start-up times the desk page charts) and
+# cases.json (the texts of the test cases) to the `numbers` branch, because `main` takes pull
+# requests only; the desk page (docs/desk) reads desk.json and cases.json from there. `post`
+# opens, rewrites or closes one `ci-failure` issue in Kitden per red nightly test part. Two jobs,
+# so that the job that writes to this repository never holds the review app's key (RULES.md,
+# rule 1). With AGENTS_ENABLED off the numbers and the page still update, and no issue is
+# posted. This workflow never runs a pull request's code.
 name: Kitden desk
 
 on:
@@ -31,7 +31,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
-      contents: write # commit the four files to the numbers branch
+      contents: write # commit the five files to the numbers branch
       actions: read # count this repository's workflow runs
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -77,13 +77,13 @@ jobs:
           REPO: ${{ github.repository }}
         working-directory: out
         run: |
-          if [ -z "$(git status --porcelain -- numbers.md numbers.json desk.json history.json)" ]; then
+          if [ -z "$(git status --porcelain -- numbers.md numbers.json desk.json history.json cases.json)" ]; then
             echo "Nothing changed."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add numbers.md numbers.json desk.json history.json
+          git add numbers.md numbers.json desk.json history.json cases.json
           git commit -m "Update the desk"
           git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git" HEAD:numbers
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
