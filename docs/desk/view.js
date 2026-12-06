@@ -389,8 +389,8 @@ export function marks(text) {
   return out;
 }
 
-const okCase = c => c === null || (isObject(c) && [c.tab, c.title, c.why].every(isText)
-  && Array.isArray(c.steps) && c.steps.every(p => Array.isArray(p) && p.length === 2 && p.every(isText)));
+const okSteps = v => Array.isArray(v) && v.every(p => Array.isArray(p) && p.length === 2 && p.every(isText));
+const okCase = c => c === null || (isObject(c) && [c.tab, c.title, c.why].every(isText) && okSteps(c.steps));
 const okTest = e => isText(e.test) && isText(e.kind) && LABELS.includes(e.label) && okCase(e.case)
   && every(e.legs, l => isText(l.label) && isText(l.state) && textOrNull(l.url))
   && every(e.nights, n => textOrNull(n.night) && isText(n.state))
@@ -418,6 +418,8 @@ function someWords(e) {
 const ofLegs = e => (e.kind === 'page' ? `In ${redLegs(e).length} of ${e.legs.length} browsers`
   : `On ${redLegs(e).length} of ${e.legs.length} systems`);
 
+const stepsOf = steps => steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) }));
+
 /** A test's name in words: "tests/x.py::test_a_scan_works" is "A scan works". */
 const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_/, '').replaceAll('_', ' '))) || '?';
 
@@ -428,7 +430,7 @@ function testEntry(e) {
   const read = grey ? ' that was read' : '';
   const said = e.label === 'everywhere' ? `${page ? 'Fails in every browser' : 'Fails on every system'}${read}`
     : e.label === 'comes-and-goes' ? `${someWords(e)}, ${e.red_nights} of the last ${Math.min(e.nights.length, NIGHTS)} nights` : '';
-  const steps = c ? c.steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) })) : [];
+  const steps = c ? stepsOf(c.steps) : [];
   return {
     tone: TONES[e.label],
     label: e.label === 'everywhere' ? (page ? 'A bug in the page' : grey ? ofLegs(e) : 'Fails everywhere')
@@ -497,23 +499,77 @@ function whatFailed(t) {
   };
 }
 
-/** The test cases of each tab: one dot per case, the failed first, then those with a test, then
- * those with none. */
+// A tab's `dots`: one letter per case with a test, in the document's order, "r" when it failed
+// last night. A desk.json written before they were kept has none.
+const okDots = t => isText(t.dots) && t.dots.length === t.tested && /^[gr]*$/.test(t.dots)
+  && t.dots.replaceAll('g', '').length === t.failed;
+
+/** The test cases of each tab: one dot per case with a test, in the document's order with the
+ * failed red in their place, then those with none. When a tab has no `dots` of that shape, the
+ * failed come first and `sha` is null: no case can be joined to a dot. */
 function testCases(c) {
   const okTab = t => isText(t.name) && [t.tested, t.none, t.failed].every(isCount) && t.failed <= t.tested;
   const sum = key => c.tabs.reduce((n, t) => n + t[key], 0);
   if (!isObject(c) || c.read !== true || !textOrNull(c.url) || !every(c.tabs, okTab)
-    || sum('tested') + sum('none') > MAX_CASES) return { read: false, url: null, totals: null, tabs: [] };
+    || sum('tested') + sum('none') > MAX_CASES) return { read: false, url: null, sha: null, totals: null, tabs: [] };
+  const ordered = c.tabs.every(okDots);
   const tabs = c.tabs.map(t => {
     const of = `${figure(t.tested)} of ${figure(t.tested + t.none)}`;
+    const tested = ordered ? [...t.dots].map(d => (d === 'r' ? 'red' : 'green'))
+      : [...Array(t.failed).fill('red'), ...Array(t.tested - t.failed).fill('green')];
     return {
       name: nameOf(t.name),
-      dots: [...Array(t.failed).fill('red'), ...Array(t.tested - t.failed).fill('green'), ...Array(t.none).fill('none')],
+      url: href(t.url),
+      dots: [...tested, ...Array(t.none).fill('none')],
       count: of,
       says: `${of} cases have a test${t.failed ? `, ${figure(t.failed)} failed last night` : ''}`,
     };
   });
-  return { read: true, url: href(c.url), totals: { tested: sum('tested'), none: sum('none'), failed: sum('failed') }, tabs };
+  return {
+    read: true, url: href(c.url), sha: ordered && isText(c.sha) ? c.sha : null,
+    totals: { tested: sum('tested'), none: sum('none'), failed: sum('failed') }, tabs,
+  };
+}
+
+// cases.json (desk_tests.book): each tab's cases in the document's order with their texts, and its
+// "No test yet" lines. Its texts come from Kitden's docs/test-cases.md: only text and `marks` pieces.
+const DOT_LABELS = { green: 'Has a test', red: 'Failed last night', none: 'No test yet' };
+const okBookCase = c => [c.test, c.feature, c.title, c.why].every(isText) && okSteps(c.steps) && textOrNull(c.url);
+const okBookTab = t => isText(t.name) && every(t.cases, okBookCase) && Array.isArray(t.none) && t.none.every(isText);
+const plain = pieces => pieces.map(p => (isText(p) ? p : p.b ?? p.code)).join('');
+
+/** What each dot's case shows: per tab, one entry per dot in the dots' order. `cases` is
+ * view(...).cases, `file` the parsed cases.json. Null when the file cannot be used: not of this
+ * shape, of another night (`sha`), or not the same tabs and cases as the dots. Then the dots are
+ * not buttons. A dot's state comes from the dots, never from the file. */
+export function caseBook(cases, file) {
+  if (!isObject(cases) || !isText(cases.sha) || !Array.isArray(cases.tabs) || !isObject(file)
+    || file.sha !== cases.sha || !every(file.tabs, okBookTab) || file.tabs.length !== cases.tabs.length) return null;
+  const fits = (t, f) => nameOf(f.name) === t.name && f.none.length === t.dots.filter(d => d === 'none').length
+    && f.cases.length === t.dots.length - f.none.length;
+  if (!cases.tabs.every((t, i) => fits(t, file.tabs[i]))) return null;
+  return cases.tabs.map((t, i) => {
+    const f = file.tabs[i];
+    let tested = 0;
+    let none = 0;
+    return t.dots.map((state, n) => {
+      const c = state === 'none' ? null : f.cases[tested++];
+      const title = marks(c ? c.title : f.none[none++]);
+      const name = plain(title) || '?';
+      return {
+        state,
+        label: DOT_LABELS[state],
+        where: c && line(c.feature) ? `${t.name} · ${line(c.feature)}` : t.name,
+        title,
+        name,
+        why: c ? marks(c.why) : [],
+        steps: c ? stepsOf(c.steps) : [],
+        test: c ? { name: line(c.test).split('::')[0].split('/').at(-1) || '?', url: href(c.url) } : null,
+        place: `${figure(n + 1)} of ${figure(t.dots.length)}`,
+        says: `${name}, ${DOT_LABELS[state]}`,
+      };
+    });
+  });
 }
 
 /** The headline. Red only for what blocks: a supported platform (with how many tests failed last

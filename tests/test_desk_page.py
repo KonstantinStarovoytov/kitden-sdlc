@@ -16,7 +16,18 @@ import desk_post
 import desk_tests
 from tests.test_desk_bench import JOB_URL, night_line, use_chart, use_line, use_point
 from tests.test_desk_post import DESK
-from tests.test_desk_tests import CASE, CHROMIUM, DEC_1, INDEX, PAGE_LEGS, REPO, SHA, known
+from tests.test_desk_tests import (
+    CASE,
+    CHROMIUM,
+    DEC_1,
+    FIXTURE_INDEX,
+    INDEX,
+    NIGHT,
+    PAGE_LEGS,
+    REPO,
+    SHA,
+    known,
+)
 from tests.test_desk_tests import NOW as DEC_2
 from tests.test_desk_tests import line as nightly_line
 
@@ -29,7 +40,7 @@ NOW = datetime(2026, 11, 17, 7, tzinfo=UTC)
 ALLOWED = re.compile(r"^https://(github\.com|pypi\.org|registry\.modelcontextprotocol\.io|"
                      r"glama\.ai|mcprush\.com)/")
 
-# Reads {call, desk, now} as JSON on stdin and prints what view.js gives back, as JSON.
+# Reads {call, desk, file, now} as JSON on stdin and prints what view.js gives back, as JSON.
 RUNNER = """
 const m = await import(process.argv[1]);
 let text = '';
@@ -46,15 +57,17 @@ const out = input.call === 'consts'
   : input.call === 'release'
     ? await m.releaseNow(get, new Date(input.now)).catch(e => ({ error: e.message }))
     : input.call === 'marks' ? m.marks(input.desk)
-      : m.view(input.desk, new Date(input.now));
+      : input.call === 'caseBook'
+        ? m.caseBook(m.view(input.desk, new Date(input.now)).cases, input.file)
+        : m.view(input.desk, new Date(input.now));
 process.stdout.write(JSON.stringify(out));
 """
 
 
-def node(call: str, desk: dict | None = None, now: datetime = NOW):
+def node(call: str, desk: dict | None = None, now: datetime = NOW, file=None):
     result = subprocess.run(
         [NODE, "--input-type=module", "-e", RUNNER, VIEW.as_uri()],
-        input=json.dumps({"call": call, "desk": desk, "now": now.isoformat()}),
+        input=json.dumps({"call": call, "desk": desk, "file": file, "now": now.isoformat()}),
         capture_output=True, text=True, check=True, timeout=30,
     )
     return json.loads(result.stdout)
@@ -618,6 +631,8 @@ def test_nothing_failed_shows_no_what_failed():
 
 @needs_node
 def test_each_tab_has_its_dots_red_first_and_its_count():
+    # No failed keys are given to `cases`, so its dots have no "r" for the failed one: they do
+    # not agree with `failed`, and the dots are drawn as before.
     cases = seen(night([DEC_1]))["cases"]
     assert cases["read"] is True
     assert cases["url"] == f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md"
@@ -632,7 +647,7 @@ def test_each_tab_has_its_dots_red_first_and_its_count():
 @needs_node
 def test_cases_not_read_give_no_tabs_and_failed_tests_still_show_by_name():
     view = seen(night([DEC_1], index=None))
-    assert view["cases"] == {"read": False, "url": None, "totals": None, "tabs": []}
+    assert view["cases"] == {"read": False, "url": None, "sha": None, "totals": None, "tabs": []}
     assert view["failed"]["entries"][0]["where"] == "tests/browser/test_codex_top_limit.py"
     assert node("view", desk())["cases"]["read"] is False  # a desk.json from before
 
@@ -771,12 +786,147 @@ def test_cases_of_another_shape_are_not_read_and_change_nothing_else(odd):
     d = night([DEC_1])
     good = seen(d)
     view = seen({**d, "bench": {**d["bench"], "cases": odd}})
-    assert view["cases"] == {"read": False, "url": None, "totals": None, "tabs": []}
+    assert view["cases"] == {"read": False, "url": None, "sha": None, "totals": None, "tabs": []}
     assert {k: v for k, v in view.items() if k != "cases"} == {
         k: v for k, v in good.items() if k != "cases"}
 
 
-UNREAD = {"state": "unknown", "failed": []}
+# --- Each dot's case: desk.json's dots joined with cases.json, from the fixture's document ---
+
+BOOK = desk_tests.book(FIXTURE_INDEX, REPO, SHA)
+FIRST_TITLE = "After Apply the skill list card says the new limit and leaves Needs attention"
+LAST_LINE = "**Your setup** map: pointing at a card shows it there"
+
+
+def fixture_night():
+    """A desk of the fixture's document where Overview's third case failed last night."""
+    found = desk_tests.tests([NIGHT], FIXTURE_INDEX, DEC_2)
+    failed = desk_tests.failed_cases([NIGHT], FIXTURE_INDEX, DEC_2)
+    return desk([NIGHT], now=DEC_2, tests=found,
+                cases=desk_tests.cases(FIXTURE_INDEX, found, REPO, SHA, failed))
+
+
+def case_book(d=None, file=BOOK):
+    return node("caseBook", d or fixture_night(), DEC_2, file)
+
+
+def changed(**tab):
+    """The book with its first tab changed."""
+    return {**BOOK, "tabs": [{**BOOK["tabs"][0], **tab}, *BOOK["tabs"][1:]]}
+
+
+def changed_case(**case):
+    """The book with Overview's first case changed."""
+    first = BOOK["tabs"][0]["cases"]
+    return changed(cases=[{**first[0], **case}, *first[1:]])
+
+
+@needs_node
+def test_the_dots_are_in_the_documents_order_with_the_failed_case_red_in_its_place():
+    cases = seen(fixture_night())["cases"]
+    assert cases["sha"] == SHA
+    overview = cases["tabs"][0]
+    assert overview["dots"] == ["green", "green", "red", *["green"] * 7, *["none"] * 4]
+    assert overview["url"] == f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md#overview"
+    assert overview["says"] == "10 of 14 cases have a test, 1 failed last night"
+
+
+def _odd_dots():
+    good = fixture_night()["bench"]["cases"]
+    tabs = good["tabs"]
+    first = tabs[0]
+    return [
+        {**good, "tabs": [{k: v for k, v in tab.items() if k != "dots"} for tab in tabs]},
+        {**good, "tabs": [{**first, "dots": first["dots"][:-1]}, *tabs[1:]]},
+        {**good, "tabs": [{**first, "dots": "ggxggggggg"}, *tabs[1:]]},
+        {**good, "tabs": [{**first, "dots": "ggrrgggggg"}, *tabs[1:]]},
+        {**good, "tabs": [{**first, "dots": None}, *tabs[1:]]},
+        {**good, "tabs": [first, {**tabs[1], "dots": "g" * 4}, *tabs[2:]]},
+    ]
+
+
+@needs_node
+@pytest.mark.parametrize("odd", _odd_dots())
+def test_dots_of_another_shape_are_drawn_red_first_and_open_no_case(odd):
+    d = fixture_night()
+    d["bench"]["cases"] = odd
+    cases = seen(d)["cases"]
+    assert cases["read"] is True and cases["sha"] is None
+    assert cases["tabs"][0]["dots"] == ["red", *["green"] * 9, *["none"] * 4]
+    assert case_book(d) is None
+
+
+@needs_node
+def test_each_dot_opens_its_case_in_the_dots_order():
+    book = case_book()
+    assert [len(tab) for tab in book] == [14, 5, 1]
+    first, third, last = book[0][0], book[0][2], book[0][-1]
+    assert (third["state"], third["label"]) == ("red", "Failed last night")
+    assert third["where"] == "Overview · Cards, worst first" and third["place"] == "3 of 14"
+    assert first["state"] == "green" and first["label"] == "Has a test"
+    assert first["test"] == {
+        "name": "test_context_numbers.py",
+        "url": f"https://github.com/{REPO}/blob/{SHA}/tests/browser/test_context_numbers.py"}
+    assert first["title"] == [FIRST_TITLE] and first["name"] == FIRST_TITLE
+    assert first["says"] == f"{FIRST_TITLE}, Has a test"
+    assert first["why"] == ["A fixed limit would still be shown as a problem to a person."]
+    assert first["steps"][:2] == [
+        {"step": ['Open Kitden; on the "Skill list in Claude Code" card click ',
+                  {"b": "Set to 1.1%"}, "."], "expect": ["—"]},
+        {"step": ["Click ", {"b": "Apply"}, "."], "expect": [{"b": "Undo"}, " shows"]}]
+    assert (last["state"], last["label"], last["where"]) == ("none", "No test yet", "Overview")
+    assert last["title"] == [{"b": "Your setup"}, " map: pointing at a card shows it there"]
+    assert last["name"] == "Your setup map: pointing at a card shows it there"
+    assert last["says"] == "Your setup map: pointing at a card shows it there, No test yet"
+    assert last["place"] == "14 of 14"
+    assert last["why"] == [] and last["steps"] == [] and last["test"] is None
+    assert book[2][0]["place"] == "1 of 1"
+
+
+def _odd_books():
+    overview = BOOK["tabs"][0]
+    return [
+        None, "cases", 5, [], [BOOK], {}, {**BOOK, "sha": None}, {**BOOK, "sha": "c" * 40},
+        {"sha": None, "tabs": []}, {**BOOK, "tabs": None}, {**BOOK, "tabs": [None]},
+        {**BOOK, "tabs": BOOK["tabs"][:-1]}, {**BOOK, "tabs": [*BOOK["tabs"], overview]},
+        changed(name="Overview tab"), changed(name=5), changed(cases=overview["cases"][1:]),
+        changed(none=overview["none"][1:]), changed(none=[*overview["none"][:-1], 5]),
+        changed(cases=None), changed(none="x"), changed(cases=[None, *overview["cases"][1:]]),
+        changed_case(title=5), changed_case(why=None), changed_case(feature=["x"]),
+        changed_case(test=None), changed_case(url=5), changed_case(steps=[["one"]]),
+        changed_case(steps=[["one", 2]]), changed_case(steps="x"),
+    ]
+
+
+@needs_node
+@pytest.mark.parametrize("odd", _odd_books())
+def test_a_cases_file_that_does_not_fit_the_dots_opens_no_case(odd):
+    assert case_book(file=odd) is None
+
+
+@needs_node
+def test_a_desk_json_from_before_the_dots_opens_no_case():
+    assert node("caseBook", desk(), NOW, BOOK) is None
+    d = fixture_night()
+    d["bench"]["cases"] = {k: v for k, v in d["bench"]["cases"].items() if k != "sha"}
+    assert case_book(d) is None
+
+
+@needs_node
+def test_a_case_from_the_file_stays_text_and_links_only_to_github():
+    hostile = "<img src=x onerror=alert(1)>"
+    book = case_book(file=changed_case(title=hostile, url="https://evil.example/x.py"))
+    first = case_book()[0][0]
+    assert book[0][0]["title"] == [hostile] and book[0][0]["name"] == hostile
+    assert book[0][0]["test"] == {"name": "test_context_numbers.py", "url": None}
+    assert {k: v for k, v in book[0][0].items() if k not in ("title", "name", "says", "test")} == {
+        k: v for k, v in first.items() if k not in ("title", "name", "says", "test")}
+    assert book[0][1:] == case_book()[0][1:]
+    assert all(ALLOWED.match(h) for h in hrefs(book) if h)
+    assert all(ALLOWED.match(h) for h in hrefs(case_book()) if h)
+
+
+UNREAD ={"state": "unknown", "failed": []}
 
 
 @needs_node
