@@ -577,8 +577,8 @@ function failedPanel(f) {
 // last: what each dot's case shows. Without a book the dots are spans, as they always were.
 let casesFile = null, book = null, drawnCases = null, casesSection = null;
 
-/** An open case. `nav.before` and `nav.after` open the case before and after (null at the
- * ends); `nav.close` closes it. Esc inside it closes it too. */
+/** An open case, and its two arrows beside it. `nav.before` and `nav.after` open the case
+ * before and after (null at the ends); `nav.close` closes it. Esc inside it closes it too. */
 function caseView(e, tab, nav) {
   const button = (text, label, go) => {
     const b = make('button', { type: 'button', 'aria-label': label, disabled: !go }, text);
@@ -599,8 +599,7 @@ function caseView(e, tab, nav) {
     e.steps.length ? stepsTable(e.steps) : '',
     foot.length ? make('p', { class: 'foot' }, ...foot.flatMap((p, i) => (i ? [' · ', p] : [p]))) : '');
   box.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); nav.close(); } });
-  box.before = before; box.after = after;
-  return box;
+  return { box, before, after };
 }
 
 function casesPanel(c) {
@@ -628,7 +627,7 @@ function casesPanel(c) {
   const show = (i, n, from) => {
     close(false);
     const cases = book[i];
-    const box = caseView(cases[n], c.tabs[i], {
+    const { box, before, after } = caseView(cases[n], c.tabs[i], {
       before: n > 0 ? () => show(i, n - 1, 'before') : null,
       after: n < cases.length - 1 ? () => show(i, n + 1, 'after') : null,
       close: () => close(true),
@@ -637,7 +636,7 @@ function casesPanel(c) {
     picks[i][n].setAttribute('aria-expanded', 'true');
     picks[i][n].setAttribute('aria-controls', box.id);
     open = { i, n, box };
-    const arrow = from === 'before' ? box.before : from === 'after' ? box.after : null;
+    const arrow = from === 'before' ? before : from === 'after' ? after : null;
     if (arrow && !arrow.disabled) { said.textContent = `${cases[n].says}, ${cases[n].place}`; arrow.focus(); } else box.focus();
   };
   const dots = (tab, i) => {
@@ -666,10 +665,10 @@ function casesPanel(c) {
 // waited for. A file that is missing, too big, not JSON or not of this night leaves the dots
 // as they are, and nothing is said.
 const CASES = new URL('cases.json', DATA).href;
-const MAX_CASES = 4_000_000; // bytes, as Content-Length says
+const MAX_BOOK_BYTES = 4_000_000; // bytes, as Content-Length says
 function loadCases() {
   fetch(CASES, GET)
-    .then(r => (r.ok && !(Number(r.headers.get('content-length')) > MAX_CASES) ? r.json() : null))
+    .then(r => (r.ok && !(Number(r.headers.get('content-length')) > MAX_BOOK_BYTES) ? r.json() : null))
     .then(file => {
       if (file === null || !casesSection) return;
       casesFile = file;

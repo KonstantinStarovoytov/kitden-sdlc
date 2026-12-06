@@ -1396,7 +1396,7 @@ def test_main_writes_the_failed_tests_and_the_cases(tmp_path, monkeypatch):
                                         "url": f"{document}#overview"}]}
     written = (tmp_path / "cases.json").read_text()
     book = json.loads(written)
-    assert written == json.dumps(book, indent=1)
+    assert written == json.dumps(book, indent=1) + "\n"
     assert book == {"sha": SHA_A, "tabs": [{"name": "Overview", "cases": [{
         "test": FAILED_TEST, "feature": "Limits",
         "title": "One window says one sentence and the label of the limit",
@@ -1455,6 +1455,34 @@ def test_cases_that_cannot_be_read_leave_the_failed_test_without_its_case(capsys
     entry = bench["tests"]["failed"][0]
     assert entry["test"] == FAILED_TEST and entry["case"] is None
     assert "::warning::desk: could not read test cases" in capsys.readouterr().out
+
+
+def _bench_with_cases():
+    def fetch(url):
+        return CASES_TEXT if url.endswith("/docs/test-cases.md") else store_fetch(url)
+
+    return desk_gather.read_bench(FakeApi(ANSWERS), fetch, REPO, read(), [red_browser_night()],
+                                  NOW)
+
+
+def test_a_book_that_fails_costs_only_the_book(monkeypatch, capsys):
+    whole, _ = _bench_with_cases()
+    assert whole["cases"]["read"] is True and whole["rows"] and whole["stores"]
+    monkeypatch.setattr(desk_gather.desk_tests, "book", lambda *args: 1 / 0)
+    bench, book = _bench_with_cases()
+    assert bench == whole
+    assert book == {"sha": None, "tabs": []}
+    assert "::warning::desk: could not read case texts" in capsys.readouterr().out
+
+
+def test_cases_that_fail_cost_only_the_cases_panel(monkeypatch, capsys):
+    whole, whole_book = _bench_with_cases()
+    monkeypatch.setattr(desk_gather.desk_tests, "cases", lambda *args: 1 / 0)
+    bench, book = _bench_with_cases()
+    assert bench["cases"] == {"read": False, "url": None, "tabs": []}
+    assert {**bench, "cases": whole["cases"]} == whole
+    assert book == whole_book
+    assert "::warning::desk: could not read case dots" in capsys.readouterr().out
 
 
 def test_no_nightly_line_asks_for_no_cases():

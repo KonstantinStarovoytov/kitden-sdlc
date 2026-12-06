@@ -764,19 +764,86 @@ def test_the_book_holds_each_tabs_cases_and_lines_with_no_test_yet():
     assert [len(tab["cases"]) for tab in found["tabs"]] == [10, 5, 1]
 
 
-def test_the_books_texts_are_cut():
+def _book_with(case=None, none_yet=None, name=None):
+    """The fixture's book with its first case and its first tab's lines changed."""
     key = FIXTURE_INDEX["tabs"][0]["cases"][0]
-    long_case = {**FIXTURE_INDEX["cases"][key], "title": "t" * 500, "why": "w" * 500,
-                 "feature": "f" * 300, "steps": [["s" * 500, "e" * 500]] * 30}
-    tabs = [{**FIXTURE_INDEX["tabs"][0], "name": "N" * 300, "none_yet": ["x" * 500] * 4},
-            *FIXTURE_INDEX["tabs"][1:]]
-    index = {"tabs": tabs, "cases": {**FIXTURE_INDEX["cases"], key: long_case}}
-    first_tab = book(index, REPO, SHA)["tabs"][0]
+    first = {**FIXTURE_INDEX["tabs"][0]}
+    if none_yet is not None:
+        first["none_yet"] = none_yet
+    if name is not None:
+        first["name"] = name
+    changed = {**FIXTURE_INDEX["cases"][key], **(case or {})}
+    index = {"tabs": [first, *FIXTURE_INDEX["tabs"][1:]],
+             "cases": {**FIXTURE_INDEX["cases"], key: changed}}
+    return book(index, REPO, SHA)["tabs"][0]
+
+
+def test_the_books_texts_are_cut_with_a_mark():
+    first_tab = _book_with({"title": "t" * 500, "why": "w" * 500, "feature": "f" * 300,
+                            "steps": [["s" * 1500, "e" * 1001]]},
+                           none_yet=["x" * 500] * 4, name="N" * 300)
     first = first_tab["cases"][0]
-    assert len(first["title"]) == 200 and len(first["why"]) == 300
-    assert len(first["feature"]) == 200
-    assert len(first["steps"]) == 20 and first["steps"][0] == ["s" * 400, "e" * 400]
-    assert len(first_tab["name"]) == 200 and first_tab["none"] == ["x" * 200] * 4
+    assert first["title"] == "t" * 199 + "…" and first["why"] == "w" * 299 + "…"
+    assert first["feature"] == "f" * 199 + "…"
+    assert first["steps"] == [["s" * 999 + "…", "e" * 999 + "…"]]
+    assert first_tab["none"] == ["x" * 399 + "…"] * 4
+    # The tab's name is cut as desk.json cuts it, with no mark: the page compares the two.
+    assert first_tab["name"] == "N" * 200
+    assert cases(FIXTURE_INDEX, None, REPO, SHA)["tabs"][0]["name"] == "Overview"
+
+
+def test_a_text_at_its_limit_is_kept_whole():
+    first_tab = _book_with({"title": "t" * 200, "steps": [["s" * 1000, "e" * 1000]]},
+                           none_yet=["x" * 400] * 4)
+    assert first_tab["cases"][0]["title"] == "t" * 200
+    assert first_tab["cases"][0]["steps"] == [["s" * 1000, "e" * 1000]]
+    assert first_tab["none"] == ["x" * 400] * 4
+
+
+def test_a_case_with_more_steps_than_the_limit_says_how_many_more():
+    steps = [[f"step {n}", f"shows {n}"] for n in range(1, 31)]
+    shown = _book_with({"steps": steps})["cases"][0]["steps"]
+    assert len(shown) == 20
+    assert shown[:19] == steps[:19]
+    assert shown[19] == ["and 11 more steps", "See the document."]
+    assert _book_with({"steps": steps[:21]})["cases"][0]["steps"][19] == [
+        "and 2 more steps", "See the document."]
+    assert _book_with({"steps": steps[:20]})["cases"][0]["steps"] == steps[:20]
+
+
+def test_desk_json_keeps_its_own_cuts():
+    key = FIXTURE_INDEX["tabs"][0]["cases"][0]
+    long_case = {**FIXTURE_INDEX["cases"][key], "title": "t" * 500,
+                 "steps": [["s" * 500, "e" * 500]] * 30}
+    index = {**FIXTURE_INDEX, "cases": {**FIXTURE_INDEX["cases"], key: long_case}}
+    entry = night_tests([line(7, "2026-12-01", {"browser": known(key)})], index, NOW)["failed"][0]
+    assert entry["case"]["title"] == "t" * 200
+    assert len(entry["case"]["steps"]) == 20 and entry["case"]["steps"][0] == ["s" * 400, "e" * 400]
+
+
+def test_a_link_in_a_line_with_no_test_yet_keeps_its_text():
+    lines = ["**Add to this project…** (what it writes: [check 12](development.md#x))",
+             "[a](b) and [c d](e.md#f-g)", "a [bracket] stays", "[" + "x" * 450 + "](y.md)"]
+    assert _book_with(none_yet=lines)["none"] == [
+        "**Add to this project…** (what it writes: check 12)", "a and c d", "a [bracket] stays",
+        "x" * 399 + "…"]
+
+
+def test_kitdens_whole_document_makes_a_book_with_nothing_cut():
+    # Kitden's docs/test-cases.md at origin/main 76bc022.
+    index = desk_cases.index((Path(__file__).parent / "fixtures" / "desk_check" /
+                              "test-cases.md").read_text(encoding="utf-8"))
+    found = book(index, REPO, SHA)
+    assert found["sha"] == SHA and len(found["tabs"]) == 9
+    assert sum(len(tab["cases"]) for tab in found["tabs"]) == 166
+    texts = [tab["name"] for tab in found["tabs"]] + [
+        line for tab in found["tabs"] for line in tab["none"]] + [
+        text for tab in found["tabs"] for case in tab["cases"]
+        for text in (case["test"], case["feature"], case["title"], case["why"],
+                     *(part for step in case["steps"] for part in step))]
+    assert not [text for text in texts if text.endswith("…")]
+    assert not [line for tab in found["tabs"] for line in tab["none"] if "](" in line]
+    assert sum(len(tab["none"]) for tab in found["tabs"]) == 30
 
 
 def test_the_book_is_empty_with_no_index_or_no_full_commit():

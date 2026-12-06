@@ -30,7 +30,8 @@ and its leg is grey.
 - `book` gives cases.json: each tab's cases with their texts, and its "No test yet" lines.
 
 Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
-texts come from Kitden's docs/test-cases.md and are cut to the lengths below.
+texts come from Kitden's docs/test-cases.md and are cut to the lengths below; in cases.json a cut
+text ends with "…".
 """
 
 import json
@@ -163,6 +164,12 @@ TITLE_CUT = 200
 WHY_CUT = 300
 STEP_CUT = 400  # a step, and what it should show
 STEPS_CUT = 20  # steps kept per case
+# cases.json's own room: a step and what it should show, and a "No test yet" line. Kitden's longest
+# were 449 and 215 characters on 2026-12-06; MAX_BOOK bounds the file.
+BOOK_STEP_CUT = 1000
+BOOK_LINE_CUT = 400
+MARK = "…"  # ends a text of cases.json that was cut
+LINK = re.compile(r"\[([^\]]+)\]\([^)\s]*\)")  # a markdown link: its text is kept
 MAX_ENTRIES = 10  # failed tests, failed steps and unread jobs together
 CASES_URL = "https://github.com/{repo}/blob/{sha}/docs/test-cases.md"
 FILE_URL = "https://github.com/{repo}/blob/{sha}/{file}"
@@ -187,6 +194,11 @@ STEP_ROWS = (("latest-deps.yml", "Newest dependencies", desk_bench._is("test")),
 def _cut(text, length: int):
     """The text, cut to `length` characters; None when it is not a text."""
     return text[:length] if isinstance(text, str) else None
+
+
+def _cut_marked(text: str, length: int) -> str:
+    """The text, at most `length` characters; when it was cut, its last character is MARK."""
+    return text if len(text) <= length else text[:length - 1] + MARK
 
 
 def _read_tests(job: dict) -> dict | None:
@@ -424,17 +436,36 @@ def cases(index: dict | None, tests: dict | None, repo: str, sha: str | None,
                      for tab in index["tabs"]]}
 
 
+def _book_steps(steps: list[list[str]]) -> list[list[str]]:
+    """At most STEPS_CUT rows: with more steps, the first STEPS_CUT - 1 and a row that says how
+    many more. A row stays two texts, as the page checks."""
+    rows = [[_cut_marked(step, BOOK_STEP_CUT), _cut_marked(expect, BOOK_STEP_CUT)]
+            for step, expect in steps]
+    if len(rows) <= STEPS_CUT:
+        return rows
+    more = len(rows) - (STEPS_CUT - 1)  # at least 2
+    return [*rows[:STEPS_CUT - 1], [f"and {more} more steps", "See the document."]]
+
+
 def _book_case(key: str, case: dict, repo: str, sha: str) -> dict:
-    """A case of cases.json: its texts cut as in `tests`, with its test and the test's file."""
-    texts = _case(case)
-    del texts["tab"]
-    return {"test": key[:NAME_CUT], **texts,
+    """A case of cases.json: its test, texts and the test's file. A cut text ends with MARK."""
+    return {"test": _cut_marked(key, NAME_CUT),
+            "feature": _cut_marked(case["feature"], NAME_CUT),
+            "title": _cut_marked(case["title"], TITLE_CUT),
+            "why": _cut_marked(case["why"], WHY_CUT),
+            "steps": _book_steps(case["steps"]),
             "url": FILE_URL.format(repo=repo, sha=sha, file=key.split("::", 1)[0])}
+
+
+def _book_line(line: str) -> str:
+    """A "No test yet" line: a markdown link kept as its text, then cut."""
+    return _cut_marked(LINK.sub(r"\1", line), BOOK_LINE_CUT)
 
 
 def book(index: dict | None, repo: str, sha: str | None) -> dict:
     """cases.json: each tab's cases in the document's order, with their texts, and its "No test
-    yet" lines. Empty with no index, no full commit, or more than MAX_BOOK characters."""
+    yet" lines. Empty with no index, no full commit, or more than MAX_BOOK characters. A tab's
+    name is cut as in `cases`, with no mark: the page compares the two."""
     sha = _commit(sha)
     if index is None or sha is None:
         return {"sha": None, "tabs": []}
@@ -442,7 +473,7 @@ def book(index: dict | None, repo: str, sha: str | None) -> dict:
              "tabs": [{"name": _cut(tab["name"], NAME_CUT),
                        "cases": [_book_case(key, index["cases"][key], repo, sha)
                                  for key in tab["cases"]],
-                       "none": [_cut(line, TITLE_CUT) for line in tab["none_yet"]]}
+                       "none": [_book_line(line) for line in tab["none_yet"]]}
                       for tab in index["tabs"]]}
     if len(json.dumps(found, indent=1)) > MAX_BOOK:
         return {"sha": None, "tabs": []}

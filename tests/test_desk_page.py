@@ -211,7 +211,7 @@ def test_the_page_names_cases_json_once_beside_desk_json_and_fetches_it_the_same
     assert "fetch(DATA, GET)" in PAGE and "fetch(CASES, GET)" in PAGE
     assert ("const GET = { cache: 'no-cache', credentials: 'omit', "
             "referrerPolicy: 'no-referrer' };") in PAGE
-    assert "const MAX_CASES = 4_000_000;" in PAGE
+    assert "const MAX_BOOK_BYTES = 4_000_000;" in PAGE
     assert "window.renderDesk = (desk, now = new Date(), file) => {" in PAGE
 
 
@@ -951,7 +951,7 @@ def test_a_case_from_the_file_stays_text_and_links_only_to_github():
     assert all(ALLOWED.match(h) for h in hrefs(case_book()) if h)
 
 
-UNREAD ={"state": "unknown", "failed": []}
+UNREAD = {"state": "unknown", "failed": []}
 
 
 @needs_node

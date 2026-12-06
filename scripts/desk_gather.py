@@ -646,8 +646,11 @@ def _tests_and_cases(fetch: Fetch, repo: str, history: list[dict],
         fetch(CASES.format(repo=repo, sha=sha))))
     tests = _read("failed tests", lambda: desk_tests.tests(history, index, now))
     failed = _read("failed cases", lambda: desk_tests.failed_cases(history, index, now)) or []
-    return (tests, desk_tests.cases(index, tests, repo, sha, failed),
-            desk_tests.book(index, repo, sha))
+    # Each on its own, so a fault costs only the cases panel or the book, not the whole bench.
+    cases = _read("case dots", lambda: desk_tests.cases(index, tests, repo, sha, failed))
+    book = _read("case texts", lambda: desk_tests.book(index, repo, sha))
+    return (tests, cases or {"read": False, "url": None, "tabs": []},
+            book or {"sha": None, "tabs": []})
 
 
 def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
@@ -726,7 +729,7 @@ def main(argv: list[str], api=None, now: datetime | None = None) -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "history.json").write_text(json.dumps(history, indent=1) + "\n")
         (args.out / "desk.json").write_text(json.dumps(desk, indent=2) + "\n")
-        (args.out / "cases.json").write_text(json.dumps(book, indent=1))
+        (args.out / "cases.json").write_text(json.dumps(book, indent=1) + "\n")
         if facts.reviews is not None:
             write_numbers(facts.reviews, args.out, now)
     except OSError:

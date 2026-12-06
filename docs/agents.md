@@ -85,6 +85,8 @@ page. Besides the lights and what waits, `desk.json` has a `bench`
   cases found, or a case lacks a part, the whole index is "not read", and the page says so.
   The cases' texts (title, why, steps) are in `cases.json` on the `numbers` branch, which the
   same run writes; a dot opens its case from there. Without that file the dots do not open.
+  A text cut to its length there ends with "…", and a case of more than 20 steps ends with a
+  row that says how many more.
 - **Start-up time by release:** what `measure-start.py` printed, per system: a release's point
   is its build on its tag (macOS arm64 and Linux x86_64; since 0.10.2 also the Intel Mac and
   Linux on ARM, release.yml's `startup` job), Kitden's one-off run of 19 Nov 2026 that measured
