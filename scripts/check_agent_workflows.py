@@ -135,6 +135,41 @@ def _release_violations(doc: dict) -> list[tuple[int, str]]:
     return found
 
 
+def _write_permissions(doc: dict, job: dict) -> list[str] | None:
+    """The job's permissions that write; None when none are written down anywhere."""
+    permissions = job.get("permissions")
+    if permissions is None:
+        permissions = doc.get("permissions")
+    if permissions is None:
+        return None
+    if isinstance(permissions, dict):
+        return [str(key) for key, value in permissions.items() if "write" in str(value)]
+    return [str(permissions)] if "write" in str(permissions) else []
+
+
+def _write_violations(doc: dict) -> list[tuple[int, str]]:
+    """Rule 1, for every workflow: the job that runs a model never holds a write permission."""
+    found: list[tuple[int, str]] = []
+    for name, job in _jobs(doc).items():
+        # A caller runs no step itself. Its permissions are the ceiling for every job of the
+        # called workflow, the posting job too; the called workflow's jobs are checked there.
+        if "uses" in job:
+            continue
+        if _has_model_step(job):
+            what = "runs a model"
+        elif _job_mentions_model_secret(job):
+            what = "gets a model secret"
+        else:
+            continue
+        writes = _write_permissions(doc, job)
+        if writes is None:
+            # Fail closed: the repository's default for the token may be read and write.
+            found.append((1, f"job {name} {what} and has no permissions, so its token may write"))
+        elif writes:
+            found.append((1, f"job {name} {what} and has write permission: {', '.join(writes)}"))
+    return found
+
+
 def _debug_env_names(env, where: str) -> list[tuple[int, str]]:
     if not isinstance(env, dict):
         return []
@@ -186,19 +221,12 @@ def _hosts_violation(job: dict) -> str | None:
 def check_workflow(doc: dict, path: str) -> list[str]:
     if not isinstance(doc, dict):
         return []
-    release = _release_violations(doc)
+    always = _release_violations(doc) + _write_violations(doc)
     if not is_agent_workflow(doc):
-        return [f"{path}: rule {rule}: {message}" for rule, message in release]
-    found: list[tuple[int, str]] = release
+        return [f"{path}: rule {rule}: {message}" for rule, message in always]
+    found: list[tuple[int, str]] = always
     jobs = _jobs(doc)
     script_jobs = {name: job for name, job in jobs.items() if _script_agent_steps(job)}
-
-    # Rule 1: a job that calls the model from a script may not write.
-    for name, job in script_jobs.items():
-        permissions = job.get("permissions")
-        values = permissions.values() if isinstance(permissions, dict) else [permissions]
-        if any("write" in str(value) for value in values):
-            found.append((1, f"job {name} gets a model secret and has write permission"))
 
     # Rule 2: pull_request only, and callers carry the switch.
     if "pull_request_target" in _events(doc):

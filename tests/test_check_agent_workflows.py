@@ -300,6 +300,115 @@ def test_script_agent_with_write_is_rule_1():
     assert any("rule 1" in v for v in run(text))
 
 
+def _may_write(text: str, job: str) -> list[str]:
+    """The rule 1 lines that say job `job` can write."""
+    return [v for v in run(text) if "rule 1" in v and f"job {job} " in v and "write" in v]
+
+
+def test_script_agent_with_write_names_the_job_and_the_permission():
+    text = CLEAN_SCHEDULED.replace(
+        "      contents: read\n    steps:\n" + HOSTS_STEP + "      - name: Judge",
+        "      contents: read\n      issues: write\n    steps:\n" + HOSTS_STEP
+        + "      - name: Judge",
+    )
+    found = _may_write(text, "judge")
+    assert len(found) == 1 and "issues" in found[0] and "contents" not in found[0]
+
+
+def test_model_action_job_with_write_is_rule_1():
+    for action in ("anthropics/claude-code-action", "openai/codex-action"):
+        text = CLEAN_MODEL.replace("anthropics/claude-code-action", action).replace(
+            "      contents: read\n", "      contents: read\n      pull-requests: write\n"
+        )
+        found = _may_write(text, "review")
+        assert len(found) == 1 and "pull-requests" in found[0], action
+        assert "contents" not in found[0], action
+
+
+def test_model_action_job_with_two_writes_names_both():
+    text = CLEAN_MODEL.replace(
+        "      contents: read\n", "      contents: write\n      id-token: write\n"
+    )
+    found = _may_write(text, "review")
+    assert len(found) == 1 and "contents" in found[0] and "id-token" in found[0]
+
+
+def test_model_action_job_with_write_all_is_rule_1():
+    text = CLEAN_MODEL.replace(
+        "    permissions:\n      contents: read\n", "    permissions: write-all\n"
+    )
+    found = _may_write(text, "review")
+    assert len(found) == 1 and "write-all" in found[0]
+
+
+def test_model_job_with_read_all_passes():
+    text = CLEAN_MODEL.replace(
+        "    permissions:\n      contents: read\n", "    permissions: read-all\n"
+    )
+    assert run(text) == []
+
+
+def test_model_job_without_its_own_permissions_takes_the_top_ones():
+    text = CLEAN_MODEL.replace("permissions: {}\n", "permissions:\n  issues: write\n").replace(
+        "    permissions:\n      contents: read\n", ""
+    )
+    found = _may_write(text, "review")
+    assert len(found) == 1 and "issues" in found[0]
+
+
+def test_model_job_with_no_permissions_anywhere_is_rule_1():
+    # With nothing written, the token gets the repository's default, which may write.
+    text = CLEAN_MODEL.replace("permissions: {}\n", "").replace(
+        "    permissions:\n      contents: read\n", ""
+    )
+    assert len(_may_write(text, "review")) == 1
+
+
+# No step here is a model action or gets a model secret itself: the checker's other
+# rules do not see this workflow as an agent's.
+SECRET_ONLY = """
+on:
+  push:
+permissions: {}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - run: python ask.py
+"""
+
+
+def test_a_model_secret_in_the_job_env_with_write_is_rule_1():
+    assert run(SECRET_ONLY) == []
+    text = SECRET_ONLY.replace(
+        "    permissions:\n",
+        "    env:\n      KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n    permissions:\n",
+    )
+    found = _may_write(text, "build")
+    assert len(found) == 1 and "contents" in found[0]
+
+
+def test_a_model_secret_in_a_run_line_with_write_is_rule_1():
+    text = SECRET_ONLY.replace(
+        "python ask.py", "curl -H ${{ secrets.OPENAI_API_KEY }} https://example.com"
+    )
+    found = _may_write(text, "build")
+    assert len(found) == 1 and "contents" in found[0]
+
+
+def test_a_caller_that_passes_a_model_secret_may_hold_write_for_the_posting_job():
+    # The caller's permissions are the ceiling for every job of the called workflow, and
+    # its posting job writes. The called workflow's own model jobs are checked there.
+    text = CLEAN_CALLER.replace(
+        "      contents: read\n",
+        "      contents: read\n      pull-requests: write\n"
+        "    secrets:\n      token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}\n",
+    )
+    assert run(text) == []
+
+
 def test_script_agent_on_push_is_rule_2():
     text = CLEAN_SCHEDULED.replace("  workflow_dispatch:\n", "  workflow_dispatch:\n  push:\n")
     assert any("rule 2" in v for v in run(text))
