@@ -192,6 +192,31 @@ def test_the_page_reads_only_keys_the_view_gives():
     panel = ("function casesPanel(c) {", "\n}\n")
     assert reads(*panel, "c") <= cases.keys() and reads(*panel, "t") <= cases["totals"].keys()
     assert reads(*panel, "tab") <= cases["tabs"][0].keys()
+    steps = ("function stepsTable(steps) {", "\n}\n")
+    assert reads(*steps, "s") <= entry["steps"][0].keys()
+    # An open case: what caseBook gives for one dot, and its tab.
+    cases, book = seen(fixture_night())["cases"], case_book()
+    first, tab = book[0][0], cases["tabs"][0]
+    assert {"sha", "url"} <= cases.keys() and "url" in tab
+    panel = ("function caseView(e, tab, nav) {", "\n}\n")
+    assert reads(*panel, "e") <= first.keys() and reads(*panel, "tab") <= tab.keys()
+    assert reads(*panel, "test") <= first["test"].keys()
+    assert reads(*steps, "s") <= first["steps"][0].keys()
+    assert reads("function casesPanel(c) {", "\n}\n", "e") <= first.keys()
+
+
+def test_the_page_names_cases_json_once_beside_desk_json_and_fetches_it_the_same_way():
+    assert PAGE.count("cases.json") == 1
+    assert "const CASES = new URL('cases.json', DATA).href;" in PAGE
+    assert "fetch(DATA, GET)" in PAGE and "fetch(CASES, GET)" in PAGE
+    assert ("const GET = { cache: 'no-cache', credentials: 'omit', "
+            "referrerPolicy: 'no-referrer' };") in PAGE
+    assert "const MAX_CASES = 4_000_000;" in PAGE
+    assert "window.renderDesk = (desk, now = new Date(), file) => {" in PAGE
+
+
+def test_no_script_on_the_page_puts_text_in_as_html():
+    assert not re.search(r"innerHTML|outerHTML|insertAdjacentHTML", PAGE)
 
 
 @needs_node
