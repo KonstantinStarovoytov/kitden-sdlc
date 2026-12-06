@@ -1,0 +1,3893 @@
+{
+ "sha": "c5caa691316e111ed67fe5cc085d481f632c1ee9",
+ "tabs": [
+  {
+   "name": "Overview",
+   "cases": [
+    {
+     "test": "tests/browser/test_context_numbers.py::test_after_apply_the_overview_card_says_a_new_chat_shows_it",
+     "feature": "Cards, worst first",
+     "title": "After Apply the skill list card says the new limit and leaves Needs attention",
+     "why": "A fixed limit would still be shown as a problem to a person.",
+     "steps": [
+      [
+       "Open Kitden; on the \"Skill list in Claude Code\" card click **Set to 1.1%**.",
+       "\u2014"
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows"
+      ],
+      [
+       "Go to Overview.",
+       "The \"Skill list in Claude Code\" card says \"The limit was changed after this chat: it is 1.1% now.\"; the **Needs attention** group does not hold that card"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_counts.py::test_the_lede_counts_the_cards_it_shows",
+     "feature": "Cards, worst first",
+     "title": "The lede's number matches the attention cards shown",
+     "why": "The Overview would promise a number of problems that does not match what a person sees.",
+     "steps": [
+      [
+       "Setup: brandkit turned off in the user's Claude Code settings; brainstorming and dup-a to dup-d copied into Claude Code's and Cursor's skill folders",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "The lede says \"need your attention\"; the first attention card shows; the number in the lede equals the number of attention cards; there is one \"load more than once\" card"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_counts.py"
+    },
+    {
+     "test": "tests/browser/test_worst_first.py::test_the_first_card_is_the_skill_list_with_its_fix",
+     "feature": "Cards, worst first",
+     "title": "The first card is the skill list, and its button sets the suggested limit",
+     "why": "The biggest problem would hide below smaller ones and its fix would be a page away",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-a, dup-b, dup-c and dup-d in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "The first card under Needs attention says \"Skill list in Claude Code\" and \"Set to 1.1% fits them: about\""
+      ],
+      [
+       "Press **Set to 1.1%** on that card",
+       "The card shows **In preview**"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_worst_first.py"
+    },
+    {
+     "test": "tests/browser/test_worst_first.py::test_many_copy_cards_fold_into_one_row",
+     "feature": "Cards, worst first",
+     "title": "Four copy cards fold into one row that opens and closes",
+     "why": "Many cards of one kind would push every other problem off the screen",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-a, dup-b, dup-c and dup-d in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "A row says \"4 skills load more than once\"; its cards are hidden"
+      ],
+      [
+       "Press **Show** on the row",
+       "4 cards show, each with **Keep one\u2026**; none of the buttons inside is a primary button"
+      ],
+      [
+       "Press **Hide**",
+       "The cards are hidden"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_worst_first.py"
+    },
+    {
+     "test": "tests/browser/test_worst_first.py::test_the_unreadable_file_card_names_its_project_and_copies_its_path",
+     "feature": "Cards, worst first",
+     "title": "The unreadable file card names its project and offers Copy path",
+     "why": "The person would not know which file is broken or where to find it",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-a, dup-b, dup-c and dup-d in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "The \"Could not read mcp.json\" card says \"In project website\" and has a **Copy path** button"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_worst_first.py"
+    },
+    {
+     "test": "tests/browser/test_context_tools.py::test_the_overview_says_which_servers_did_not_connect",
+     "feature": "Cards, worst first",
+     "title": "Servers that did not connect in the last chat get a card",
+     "why": "A person would not learn that a server's tools were missing from their last chat.",
+     "steps": [
+      [
+       "Setup: the last Claude Code chat's log says linear needs sign-in and postgres did not answer",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "Needs attention holds \"2 servers did not connect\" with \"In your last Claude Code chat: linear needs sign-in, postgres did not answer.\"; the lede's number is 3, the number of attention cards (2 without this one)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_tools.py"
+    },
+    {
+     "test": "tests/browser/test_context_counts.py::test_the_copies_card_of_a_skill_a_plugin_also_has_says_keep_one_only_where_it_can",
+     "feature": "Copies of a skill",
+     "title": "A copies card offers Keep one only where a copy can be kept",
+     "why": "A person would be offered to keep one copy where that would remove a plugin's copy they still need.",
+     "steps": [
+      [
+       "Setup: brandkit turned off in the user's Claude Code settings; brainstorming and dup-a to dup-d copied into Claude Code's and Cursor's skill folders; open the Overview",
+       "\u2014"
+      ],
+      [
+       "Press **Show** on the \"load more than once\" card",
+       "The brainstorming card says \"Two copies load in Claude Code and Cursor.\"; it does not say \"keep one\"; it has no **Keep one\u2026** button"
+      ],
+      [
+       "Press **Keep one\u2026** on the dup-a card",
+       "Details show the list **Copies in Cursor** with 2 copies"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_counts.py"
+    },
+    {
+     "test": "tests/browser/test_numbers.py::test_keep_one_lands_on_the_skill_with_its_copies_named",
+     "feature": "Copies of a skill",
+     "title": "Keep one\u2026 opens the skill with both copies named",
+     "why": "The person would not see which copies load or where they are",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-skill in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "The dup-skill card says \"Two copies\""
+      ],
+      [
+       "Press **Keep one\u2026** on that card",
+       "Details mention dup-skill; the dup-skill row is on screen; **Copies in Cursor** has 2 items, naming ~/.claude/skills and ~/.cursor/skills"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_numbers.py::test_keep_one_copy_goes_through_preview_apply_and_undo",
+     "feature": "Copies of a skill",
+     "title": "Keeping one copy goes through preview, Apply and Undo, and Undo restores it byte for byte",
+     "why": "Removing a copy could take a skill from another client, or Undo could not bring the folder back",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-skill in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview; press **Keep one\u2026** on the dup-skill card",
+       "The card says \"Two copies\"; the ~/.cursor/skills copy in **Copies in Cursor** has no button"
+      ],
+      [
+       "Press **Keep this one\u2026** on the ~/.claude/skills copy",
+       "Both dup-skill folders are still on disk"
+      ],
+      [
+       "Press **Apply** in the tray",
+       "**Undo** shows; the change is recorded as verified; the ~/.claude/skills copy is still there; the ~/.cursor/skills copy is gone"
+      ],
+      [
+       "Press **Undo**",
+       "The change is recorded as undone; both SKILL.md files are byte for byte as before; the restored folder holds only SKILL.md"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_numbers.py::test_the_library_counts_the_copies_the_overview_counts",
+     "feature": "Copies of a skill",
+     "title": "The Library row counts the same copies the Overview card counts",
+     "why": "Two pages would give different numbers for the same skill",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-skill in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview; press **Keep one\u2026** on the dup-skill card",
+       "The card says \"Two copies\"; the dup-skill row in the Library says \"Cursor loads it twice\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_flows.py::test_the_page_opens_on_the_sample",
+     "feature": "Opening the page",
+     "title": "The page opens on the sample with all three clients",
+     "why": "The page would not open, or would not show the clients",
+     "steps": [
+      [
+       "Open the page",
+       "The title is \"Overview \u00b7 Kitden\"; Claude Code, Codex and Cursor are shown; the server says it runs the demo"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_flows.py"
+    }
+   ],
+   "none": [
+    "**Can improve**: the \"servers can move\" card and **Open in Gateway**",
+    "**Connect** on a card for a client the gateway does not reach",
+    "**Show N notes (nothing to fix)**",
+    "**Your setup** map: pointing at a card shows it there"
+   ]
+  },
+  {
+   "name": "Every page",
+   "cases": [
+    {
+     "test": "tests/browser/test_one_state.py::test_a_waiting_change_is_marked_on_every_row_and_card",
+     "feature": "One state on every tab",
+     "title": "A change waiting in the tray is marked on every list row and map card",
+     "why": "A person would not see which items a pending change touches when they switch between list and map or tabs.",
+     "steps": [
+      [
+       "Setup: same sample changes as the cases above",
+       "\u2014"
+      ],
+      [
+       "In the Library, open **demo-market**, superpowers' Details, click **Turn off for all projects\u2026**",
+       "The tray mentions \"superpowers\""
+      ],
+      [
+       "Show the Library plugins as a list, then as a map",
+       "The superpowers row says \"in preview\"; the superpowers card on the map says \"in preview\""
+      ],
+      [
+       "Click **Cancel** in the tray; on the Gateway list open files' Details and click the delete_file tool switch",
+       "The tray mentions \"delete_file\""
+      ],
+      [
+       "Press Escape; then show the Gateway as a map",
+       "The files row says \"in preview\"; the files card on the map says \"in preview\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_adds_moves_and_every_client_a_change_reaches_are_marked",
+     "feature": "One state on every tab",
+     "title": "Adds, moves and every client a change reaches are marked as in preview",
+     "why": "A person would not see that a pending change also reaches Cursor, or that an add or move is still waiting.",
+     "steps": [
+      [
+       "Setup: same sample changes as the cases above",
+       "\u2014"
+      ],
+      [
+       "In the Library, open **demo-market**, superpowers' Details, click **Turn off for all projects\u2026**",
+       "The tray mentions \"superpowers\""
+      ],
+      [
+       "Show the Library plugins list, then the skills list",
+       "In both, the superpowers row has 2 waiting marks (Claude Code and Cursor cells)"
+      ],
+      [
+       "Click **Cancel**; click **Add brandkit to Codex**",
+       "The tray mentions \"brandkit\"; the brandkit row says \"in preview\""
+      ],
+      [
+       "Open **Context** and click the **Codex** card",
+       "**Codex** is pressed; the page says \"Added \u00b7 in preview\""
+      ],
+      [
+       "Click **Cancel**; on the Gateway list click **Move in\u2026** on the analytics row, then press Escape",
+       "The tray mentions \"analytics\"; the analytics row says \"in preview\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_same_actions.py::test_where_a_client_has_no_switch_the_page_says_so_there",
+     "feature": "One state on every tab",
+     "title": "Where a client has no switch, the page says so there",
+     "why": "A person would look for a switch that does not exist and not learn why.",
+     "steps": [
+      [
+       "Setup: Codex's code-review skill is off; atlas's local settings turn superpowers off",
+       "\u2014"
+      ],
+      [
+       "Open **Context**, click the **Cursor** card, then the ui-polish pill",
+       "Details say \"Cursor has no switch to turn off one skill.\" and \"disable-model-invocation: true\""
+      ],
+      [
+       "Press Escape; in the Library plugins list open the PreToolUse hook row",
+       "Details say \"Kitden only shows hooks\""
+      ],
+      [
+       "Press Escape; on the Gateway list click the github row",
+       "Details say \"Kitden has no switch to turn it off in Claude Code\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_same_actions.py"
+    },
+    {
+     "test": "tests/browser/test_page_change.py::test_gateway_to_context_keeps_the_old_page_at_its_own_width",
+     "feature": "Page change motion",
+     "title": "Going from Gateway to Context fades the old page at its own width",
+     "why": "The old page would stretch or squeeze while it fades, which looks broken",
+     "steps": [
+      [
+       "Setup: a window 1600 by 900, motion on",
+       "\u2014"
+      ],
+      [
+       "Open the Gateway",
+       "\u2014"
+      ],
+      [
+       "Go to Context",
+       "The old page fades out as a picture; the Gateway is more than 100 px wider than Context; the fading picture is as wide as the Gateway was, within 1 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_page_change.py"
+    },
+    {
+     "test": "tests/browser/test_page_change.py::test_context_to_gateway_keeps_the_old_page_at_its_own_width",
+     "feature": "Page change motion",
+     "title": "Going from Context to Gateway fades the old page at its own width",
+     "why": "The old page would stretch or squeeze while it fades, which looks broken",
+     "steps": [
+      [
+       "Setup: a window 1600 by 900, motion on",
+       "\u2014"
+      ],
+      [
+       "Open Context",
+       "\u2014"
+      ],
+      [
+       "Go to the Gateway",
+       "The old page fades out as a picture; Context is more than 100 px narrower than the Gateway; the fading picture is as wide as Context was, within 1 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_page_change.py"
+    },
+    {
+     "test": "tests/browser/test_page_change.py::test_with_reduced_motion_a_page_change_draws_the_new_page_at_once",
+     "feature": "Page change motion",
+     "title": "With reduced motion a page change shows the new page at once",
+     "why": "A person who asked for less motion would still get fading pages",
+     "steps": [
+      [
+       "Setup: a window 1600 by 900, reduced motion",
+       "\u2014"
+      ],
+      [
+       "Open the Gateway, then go to Context",
+       "No fading picture of the old page; the heading reads \"Do your skills fit?\""
+      ],
+      [
+       "Close the tab",
+       "The page had no errors"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_page_change.py"
+    },
+    {
+     "test": "tests/browser/test_worst_first.py::test_one_search_box_finds_a_server_from_the_overview",
+     "feature": "The search box",
+     "title": "Typing a server name in the search box on the Overview goes to the Gateway",
+     "why": "A search for a server from the Overview would land on a page that has no servers",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-a, dup-b, dup-c and dup-d in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Overview",
+       "The search box **Search skills, plugins, servers and tools** is shown"
+      ],
+      [
+       "Type github in the search box",
+       "The page goes to the Gateway; the search box keeps focus"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_worst_first.py"
+    },
+    {
+     "test": "tests/browser/test_top_bar.py::test_the_magnifier_and_slash_sit_ten_pixels_inside_the_box",
+     "feature": "The search box",
+     "title": "The magnifier and the \"/\" sit 10 px inside the search box",
+     "why": "The top bar would look crooked",
+     "steps": [
+      [
+       "Open the page",
+       "The magnifier is 10 px from the box's left edge and \"/\" 10 px from its right edge, within 0.5 px; the project switch lines up with the box, within 1 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_top_bar.py"
+    },
+    {
+     "test": "tests/browser/test_top_bar.py::test_the_chip_and_slash_keep_their_room_while_a_search_counts",
+     "feature": "The search box",
+     "title": "While a search shows its count, the \"/\" keeps its room",
+     "why": "The count would push the \"/\" against the box's edge",
+     "steps": [
+      [
+       "Open the Gateway; type docs in the search box",
+       "The count chip shows a count; \"/\" is still 10 px from the box's right edge, within 0.5 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_top_bar.py"
+    },
+    {
+     "test": "tests/browser/test_top_bar.py::test_at_800_px_the_search_box_keeps_its_room_and_the_page_does_not_scroll_sideways",
+     "feature": "The search box",
+     "title": "At 800 px the search box keeps its room and the page does not scroll sideways",
+     "why": "In a narrow window the top bar would crowd and the page would scroll sideways",
+     "steps": [
+      [
+       "Setup: a window 800 by 900, reduced motion",
+       "\u2014"
+      ],
+      [
+       "Open the page",
+       "The magnifier and \"/\" are 10 px inside the box, within 0.5 px; the page does not scroll sideways"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_top_bar.py"
+    },
+    {
+     "test": "tests/browser/test_rail_row.py::test_the_mark_stays_on_its_link_when_the_count_changes",
+     "feature": "The menu in a narrow window",
+     "title": "The highlight stays on the active link when the Overview count changes",
+     "why": "In a narrow window the highlight would point at the wrong page after the count changes",
+     "steps": [
+      [
+       "Setup: a window 800 by 700, so the menu is a row of icons; open the Library; wait until the Overview count shows",
+       "\u2014"
+      ],
+      [
+       "Change the Overview count through a run of values (run three times: 3 then none; none, 9, 10; 10 then 9)",
+       "After each value the highlight sits on the Library link, within 0.5 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_rail_row.py"
+    },
+    {
+     "test": "tests/browser/test_rail_row.py::test_the_icons_are_spaced_evenly_with_no_count",
+     "feature": "The menu in a narrow window",
+     "title": "With no count the menu icons are evenly spaced",
+     "why": "The icon row would look uneven in a narrow window",
+     "steps": [
+      [
+       "Setup: a window 800 by 700, so the menu is a row of icons; open the Library; wait until the Overview count shows",
+       "\u2014"
+      ],
+      [
+       "Clear the Overview count",
+       "All menu links are the same width and the gaps between them are equal, within 0.5 px"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_rail_row.py"
+    },
+    {
+     "test": "tests/browser/test_back.py::test_back_to_the_first_page_opens_the_overview",
+     "feature": "Browser Back",
+     "title": "Back to the first page opens the Overview",
+     "why": "The browser's Back would leave the person on a blank or wrong page",
+     "steps": [
+      [
+       "Open the page",
+       "The heading is \"Overview\""
+      ],
+      [
+       "Click **Library** in the menu",
+       "The heading is \"Library\""
+      ],
+      [
+       "Press the browser's Back",
+       "The heading is \"Overview\"; the Overview link is marked as the current page"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_back.py"
+    }
+   ],
+   "none": [
+    "The Project menu: worktrees under their checkout, gone folders left out, **Other folders**",
+    "**Clients**: turn a client off and on"
+   ]
+  },
+  {
+   "name": "Library",
+   "cases": [
+    {
+     "test": "tests/browser/test_context_groups.py::test_the_library_says_what_a_plugin_takes_and_opens_its_group",
+     "feature": "Skills and groups",
+     "title": "A plugin's Details say what it takes and open its group on Context",
+     "why": "A person would not know how much of the skill list a plugin takes, or could not jump between the Library and Context.",
+     "steps": [
+      [
+       "Open Context; then the Library's plugin list with superpowers picked",
+       "Details show \"superpowers\" and \"In Claude Code's skill list: 2 skills \u00b7 \""
+      ],
+      [
+       "Press **Show in Context**",
+       "Context opens; the superpowers group is open and its toggle has focus"
+      ],
+      [
+       "Press the group's name (**superpowers: Details in the Library**)",
+       "The Library opens; Details show \"superpowers\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_groups.py"
+    },
+    {
+     "test": "tests/browser/test_context_groups.py::test_a_plugins_skill_in_the_library_says_what_it_takes_and_opens_its_group",
+     "feature": "Skills and groups",
+     "title": "A plugin's skill in the Library says what it sends and opens its group on Context",
+     "why": "A person would not see a plugin skill's share of the skill list, or could not find it on Context.",
+     "steps": [
+      [
+       "Open Context; then the Library with brainstorming picked",
+       "Details show \"brainstorming\" and \"Sends its description (N characters) in Claude Code's skill list.\""
+      ],
+      [
+       "Press **Show in Context**",
+       "Context opens; the superpowers group's toggle has focus"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_groups.py"
+    },
+    {
+     "test": "tests/browser/test_codex_nested.py::test_removing_the_outer_skill_names_the_inner_one_and_undo_brings_both_back",
+     "feature": "Skills and groups",
+     "title": "Removing the outer skill names the inner one, and Undo brings both back",
+     "why": "A person would delete a nested skill without being told, or Undo would not bring it back.",
+     "steps": [
+      [
+       "Setup: a newer Codex chat only; skill qdrant with hybrid-search inside its folder",
+       "\u2014"
+      ],
+      [
+       "Open the Library and press **List**",
+       "hybrid-search has a row of its own"
+      ],
+      [
+       "Click the qdrant row; press **Remove from Codex** in Details",
+       "The Changes tray says \"Remove qdrant from\""
+      ],
+      [
+       "Press **Show changes**",
+       "Details say \"This also removes hybrid-search, which is inside this folder.\""
+      ],
+      [
+       "Press **Apply**",
+       "The qdrant folder is gone; the qdrant and hybrid-search rows are gone"
+      ],
+      [
+       "Press **Undo**",
+       "The change is \"undone\"; hybrid-search's file is back; its row is back"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_codex_nested.py"
+    },
+    {
+     "test": "tests/browser/test_last_tails.py::test_keep_is_not_offered_where_a_codex_skills_config_names_a_copy",
+     "feature": "Copies of a skill",
+     "title": "Keep this one is not offered where Codex's config names a copy",
+     "why": "Keeping one copy would break a project's Codex setting that points at the other copy.",
+     "steps": [
+      [
+       "Setup: cxproj and cxplain in both Codex skill folders; atlas's Codex config names cxproj's first copy",
+       "\u2014"
+      ],
+      [
+       "Press Escape; open the Library's skill list with cxproj picked",
+       "Details show \"cxproj\"; **Copies in Codex** lists 2 copies; no **Keep this one\u2026** button"
+      ],
+      [
+       "Press Escape; open the Library's skill list with cxplain picked",
+       "Details show \"cxplain\"; **Copies in Codex** lists 2 copies; 2 **Keep this one\u2026** buttons"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_last_tails.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_a_plugins_copy_offers_no_keep",
+     "feature": "Copies of a skill",
+     "title": "A plugin's copy offers no Keep this one",
+     "why": "Keeping the plugin's copy would delete the user's folder that other projects still need.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list; click the brainstorming row that says \"twice\"",
+       "**Copies in Cursor** has one **Keep this one\u2026**; **Copies in Claude Code** lists 2 copies, says \"a plugin's\" and has no **Keep this one\u2026**"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_a_projects_copy_offers_no_keep",
+     "feature": "Copies of a skill",
+     "title": "A project's copy offers no Keep this one",
+     "why": "Keeping atlas's copy would delete the user's copy that other projects still need.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list with atlas and px picked",
+       "**Copies in Codex** lists 2 copies; no **Keep this one\u2026**"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_remove_names_the_projects_left_without_the_skill",
+     "feature": "Copies of a skill",
+     "title": "Remove names the projects left without the skill",
+     "why": "The preview would say the skill still loads, while a project is left with none.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list; click the brainstorming row that says \"twice\"",
+       "\u2014"
+      ],
+      [
+       "Press **More** in Details, then **Remove from Claude Code\u2026**",
+       "The Changes tray says \"Remove brainstorming from Claude Code\" and \"Claude Code: None in website.\"; it does not say \"Claude Code: Loads once\""
+      ],
+      [
+       "Press **Show changes**",
+       "The **Review change** panel says \"Claude Code still loads another copy of brainstorming, but none in website.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_a_projects_copy_is_named_as_that_projects_with_a_line_where_to_remove",
+     "feature": "Copies of a skill",
+     "title": "A project's copy is named as that project's, with a line on where to remove it",
+     "why": "A person would see a project's copy called Codex's own, with no hint how to remove the shared copy.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list with atlas and px picked",
+       "**Copies in Codex** says \"atlas's own\"; Details say \"To remove the copy all projects load, pick All projects.\" and \"Codex loads a copy from atlas.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_remove_names_the_project_that_keeps_its_own_copy",
+     "feature": "Copies of a skill",
+     "title": "Remove names the project that keeps its own copy",
+     "why": "The preview would say the skill is removed everywhere, while a project still loads its own copy.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list with px picked; press **Remove from Codex\u2026**",
+       "The Changes tray says \"Remove px from Codex and Cursor for all projects\" and \"Codex and Cursor: Removed, except in atlas.\""
+      ],
+      [
+       "Press **Show changes**",
+       "The **Review change** panel says \"Codex still loads another copy of px in atlas.\" and \"Cursor still loads another copy of px in atlas.\""
+      ],
+      [
+       "Press **Apply**",
+       "The tray says \"Removed px from Codex and Cursor for all projects\"; ~/.agents/skills/px is gone; atlas's own px is still there"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_keep_plain.py::test_a_review_opened_while_details_read_again_stays",
+     "feature": "Copies of a skill",
+     "title": "A review opened while Kitden reads Context again stays open",
+     "why": "The review a person just opened would be covered by Details a moment later.",
+     "steps": [
+      [
+       "Setup: brainstorming in Claude Code's and Cursor's skill folders beside superpowers' copy; px in ~/.agents/skills and in atlas's own skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library's skill list with px picked",
+       "**Remove from Codex\u2026** shows in Details"
+      ],
+      [
+       "Setup: hold back the page's Context reads; press **Remove from Codex\u2026**",
+       "The page starts a Context read; the Changes tray says \"Codex and Cursor: Removed, except in atlas.\""
+      ],
+      [
+       "Press **Show changes**",
+       "The **Review change** panel says \"Codex still loads another copy of px in atlas.\""
+      ],
+      [
+       "Setup: let the held reads go and wait until the page has drawn",
+       "The **Review change** panel still says \"Codex still loads another copy of px in atlas.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_keep_plain.py"
+    },
+    {
+     "test": "tests/browser/test_map_stacks.py::test_a_selected_client_lights_only_its_own_skills_on_a_stack_that_mixes_two",
+     "feature": "The map's stacks",
+     "title": "Selecting a client lights only its own skills on a stack that mixes two clients",
+     "why": "A person who picks a client on the map would see the wrong skills lit, or the stack would jump, and could not tell which skills that client loads.",
+     "steps": [
+      [
+       "Setup: add 7 Codex skills (aa-codex, ab-codex, ac-codex, ba-codex, bb-codex, mn-codex, yy-codex) and 4 Claude Code skills (ad-claude, bc-claude, mm-claude, zz-claude) beside the sample's own",
+       "\u2014"
+      ],
+      [
+       "Open **Library** on the map and wait until the **Your skills** stack stands still",
+       "The **Your skills** stack shows; Claude Code and Codex each load some skills the other does not"
+      ],
+      [
+       "Look at the stack with nothing selected",
+       "No card is dim; every card has the same edge colour"
+      ],
+      [
+       "Click the **Claude Code** block, then **Codex**, then **Claude Code** again",
+       "After each click: that client is selected; the stack is lit; its badge says \"N of M\" (the client's skills of all in the group); the front three cards are the client's first skills and are lit, the cards behind are other skills and dim; only lit cards have the accent edge; the stack keeps its place and size; its label says \"N of M linked: <client's first skill>, \""
+      ],
+      [
+       "Move the pointer to empty map and press Escape",
+       "Claude Code is no longer selected; the badge is back to what it was; the stack looks as before (no dim card, one edge colour, same label)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_stacks.py"
+    },
+    {
+     "test": "tests/browser/test_map_stacks.py::test_pointing_at_a_client_does_the_same_until_the_pointer_leaves_it",
+     "feature": "The map's stacks",
+     "title": "Pointing at a client lights its skills on the stack until the pointer leaves",
+     "why": "Hovering a client would not preview which skills it loads, or the stack would stay lit after the pointer leaves.",
+     "steps": [
+      [
+       "Setup: add 7 Codex skills and 4 Claude Code skills beside the sample's own (as in the case above)",
+       "\u2014"
+      ],
+      [
+       "Open **Library** on the map and wait until the **Your skills** stack stands still",
+       "The **Your skills** stack shows; Claude Code and Codex each load some skills the other does not"
+      ],
+      [
+       "Look at the stack with nothing pointed at",
+       "No card is dim; every card has the same edge colour"
+      ],
+      [
+       "Point at the **Codex** block, then at the **Claude Code** block",
+       "After each: the stack is lit; badge \"N of M\" counts the client's skills; the client's first three skills are in front and lit, others behind and dim; only lit cards have the accent edge; the stack keeps its place and size"
+      ],
+      [
+       "Point at the **Library** heading",
+       "The badge is back to what it was; the stack looks as before (no dim card, one edge colour, same label)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_stacks.py"
+    },
+    {
+     "test": "tests/browser/test_map_stacks.py::test_a_selection_keeps_the_page_and_tells_the_stacks_beside_it_apart",
+     "feature": "The map's stacks",
+     "title": "A selection on the second page keeps the page and lights both side stacks apart",
+     "why": "Picking a client while paging through skills would turn the page back or mark the wrong cards on either side.",
+     "steps": [
+      [
+       "Setup: add 7 Codex skills and 4 Claude Code skills beside the sample's own",
+       "\u2014"
+      ],
+      [
+       "Open **Library** on the map and wait until the **Your skills** stack stands still",
+       "The **Your skills** stack shows; Claude Code and Codex each load some skills the other does not"
+      ],
+      [
+       "Click the **Your skills** stack to open it, then click the stack after the shown cards to turn to the second page",
+       "The stack before the shown cards is visible; the stack after them stands still"
+      ],
+      [
+       "Click the **Claude Code** block, then the **Codex** block",
+       "For each: the group has more than 12 skills; of the five cards shown (6th to 10th), only the client's own are lit; the stack before (first five) and the stack after (11th on) each hold some of the client's skills and some not; each of the two stacks is lit, its badge counts the client's skills in it, the client's cards are in front and lit, others behind and dim, accent edge on lit cards only; both stacks keep their place (the page did not turn)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_stacks.py"
+    },
+    {
+     "test": "tests/browser/test_map_stacks.py::test_a_stack_with_none_of_the_clients_cards_dims_whole_and_keeps_its_front",
+     "feature": "The map's stacks",
+     "title": "A stack with none of the selected client's items dims as a whole and keeps its cards",
+     "why": "A group that a client does not use at all would look as if the client uses it, or would shuffle its cards for nothing.",
+     "steps": [
+      [
+       "Setup: add 7 Codex skills and 4 Claude Code skills beside the sample's own",
+       "\u2014"
+      ],
+      [
+       "Open **Library** on the map and wait until the **Your skills** stack stands still",
+       "The **Your skills** stack shows; Claude Code and Codex each load some skills the other does not"
+      ],
+      [
+       "Look at the **demo-market** marketplace stack (plugins of Claude Code only)",
+       "No card is dim; every card has the same edge colour"
+      ],
+      [
+       "Click the **Codex** block",
+       "The **Your skills** stack is lit; the demo-market stack is not lit; the whole demo-market stack is dimmed (opacity 0.4, saturate 0.6); its cards are the same as before, none dim one by one, one edge colour"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_stacks.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_library_details_say_nothing_of_a_list_context_cannot_read",
+     "feature": "Details and switches",
+     "title": "Library Details say nothing of a skill list Kitden cannot read, and say what the last chat sent",
+     "why": "The Library would claim facts about Cursor's skill list that Kitden cannot see, or disagree with Context about a project's list.",
+     "steps": [
+      [
+       "Setup: Codex's browser plugin is off in atlas's config; website's settings set the skill list share to 1.5%; atlas's local settings set release-notes to Name only",
+       "\u2014"
+      ],
+      [
+       "Open **Context**",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "In the Library skills list, open the Details of ui-polish (a Cursor skill)",
+       "Details show \"ui-polish\"; they do not mention a \"skill list\""
+      ],
+      [
+       "Open **Context** for the project website (no chat of its own)",
+       "The page says \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "In the Library skills list for website, open brandkit's Details",
+       "Details show \"brandkit\" and \"Shows only its name in Claude Code's skill list.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_a_plugins_line_in_the_library_is_its_group_line_on_context",
+     "feature": "Details and switches",
+     "title": "A plugin's skill list line in the Library is the same as its group line on Context",
+     "why": "The Library and Context would give different sizes for the same plugin or skill, and a person would not know which to trust.",
+     "steps": [
+      [
+       "Setup: same sample changes as the case above",
+       "\u2014"
+      ],
+      [
+       "Open **Context** and read the superpowers group's line",
+       "The **Skill list limit** handle shows; the line starts with \"2 skills\""
+      ],
+      [
+       "Open superpowers' Details in the Library plugins list",
+       "Details say \"In Claude Code's skill list: <the same line>.\""
+      ],
+      [
+       "Open brainstorming's Details in the Library",
+       "Details say \"Sends its description (186 characters)\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_the_library_line_follows_an_apply",
+     "feature": "Details and switches",
+     "title": "The Library's skill list line follows an Apply and an Undo",
+     "why": "After turning a plugin off or undoing it, the Library would still show the old state.",
+     "steps": [
+      [
+       "Setup: same sample changes as the case above",
+       "\u2014"
+      ],
+      [
+       "Open **Context**",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "In the Library, open **demo-market**, superpowers' Details, click **Turn off for all projects\u2026**, then **Apply** in the tray",
+       "**Undo** shows"
+      ],
+      [
+       "Open superpowers' Details in the Library plugins list",
+       "Details say \"In Claude Code's skill list: Off\""
+      ],
+      [
+       "Click **Undo**, then open superpowers' Details again",
+       "The change is recorded as undone; Details say \"In Claude Code's skill list: 2 skills\"; no \"Off\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_a_project_view_offers_codexs_own_switch_for_a_plugin_its_settings_set",
+     "feature": "Details and switches",
+     "title": "In a project view a plugin set by that project's Codex settings gets Codex's own switch",
+     "why": "A person could not turn a plugin back on in the project whose own settings turned it off.",
+     "steps": [
+      [
+       "Setup: Codex's browser plugin is off in atlas's config (and the other sample changes as above)",
+       "\u2014"
+      ],
+      [
+       "In the Library plugins list for project atlas, open browser's Details",
+       "**Turn on in this project\u2026** shows; Details say \"Codex's setting for this comes from atlas's shared settings.\"; no \"None yet\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_a_skill_set_to_name_only_in_a_projects_local_file_says_so_in_the_library",
+     "feature": "Details and switches",
+     "title": "A skill set to Name only in a project's local file shows Name only in the Library",
+     "why": "The Library would show a skill as On in a project where it only sends its name.",
+     "steps": [
+      [
+       "Setup: atlas's local settings set release-notes to Name only (and the other sample changes as above)",
+       "\u2014"
+      ],
+      [
+       "In the Library skills list for project atlas, open release-notes' Details",
+       "Details say \"Name only in Claude Code\"; the row's Claude Code cell says \"Name only\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_same_actions.py::test_a_skill_turned_off_in_the_library_turns_on_and_takes_name_only_there",
+     "feature": "Details and switches",
+     "title": "A skill turned off in the Library can be turned back on there",
+     "why": "After turning a skill off, a person could not turn it on again from the same place, or the settings file would keep a leftover entry.",
+     "steps": [
+      [
+       "Setup: Codex's code-review skill is off in config.toml; atlas's local settings turn superpowers off",
+       "\u2014"
+      ],
+      [
+       "Open **Context**, then brandkit's Details in the Library skills list",
+       "The **Skill list limit** handle shows; the \"Claude Code \u00b7 all projects\" switch has **On**, **Name only**, **Off**"
+      ],
+      [
+       "Click **Off**, then **Apply**",
+       "1 change is recorded; **Undo** shows in the tray"
+      ],
+      [
+       "Open brandkit's Details again",
+       "**Off** is pressed; Details say \"Off in Claude Code\""
+      ],
+      [
+       "Click **On**, then **Apply**",
+       "2 changes are recorded; **Undo** shows; Claude Code's settings.json no longer mentions brandkit"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_same_actions.py"
+    },
+    {
+     "test": "tests/browser/test_account_plugins.py::test_the_library_groups_them_and_turns_one_off_with_undo",
+     "feature": "Plugins",
+     "title": "The Library groups Claude account plugins and turns one off with Apply and Undo",
+     "why": "A person could not see or turn off plugins that the Claude app adds from their account.",
+     "steps": [
+      [
+       "Setup: copy a made-up Claude app folder (with the garden plugin) into the sample, and a newest chat where the Claude app listed garden:rivals",
+       "Claude Code's settings have no garden@inline entry"
+      ],
+      [
+       "Open **Library**, open **From your Claude account**, click garden",
+       "Details say \"From your Claude account\", \"The Claude app adds it from your Claude account.\" and \"2 skills \u00b7 1 agent \u00b7 1 MCP server\""
+      ],
+      [
+       "Click **Turn off for all projects\u2026**, then **Apply**",
+       "**Undo** shows; settings set garden@inline to false"
+      ],
+      [
+       "Click **Undo**",
+       "The change is recorded as undone; settings have no garden@inline entry"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_account_plugins.py"
+    },
+    {
+     "test": "tests/browser/test_plugins.py::test_a_sample_plugin_removed_from_claude_code_is_gone_from_its_settings",
+     "feature": "Plugins",
+     "title": "A plugin removed from Claude Code is gone from its settings",
+     "why": "Removing a plugin would leave its entry in Claude Code's settings.",
+     "steps": [
+      [
+       "Check Claude Code's settings",
+       "pr-review@demo-market is there and off"
+      ],
+      [
+       "In the Library open **demo-market**, pr-review's Details, click **More**, **Remove from Claude Code\u2026**, then **Apply**",
+       "**Undo** shows; pr-review@demo-market is gone from enabledPlugins"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_plugins.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_a_copy_moved_out_leaves_open_details",
+     "feature": "Details after a rescan",
+     "title": "A copy moved out on disk drops from the open Details, which stay on the skill",
+     "why": "Open Details would show a copy that no longer exists and offer to keep it",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills; there is at least one **Keep this one\u2026** button"
+      ],
+      [
+       "Setup: duo's folder is moved out of ~/.claude/skills",
+       "The Details no longer mention .claude/skills; no **Keep this one\u2026** button; the heading duo is still shown"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_details_of_a_thing_that_is_gone_close",
+     "feature": "Details after a rescan",
+     "title": "Details of a skill that is gone from every folder close",
+     "why": "The page would keep showing Details of a skill that no longer exists",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills"
+      ],
+      [
+       "Setup: duo's folder is moved out of both skill folders",
+       "The Details panel closes"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_a_redraw_keeps_focus_and_scroll",
+     "feature": "Details after a rescan",
+     "title": "A redraw of open Details keeps the focused button and the scroll place",
+     "why": "A keyboard user would lose their place each time the page rescans in the background",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills; a window 1280 by 420",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills"
+      ],
+      [
+       "Focus the first **Keep this one\u2026** button; scroll the Details panel to its bottom",
+       "The panel has scrolled down"
+      ],
+      [
+       "Setup: a new skill \"other\" is written to ~/.claude/skills; wait until the page rescans and draws the Details again",
+       "The panel is at the same scroll place; the same button has focus"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_a_change_in_preview_stays",
+     "feature": "Details after a rescan",
+     "title": "A change waiting in preview stays in preview after a redraw",
+     "why": "A background rescan could drop or double a change the person already put in the tray",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills"
+      ],
+      [
+       "Press **Keep this one\u2026**",
+       "The tray mentions duo"
+      ],
+      [
+       "Setup: a new skill \"other\" is written to ~/.claude/skills; wait until the page draws the Details again",
+       "**Copies in Cursor** has exactly one **In preview** button; the tray text is the same as before"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_more_and_a_fold_stay_open",
+     "feature": "Details after a rescan",
+     "title": "An open More and an open Technical details stay open after a redraw",
+     "why": "What the person opened would snap shut on every background rescan",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills"
+      ],
+      [
+       "Press **More**; open **Technical details**",
+       "\u2014"
+      ],
+      [
+       "Setup: a new skill \"other\" is written to ~/.claude/skills; wait until the page draws the Details again",
+       "**More** is still open; **Technical details** is still open"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_live_details.py::test_a_step_waits_and_the_card_is_drawn_again_after_back",
+     "feature": "Details after a rescan",
+     "title": "A step in Details is not redrawn by a rescan, and Back shows the new state",
+     "why": "A rescan would throw the person out of a step they are filling in, or Back would show old facts",
+     "steps": [
+      [
+       "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open the Library skill list with duo picked",
+       "**Copies in Cursor** lists .claude/skills"
+      ],
+      [
+       "Press **Turn off in some projects\u2026**",
+       "**Back** shows"
+      ],
+      [
+       "Setup: duo's folder is moved out of ~/.claude/skills; wait 5 seconds",
+       "The step is not drawn again"
+      ],
+      [
+       "Press **Back**",
+       "The Details no longer mention .claude/skills; no **Keep this one\u2026** button"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_live_details.py"
+    },
+    {
+     "test": "tests/browser/test_lighter_page.py::test_escape_gives_focus_back_to_the_row_not_to_its_add_cell",
+     "feature": "Keyboard focus",
+     "title": "Esc gives focus back to the row, not to its add cell",
+     "why": "A keyboard user pressing Enter after Esc would add a plugin by mistake",
+     "steps": [
+      [
+       "Open the Library plugin list",
+       "A plugin row with an add cell is shown"
+      ],
+      [
+       "Focus that row and press Enter",
+       "Details open"
+      ],
+      [
+       "Press Esc",
+       "Focus is on the same row"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_lighter_page.py"
+    },
+    {
+     "test": "tests/browser/test_lighter_page.py::test_escape_after_an_arrival_gives_focus_to_the_selected_row",
+     "feature": "Keyboard focus",
+     "title": "Esc after Details opened by a link gives focus to the picked row",
+     "why": "After arriving from a link and closing Details, a keyboard user would lose their place",
+     "steps": [
+      [
+       "Open the Library plugin list by an address with superpowers picked",
+       "Details open; one row is picked"
+      ],
+      [
+       "Focus the Details and press Esc",
+       "Details close; focus is on the picked row"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_lighter_page.py"
+    },
+    {
+     "test": "tests/browser/test_lighter_page.py::test_escape_after_a_click_on_a_row_gives_focus_to_that_row",
+     "feature": "Keyboard focus",
+     "title": "Esc after a click on a row gives focus to that row",
+     "why": "After closing Details a keyboard user would start again from the top",
+     "steps": [
+      [
+       "Open the Library plugin list; click the name in the second plugin row",
+       "Details open"
+      ],
+      [
+       "Press Esc",
+       "Details close; focus is on that row"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_lighter_page.py"
+    }
+   ],
+   "none": [
+    "**List \u2192 Differences**",
+    "**+** in a client's column, and **Add missing plugins and skills\u2026** (what it writes: check 13; in Cursor: by hand H5)",
+    "**Add to this project\u2026** (what it writes: check 12)",
+    "**+ Add \u2192 On this computer \u2192 Add a marketplace\u2026**",
+    "A server with a `${VAR}` header added into Codex reaches it in a new session: by hand H6",
+    "The map link's **\u00d7**",
+    "Unknown cells and the faint **\u2014** say why",
+    "What your organization turns off in Claude Code shows **Off** with its reason and no switch"
+   ]
+  },
+  {
+   "name": "Context",
+   "cases": [
+    {
+     "test": "tests/browser/test_limit_line.py::test_the_flag_opens_details_and_set_to_applies_then_undo_brings_the_first_state_back",
+     "feature": "The limit line",
+     "title": "The limit flag opens Details, Set to 1.1% applies, and Undo brings the first state back",
+     "why": "A person could not raise the skill list limit from its Details, or could not take the change back.",
+     "steps": [
+      [
+       "Open Context on Claude Code (medium sample).",
+       "The **Skill list limit** handle shows; the limit flag reads \"Limit: 8,000 characters \u00b7 1%\"; the handle has a grab cursor"
+      ],
+      [
+       "Hover the handle.",
+       "Hover words say \"Drag the line to set the limit\""
+      ],
+      [
+       "Click the limit flag.",
+       "Details show \"Skill list limit\", Now \"The default\", Suggested \"1.1%: all 20 skills fit\", Cost \"About 650 more characters in every chat\""
+      ],
+      [
+       "Click **Set to 1.1%** in Details.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.1%\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; Claude Code's settings file holds skillListingBudgetFraction 0.011; the page says \"The limit was changed after this chat: it is 1.1% now.\" and \"Estimate: On a 200K window, every skill would keep\"; the limit flag still reads \"Limit: 8,000 characters \u00b7 1%\"; the next-chats tag reads \"Next chats: 8,800 characters\""
+      ],
+      [
+       "Click **Undo**.",
+       "The settings file is as before; \"The limit was changed after this chat\" is gone; the next-chats tag is gone"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_a_drag_moves_place_by_place_snaps_and_a_release_adds_the_row_with_no_read",
+     "feature": "The limit line",
+     "title": "A drag goes place by place, snaps to the suggested place, and dragging back removes the change",
+     "why": "A person dragging the limit would skip places, miss the suggested one, or be left with a change they took back.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Press the handle and drag slowly to the right end of the bar.",
+       "The readout starts at \"1% now \u00b7 4 of 20 show only a name\" or \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\"; it shows \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\" on the way; past 1% the places come in this order: 1.1%, 1.2%, 1.3%, 1.4%, 1.5%, 1.7%, 2%, 2.5%, 3%, 3.5%, 4%; the page asks the server for nothing during the drag"
+      ],
+      [
+       "Still holding, move back to a little past the suggested-place mark.",
+       "The readout snaps to \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\""
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.1%\""
+      ],
+      [
+       "Drag the handle back onto the chat's limit line.",
+       "The readout says \"1% now \u00b7 4 of 20 show only a name\""
+      ],
+      [
+       "Let go.",
+       "**Apply** is gone from the Changes tray"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_a_drag_through_the_first_three_places_releases_on_the_third",
+     "feature": "The limit line",
+     "title": "A short drag passes 1%, 1.1%, 1.2% and lets go on 1.2%, which applies",
+     "why": "A person could not set a limit just above the suggested one by dragging.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Press the handle and move it a little to the right.",
+       "\u2014"
+      ],
+      [
+       "Keep dragging to 3% of the bar past the suggested-place mark.",
+       "The readout goes through \"1% now\", \"1.1%\", \"1.2%\" and no other place; the last reads \"1.2% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\"; the page asks the server for nothing during the drag"
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.2%\"; the next-chats tag reads \"Next chats: 9,600 characters\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; Claude Code's settings file holds skillListingBudgetFraction 0.012"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_the_hover_words_stay_off_the_tag_after_a_drag_until_the_pointer_comes_back",
+     "feature": "The limit line",
+     "title": "After a drag the hover words stay away until the pointer leaves and comes back",
+     "why": "Hover words would cover the new next-chats tag right after a drag.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Drag the handle right, then back onto the suggested-place mark, pointer still on the handle.",
+       "The readout says \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\""
+      ],
+      [
+       "Let go and keep the pointer still for a second.",
+       "The next-chats tag reads \"Next chats: 8,800 characters\"; no hover words show"
+      ],
+      [
+       "Move the pointer away and back onto the handle.",
+       "Hover words say \"Drag the line to set the limit\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_the_hover_words_stay_off_the_tag_after_a_key_move_until_the_pointer_comes_back",
+     "feature": "The limit line",
+     "title": "After a key move the hover words stay away until the pointer leaves and comes back",
+     "why": "Hover words would cover the new next-chats tag after a person sets the limit with keys.",
+     "steps": [
+      [
+       "Open Context on Claude Code and hover the handle.",
+       "The **Skill list limit** handle shows; hover words say \"Drag the line to set the limit\""
+      ],
+      [
+       "With the pointer resting there, focus the handle, press Right arrow, then Enter; wait a second.",
+       "The next-chats tag reads \"Next chats: 8,800 characters\"; no hover words show"
+      ],
+      [
+       "Move the pointer away and back onto the handle.",
+       "Hover words say \"Drag the line to set the limit\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_escape_during_a_drag_changes_nothing",
+     "feature": "The limit line",
+     "title": "Escape during a drag changes nothing",
+     "why": "A person who wants to call off a drag would still get a limit change.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Drag the handle near the right end of the bar, button still down.",
+       "The readout shows"
+      ],
+      [
+       "Press Escape.",
+       "The readout is gone"
+      ],
+      [
+       "Let go.",
+       "No **Apply** in the Changes tray; the handle reads \"1% now \u00b7 4 of 20 show only a name\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_keys_only_tab_to_the_handle_move_commit_take_back_and_open_details",
+     "feature": "The limit line",
+     "title": "With keys only, a person reaches the handle, moves it, sets it, takes it back and opens Details",
+     "why": "A keyboard user could not set the skill list limit.",
+     "steps": [
+      [
+       "Open Context on Claude Code, click an empty corner, and press Tab until the handle has focus.",
+       "Tab reaches the **Skill list limit** handle (within 80 presses)"
+      ],
+      [
+       "Press Right arrow, then Right arrow again.",
+       "After the first: the handle reads \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\"; after the second: it reads \"1.2% \u00b7 all 20 fit\u2026\""
+      ],
+      [
+       "Press Enter.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.2%\"; the page says \"After Apply, estimate\"; the handle keeps focus"
+      ],
+      [
+       "Press Left arrow twice.",
+       "After the first: the handle reads \"1.1% \u2026\"; after the second: \"1% now \u00b7 4 of 20 show only a name\""
+      ],
+      [
+       "Press Enter.",
+       "**Apply** is gone from the Changes tray; the handle keeps focus"
+      ],
+      [
+       "Press Enter again, with no move.",
+       "Details open with \"Skill list limit\""
+      ],
+      [
+       "Click **Close** in Details.",
+       "Focus is back on the handle"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::TestBackToTheDefault::test_the_line_drags_back_to_one_percent_and_apply_takes_the_key_out",
+     "feature": "The limit line",
+     "title": "A limit of 1.5% drags back to 1%, and Apply takes the setting out",
+     "why": "A person could not go back to Claude Code's default limit.",
+     "steps": [
+      [
+       "Setup: Claude Code's settings file sets the limit to 1.5%. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the page says \"The limit was changed after this chat: it is 1.5% now.\"; the handle reads \"1.5% now \u00b7 all 20 fit\""
+      ],
+      [
+       "Drag the handle onto the chat's limit line.",
+       "The readout starts \"1%, the default \u00b7 4 of 20 show only a name\""
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code back to 1%\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; skillListingBudgetFraction is gone from the settings file"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::TestCounted::test_the_line_drags_to_the_share_that_fits_the_count_and_the_page_after_apply",
+     "feature": "The limit line",
+     "title": "When Kitden cannot rebuild the chat's list, it counts all descriptions and the suggested 1.1% still applies",
+     "why": "A person whose chat Kitden cannot rebuild would get no working fix for cut skills.",
+     "steps": [
+      [
+       "Setup: the sample's skill use counts are turned round, so the chat's list cannot be rebuilt. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows and reads \"1% now \u00b7 4 of 20 show only a name\"; the page says \"4 of 20 skills showed only a name\""
+      ],
+      [
+       "Click the limit flag.",
+       "Details say Suggested \"1.1%: all 20 skills fit\" and \"Kitden could not rebuild this chat's list exactly, so it counts what all descriptions need.\""
+      ],
+      [
+       "Click **Close**, then drag the handle to the right end of the bar.",
+       "The page asks the server for nothing during the drag; a place reading \"1.1% \u00b7 all 20 fit \u00b7 about \u2026\" came on the way"
+      ],
+      [
+       "Still holding, move onto the suggested-place mark.",
+       "The readout shows that same 1.1% text"
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.1%\"; the page says \"After Apply, estimate: On a 200K window, every skill would keep its description.\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; the settings file holds skillListingBudgetFraction 0.011; the page says \"The limit was changed after this chat: it is 1.1% now.\" and \"Estimate: On a 200K window, every skill would keep\"; the limit flag reads \"Limit: 8,000 characters \u00b7 1%\"; the next-chats tag reads \"Next chats: 8,800 characters\"; the handle reads \"1.1% now \u00b7 all 20 fit\""
+      ],
+      [
+       "Click **Undo**.",
+       "The settings file is as before; \"The limit was changed after this chat\" is gone"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::TestLowerPlace::test_a_drag_down_to_1_2_percent_applies_and_undo_puts_1_3_back",
+     "feature": "The limit line",
+     "title": "From 1.3% the line drags down to 1.2%, stays put while waiting, applies, and Undo puts 1.3% back",
+     "why": "A person with a raised limit could not lower it, or the bar would jump while the change waits.",
+     "steps": [
+      [
+       "Setup: Claude Code's settings file sets the limit to 1.3%. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows and reads \"1.3% now \u00b7 all 20 fit\""
+      ],
+      [
+       "Drag the handle from its place down to the chat's limit line.",
+       "The page asks the server for nothing during the drag; the places come in this order: \"1.3% now\", \"1.2%\", \"1.1%\", \"1%, the default\""
+      ],
+      [
+       "Still holding, move back a third of the way toward 1.3%.",
+       "The readout says \"1.2% \u00b7 all 20 fit\""
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.2%\"; the next-chats tag reads \"Next chats: 9,600 characters\"; the handle stays where it was let go and the chat's limit line where it was (within 1 px)"
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; the settings file holds skillListingBudgetFraction 0.012"
+      ],
+      [
+       "Click **Undo**.",
+       "The settings file is as before, with 0.013"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::TestLowerPlace::test_keys_down_to_1_1_percent_apply_and_undo",
+     "feature": "The limit line",
+     "title": "From 1.3% two Left arrows and Enter set 1.1%, which applies and undoes",
+     "why": "A keyboard user could not lower a raised limit.",
+     "steps": [
+      [
+       "Setup: Claude Code's settings file sets the limit to 1.3%. Open Context on Claude Code and focus the handle.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Press Left arrow, then Left arrow again.",
+       "After the first: the handle reads \"1.2% \u00b7 all 20 fit\"; after the second: \"1.1% \u00b7 all 20 fit\""
+      ],
+      [
+       "Press Enter.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.1%\"; the handle keeps focus"
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; the settings file holds skillListingBudgetFraction 0.011"
+      ],
+      [
+       "Click **Undo**.",
+       "The settings file holds 0.013 again"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::test_the_limit_line_counts_the_changes_waiting_in_the_preview",
+     "feature": "The limit line",
+     "title": "The limit line counts the skill changes waiting in the preview",
+     "why": "The handle would tell a person a different count than the verdict while changes wait.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle reads \"1% now \u00b7 4 of 20 show only a name\""
+      ],
+      [
+       "Click release-notes and choose **Off** in Details.",
+       "Details show release-notes; the verdict says \"3 of 19 skills would show only a name\"; the handle reads \"1% now \u00b7 3 of 19 show only a name\"; 16 skills show a description and 3 only a name"
+      ],
+      [
+       "Choose **Name only**.",
+       "The verdict says \"3 of 20 skills would show only a name\"; the handle reads \"1% now \u00b7 3 of 20 show only a name\""
+      ],
+      [
+       "Choose **On**.",
+       "The page says \"4 of 20 skills showed only a name.\"; the handle reads \"1% now \u00b7 4 of 20 show only a name\"; **Apply** is gone from the Changes tray"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::test_the_handle_stays_when_the_preview_makes_everything_fit_and_the_limit_waits_too",
+     "feature": "The limit line",
+     "title": "With a skill off in the preview, a new limit and the skill switch both count together",
+     "why": "With several changes waiting, the limit line would tell a person the wrong count.",
+     "steps": [
+      [
+       "Open Context on Claude Code; click dataviz and choose **Off** in Details.",
+       "Details show dataviz; the verdict says \"every skill would keep its description\"; the handle reads \"1% now \u00b7 all 19 fit\""
+      ],
+      [
+       "Drag the handle to the right end of the bar.",
+       "Every place on the way says \"all 19 fit\"; the readout ends on \"4% \u00b7 all 19 fit\""
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 4%\"; the handle reads \"4% \u00b7 all 19 fit\""
+      ],
+      [
+       "Choose **On** for dataviz.",
+       "The handle reads \"4% \u00b7 all 20 fit\u2026\"; the verdict says \"every skill would keep its description\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_off.py::TestCodexCounted::test_the_codex_line_is_there_and_said_as_a_count",
+     "feature": "The limit line",
+     "title": "On Codex, a chat Kitden cannot rebuild still has the limit line, said as a count",
+     "why": "A Codex user would lose the limit line, or think the numbers are from their real chat when Kitden only counted.",
+     "steps": [
+      [
+       "Setup: only a newer, cut-short Codex chat; one of its skill files (gamma) deleted since",
+       "\u2014"
+      ],
+      [
+       "Open Context and press **Codex**",
+       "The page says \"Kitden could not rebuild your last Codex list\"; the limit handle shows; the last label on the line reads \"Skill list now, estimate\""
+      ],
+      [
+       "Click the **Limit** label on the line",
+       "Details say \"Kitden could not rebuild this chat's list\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_off.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_a_projects_own_share_is_in_the_lede",
+     "feature": "The limit line",
+     "title": "A project's own skill list share is in the opening line",
+     "why": "A person would see the global share instead of the share their project sets for itself.",
+     "steps": [
+      [
+       "Setup: website's settings set the skill list share to 1.5% (and the other sample changes as above)",
+       "\u2014"
+      ],
+      [
+       "Open **Context** for the project website",
+       "The page says \"use 1.5% of the context window\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_drag_steps_are_measured_and_fast",
+     "feature": "The limit line's motion",
+     "title": "Each drag step is timed and takes under 50 ms on average",
+     "why": "Dragging the limit would feel slow and jumpy.",
+     "steps": [
+      [
+       "Open Context on Claude Code; Setup: clear the page's timings of drag steps.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Drag the handle to the right end in 60 moves, press Escape, let go.",
+       "At least 9 drag steps were timed; they average under 50 ms"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_the_handle_glides_to_the_next_place_and_ends_there",
+     "feature": "The limit line's motion",
+     "title": "The handle glides to the next place and stops exactly on it",
+     "why": "The handle would jump roughly or stop off its place, so the line shows the wrong limit.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; its position is set to glide"
+      ],
+      [
+       "Focus the handle and press Right arrow.",
+       "At once the handle reads \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\" and the readout says the same"
+      ],
+      [
+       "Wait until the handle stands still.",
+       "Its middle is within 1 px of its place on the bar; no motion is left running on it"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_at_800_px_with_reduced_motion_the_drag_gives_the_same_places",
+     "feature": "The limit line's motion",
+     "title": "At 800 px with reduced motion a drag gives the same places and the readout stays in the window",
+     "why": "On a narrow window a person could miss places or lose the readout off the screen.",
+     "steps": [
+      [
+       "Setup: a tab 800 px wide with reduced motion. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Drag the handle to the right end of the bar.",
+       "The readout showed \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\" on the way and ends on \"4% \u2026\"; the readout is inside the 800 px window"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_with_reduced_motion_the_line_lands_on_each_place_at_once",
+     "feature": "The limit line's motion",
+     "title": "With reduced motion the line moves to each place at once",
+     "why": "A person who asked for reduced motion would still see the line glide.",
+     "steps": [
+      [
+       "Setup: a tab 800 px wide with reduced motion. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the line's grip, the next-chats line, its tag and the readout have no glide"
+      ],
+      [
+       "Focus the handle and press Right arrow.",
+       "The handle reads \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\"; nothing on those parts is moving"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::test_at_800_px_the_twelve_places_are_apart_and_each_can_be_had_with_the_pointer",
+     "feature": "The limit line's motion",
+     "title": "At 800 px the twelve places stand apart and each one can be reached with the pointer",
+     "why": "On a narrow window some limit places would be too close to pick with the mouse.",
+     "steps": [
+      [
+       "Setup: a tab 800 px wide with reduced motion. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Press the handle and walk the right half of the bar in 200 small moves, noting where the handle stands at each place; press Escape and let go.",
+       "12 places were found; they stand left to right in order; each is at least 12 px (the handle's width) from the next"
+      ],
+      [
+       "For each place: press the handle, move to that place's spot, read the readout, press Escape and let go.",
+       "The readout names that place, for all 12"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_limit_line.py::TestCodex::test_the_codex_line_drags_to_500_tokens_applies_and_undo",
+     "feature": "Codex's limit",
+     "title": "The Codex limit line drags to 500 tokens, applies, and Undo puts the config back",
+     "why": "A person could not fix cut Codex skill descriptions from Context.",
+     "steps": [
+      [
+       "Setup: the sample's Codex skills are removed and a newer Codex chat is written with three skills (alpha, beta, gamma) on a tiny window, two cut short. Open Context and click **Codex**.",
+       "**Codex** is pressed; the **Skill list limit** handle reads \"\u2026 tokens now \u00b7 2 of 3 cut\u2026\""
+      ],
+      [
+       "Click the limit flag.",
+       "Details say Now \"The default\" and Suggested \"500 tokens: no description is cut and no skill is left out\""
+      ],
+      [
+       "Click **Close**, then drag the handle to the right end of the bar.",
+       "The page asks the server for nothing during the drag; a place \"500 tokens \u00b7 all 3 fit\u2026\" came on the way; the last place starts \"10,000 tokens \u00b7 all 3 fit\""
+      ],
+      [
+       "Still holding, move just past the suggested-place mark.",
+       "The readout starts \"500 tokens \u00b7 all 3 fit\""
+      ],
+      [
+       "Let go.",
+       "The Changes tray says \"Set the skill list limit of Codex to 500 tokens\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; Codex's config.toml holds skills.max_context_tokens 500; the page says \"The limit was changed after this chat: it is 500 tokens now.\""
+      ],
+      [
+       "Click **Undo**.",
+       "config.toml is as before"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_limit_line.py"
+    },
+    {
+     "test": "tests/browser/test_codex_top_limit.py::test_one_window_one_sentence_and_the_label_of_the_limit_set",
+     "feature": "Codex's limit",
+     "title": "At Codex's top limit there is one window, one sentence on Context and Overview, and only the set limit after Apply",
+     "why": "A Codex user with many skills would be told the top limit fixes everything, or see two limits.",
+     "steps": [
+      [
+       "Setup: 150 long Codex skills, and a Codex chat that sent only names. Open Context and click **Codex**.",
+       "**Codex** is pressed; the page says \"Estimate: On a 272K window\"; only one window card shows; the page says \"10,000 tokens: no skill is left out, N of N cut short\""
+      ],
+      [
+       "Go to Overview.",
+       "The \"Skill list in Codex\" card says the same \"10,000 tokens: no skill is left out, N of N cut short\" and not \"leaves none out\""
+      ],
+      [
+       "Go back to Context on Codex and click **Set to 10,000 tokens**.",
+       "**Codex** is pressed; the Changes tray says \"Set the skill list limit of Codex to 10,000 tokens\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; config.toml holds skills.max_context_tokens 10000; the page says \"the limit is 10,000 tokens now\"; still one window card; no \"Default limit\""
+      ],
+      [
+       "Click **Undo**.",
+       "config.toml is as before"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_codex_top_limit.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::TestAdded::test_skills_added_after_the_chat_are_said_and_drawn_as_an_estimate",
+     "feature": "The estimate after changes",
+     "title": "Skills added after the chat keep the chat's fact and show an estimate for now",
+     "why": "A person would not learn that new skills push more descriptions out of the list.",
+     "steps": [
+      [
+       "Setup: two new skills, changelog and api-review, are written after the last chat. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the page says \"4 of 20 skills showed only a name.\"; the \"200K window, Last chat\" card says \"4 of 20 showed only a name\""
+      ],
+      [
+       "Look at the estimate under the fact, the bar and the skill groups.",
+       "The page says \"Your skills changed after this list was sent. Start a new chat to see the new list.\" and \"Estimate: On a 200K window, 6 of 22 skills would show only a name.\"; the picture is labelled \"Skill list now, estimate\"; 16 skills show a description and 6 only a name; 6 bar pieces are over the limit; changelog and api-review each show once among the name-only skills; the handle reads \"1% now \u00b7 6 of 22 show only a name\""
+      ],
+      [
+       "Click the **1M window, Estimate** card.",
+       "\"Your skills changed after this list was sent\u2026\" is gone; 22 skills show, all 22 with a description and none name-only"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::test_a_skill_turned_off_after_the_chat_is_said_at_rest_until_undo",
+     "feature": "The estimate after changes",
+     "title": "A skill turned off and applied shows as an estimate until Undo",
+     "why": "After turning a skill off, a person would not see what the next chat will get.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the page says \"4 of 20 skills showed only a name.\" and not \"Your skills changed after this list was sent\u2026\"; the picture is labelled \"Skill list\"; 16 skills show a description and 4 only a name"
+      ],
+      [
+       "Click the dataviz skill and choose **Off** in Details.",
+       "Details show dataviz; the page says \"After Apply, estimate: On a 200K window, every skill would keep\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; Claude Code's settings file has skillOverrides dataviz \"off\"; the page still says \"4 of 20 skills showed only a name.\" and now \"Your skills changed after this list was sent\u2026\", \"Estimate: On a 200K window, every skill would keep its\", \"Estimate: about N characters left before\"; the picture is labelled \"Skill list now, estimate\"; 19 skills show a description and 0 only a name; no bar piece is over the limit; dataviz shows as off"
+      ],
+      [
+       "Click **Undo**.",
+       "The settings file is as before; \"Your skills changed\u2026\" is gone; the picture is labelled \"Skill list\"; 16 with a description and 4 name-only again"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::test_after_the_limit_is_raised_the_bar_shows_what_would_fit_now",
+     "feature": "The estimate after changes",
+     "title": "After the limit is raised the bar shows that everything would fit now",
+     "why": "After raising the limit a person would still see skills marked as not sent.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the label \"Over the limit: not sent\" shows on the bar"
+      ],
+      [
+       "Focus the handle, press Right arrow, then Enter.",
+       "The Changes tray says \"Set the skill list limit of Claude Code to 1.1%\""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; the page says \"The limit was changed after this chat: it is 1.1% now.\" and \"4 of 20 skills showed only a name.\"; the picture is labelled \"Skill list now, estimate\"; no bar piece is over the limit; no \"Over the limit: not sent\" label; 20 skills show a description and 0 only a name"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::TestCodexAdded::test_codex_skills_added_after_the_chat_are_said_and_drawn_as_an_estimate",
+     "feature": "The estimate after changes",
+     "title": "Codex skills added after the chat show an estimate, and turning them off clears it",
+     "why": "A Codex user would not learn that new skills get their descriptions cut.",
+     "steps": [
+      [
+       "Setup: the sample's Codex skills are removed; a newer Codex chat sent alpha, beta and gamma whole; later1 and later2 are added after it. Open Context and click **Codex**.",
+       "**Codex** is pressed; the page says \"all 3 skills were sent with full descriptions.\"; the \"Last chat \u00b7 Nov 20\" card says \"All 3 sent in full\""
+      ],
+      [
+       "Look at the estimate, the bar and the skill groups.",
+       "The page says \"Your skills changed after this list was sent\u2026\" and \"Estimate: On a \u2026K window, \u2026 4 of 5 desc\u2026\"; the picture is labelled \"Skill list now, estimate\"; 1 skill shows in full and 4 cut; 4 bar pieces are over the limit; later1 and later2 are cut, each with \"N of M\" after its name; the handle reads \"\u2026 now \u00b7 4 of 5 cut short\"; only one window card shows"
+      ],
+      [
+       "Choose **Off** for later1, then for later2, in their Details.",
+       "Details show each skill; the verdict says \"every skill would keep its full description\"; the handle reads \"\u2026 now \u00b7 all 3 fit\"; 3 skills in full and 0 cut"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_now.py::TestCodexOff::test_a_codex_skill_turned_off_after_the_chat_is_said_at_rest_until_undo",
+     "feature": "The estimate after changes",
+     "title": "A Codex skill turned off and applied shows as an estimate until Undo",
+     "why": "After turning a Codex skill off, a person would not see what the next chat will get.",
+     "steps": [
+      [
+       "Setup: the sample's Codex skills are removed and a newer Codex chat is written with alpha, beta, gamma on a tiny window, two cut short. Open Context and click **Codex**.",
+       "**Codex** is pressed; the page says \"2 of 3 descriptions were cut to N\u2013M characters\" and not \"Your skills changed\u2026\"; the picture is labelled \"Skill list\"; 1 skill in full and 2 cut"
+      ],
+      [
+       "Click gamma and choose **Off** in Details.",
+       "Details show gamma; the page says \"After Apply, estimate: \""
+      ],
+      [
+       "Click **Apply**.",
+       "**Undo** shows; config.toml holds \"enabled = false\"; the page still says \"2 of 3 descriptions were cut\u2026\" and now \"Your skills changed\u2026\", \"Estimate: On a NK window, every skill would keep its full description\", \"Estimate: about N tokens left before\"; the picture is labelled \"Skill list now, estimate\"; 2 in full and 0 cut; no bar piece is over the limit; gamma shows as off"
+      ],
+      [
+       "Click **Undo**.",
+       "config.toml is as before; \"Your skills changed\u2026\" is gone; the picture is labelled \"Skill list\"; 1 in full and 2 cut again"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_now.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_a_skill_removed_since_the_chat_is_gone_from_the_count",
+     "feature": "Counts and skill states",
+     "title": "A skill removed since the chat is left out of the count",
+     "why": "A removed skill would still count against the limit and the suggested fix would be wrong.",
+     "steps": [
+      [
+       "Setup: the brandkit skill folder is deleted after the last chat. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the page says \"Your skills changed after this list was sent.\" and \"3 of 19 skills would show only a name\"; no brandkit skill shows; no \"Skills Kitden cannot place\"; the fix line says \"1.1%: all 19 skills fit\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_a_skill_of_yours_named_like_a_built_in_one_is_a_skill_of_its_own",
+     "feature": "Counts and skill states",
+     "title": "Your own dataviz and the built-in dataviz show as two skills",
+     "why": "A person's own skill would be hidden behind a built-in one of the same name.",
+     "steps": [
+      [
+       "Setup: the person adds their own dataviz skill after the chat (Claude Code has a built-in one). Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the page says \"Your skills changed after this list was sent.\"; dataviz is in the \"Built into Claude Code\" group and in the \"Your skills\" group"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_each_of_two_skills_of_one_name_opens_its_own_details",
+     "feature": "Counts and skill states",
+     "title": "Each of two dataviz skills opens its own Details and only the built-in one changes",
+     "why": "A person would read or switch off the wrong one of two skills with one name.",
+     "steps": [
+      [
+       "Setup: the person adds their own dataviz skill. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Click dataviz in \"Your skills\".",
+       "Details say \"My own charts.\""
+      ],
+      [
+       "Focus dataviz in \"Built into Claude Code\" and press Enter.",
+       "Details say \"Built into Claude Code\" and not \"My own charts.\"; the built-in pill is selected, the own one is not"
+      ],
+      [
+       "Focus your own dataviz and press Space.",
+       "Details say \"My own charts.\""
+      ],
+      [
+       "Focus the built-in dataviz, press Enter, click **Off**.",
+       "The built-in pill is marked as changed, the own one is not; the preview asks to change only Claude Code's built-in dataviz"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_the_estimate_turns_off_only_the_one_of_two_skills_of_one_name",
+     "feature": "Counts and skill states",
+     "title": "Turning off one of two dataviz skills leaves the other on the bar",
+     "why": "Turning off one skill would also drop another skill of the same name from the estimate.",
+     "steps": [
+      [
+       "Setup: the person adds their own dataviz skill. Runs twice: once turning off the one in \"Your skills\", once the one \"Built into Claude Code\". Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the bar has 2 dataviz pieces of different widths"
+      ],
+      [
+       "Click the dataviz to turn off and click **Off** in Details.",
+       "The verdict says \"After Apply, estimate:\"; the page's estimate turns off only that skill (key dataviz#2 for yours, dataviz for the built-in); that pill waits to go off; the other one shows normal (not waiting, not apart, not name-only, not off); 1 dataviz piece is left on the bar"
+      ],
+      [
+       "Press the dataviz piece left on the bar.",
+       "Details show the other skill (\"My own charts.\" or \"Built into\u2026\")"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_a_large_setup_gets_the_largest_share_and_the_cause_in_view",
+     "feature": "Counts and skill states",
+     "title": "A large setup gets the largest share as the fix, and the built-in skills' cost is said",
+     "why": "A person with many skills would get no fix and no reason why the list is full.",
+     "steps": [
+      [
+       "Setup: 40 more long skills, and a new Claude Code chat. Open Context on Claude Code.",
+       "The **Skill list limit** handle shows; the fix line says \"4%: 21 of 60 skills still show only a name\" with a **Set to 4%** button; the page says \"Claude Code's built-in skills always keep their description: they take 7,604 of the 8,000 characters.\""
+      ],
+      [
+       "Press Right arrow on the handle 11 times, reading it each time.",
+       "The count of name-only skills (of 60) never goes up from one place to the next"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_counts.py::test_off_for_all_projects_reads_off_and_an_unused_skill_says_not_used",
+     "feature": "Counts and skill states",
+     "title": "A skill off for all projects reads Off, and an unused skill says not used",
+     "why": "A person would think a skill is off only in one project, or could not spot skills they never use.",
+     "steps": [
+      [
+       "Setup: brandkit turned off in the user's Claude Code settings; brainstorming and dup-a to dup-d copied into Claude Code's and Cursor's skill folders",
+       "\u2014"
+      ],
+      [
+       "Open Context on Claude Code",
+       "The brandkit pill says \"Off\" and not \"in atlas\"; the release-notes pill says \"not used\"; the superpowers:brainstorming pill does not say \"not used\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_counts.py"
+    },
+    {
+     "test": "tests/browser/test_last_tails.py::test_a_picked_project_with_no_chat_shows_its_own_states",
+     "feature": "Counts and skill states",
+     "title": "A picked project with no chat shows its own skill states",
+     "why": "With a project picked, pills would show another project's on/off states and mislead the person.",
+     "steps": [
+      [
+       "Setup: skills woff and poff; woff off in website's settings, poff off in atlas's",
+       "\u2014"
+      ],
+      [
+       "Open Context with website picked",
+       "The window card says \"in atlas\"; woff's tag reads \"Off\"; poff shows and does not say \"Off\"; the superpowers group says \"website's own settings set this plugin\""
+      ],
+      [
+       "Pick All projects",
+       "poff's tag reads \"Off in atlas\"; woff does not say \"Off\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_last_tails.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_a_codex_skill_turned_off_stays_struck_through_with_its_switch",
+     "feature": "Codex skills",
+     "title": "A Codex skill turned off stays on Context, struck through, with its On switch",
+     "why": "A person could not find a Codex skill they turned off to turn it back on.",
+     "steps": [
+      [
+       "Setup: a Codex skill \"later\" is added after the last Codex chat and turned off in config.toml. Open Context and click **Codex**.",
+       "The later skill shows as off"
+      ],
+      [
+       "Click it.",
+       "Details say \"Off: your next chat does not list it.\" and show an **On** button"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_codex_own_skills_say_the_true_reason",
+     "feature": "Codex skills",
+     "title": "Codex's own skills say the true reason they cannot be switched",
+     "why": "A person would be told Kitden lost a skill file that it actually read.",
+     "steps": [
+      [
+       "Setup: Codex's own imagegen skill under ~/.codex/skills/.system, listed in the last Codex chat. Open Context and click **Codex**.",
+       "imagegen is in the \"Built into Codex\" group; the page does not say \"Kitden did not find this skill's file\""
+      ],
+      [
+       "Open the Codex group and click imagegen.",
+       "Details say \"Kitden has not checked that Codex can turn this skill off\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_codex_nested.py::test_a_codex_skill_inside_another_one_has_a_switch_on_context",
+     "feature": "Codex skills",
+     "title": "A Codex skill inside another skill's folder has its own switch",
+     "why": "A person could not turn off a nested skill alone, or turning it off would take the outer skill too.",
+     "steps": [
+      [
+       "Setup: a newer Codex chat only; skill qdrant with hybrid-search inside its folder; keep a copy of Codex's config file",
+       "\u2014"
+      ],
+      [
+       "Open Context and press **Codex**; click the hybrid-search pill",
+       "Details show \"hybrid-search\""
+      ],
+      [
+       "Press **Off** in Details",
+       "\u2014"
+      ],
+      [
+       "Press **Apply** in the Changes tray",
+       "**Undo** shows; Codex's config file names hybrid-search's file; hybrid-search is drawn off; qdrant stays on"
+      ],
+      [
+       "Press **Undo**",
+       "Codex's config file is back as it was"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_codex_nested.py"
+    },
+    {
+     "test": "tests/browser/test_context_numbers.py::test_a_cut_skills_details_name_the_fix_context_names",
+     "feature": "Details and switches",
+     "title": "A cut skill's Details name the same fix as Context",
+     "why": "Details and Context would give a person two different fixes for one problem.",
+     "steps": [
+      [
+       "Open Context on Claude Code.",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Click the brandkit skill.",
+       "Details say \"No room for its description. Set to 1.1% gives it room.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_numbers.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_all_projects_on_context_names_the_last_chats_folder",
+     "feature": "Details and switches",
+     "title": "All projects on Context names the last chat's folder, and the Library says the same",
+     "why": "A person would not learn that a plugin is off in one project because of that project's own settings.",
+     "steps": [
+      [
+       "Setup: Codex's browser plugin is off in atlas's config (and the other sample changes as above)",
+       "\u2014"
+      ],
+      [
+       "Open **Context** and click the **Codex** card",
+       "**Codex** is pressed; the first card's label says \"Last chat \u00b7 \u2026 \u00b7 in atlas\"; the browser plugin group says \"atlas's own settings set this plugin\""
+      ],
+      [
+       "Open browser@openai-bundled's Details in the Library plugins list",
+       "Details say \"Codex loads it in every project except atlas: atlas's own settings turn it off there.\" and \"On \u00b7 Off in atlas\"; they do not say \"Codex loads it in every project.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_same_actions.py::test_a_codex_skill_that_is_off_turns_on_from_context_and_the_library",
+     "feature": "Details and switches",
+     "title": "A Codex skill that is off has the same switch on Context and in the Library",
+     "why": "Context and the Library would offer different switches for the same skill, or turning it on would not reach Codex's config.",
+     "steps": [
+      [
+       "Setup: Codex's code-review skill is off in config.toml; atlas's local settings turn superpowers off",
+       "\u2014"
+      ],
+      [
+       "Open **Context**, click the **Codex** card, then the code-review pill",
+       "**Codex** is pressed; the \"Codex \u00b7 all projects\" switch has **On**, **Off**; Details say \"Codex has no Name only setting.\""
+      ],
+      [
+       "Open code-review's Details in the Library skills list",
+       "**Off** is pressed in its \"Codex \u00b7 all projects\" switch"
+      ],
+      [
+       "Click **On**, then **Apply**",
+       "1 change is recorded; **Undo** shows; config.toml has code-review with enabled = true"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_same_actions.py"
+    },
+    {
+     "test": "tests/browser/test_same_actions.py::test_with_a_project_picked_a_plugin_has_the_librarys_switches_on_context",
+     "feature": "Details and switches",
+     "title": "With a project picked, a plugin has the Library's switches on Context",
+     "why": "A person in a project view would get fewer or other plugin actions on Context than in the Library.",
+     "steps": [
+      [
+       "Setup: atlas's local settings turn superpowers off (and Codex's code-review is off)",
+       "\u2014"
+      ],
+      [
+       "In the Library plugins list for project atlas, open superpowers' Details",
+       "**Follow all projects\u2026** shows; it is among the plugin's switch buttons"
+      ],
+      [
+       "Open **Context** for atlas and look at the superpowers group",
+       "Its switches are the same buttons as in the Library, in the same order, with **Follow all projects\u2026**; no \"no switch here\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_same_actions.py"
+    },
+    {
+     "test": "tests/browser/test_one_panel.py::test_a_skill_has_one_details_panel_on_context_and_in_the_library",
+     "feature": "Details and switches",
+     "title": "A skill has one Details panel on Context and in the Library",
+     "why": "Context and the Library would offer different actions for the same skill.",
+     "steps": [
+      [
+       "Setup: atlas's local settings turn brandkit off",
+       "\u2014"
+      ],
+      [
+       "Open **Context** and click the brandkit pill",
+       "The **Skill list limit** handle shows; Details show \"brandkit\" and \"Size\""
+      ],
+      [
+       "Note the action buttons, with **More** opened",
+       "\u2014"
+      ],
+      [
+       "Open brandkit's Details in the Library skills list",
+       "Details show \"brandkit\"; the action buttons are the same, in the same order (leaving out **Show in Context**); they include **Turn off in some projects\u2026**"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_panel.py"
+    },
+    {
+     "test": "tests/browser/test_one_panel.py::test_a_skill_off_in_the_last_chats_project_says_where",
+     "feature": "Details and switches",
+     "title": "A skill off in the last chat's project says where",
+     "why": "A person would think a skill is on everywhere when it is off in the project of their last chat.",
+     "steps": [
+      [
+       "Setup: atlas's local settings turn brandkit off (the last Claude Code chat was in atlas)",
+       "\u2014"
+      ],
+      [
+       "Open **Context**",
+       "The **Skill list limit** handle shows; the brandkit pill says \"Off in atlas\""
+      ],
+      [
+       "Click the brandkit pill",
+       "Details say \"On \u00b7 Off in atlas\" and \"every project except atlas\"; no \"no switch here\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_panel.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_a_drag_from_a_pill_picks_what_it_crosses_and_opens_no_details",
+     "feature": "Pick several skills",
+     "title": "A drag across pills picks every pill it crosses and opens no Details",
+     "why": "A person could not pick a row of skills in one move, or a drag would open Details by mistake.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The **Your skills** group has 3 pills"
+      ],
+      [
+       "Press the mouse on the first pill (brandkit), drag across to the third (shared-style), let go",
+       "All 3 pills in **Your skills** are picked; the bar says \"3 selected\"; Details are not open; no selection band is left on the page"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_cmd_click_and_shift_click_pick_and_a_plain_click_opens_details",
+     "feature": "Pick several skills",
+     "title": "Cmd/Ctrl-click and Shift-click pick skills, a plain click still opens Details",
+     "why": "A person could not pick a range of skills, or picking would take away the plain click that opens Details.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "\u2014"
+      ],
+      [
+       "Cmd/Ctrl-click the first pill of **Your skills**",
+       "The bar says \"1 selected\""
+      ],
+      [
+       "Shift-click the third pill of **Your skills**",
+       "The bar says \"3 selected\"; the picked pills are brandkit, release-notes, shared-style; Details are not open"
+      ],
+      [
+       "Click the dataviz pill with no key held",
+       "Details open and show \"dataviz\"; still 3 pills picked"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_shift_space_picks_from_the_keyboard_and_escape_lets_go",
+     "feature": "Pick several skills",
+     "title": "Shift+Space picks a skill from the keyboard and Escape lets the pick go",
+     "why": "A keyboard user could not pick skills, or the key would scroll the page or open Details instead.",
+     "steps": [
+      [
+       "Open Context on Claude Code; put focus on the release-notes pill in **Your skills**",
+       "\u2014"
+      ],
+      [
+       "Press Shift+Space",
+       "release-notes is picked; the bar says \"1 selected\"; Details are not open; the page did not scroll"
+      ],
+      [
+       "Press Escape",
+       "No pill is picked; the bar is hidden"
+      ],
+      [
+       "Put focus on release-notes again and press Space alone",
+       "Details open"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_picking_and_clearing_leave_every_pill_where_it_was",
+     "feature": "Pick several skills",
+     "title": "Picking a skill and pressing Clear move no pill on the page",
+     "why": "The pills would jump when the pick bar shows or hides, and a person would click the wrong skill.",
+     "steps": [
+      [
+       "Open Context on Claude Code; scroll **Your skills** to the top of the view",
+       "\u2014"
+      ],
+      [
+       "Cmd/Ctrl-click brandkit",
+       "The bar says \"1 selected\"; every pill of the groups is where it was"
+      ],
+      [
+       "Press **Clear** in the bar",
+       "The bar is hidden; every pill is where it was"
+      ],
+      [
+       "Scroll **Your skills** to the middle of the view; Cmd/Ctrl-click brandkit",
+       "The bar says \"1 selected\"; every pill is where it was"
+      ],
+      [
+       "Press **Clear** in the bar",
+       "The bar is hidden; every pill is where it was"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_turn_off_two_skills_is_one_apply_and_one_undo",
+     "feature": "Pick several skills",
+     "title": "Turning off two picked skills is one Apply and one Undo",
+     "why": "Turning off several skills would make many changes to apply and undo one by one, or Undo would leave the settings changed.",
+     "steps": [
+      [
+       "Setup: keep a copy of Claude Code's settings file; open Context on Claude Code",
+       "\u2014"
+      ],
+      [
+       "Cmd/Ctrl-click brandkit and shared-style",
+       "The bar says \"2 selected\""
+      ],
+      [
+       "Press **Turn off** in the bar",
+       "The Changes tray shows **Apply all**; the page asked for one preview only; the brandkit and shared-style pills both say \"in preview\""
+      ],
+      [
+       "Press **Apply all**",
+       "**Undo** shows; brandkit and shared-style are drawn off; Kitden recorded one change"
+      ],
+      [
+       "Press **Undo**",
+       "The settings file is back as it was; the one change is \"undone\"; neither pill is drawn off"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_escape_lets_the_pick_go_first_and_then_closes_details",
+     "feature": "Pick several skills",
+     "title": "Escape first lets the pick go, a second Escape closes Details",
+     "why": "One Escape would throw away both the pick and the open Details, or never close Details.",
+     "steps": [
+      [
+       "Open Context on Claude Code; click the dataviz pill",
+       "Details open"
+      ],
+      [
+       "Cmd/Ctrl-click brandkit and shared-style",
+       "The bar says \"2 selected\""
+      ],
+      [
+       "Press Escape",
+       "The bar is hidden; no pill is picked; Details are still open"
+      ],
+      [
+       "Press Escape again",
+       "Details close"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_the_whole_group_head_folds_the_group_and_a_badge_is_whole",
+     "feature": "Pick several skills",
+     "title": "The pick mark is not cut off, and the whole group head folds the group",
+     "why": "The check mark on a picked pill would be cut off, or a press low on a group head would start a selection band instead of folding the group.",
+     "steps": [
+      [
+       "Open Context on Claude Code; scroll **Your skills** into view",
+       "\u2014"
+      ],
+      [
+       "Cmd/Ctrl-click the first pill of the group",
+       "Its check mark is inside the group's open area, not cut off at the top; no pill moved"
+      ],
+      [
+       "Press **Clear** in the bar",
+       "\u2014"
+      ],
+      [
+       "Press the mouse on the lowest pixels of the group head and drag down and right",
+       "No selection band is drawn"
+      ],
+      [
+       "Let go; click the lowest pixels of the group head",
+       "The group is folded"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_context_pick.py::test_a_pill_reached_by_tab_is_not_under_the_stuck_bar",
+     "feature": "Pick several skills",
+     "title": "A pill reached by the keyboard is not hidden under the stuck pick bar",
+     "why": "A keyboard user would move focus to a pill they cannot see, because the pick bar covers it.",
+     "steps": [
+      [
+       "Open Context on Claude Code; Cmd/Ctrl-click brandkit",
+       "The bar says \"1 selected\""
+      ],
+      [
+       "Setup: add room under the page and scroll so the pick bar sticks to the top and release-notes sits just under it",
+       "The pick bar is stuck at the top of the content"
+      ],
+      [
+       "Put focus on the release-notes pill",
+       "The whole pill is below the stuck bar"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_pick.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_pick_a_chat_and_go_back",
+     "feature": "The chat menu",
+     "title": "Pick another chat by keys and go back to the last chat",
+     "why": "A person could not look at an older chat's skill list, or could not get back to their last chat.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The window card's label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Put focus on the label and press ArrowDown",
+       "The **Chats** menu has focus; it has 11 rows; the first row says \"you wrote here last\" and starts with \"Oct 1, \" a time \" \u00b7 Sonnet 4.6 \u00b7 atlas\""
+      ],
+      [
+       "Press ArrowDown, then Enter",
+       "The label reads \"Chat \u00b7 Sep 29 \u00b7 in sandbox\"; the verdict starts \"In this chat on Sep 29, \"; the line under the cards says \"Another chat, not your last one.\"; focus is on the label"
+      ],
+      [
+       "Press **Back to your last chat**",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; the \"Another chat\" line is gone; the verdict starts \"In your last chat on Oct 1, \"; focus is on the label"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_escape_closes_the_menu",
+     "feature": "The chat menu",
+     "title": "Escape closes the chat menu and gives focus back to the label",
+     "why": "A keyboard user would be stuck in an open menu or lose their place on the page.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Click the label",
+       "The **Chats** menu shows"
+      ],
+      [
+       "Press Escape",
+       "The menu is hidden; focus is on the label; the label says its menu is closed"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_back_and_reload_keep_the_pick",
+     "feature": "The chat menu",
+     "title": "Reload, Back and Forward keep the picked chat",
+     "why": "A reload or the browser's Back button would lose the chat a person picked.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Click the label and pick the Sep 28 row",
+       "The label reads \"Chat \u00b7 Sep 28 \u00b7 in atlas \u00b7 started by an agent\"; the address names the chat"
+      ],
+      [
+       "Reload the page",
+       "The label still reads \"Chat \u00b7 Sep 28 \u00b7 in atlas \u00b7 started by an agent\""
+      ],
+      [
+       "Press the browser's Back",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; no \"Another chat\" line"
+      ],
+      [
+       "Press the browser's Forward",
+       "The label reads \"Chat \u00b7 Sep 28 \u00b7 in atlas \u00b7 started by an agent\"; the \"Another chat\" line shows"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_client_or_project_change_drops_the_pick",
+     "feature": "The chat menu",
+     "title": "Changing the client or the project drops the picked chat",
+     "why": "An old chat picked for one client or project would show under another one, with wrong facts.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Pick the Sep 28 row in the chat menu",
+       "The \"Another chat\" line shows"
+      ],
+      [
+       "Press **Codex**",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; the address names no chat"
+      ],
+      [
+       "Press **Claude Code**",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Pick the Sep 26 row in the chat menu",
+       "The label reads \"Chat \u00b7 Sep 26 \u00b7 in sandbox \u00b7 a scheduled task\""
+      ],
+      [
+       "Pick atlas in the **Project** menu at the top",
+       "The label reads \"Last chat \u00b7 Oct 1\"; the address names no chat"
+      ],
+      [
+       "Press the browser's Back",
+       "The label reads \"Chat \u00b7 Sep 26 \u00b7 in sandbox \u00b7 a scheduled task\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_a_stale_id_in_the_address_shows_the_default",
+     "feature": "The chat menu",
+     "title": "An address with a chat that does not exist shows the last chat",
+     "why": "An old link to a chat that is gone would show an empty or broken page.",
+     "steps": [
+      [
+       "Go to Context with an unknown chat in the address",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; no \"Another chat\" line; the chat is dropped from the address"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_the_overview_still_reads_the_default",
+     "feature": "The chat menu",
+     "title": "A chat picked on Context does not change the Overview's skill list card",
+     "why": "The Overview would report on an old chat a person only looked at, not their last one.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Pick the Sep 23 row in the chat menu",
+       "The label reads \"Chat \u00b7 Sep 23 \u00b7 in sandbox\""
+      ],
+      [
+       "Go to the Overview",
+       "The **Skill list in Claude Code** card says \"4 skills showed only a name in your last Claude Code chat\""
+      ],
+      [
+       "Pick the website project",
+       "The card still says \"4 skills showed only a name in your last Claude Code chat\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_a_long_label_wraps_on_a_phone",
+     "feature": "The chat menu",
+     "title": "A long chat label wraps inside the card on a phone",
+     "why": "On a narrow screen a long label would push the page sideways or spill out of its card.",
+     "steps": [
+      [
+       "Setup: a window 400 by 900 pixels; open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Pick the Sep 26 row in the chat menu",
+       "The label reads \"Chat \u00b7 Sep 26 \u00b7 in sandbox \u00b7 a scheduled task\"; the page is not wider than the window; the label stays within the window card's left and right edges"
+      ],
+      [
+       "Close the window",
+       "The page had no errors"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_menu.py::test_a_live_rescan_keeps_the_menu_open",
+     "feature": "The chat menu",
+     "title": "A rescan while the chat menu is open keeps the menu, its row and the focus",
+     "why": "A settings change on disk would close the menu under a person's hands while they choose.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Click the label",
+       "The **Chats** menu has focus"
+      ],
+      [
+       "Press ArrowDown twice",
+       "The active row is Sep 28"
+      ],
+      [
+       "Setup: change a value in Claude Code's settings file and wait until Kitden's rescan has finished",
+       "The menu still shows and has focus; the active row is still Sep 28"
+      ],
+      [
+       "Press Escape",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_menu.py"
+    },
+    {
+     "test": "tests/browser/test_chat_label.py::test_a_chat_in_a_worktree_is_in_its_project",
+     "feature": "The chat menu",
+     "title": "A chat run in a worktree that is gone is named by its project",
+     "why": "The label would show a long worktree folder name instead of the project a person knows.",
+     "steps": [
+      [
+       "Setup: the sample's last chat moved into a worktree folder of atlas that no longer exists",
+       "\u2014"
+      ],
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; the label is not cut"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_label.py"
+    },
+    {
+     "test": "tests/browser/test_chat_label.py::test_a_projects_chats_include_its_worktrees",
+     "feature": "The chat menu",
+     "title": "A project's chats include those run in its worktrees",
+     "why": "With a project picked, chats run in its worktrees would be missing and an older chat would show.",
+     "steps": [
+      [
+       "Setup: atlas is a git repository; the sample's last chat moved into its worktree fix-it",
+       "\u2014"
+      ],
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Pick the atlas project",
+       "The label reads \"Last chat \u00b7 Oct 1\""
+      ],
+      [
+       "Click the label",
+       "The first row in **Chats** says \"Oct 1\" and \"atlas\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_label.py"
+    },
+    {
+     "test": "tests/browser/test_chat_label.py::test_a_long_label_ends_in_dots_and_the_title_stays_on_one_line",
+     "feature": "The chat menu",
+     "title": "A long label ends in dots and the card title stays on one line",
+     "why": "A long project name would break the window card or spill out of it.",
+     "steps": [
+      [
+       "Setup: the sample's last chat moved into a project folder with a very long name",
+       "\u2014"
+      ],
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in \" and the long name; the card's title is on one line; the label's words end in \"\u2026\" and are cut; the label ends inside the card"
+      ],
+      [
+       "Point at the label",
+       "Its hover text is the whole label"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_label.py"
+    },
+    {
+     "test": "tests/browser/test_context_off.py::test_a_plugins_switch_waiting_in_the_preview_counts_in_the_verdict_and_on_the_line",
+     "feature": "Groups and plugins",
+     "title": "A plugin's switch waiting in the preview counts in the verdict and on the limit line",
+     "why": "A person would not see what turning off a plugin does to the skill list before they apply it.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The limit handle reads \"1% now \u00b7 4 of 20 show only a name\""
+      ],
+      [
+       "Click the superpowers:brainstorming pill",
+       "Details list **Plugin** first; they say \"The switch is superpowers's: it turns the whole plugin off\" and \"Turns off all of superpowers: 2 skills.\""
+      ],
+      [
+       "Press **Turn off superpowers** in Details",
+       "The verdict says \"After Apply, estimate: On a 200K window, 1 of 18 skills\"; the group going off holds brainstorming and planning; its header starts \"Off \u00b7 in preview\"; the Changes tray says \"Turns off all of superpowers: 2 skills.\"; the limit handle reads \"1% now \u00b7 1 of 18 show only a name\""
+      ],
+      [
+       "Press **Turn off superpowers** in Details again",
+       "**Apply** in the tray is hidden; the limit handle reads \"1% now \u00b7 4 of 20 show only a name\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_off.py"
+    },
+    {
+     "test": "tests/browser/test_context_off.py::TestCounted::test_after_apply_the_plugins_skills_are_off_at_once_and_counted",
+     "feature": "Groups and plugins",
+     "title": "After Apply a plugin's skills are off at once, counted when the chat cannot be replayed",
+     "why": "After turning off a plugin a person would still see its skills on, or a wrong estimate, until a new chat.",
+     "steps": [
+      [
+       "Setup: turn each skill's use count round in Claude Code's file so Kitden cannot rebuild the last chat's list; keep a copy of the settings file; open Context on Claude Code",
+       "No pill is off"
+      ],
+      [
+       "Click the superpowers:brainstorming pill",
+       "Details list **Plugin** first; they say \"The switch is superpowers's: it turns the whole plugin off\" and \"Turns off all of superpowers: 2 skills.\""
+      ],
+      [
+       "Press **Turn off superpowers**",
+       "The verdict says \"After Apply, estimate: On a 200K window, about 1 of 18 skills would show only a name. Kitden counted them\"; the limit handle reads \"1% now \u00b7 about 1 of 18 show only a name\""
+      ],
+      [
+       "Press **Apply** in the Changes tray",
+       "**Undo** shows; the settings file turns superpowers@demo-market off; the page still says \"4 of 20 skills showed only a name\"; brainstorming and planning are drawn off; there is one off group, with **Turn on superpowers**; the page says \"Estimate: On a 200K window, about 1 of 18 skills would show only a name. Kitden counted them\""
+      ],
+      [
+       "Press **Undo**",
+       "The settings file is back as it was; no pill is off"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_off.py"
+    },
+    {
+     "test": "tests/browser/test_context_groups.py::test_a_plugin_turned_off_from_its_header_counts_in_the_estimate_at_once",
+     "feature": "Groups and plugins",
+     "title": "A plugin turned off from its group header counts in the estimate at once",
+     "why": "The group's switch would not show its effect, or would disagree with the same switch in Details.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The superpowers group header says \"2 skills\""
+      ],
+      [
+       "Press **Turn off superpowers** in the group header",
+       "The verdict says \"After Apply, estimate: On a 200K window, 1 of 18 skills\"; the limit handle reads \"1% now \u00b7 1 of 18 show only a name\"; the group is marked as going off; its header says \"Off \u00b7 in preview\"; the switch is pressed; the Changes tray says \"Turn off superpowers\""
+      ],
+      [
+       "Put focus on the brainstorming pill in the group and press Enter",
+       "Details show **Turn off superpowers** pressed"
+      ],
+      [
+       "Press the header's **Turn off superpowers** again",
+       "**Apply** in the tray is hidden; the limit handle reads \"1% now \u00b7 4 of 20 show only a name\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_groups.py"
+    },
+    {
+     "test": "tests/browser/test_context_groups.py::test_a_header_opens_its_group_with_the_mouse_and_the_keyboard",
+     "feature": "Groups and plugins",
+     "title": "A group header opens and closes its group with the mouse and the keyboard",
+     "why": "A person could not fold a group, or a keyboard user could not reach the plugin's switch.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "There are 3 groups; the superpowers group is open; the planning pill shows"
+      ],
+      [
+       "Click the superpowers group header",
+       "The group is closed; planning is hidden"
+      ],
+      [
+       "Put focus on the group's toggle and press Enter",
+       "The group is open; planning shows"
+      ],
+      [
+       "Press Space",
+       "The group is closed"
+      ],
+      [
+       "Press Tab",
+       "Focus is on the superpowers name, whose label starts \"superpowers: \""
+      ],
+      [
+       "Press Tab",
+       "Focus is on **Turn off superpowers**"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_groups.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::test_cursor_says_why_its_plugins_skills_are_not_listed",
+     "feature": "Groups and plugins",
+     "title": "Cursor's card says why its plugins' skills are not listed",
+     "why": "A person would think Cursor's plugin skills are missing instead of learning they are not listed.",
+     "steps": [
+      [
+       "Setup: same sample changes as the cases above",
+       "\u2014"
+      ],
+      [
+       "Open **Context**",
+       "The **Skill list limit** handle shows"
+      ],
+      [
+       "Click the **Cursor** card",
+       "**Cursor** is pressed; the page says \"The skills inside its N plugin(s) are not listed\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_one_state.py::TestPluginOn::test_a_codex_plugin_that_is_on_stays_on_context",
+     "feature": "Groups and plugins",
+     "title": "A Codex plugin that is on stays on Context with its switch",
+     "why": "A Codex plugin whose skills the last chat did not list would vanish from Context, and a person could not turn it off there.",
+     "steps": [
+      [
+       "Setup: the sample as it is (Codex's browser plugin on; the last Codex chat listed none of its skills)",
+       "\u2014"
+      ],
+      [
+       "Open **Context** and click the **Codex** card",
+       "**Codex** is pressed; the browser plugin group shows; it says \"after your next Codex chat\"; **Turn off browser** shows"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_one_state.py"
+    },
+    {
+     "test": "tests/browser/test_account_plugins.py::test_on_context_its_skill_names_the_plugin_and_offers_its_switch",
+     "feature": "Groups and plugins",
+     "title": "On Context a Claude account plugin's skill names the plugin and offers its switch",
+     "why": "A person on Context would not know where an account plugin's skill comes from or how to turn it off.",
+     "steps": [
+      [
+       "Setup: copy a made-up Claude app folder (with the garden plugin) into the sample, and a newest chat where the Claude app listed garden:rivals",
+       "\u2014"
+      ],
+      [
+       "Open **Context** and look at the garden group",
+       "It says \"From your Claude account\"; **Turn off garden** shows; **garden: Details in the Library** shows"
+      ],
+      [
+       "Open the group if it is closed and click the garden:rivals pill",
+       "Details say \"Plugin garden from your Claude account\" and \"The switch is garden's: it turns the whole plugin off\"; no \"has no switch here\""
+      ],
+      [
+       "Click **Turn off garden** in Details, then **Apply**",
+       "**Undo** shows; settings set garden@inline to false"
+      ],
+      [
+       "Click **Undo**",
+       "The change is recorded as undone; settings have no garden@inline entry"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_account_plugins.py"
+    },
+    {
+     "test": "tests/browser/test_context.py::test_context_shows_the_last_chat_and_the_skills_that_were_cut",
+     "feature": "The last chat",
+     "title": "Context shows the last chat and which skills were cut to a name",
+     "why": "A person could not see which of their skills Claude Code cut, or that Codex had room for all.",
+     "steps": [
+      [
+       "Click **Context** in the menu",
+       "The heading \"Do your skills fit?\" shows; the \"200K window, Last chat\" card is picked and says \"4 of 20 showed only a name\"; the page says \"4 of 20 skills showed only a name\"; exactly 4 pills show only a name: brandkit, release-notes, shared-style, planning, each with its size (and \"not used\" where so); there are 3 groups"
+      ],
+      [
+       "Press **Codex**",
+       "**Codex** is pressed; exactly 4 pills show a full description: api-style, code-review, docker-expert, langfuse, each with its size; the picked card is a \" window, Last chat\" card and says \"All 4 sent in full\"; no pill shows only a name"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context.py"
+    },
+    {
+     "test": "tests/browser/test_context.py::test_a_project_with_no_chat_of_its_own_shows_the_last_chat_there_is",
+     "feature": "The last chat",
+     "title": "A project with no chat of its own shows the last chat there is",
+     "why": "With such a project picked, Context would say there is no chat and the Overview would drop its skill list card.",
+     "steps": [
+      [
+       "Open Context with the website project picked",
+       "The \"200K window, Last chat\" card says \"in atlas\"; the page says \"4 of 20 skills showed only a name\"; it does not say \"No Claude Code chat yet\""
+      ],
+      [
+       "Open the Overview with website picked",
+       "The **Skill list in Claude Code** card shows"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context.py"
+    },
+    {
+     "test": "tests/browser/test_chat_choice.py::test_an_agents_chat_says_so_on_context_and_the_overview",
+     "feature": "The last chat",
+     "title": "A chat an agent started says so on Context and the Overview",
+     "why": "A person would take an agent's chat for their own and misread its skill list.",
+     "steps": [
+      [
+       "Setup: an agent's chat in website, a day after the sample's last chat",
+       "\u2014"
+      ],
+      [
+       "Open Context with website picked",
+       "The window card says \"Last chat \u00b7 Oct 2 \u00b7 started by an agent\""
+      ],
+      [
+       "Open the Overview with website picked",
+       "The **Skill list in Claude Code** card says \"That chat was started by an agent.\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_choice.py"
+    },
+    {
+     "test": "tests/browser/test_chat_choice.py::test_all_projects_still_shows_your_chat",
+     "feature": "The last chat",
+     "title": "All projects still shows the person's own last chat",
+     "why": "A newer agent's chat would take the place of the person's own last chat.",
+     "steps": [
+      [
+       "Setup: an agent's chat in website, a day after the sample's last chat",
+       "\u2014"
+      ],
+      [
+       "Open Context with All projects",
+       "The window card says \"Last chat \u00b7 Oct 1 \u00b7 in atlas\" and does not say \"agent\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_chat_choice.py"
+    },
+    {
+     "test": "tests/browser/test_verdict_link.py::test_the_count_opens_the_groups_of_its_skills_and_focuses_the_first",
+     "feature": "The verdict",
+     "title": "The verdict's count opens the groups of its skills and focuses the first",
+     "why": "A person reading \"4 of 20 skills showed only a name\" could not jump to those skills.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; Kitden names 4 skills behind the count, in 2 groups"
+      ],
+      [
+       "Close every open group",
+       "No group is open; the verdict starts \"In your last chat on Oct 1, 4 of 20 skills showed only a name. \""
+      ],
+      [
+       "Put focus on the **4 of 20 skills showed only a name** link and press Enter",
+       "The 2 groups that hold the skills are open and the other is closed; 4 pills are lit; the first lit pill has focus and is in view"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_verdict_link.py"
+    },
+    {
+     "test": "tests/browser/test_verdict_link.py::test_with_reduced_motion_the_link_still_focuses_and_nothing_moves",
+     "feature": "The verdict",
+     "title": "With reduced motion the count link still focuses and nothing moves",
+     "why": "A person who turned motion off would still get animations and smooth scrolling.",
+     "steps": [
+      [
+       "Setup: reduced motion on; open Context on Claude Code",
+       "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
+      ],
+      [
+       "Close every open group",
+       "No group is open"
+      ],
+      [
+       "Click **4 of 20 skills showed only a name** in the verdict",
+       "The first lit pill has focus; it has no animation; the page does not scroll smoothly"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_verdict_link.py"
+    },
+    {
+     "test": "tests/browser/test_worst_first.py::test_context_shows_the_fix_under_the_problem",
+     "feature": "The verdict",
+     "title": "Context shows the suggested limit under the problem and says what it does not measure",
+     "why": "The fix would hide behind a small label, and the picture would seem to measure everything",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-a, dup-b, dup-c and dup-d in ~/.claude/skills and ~/.cursor/skills",
+       "\u2014"
+      ],
+      [
+       "Open Context",
+       "The fix says \"1.1%: all 24 skills fit\" and \"more characters in every chat\""
+      ],
+      [
+       "Press **Set to 1.1%** in the fix",
+       "The button shows as pressed; the picture says \"not measured (system prompt, MCP tools\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_worst_first.py"
+    },
+    {
+     "test": "tests/browser/test_context_tools.py::test_the_fact_opens_the_servers_and_only_claude_code_has_it",
+     "feature": "MCP tools",
+     "title": "The MCP tools fact opens the servers, and only Claude Code has it",
+     "why": "A person could not see what the last chat sent for MCP tools, or would see a number Codex never gave.",
+     "steps": [
+      [
+       "Open Context on Claude Code",
+       "Beside \"Context window\" a button reads \"MCP tools: N names \u00b7 N characters\"; the strip's words do not say \"MCP tools\""
+      ],
+      [
+       "Click the button",
+       "Details show the kicker \"MCP tools\" and kitden under the head **Servers**"
+      ],
+      [
+       "Click **Close**",
+       "Focus is back on the button"
+      ],
+      [
+       "Press **Codex**",
+       "No MCP tools button; the strip says \"Rest of the window: not measured (system prompt, MCP tools, instruction files, hooks, the chat)\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_tools.py"
+    },
+    {
+     "test": "tests/browser/test_context_tools.py::test_servers_that_did_not_connect_come_first_in_amber",
+     "feature": "MCP tools",
+     "title": "Servers that did not connect come first, with their reason in amber",
+     "why": "A server that failed would hide among the others, with no reason given.",
+     "steps": [
+      [
+       "Setup: the last Claude Code chat sent one tool in full from browser; its log says linear needs sign-in and postgres did not answer; none of the three is in the settings",
+       "\u2014"
+      ],
+      [
+       "Open Context on Claude Code",
+       "The MCP tools button says \"1 in full\""
+      ],
+      [
+       "Click it",
+       "Under the head **Not in your settings**: linear \"Needs sign-in\" and postgres \"Did not answer\", both in amber, then browser, not in amber; kitden is under **Servers**; no row says \"not in your settings\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_context_tools.py"
+    }
+   ],
+   "none": [
+    "**How this is counted**",
+    "Claude Code and Codex really follow the limit Kitden writes: by hand H8"
+   ]
+  },
+  {
+   "name": "Gateway",
+   "cases": [
+    {
+     "test": "tests/browser/test_map_stacks.py::test_on_the_gateway_a_client_lights_only_its_own_servers_on_the_outside_stack",
+     "feature": "The map's stacks",
+     "title": "On the Gateway map a client lights only its own servers on the outside stack",
+     "why": "A person picking a client on the Gateway would see the wrong servers marked as that client's among those outside the gateway.",
+     "steps": [
+      [
+       "Open **Gateway** on the map and wait until the **Outside the gateway** stack stands still",
+       "The stack shows; no card is dim; every card has the same edge colour"
+      ],
+      [
+       "Click the **Claude Code** block",
+       "Claude Code is selected"
+      ],
+      [
+       "Click the **Outside the gateway** stack, then the stack after the shown cards",
+       "First page shows 5 server cards; second page shows 4 (9 outside servers in all); some are lit for the client and some are not"
+      ],
+      [
+       "Click **Collapse** and move the pointer off the stack",
+       "The outside stack shows and stands still; it is lit, badge \"N of 9\", the client's servers in front and lit, others behind and dim, accent edge on lit cards only; it keeps its place"
+      ],
+      [
+       "Repeat steps 2 to 4 with the **Codex** block",
+       "The same checks, for Codex's servers"
+      ],
+      [
+       "Move the pointer to empty map and press Escape",
+       "Codex is no longer selected; the badge is back to what it was; the stack looks as before"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_stacks.py"
+    },
+    {
+     "test": "tests/browser/test_same_actions.py::test_a_codex_server_that_is_off_shows_as_off_and_turns_on",
+     "feature": "Switches",
+     "title": "A Codex server that is off shows as off and turns on",
+     "why": "A person could not find or turn on a server that Codex has switched off.",
+     "steps": [
+      [
+       "Setup: Codex's code-review skill is off; atlas's local settings turn superpowers off (sqlite is off in Codex in the sample)",
+       "\u2014"
+      ],
+      [
+       "Open the Gateway list",
+       "The sqlite row says \"Off in Codex\""
+      ],
+      [
+       "Type \"sqlite\" in the header search **Search skills, plugins, servers and tools**",
+       "No \"No matches\"; the sqlite row shows"
+      ],
+      [
+       "Clear the search and click the sqlite row",
+       "Details say \"Off in Codex\""
+      ],
+      [
+       "Click **Turn on in Codex for all projects\u2026**, then **Apply**",
+       "1 change is recorded; **Undo** shows; the change is verified; Codex's config.toml has sqlite enabled = true"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_same_actions.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_pick.py::test_cmd_click_and_a_drag_pick_gateway_tools",
+     "feature": "Pick several tools",
+     "title": "Cmd or Ctrl click and a drag pick gateway tools",
+     "why": "A person could not pick several tools of a server at once to change them together.",
+     "steps": [
+      [
+       "On the Gateway list click the files row",
+       "Details show 4 tool rows"
+      ],
+      [
+       "Cmd or Ctrl click the first and second tool names",
+       "The pick bar says \"2 selected\""
+      ],
+      [
+       "Press Escape",
+       "The pick bar is hidden; Details stay open"
+      ],
+      [
+       "Drag from the first tool name to the third",
+       "The pick bar says \"3 selected\"; a moment later exactly 3 rows are picked and the bar still starts with \"3 selected\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gateway_pick.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_pick.py::test_the_first_pick_and_clear_move_no_row",
+     "feature": "Pick several tools",
+     "title": "The first pick and Clear move no row",
+     "why": "Rows would jump when the pick bar comes or goes, and a person would click the wrong tool.",
+     "steps": [
+      [
+       "On the Gateway list click the files row",
+       "Details show 4 tool rows; the heading \"Tools \u00b7 All projects\" shows"
+      ],
+      [
+       "Point at the first tool name and note where every row is",
+       "\u2014"
+      ],
+      [
+       "Cmd or Ctrl click the first tool name",
+       "The pick bar says \"1 selected\"; no row moved (within half a pixel)"
+      ],
+      [
+       "Click **Clear** in the pick bar",
+       "The pick bar is hidden; \"Tools \u00b7 All projects\" shows again; no row moved"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gateway_pick.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_pick.py::test_the_bar_stays_in_view_when_the_panel_scrolls",
+     "feature": "Pick several tools",
+     "title": "The pick bar stays in view when the panel scrolls",
+     "why": "In a short window the pick bar would scroll away and a person would lose the pick's actions.",
+     "steps": [
+      [
+       "Setup: a short window, 1280 by 430",
+       "\u2014"
+      ],
+      [
+       "On the Gateway list click the files row",
+       "Details show 4 tool rows"
+      ],
+      [
+       "Cmd or Ctrl click the first tool name",
+       "The pick bar says \"1 selected\""
+      ],
+      [
+       "Scroll the Details panel to the bottom",
+       "The bar's line sits at the panel's top edge (within 1.5 px); the bar is in view; the last tool row is in view"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gateway_pick.py"
+    },
+    {
+     "test": "tests/browser/test_map_drag.py::test_a_server_dragged_onto_the_gateway_is_moved_and_undo_from_the_toast_moves_it_back",
+     "feature": "Move into the gateway",
+     "title": "A server dragged onto the gateway moves in on Apply and back on Undo",
+     "why": "Dragging a server onto the gateway would not move it, or Undo would not put the files back as they were.",
+     "steps": [
+      [
+       "Open the Gateway map and click **Open Outside the gateway**",
+       "The docs block (In Claude Code) and the **Kitden gateway** block show"
+      ],
+      [
+       "Drag the docs block onto the **Kitden gateway** block",
+       "The tray mentions \"docs\""
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; docs is in the gateway's settings; docs is no longer in Claude Code's ~/.claude.json"
+      ],
+      [
+       "Click **Undo**",
+       "Both files are back exactly as before (within 10 seconds)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_map_drag.py"
+    },
+    {
+     "test": "tests/browser/test_move_all.py::test_move_all_moves_every_server_that_can_move",
+     "feature": "Move into the gateway",
+     "title": "Move all moves every server that can move in one change",
+     "why": "Move all would miss servers, move ones that must stay out, or change files before Apply.",
+     "steps": [
+      [
+       "On the Gateway list open the **Kitden gateway** row's Details, click **More**, then **Move all 4\u2026**",
+       "The tray says \"Move analytics, github, browser-tools and n8n into the Kitden gateway\"; the gateway still holds only files and tracker"
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; analytics, github, browser-tools and n8n are in the gateway; Claude Code no longer has github but keeps docs; Cursor has neither n8n nor browser-tools but keeps files; Codex no longer has analytics but keeps docs"
+      ],
+      [
+       "Look at the list",
+       "The n8n row shows as On in the gateway; docs is left outside in 2 rows (Claude Code and Codex)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_move_all.py"
+    },
+    {
+     "test": "tests/browser/test_add_server.py::test_a_server_added_to_cursor_keeps_its_variable",
+     "feature": "Copy a server to another client",
+     "title": "A server added to Cursor keeps its variable, never its value",
+     "why": "Copying a server to Cursor would write a secret token into Cursor's file.",
+     "steps": [
+      [
+       "Setup: add a Claude Code server notes with header \"Bearer ${KITDEN_TEST_TOKEN}\"; the variable holds a secret value",
+       "\u2014"
+      ],
+      [
+       "On the Gateway list open notes' Details (Claude Code), click **More**, **Add to Cursor\u2026**, then **Apply**",
+       "**Undo** shows"
+      ],
+      [
+       "Read Cursor's mcp.json",
+       "notes is there with the url https://notes.example.test/mcp and header \"Bearer ${env:KITDEN_TEST_TOKEN}\", nothing else; the secret value is not in the file"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_add_server.py"
+    },
+    {
+     "test": "tests/browser/test_add_server.py::test_a_server_added_to_codex_keeps_its_variable",
+     "feature": "Copy a server to another client",
+     "title": "A server added to Codex keeps its variable, never its value",
+     "why": "Copying a server to Codex would write a secret token into Codex's config.",
+     "steps": [
+      [
+       "Setup: add a Claude Code server notes with header \"Bearer ${KITDEN_TEST_TOKEN}\"; the variable holds a secret value",
+       "\u2014"
+      ],
+      [
+       "On the Gateway list open notes' Details (Claude Code), click **More**, **Add to Codex\u2026**, then **Apply**",
+       "**Undo** shows"
+      ],
+      [
+       "Read Codex's config.toml",
+       "notes is there with the url https://notes.example.test/mcp and bearer_token_env_var = KITDEN_TEST_TOKEN, nothing else; the secret value is not in the file"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_add_server.py"
+    },
+    {
+     "test": "tests/browser/test_remove_server.py::test_a_removed_direct_entry_is_gone_from_claude_codes_file",
+     "feature": "Remove a server",
+     "title": "A removed direct entry is gone from Claude Code's file",
+     "why": "Removing a server would not reach Claude Code's file, would change it before Apply, or would take other servers with it.",
+     "steps": [
+      [
+       "Check Claude Code's ~/.claude.json",
+       "docs is there"
+      ],
+      [
+       "On the Gateway list open docs' Details (Claude Code), click **More**, then **Remove from Claude Code\u2026**",
+       "**Apply** shows in the tray; the file still has docs"
+      ],
+      [
+       "Focus **Apply** and press Enter",
+       "**Undo** shows; docs is gone from the file; the docs Claude Code row is gone from the page; github stays in the file"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_remove_server.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_setup.py::test_set_up_adds_kitdens_entry_to_claude_code",
+     "feature": "Set up the gateway",
+     "title": "Set up adds Kitden's entry to Claude Code",
+     "why": "A person with no gateway could not set it up from the map.",
+     "steps": [
+      [
+       "Setup: the small sample, where no client has a kitden entry",
+       "Claude Code's ~/.claude.json has no kitden server"
+      ],
+      [
+       "Open **Gateway** and click the **No gateway yet \u2026 Set up\u2026** slot",
+       "The tray says \"Connect Claude Code to the gateway\""
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; ~/.claude.json gets a kitden server with command ~/.local/bin/kitden and args [\"mcp\"]; the map shows the **Kitden gateway** block; the empty slot is gone"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gateway_setup.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_calls.py::test_the_tools_nobody_calls_turn_off_together",
+     "feature": "Tools nobody calls",
+     "title": "The tools nobody calls turn off together",
+     "why": "A person could not see which tools no agent uses, or turning them off would change a file before Apply.",
+     "steps": [
+      [
+       "On the Gateway list click the tracker row",
+       "Details say Calls \"1 of 2 tools \u00b7 since 2 Oct\"; 3 tool rows; create_issue says \"May write \u00b7 not used\"; list_issues (called) and export_report (off) do not say \"not used\"; **Turn off 1 not used** shows"
+      ],
+      [
+       "Cmd or Ctrl click the list_issues name, then press Escape",
+       "While it is picked, the pick bar says \"1 selected\" and the button is hidden; after Escape the button shows again"
+      ],
+      [
+       "Click **Turn off 1 not used**",
+       "The tray says \"Turn off 1 tool of tracker in all projects\", with **Apply** and **Cancel** (one row); the gateway's settings file is unchanged"
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; the settings turn create_issue off for all projects; its switch is off, its line says \"May write\"; the button is gone"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gateway_calls.py"
+    }
+   ],
+   "none": [
+    "A new session in Cursor, Claude Code and Codex has no tool turned off; strict mode; an open session is refused: by hand H1, H2, H3, H4 (Kitden's side: checks 2 to 7)",
+    "**Put back in Claude Code\u2026** while Claude Code is open: by hand H7",
+    "A token goes to the Keychain or keyring; **Move secrets to the Keychain\u2026**: checks 17 to 21",
+    "Pick several servers with a band or Shift-click and drag them in",
+    "A tool's call count in its Details",
+    "**Sign in** for a server",
+    "**Needs key** and **Add access\u2026**",
+    "A different server of the same name is refused"
+   ]
+  },
+  {
+   "name": "Catalog and sources",
+   "cases": [
+    {
+     "test": "tests/browser/test_plugins.py::test_a_plugin_added_from_this_computer_is_on_after_apply_and_gone_after_undo",
+     "feature": "Add from a catalog",
+     "title": "A plugin added from this computer is on after Apply and gone after Undo",
+     "why": "A person could not add a marketplace plugin to Claude Code, or Undo would leave it on.",
+     "steps": [
+      [
+       "Check Claude Code's settings",
+       "db-tools@demo-market is not in enabledPlugins"
+      ],
+      [
+       "Open **Library**, click **Add plugins, skills or servers from the catalogs**, **On this computer**, then the db-tools plugin",
+       "db-tools shows \"In preview\""
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; db-tools@demo-market is on in settings"
+      ],
+      [
+       "Click **Undo**",
+       "The change is recorded as undone; db-tools@demo-market is not in settings"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_plugins.py"
+    },
+    {
+     "test": "tests/browser/test_catalog_skill.py::test_read_more_shows_a_long_description_once",
+     "feature": "Add from a catalog",
+     "title": "Read more shows a long description once and folds it again",
+     "why": "A long description would show twice or could not be read in full.",
+     "steps": [
+      [
+       "Open **Library**, click **Add plugins, skills or servers from the catalogs**, search **Search catalogs** for \"mcp\"",
+       "\u2014"
+      ],
+      [
+       "Click the result **mcp-builder anthropics/skills 137.3K installs**",
+       "In **Item details** the description ends with \"\u2026\""
+      ],
+      [
+       "Click **Read more**",
+       "The description shows once and ends with \"(MCP SDK).\""
+      ],
+      [
+       "Click **Read more** again",
+       "The description ends with \"\u2026\" again"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_catalog_skill.py"
+    },
+    {
+     "test": "tests/browser/test_catalog_skill.py::test_a_skill_from_the_catalog_is_added_to_claude_code_and_removed",
+     "feature": "Add from a catalog",
+     "title": "A skill from the catalog is added to Claude Code and removed",
+     "why": "A person could not add a catalog skill to Claude Code, or remove it again.",
+     "steps": [
+      [
+       "Check Claude Code's skills folder",
+       "mcp-builder's SKILL.md does not exist"
+      ],
+      [
+       "Open **Library**, **Add plugins, skills or servers from the catalogs**, search \"mcp\", open **mcp-builder anthropics/skills 137.3K installs**",
+       "\u2014"
+      ],
+      [
+       "Under **Add to** click **Claude Code**",
+       "The **Claude Code** box is checked"
+      ],
+      [
+       "Click **Preview**",
+       "The tray says \"Add mcp-builder to Claude Code\"; the file does not exist yet"
+      ],
+      [
+       "Click **Apply**",
+       "**Undo** shows; mcp-builder's SKILL.md appears and starts with \"name: mcp-builder\" front matter"
+      ],
+      [
+       "Close the panel, show the Library as **List**, open the mcp-builder row's Details, click **Remove from Claude Code\u2026**",
+       "The tray says \"Remove mcp-builder from Claude Code\""
+      ],
+      [
+       "Click **Apply**",
+       "mcp-builder's folder is gone; its row is gone from the list"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_catalog_skill.py"
+    },
+    {
+     "test": "tests/browser/test_catalog_search.py::test_search_shows_more_and_opens_an_items_details",
+     "feature": "Search a catalog",
+     "title": "Search shows more results on request and opens a found item's details",
+     "why": "A person could not page through many search results or open the one they want.",
+     "steps": [
+      [
+       "Open **Gateway** and click **+ Add servers**",
+       "The heading \"Add an MCP server\" shows"
+      ],
+      [
+       "Search **Search catalogs** for \"weather\"",
+       "The status says \"Showing 60 of 65 results\"; 60 weather- results show"
+      ],
+      [
+       "Click **Show 5 more**",
+       "65 results show; **Show 5 more** is gone"
+      ],
+      [
+       "Click **weather-65 example**",
+       "**Item details** show the heading \"weather-65\", \"Weather forecasts, sample server 65.\" and a **Preview** button"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_catalog_search.py"
+    },
+    {
+     "test": "tests/browser/test_add_source.py::test_an_added_github_source_is_listed_and_kept",
+     "feature": "Add a source",
+     "title": "An added GitHub source is listed, searched at once and kept",
+     "why": "A person's own GitHub source would not be searched or would be lost after a restart.",
+     "steps": [
+      [
+       "Open **Library**, click **Add plugins, skills or servers from the catalogs**, then **Sources**",
+       "\u2014"
+      ],
+      [
+       "Type \"anthropics/skills\" in **GitHub source** and click **Add source**",
+       "The source **anthropics/skills** is pressed; the status says \"1 results\"; **mcp-builder anthropics/skills** shows"
+      ],
+      [
+       "Read Kitden's sources file",
+       "It lists anthropics/claude-plugins-official and anthropics/skills"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_add_source.py"
+    }
+   ],
+   "none": []
+  },
+  {
+   "name": "Apply and Undo",
+   "cases": [
+    {
+     "test": "tests/browser/test_gone_preview.py::test_apply_on_a_gone_preview_changes_nothing_and_offers_preview_again",
+     "feature": "Apply after a restart",
+     "title": "Apply on a preview lost in a restart changes nothing, and Preview again makes one that applies",
+     "why": "After a Kitden restart a person could press Apply on a lost preview and get a half-done or silent change",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-skill in ~/.claude/skills and ~/.cursor/skills, served so Kitden can restart on the same port, link and session",
+       "\u2014"
+      ],
+      [
+       "Open the page on the Overview; on the dup-skill card press **Keep one\u2026**; in Details, under **Copies in Cursor**, press **Keep this one\u2026** on the ~/.claude/skills copy",
+       "**Apply** shows in the tray"
+      ],
+      [
+       "Setup: Kitden restarts (a new page on the same port, link and session)",
+       "\u2014"
+      ],
+      [
+       "Press **Apply**",
+       "The tray says \"Nothing was changed\" and \"Kitden restarted, so this preview is gone.\"; no **Open Changes** button; the server refused one request, the Apply, with 404; no change is recorded; both dup-skill folders are still there"
+      ],
+      [
+       "Press **Preview again**, then **Apply**",
+       "**Undo** shows; the change is recorded as verified; ~/.cursor/skills/dup-skill is gone"
+      ],
+      [
+       "Close the tab",
+       "Only that first Apply was refused in all; the page had no errors"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gone_preview.py"
+    },
+    {
+     "test": "tests/browser/test_gone_preview.py::test_apply_after_a_restart_with_a_new_link_says_the_link_expired",
+     "feature": "Apply after a restart",
+     "title": "Apply after Kitden restarts with a new link says the link expired and writes nothing",
+     "why": "After re-running kitden open, an old tab would show a vague error instead of telling the person to use the new link",
+     "steps": [
+      [
+       "Setup: the medium sample with dup-skill in ~/.claude/skills and ~/.cursor/skills, served so Kitden can restart on the same port",
+       "\u2014"
+      ],
+      [
+       "Open the page on the Overview; on the dup-skill card press **Keep one\u2026**",
+       "Details list the ~/.claude/skills copy under **Copies in Cursor**"
+      ],
+      [
+       "Press **Keep this one\u2026** on that copy; wait until the preview's rescan draws the Details again",
+       "**Apply** shows in the tray"
+      ],
+      [
+       "Setup: Kitden restarts with a new session, as a normal re-run of kitden open does",
+       "\u2014"
+      ],
+      [
+       "Press **Apply**",
+       "The tray says \"Nothing was changed\" and \"This tab's link expired. Open the link Kitden printed in the terminal.\"; it does not say \"Could not confirm the result\"; no **Open Changes** button; both dup-skill folders are still there; the first refused request is the Apply; every refused request got 401"
+      ],
+      [
+       "Close the tab",
+       "The page had no errors"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_gone_preview.py"
+    },
+    {
+     "test": "tests/browser/test_preview_drift.py::test_settings_changed_under_a_preview_ask_for_a_new_one_and_cancel_writes_nothing",
+     "feature": "Settings changed under a preview",
+     "title": "Settings changed under a preview stop Apply, Preview again shows the new state, and Cancel writes nothing",
+     "why": "Apply could write over a change Claude Code made after the preview",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **More**, then **Remove from \u2026**",
+       "**Apply** shows in the tray"
+      ],
+      [
+       "Setup: Claude Code turns superpowers off in settings.json (writes a new file and renames it); if the page has not warned in 5 seconds, press **Rescan**",
+       "The tray says \"Settings changed since this preview.\"; **Apply** is hidden"
+      ],
+      [
+       "Press **Preview again**",
+       "**Apply** shows; the warning is gone"
+      ],
+      [
+       "Press **Show changes**; open **Show file change**",
+       "The review shows \"superpowers@demo-market\": false and not \"superpowers@demo-market\": true"
+      ],
+      [
+       "Press **Cancel**",
+       "The tray has no buttons; one status message says \"taken out of the preview\"; the review is closed; settings.json and installed_plugins.json are as they were after step 2"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_preview_drift.py"
+    },
+    {
+     "test": "tests/browser/test_restart_strip.py::test_done_hides_the_strip_and_a_strip_got_before_stays_hidden",
+     "feature": "The restart strip",
+     "title": "Done hides the restart strip, and a strip got before stays hidden",
+     "why": "The person could not dismiss the restart note, or old notes would come back",
+     "steps": [
+      [
+       "Setup: the server's restart notes are a Claude Code change (\"Run /reload-plugins\u2026\") and a Codex change (\"Restart Codex.\"), each with a session running from before; the browser remembers the Codex note as already got",
+       "\u2014"
+      ],
+      [
+       "Reload the page",
+       "One strip shows; it says \"Run /reload-plugins in open Claude Code sessions.\"; its button reads **Done**"
+      ],
+      [
+       "Press **Done**",
+       "The strip is gone; the browser remembers both notes as got (Codex's, then Claude Code's)"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_restart_strip.py"
+    },
+    {
+     "test": "tests/browser/test_flows.py::test_a_preview_shows_the_change_and_writes_nothing",
+     "feature": "Preview, Apply, Undo",
+     "title": "A preview shows the change and writes nothing",
+     "why": "A preview could change the person's settings before they press Apply",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **Turn off for all projects\u2026**",
+       "**Apply** shows in the tray; settings.json is unchanged"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_flows.py"
+    },
+    {
+     "test": "tests/browser/test_flows.py::test_apply_writes_the_file_and_says_so",
+     "feature": "Preview, Apply, Undo",
+     "title": "Apply writes the settings file and records a verified change",
+     "why": "Apply would not change anything, or the page would not say it did",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **Turn off for all projects\u2026**",
+       "\u2014"
+      ],
+      [
+       "Press **Apply** in the tray",
+       "**Undo** shows; settings.json has superpowers@demo-market turned off; one change is recorded, verified"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_flows.py"
+    },
+    {
+     "test": "tests/browser/test_flows.py::test_undo_puts_the_file_back",
+     "feature": "Preview, Apply, Undo",
+     "title": "Undo puts the settings file back as it was",
+     "why": "The person could not take back a change",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **Turn off for all projects\u2026**; press **Apply**",
+       "\u2014"
+      ],
+      [
+       "Press **Undo**",
+       "The change is recorded as undone; settings.json is byte for byte as before"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_flows.py"
+    },
+    {
+     "test": "tests/browser/test_apply_all.py::test_apply_all_writes_both_changes_in_the_tray",
+     "feature": "Apply all",
+     "title": "Apply all writes both changes waiting in the tray",
+     "why": "With two changes in the tray only one would be written",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **Turn off for all projects\u2026**",
+       "**Apply** shows in the tray"
+      ],
+      [
+       "Open the Gateway as a list; open the docs row outside the gateway in Claude Code; in Details press **More**, then **Remove from Claude Code\u2026**",
+       "**Apply all** shows; settings.json still has superpowers on; ~/.claude.json still has docs"
+      ],
+      [
+       "Press **Apply all**",
+       "The tray says \"Applied 2 changes\"; **Apply all** is hidden; docs is gone from ~/.claude.json and superpowers is off in settings.json"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_apply_all.py"
+    },
+    {
+     "test": "tests/browser/test_redo.py::test_redo_from_changes_makes_the_undone_change_again",
+     "feature": "Redo",
+     "title": "Redo\u2026 on Changes makes the undone change again through a new preview",
+     "why": "The person could not bring back a change they undid, or Redo would write without a preview",
+     "steps": [
+      [
+       "Open the Library, the demo-market marketplace, the superpowers row; in Details press **Turn off for all projects\u2026**; press **Apply**, then **Undo**",
+       "The change is recorded as undone; settings.json has superpowers on"
+      ],
+      [
+       "Open **Changes**; click \"Turned off superpowers\"",
+       "Details say **Undone**"
+      ],
+      [
+       "Focus **Redo\u2026** and press Enter",
+       "**Apply** shows in the tray; settings.json still has superpowers on"
+      ],
+      [
+       "Press **Apply**",
+       "Changes are recorded as verified and undone; settings.json has superpowers off"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_redo.py"
+    }
+   ],
+   "none": [
+    "**Apply all** fails: the tray names the change and every file is put back",
+    "Undo stops when it would overwrite newer edits",
+    "**See it on the map** from Changes",
+    "An app writes a removed server back: the review warns",
+    "Reload or close with a waiting preview: the browser asks first"
+   ]
+  },
+  {
+   "name": "Update and agents",
+   "cases": [
+    {
+     "test": "tests/browser/test_update.py::test_update_to_a_new_version_reloads_the_page_on_it",
+     "feature": "Update Kitden",
+     "title": "Updating to a new version reloads the page on it and says so",
+     "why": "The person could not update Kitden from the page, or would not know it worked",
+     "steps": [
+      [
+       "Setup: the medium sample served as kitden open serves a real home; the update check hears of 99.0.0; the installer is a stand-in",
+       "\u2014"
+      ],
+      [
+       "Open the page",
+       "The update button **Update Kitden to 99.0.0** shows; \"Kitden\" with the current version is shown"
+      ],
+      [
+       "Press the update button",
+       "A dialog \"Update to Kitden 99.0.0?\" opens"
+      ],
+      [
+       "Press **Update**",
+       "The button turns into the busy **Updating Kitden**; the page reloads"
+      ],
+      [
+       "Look at the reloaded page",
+       "The page says \"Updated to 99.0.0\"; \"Kitden 99.0.0\" is shown; the update button is gone; the server's version is 99.0.0; the updated.json marker records 99.0.0 and the launcher ~/.local/bin/kitden"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_update.py"
+    },
+    {
+     "test": "tests/browser/test_agents_page.py::test_add_and_remove_say_all_they_do_in_one_name",
+     "feature": "Let agents read this setup",
+     "title": "Add and Remove name the gateway entry and say what comes or goes with it",
+     "why": "The person would not know that adding Kitden's entry connects a client to the gateway",
+     "steps": [
+      [
+       "Click **Let agents read this setup** in the menu; press the first **Add\u2026**",
+       "The tray says \"Connect Cursor to the gateway\", \"Cursor gets the Kitden gateway's\" and \"Kitden's own read of your setup\""
+      ],
+      [
+       "Press **Apply**",
+       "**Undo** shows; the page says \"Connected Cursor to the gateway\"; a **Remove\u2026** button shows on the page"
+      ],
+      [
+       "Press **Remove\u2026**",
+       "The tray says \"from the gateway\" and \"loses the Kitden gateway's\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_agents_page.py"
+    }
+   ],
+   "none": [
+    "The real hand-over to a new Kitden process after an update: unit tests only"
+   ]
+  },
+  {
+   "name": "Not about the page",
+   "cases": [
+    {
+     "test": "tests/browser/test_catalog_search.py::test_the_sample_has_the_network_guard_on",
+     "feature": "Network guard",
+     "title": "The sample runs with the network guard on",
+     "why": "Catalog tests could reach the real internet and pass or fail by chance.",
+     "steps": [
+      [
+       "Setup: start the sample with stand-ins for everything outside this computer",
+       "\u2014"
+      ],
+      [
+       "Look up pypi.org",
+       "It resolves to the test's dead address that nothing reaches"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_catalog_search.py"
+    },
+    {
+     "test": "tests/browser/test_recorder.py::test_filming_keeps_the_pages_own_time",
+     "feature": "README recorder",
+     "title": "Filming keeps the page's clock at the real time and moves it one frame at a time",
+     "why": "README films would jump to a far-off date and every timer on the page would fire at once",
+     "steps": [
+      [
+       "Setup: a blank tab with a controlled clock; a 5-second timer is set on it",
+       "\u2014"
+      ],
+      [
+       "Start filming",
+       "The page's clock is within 5 seconds of the real time; the timer has not fired"
+      ],
+      [
+       "Step 30 frames",
+       "The page's clock moved exactly 1000 ms"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_recorder.py"
+    },
+    {
+     "test": "tests/browser/test_recorder.py::test_a_clock_that_stops_elsewhere_stops_the_recording",
+     "feature": "README recorder",
+     "title": "A clock that pauses at the wrong time stops the recording",
+     "why": "A film would be recorded with a wrong clock and nobody would notice",
+     "steps": [
+      [
+       "Setup: a blank tab whose clock pauses 60 seconds later than asked",
+       "\u2014"
+      ],
+      [
+       "Start filming",
+       "Filming stops with the error \"clock paused 60000 ms\""
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_recorder.py"
+    },
+    {
+     "test": "tests/browser/test_recorder.py::test_a_pause_that_comes_too_late_is_asked_again",
+     "feature": "README recorder",
+     "title": "A clock pause asked too late is asked again",
+     "why": "On a busy computer filming would fail for no real reason",
+     "steps": [
+      [
+       "Setup: a blank tab where the first pause request arrives 200 ms late",
+       "\u2014"
+      ],
+      [
+       "Start filming",
+       "The pause is asked exactly twice"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c5caa691316e111ed67fe5cc085d481f632c1ee9/tests/browser/test_recorder.py"
+    }
+   ],
+   "none": []
+  }
+ ]
+}
