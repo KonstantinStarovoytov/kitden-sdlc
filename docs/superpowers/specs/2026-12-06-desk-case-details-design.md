@@ -159,7 +159,9 @@ the night's failed tests, the repository and the night's commit:
 
 - Texts are cut to the lengths `bench.tests` uses today (`TITLE_CUT`, `WHY_CUT`, `STEP_CUT`,
   `STEPS_CUT`, `NAME_CUT`); a "No test yet" line is cut to `TITLE_CUT`.
-- With no index the file is `{"sha": null, "tabs": []}`.
+- With no index the file is `{"sha": null, "tabs": []}`. So it is when the file would be over
+  2,000,000 characters: the page must not load a file of any size, and the dots are then not
+  buttons.
 - With today's document it is about 135 KB.
 
 ### `desk.json`
