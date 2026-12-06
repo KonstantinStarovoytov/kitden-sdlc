@@ -1,9 +1,11 @@
-"""Draw the README pictures in Kitden's own look: who does what in review, the client watcher
-and the release.
+"""Draw the README pictures in Kitden's own look: the rule, and who does what in review, the
+client watcher and the release.
 
 Run: uv run --with fonttools --with brotli python scripts/make_picture.py [--font PATH]
 
-Writes docs/images/<name>-light.svg and <name>-dark.svg for review, watcher and release. The
+Writes docs/images/<name>-light.svg and <name>-dark.svg for rule, review, watcher and release.
+After a change here, run it again: tests/test_make_picture.py compares each picture's words and
+who does each step with it. The
 steps run as a snake, left to right and back; each card shows who does it: your steps are
 filled, a model's are dashed, a bot shows its mark. Only Kitden's own colors are used; the
 pictures tell apart by their title, when they run and the shape of the snake. The look
@@ -54,6 +56,8 @@ STEP = 0.4  # seconds between steps
 REST = 4.0  # seconds the picture rests at the end
 TITLE, LINE = 15, 13.5  # text sizes
 
+# A picture's mark in its title, as a file under docs/images; "clients" is drawn from three.
+TILES = {"lantern": "apps/lantern.svg", "beacon": "apps/beacon.svg", "logo": "logo-small.svg"}
 # The bots' marks, on a clear background: their <defs> go into the picture.
 MARKS = ROOT / "docs/images/apps/marks.svg"
 YOU = """<symbol id="you" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/>
@@ -63,13 +67,25 @@ YOU = """<symbol id="you" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fil
 # list of two steps is one slot with two steps side by side in time (stacked). The steps run
 # as a snake: left to right, then right to left, `per_row` slots a row.
 PICTURES = {
+    "rule": {
+        "name": "The rule",
+        "when": "in every agent workflow",
+        "tile": "logo",
+        "groups": [{"per_row": 4, "gap": 18, "steps": [
+            ("text", "script", None, "Untrusted text", ["a pull request,",
+                                                        "release notes, docs"]),
+            ("model", "model", None, "A model reads it", ["no way to push,", "post or merge"]),
+            ("post", "bot", "lantern", "A bot writes", ["the checked text;", "no model here"]),
+            ("you", "you", "you", "You", ["decide; no agent", "approves or blocks"]),
+        ]}],
+    },
     "review": {
         "name": "Review",
-        "when": "on every pull request",
+        "when": "on a pull request to main",
         "tile": "lantern",
         "groups": [{"per_row": 5, "gap": 18, "steps": [
             ("open", "you", "you", "You", ["open a pull", "request"]),
-            ("cap", "script", None, "Daily cap", ["10 reviews", "a day at most"]),
+            ("cap", "script", None, "Daily cap", ["a limit on", "reviews a day"]),
             [("claude", "model", None, "Claude", ["Sonnet 5.5"]),
              ("luna", "model", None, "Luna", ["GPT-6, offline"])],
             ("post", "bot", "lantern", "Lantern", ["merges both", "into one", "comment"]),
@@ -103,8 +119,8 @@ PICTURES = {
                  ("gather", "script", None, "Gather", ["what changed since", "the last tag"]),
                  ("draft", "model", None, "Claude", ["drafts the release",
                                                      "notes, README, policy"]),
-                 ("prep", "script", None, "Prepare", ["sets the version, records",
-                                                      "the README pictures"]),
+                 ("prep", "script", None, "Scripts", ["check it, set the version,",
+                                                      "record README pictures"]),
                  ("pr", "bot", "beacon", "Beacon", ["opens the pull", "request Kitden X.Y.Z"]),
                  ("merge", "you", "you", "You", ["review it, edit", "if you like, merge"]),
              ]},
@@ -263,7 +279,7 @@ def joint(a, b, cls):
 
 def legend(ink, y):
     out, x = [], MARGIN + 4
-    items = [("you", "you decide"), ("model", "a model: reads, writes text"),
+    items = [("you", "you decide"), ("model", "a model: reads, drafts text"),
              ("bots", "a bot or script: posts, no model")]
     for kind, text in items:
         if kind == "you":
@@ -323,11 +339,11 @@ def data_uri(path: Path, kind: str) -> str:
 
 
 def tile(name: str, theme: str, x: float, y: float) -> list[str]:
-    """The picture's mark in its title: the app icon of the bot it is about, or for the
-    watcher the three clients it reads."""
+    """The picture's mark in its title: the app icon of the bot it is about, this repository's
+    own logo for the rule, or for the watcher the three clients it reads."""
     size = 36
-    if name in ("lantern", "beacon"):
-        icon = data_uri(ROOT / f"docs/images/apps/{name}.svg", "image/svg+xml")
+    if name in TILES:
+        icon = data_uri(ROOT / "docs/images" / TILES[name], "image/svg+xml")
         return [f'<clipPath id="tile"><rect x="{x}" y="{y}" width="{size}" height="{size}" '
                 'rx="9"/></clipPath>',
                 f'<image href="{icon}" x="{x}" y="{y}" width="{size}" height="{size}" '
