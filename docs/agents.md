@@ -245,6 +245,20 @@ The eval needs `AGENTS_ENABLED` only. The daily jobs also need the variable `WAT
 The variable `WATCH_FEED` (`off`, `shadow` or `live`, [owner.md](owner.md#the-switches)) decides whether the watcher reads Agent Docs' feed of new doc pages, and whether their pieces reach the model; only the fetch step, which has no secret, gets it.
 Optional: with the secrets `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY` and the variable `LANGFUSE_HOST` (the region's address), the eval sends each model call (time, tokens) and its scores to [Langfuse](https://langfuse.com) as one experiment, and the daily run sends each piece as one trace, in one session a run ([where to look](watcher-design.md)). Without them it is off.
 
+### How the watcher reads the docs
+
+The watcher checks the clients' docs through [Agent Docs](https://github.com/KonstantinStarovoytov/agent-docs),
+an MCP server that keeps the official docs of Claude Code, Codex, Cursor
+and MCP searchable and refreshes them every day. It answers three questions here:
+
+- **Which page states a fact?** The owner runs [scripts/watch_sources.py](../scripts/watch_sources.py) by hand: it asks Agent Docs for a page that states each row of Kitden's list of client facts that has none.
+- **Did a page move?** Once a week the watcher compares the list's doc pages with its manifest of every page it holds.
+- **What is new in the docs?** Its daily feed of new pages and sections, behind the `WATCH_FEED` switch.
+
+How: [watcher-design.md](watcher-design.md). In your own sessions: [owner.md](owner.md#agent-docs-in-a-session).
+
+### The watcher's issues
+
 An issue is short and in plain words, in the bots' [one look](#one-look). GitHub shows
 Lantern as its author and the label `automated` says a bot opened it, so the body says neither;
 the run log names the model. The badges give the client and its version, the risk and whether
