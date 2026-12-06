@@ -9,7 +9,9 @@ HOSTS = load_hosts()
 # One page under each path start of config/doc-hosts.yml: the manifest covers every part of
 # every doc site, so an address it lacks is judged (a part it has no page in is not).
 COVER = {"https://code.claude.com/docs/en/cover.md", "https://cursor.com/docs/cover.md",
-         "https://cursor.com/help/cover.md", "https://learn.chatgpt.com/docs/cover.md",
+         "https://cursor.com/help/cover.md",
+         "https://docs.grok.com/build/agents-window/cover.md",
+         "https://learn.chatgpt.com/docs/cover.md",
          "https://developers.openai.com/codex/cover.md",
          "https://developers.openai.com/plugins/cover.md"}
 

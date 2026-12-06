@@ -182,3 +182,10 @@ Problems found while building the reviewers, and what changed because of each.
   review says "Not reviewed" and leaves the earlier findings as they were.
   Kept by: `tests/test_prepare_review.py::test_a_small_diff_is_reviewed_with_or_without_pictures`
   and `tests/test_post_findings.py::test_a_skipped_review_says_not_reviewed_and_why`.
+
+## 2026-12-06
+
+- **Cursor's docs moved and the watcher could not follow.** `cursor.com/docs/` and `/help/`
+  now redirect to `docs.grok.com/build/agents-window/`, and a redirect to a host off the list
+  is refused, so no Cursor page of Kitden's list was read. Now the list has the new host.
+  Kept by: `tests/test_doc_address.py::test_location_gives_the_new_host_of_a_cursor_page`.

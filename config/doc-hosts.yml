@@ -5,6 +5,8 @@
 - {host: code.claude.com, path: /docs/, client: claude-code}
 - {host: cursor.com, path: /docs/, client: cursor}
 - {host: cursor.com, path: /help/, client: cursor}
+# Cursor's docs are here now: cursor.com/docs/ and /help/ redirect to it (seen 2026-12-06).
+- {host: docs.grok.com, path: /build/agents-window/, client: cursor}
 - {host: learn.chatgpt.com, path: /docs/, client: codex}
 - {host: developers.openai.com, path: /codex/, client: codex}
 # OpenAI's plugin docs cover both ChatGPT and Codex; Kitden's list cites them for Codex rows.

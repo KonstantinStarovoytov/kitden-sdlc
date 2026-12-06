@@ -55,6 +55,7 @@ def test_config_lists_the_doc_hosts():
     assert CONFIG.name == "doc-hosts.yml"
     assert ("code.claude.com", "/docs/") in HOSTS
     assert ("cursor.com", "/help/") in HOSTS
+    assert ("docs.grok.com", "/build/agents-window/") in HOSTS
     assert ("developers.openai.com", "/codex/") in HOSTS
     assert ("developers.openai.com", "/plugins/") in HOSTS
 
@@ -76,6 +77,9 @@ REFUSED = [
     "https://code.claude.com/docs/%2e%2e/blog/post",
     "https://cursor.com/changelog",
     "https://cursor.com/docsx/a",
+    "https://docs.grok.com/build/a",
+    "https://docs.grok.com/build/agents-windowx/a",
+    "https://grok.com/build/agents-window/a",
     "ftp://cursor.com/docs/a",
     "https:///docs/a",
     "https://code.claude.com/docs/en/mcp\x7f",
@@ -103,6 +107,7 @@ def test_refused_address_is_never_read(address):
     PAGE,
     "https://Code.Claude.COM/docs/en/mcp.md",
     "https://cursor.com/help/a",
+    "https://docs.grok.com/build/agents-window/mcp",
     "https://learn.chatgpt.com/docs/x",
     "https://developers.openai.com/codex/config",
     "https://developers.openai.com/plugins/build/plugins",
@@ -219,6 +224,13 @@ def test_location_joins_a_relative_target():
     assert location(PAGE, HOSTS, opener) == "https://code.claude.com/docs/en/b.md"
 
 
+def test_location_gives_the_new_host_of_a_cursor_page():
+    old = "https://cursor.com/docs/context/mcp"
+    target = "https://docs.grok.com/build/agents-window/mcp"
+    fake, opener = web({old: (308, {"Location": target}, b"")}, follow=False)
+    assert location(old, HOSTS, opener) == target
+
+
 def test_location_gives_none_for_a_target_off_the_list():
     fake, opener = web({PAGE: (302, {"Location": "https://example.com/x"}, b"")},
                        follow=False)
@@ -262,6 +274,7 @@ CLIENTS = {
     ("code.claude.com", "/docs/"): "claude-code",
     ("cursor.com", "/docs/"): "cursor",
     ("cursor.com", "/help/"): "cursor",
+    ("docs.grok.com", "/build/agents-window/"): "cursor",
     ("learn.chatgpt.com", "/docs/"): "codex",
     ("developers.openai.com", "/codex/"): "codex",
     ("developers.openai.com", "/plugins/"): "codex",
@@ -290,6 +303,7 @@ def test_the_hosts_copy_and_pickle_with_their_clients():
     ("https://code.claude.com/docs/en/mcp.md", "claude-code"),
     ("https://cursor.com/docs/context/rules", "cursor"),
     ("https://cursor.com/help/models", "cursor"),
+    ("https://docs.grok.com/build/agents-window/mcp", "cursor"),
     ("https://learn.chatgpt.com/docs/codex", "codex"),
     ("https://developers.openai.com/codex/config", "codex"),
     ("https://developers.openai.com/plugins/build", "codex"),
