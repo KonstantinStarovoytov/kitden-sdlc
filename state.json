@@ -485,19 +485,19 @@
       "Installing MCP servers": "ed655b1767528334dffed967ea35065169b5cda4689f3a97ce102aad11b3d210",
       "Option 1: Add a remote HTTP server": "2a644d68aea3c82adac69bd9bf5cb79917fb66fd6d67d7faf981b8a848582619",
       "Option 2: Add a remote SSE server": "799ca3123086ebbaa9548ff5b7d162a3aed41fc037091a7151c96a0527a9a5f3",
-      "Option 3: Add a local stdio server": "7e15abfa36f106d3e7b05191b2847d53814c901d5232ed6ea75db128e83efd66",
+      "Option 3: Add a local stdio server": "ad109e33d5ba8895c4848059ffd316afecd90d0283fab1c6c35632e67f8f9636",
       "Option 4: Add a remote WebSocket server": "c05877a1a032dc26cbcca861d40f54731ca63f273f268166ff430633976c069d",
       "Add a server from setup instructions written for another client": "6a7d3c7802e362c91a74ea08c29c65b106d6f3ecb86b9383ef78d95c3bf575bc",
       "Managing your servers": "fd8350fc883e29e02ffaaa8eac013823bed8e3a14146301fc2040135d377cc07",
-      "Disable a server without removing it": "1da9e3bdaa9d09524b26ec1517b08408f201f04d191241a4fcc10df08962e43f",
+      "Disable a server without removing it": "af016b92b48a0ca28a4f848a95b9131f61a7933613dc09068f0546030c5d5d3a",
       "MCP client runtimes": "c3c463593fde9aa2f0b8b919804c02aeee805459b7c568926b4166ff390e1bb6",
       "Dynamic tool updates": "a07adac2d894ff124359d762dedecae5efc1bde6f8460084aae75dccb263d936",
-      "Automatic reconnection": "c50220ab5a372bc2ac2e7e5ad0ca3ac201a27f93062fe50132e1ff80708a3f74",
+      "Automatic reconnection": "3e3e849a9ab3e56fcde3a95f33ef0b7f13f3ac3e12fc26f846d01543a8097fc6",
       "Push messages with channels": "2a021bd6c6bbda7570f667377cff2cb5b5d0b0014e3e646ba35c9eb84d470180",
       "Time limits on MCP tool calls": "ad600b22ad4eb51b58a6989ccd42d105b1bf202bcf94822cf60a16fc82bb3d33",
-      "Automatic backgrounding of long tool calls": "bce3b7a9fa4e83d2a5c5225e57d50f50493556215f94352b4ed86161a412c75a",
-      "MCP tasks that run on the server": "2e0a4b0a621f17490f4f2827d8ac080d9e077caae5a8fad1d957883e0a116056",
-      "MCP tasks for server authors": "b5e0079b3219eb767295b08f53285947b8fb0a79e2d4f0bce5165788cd9035d5",
+      "Automatic backgrounding of long tool calls": "14c69a064eb1ac27f2e681f5598466589a560062e6a8d4e3063706c6d0090617",
+      "MCP tasks that run on the server": "4cdbe65f602cb07d42626f5f9b51bc2d4e18c15d32c15ddcdcf03fb25a015074",
+      "MCP tasks for server authors": "0fd98e9e0c4f1e4a574151d8b54e8f87adf72667b453879bf0d62967757b8031",
       "Plugin-provided MCP servers": "52772a9c696428d223c3f427c40ba422a5b0235794377a55c2578893711bc406",
       "MCP installation scopes": "2604bbdf6d29a79f400eb97c18d18d8c69e837d8e3f117ecea9d6f3ad405dfae",
       "Local scope": "95fe81d4fdbe20cc0a4cf1ec9ed780cdb592eb0ee88c815ca9c48cff14541ece",
@@ -508,10 +508,10 @@
       "Practical examples": "9781bbc8e8b7787132adcd4e4651cc048d65a033177424a4724b5a2e4af1ece9",
       "Example: Connect to GitHub for code reviews": "45a4a5df4765d769162d00886ab18e22c91da84e42a6dc860e45d13bc0bd7b63",
       "Example: Query your PostgreSQL database": "3ede985fbaa7a140dc45e08820bf141bcf6e8e5a4e4ae40cd6ecc4c516bcc7b1",
-      "Authenticate with remote MCP servers": "8fd2a9c18445c41600ce45b444caa3d7caf57e235c3cf8f4f87d871da458c42f",
+      "Authenticate with remote MCP servers": "7bd734b1d38ded7bc028732c58715639fc6d8c4bfd82f7191d9655c56ff83111",
       "Authenticate from the command line": "f4148c45293c1916d2e2e85eae96e4d92e243bfc41d1c44a59cea05893128785",
       "Use a fixed OAuth callback port": "658c24564c9577a5f860a2715afbb55521f22c68f4f5c1bba8cf153a87c9be78",
-      "Use pre-configured OAuth credentials": "c1c746965478b9dd0a50de6edd8c1c3263b9f8f0d76bd27462d72d53f536cfd7",
+      "Use pre-configured OAuth credentials": "f0b7850f40979e94b8726af66291a5d75175cdb792f1f4d0aaac6d3b89700946",
       "Override OAuth metadata discovery": "6583c9812ca31fc73612a25c411e922b8ba462659065c7fdce0b0a225c347414",
       "Restrict OAuth scopes": "a0e3886b0887b84c58a96424c10893adc98075c6f968d8cc8040477c2b0e6727",
       "Use OAuth with a server behind an authenticating proxy": "4c5ca7c7566a16261839ebc97bda3b3740b443a725b92fd864b4c586f98ed92b",
@@ -522,8 +522,8 @@
       "Use MCP servers from claude.ai": "49ab11643f98cb5d714c648f2007444dece5b7fb44de09360cef62f4d23f16c7",
       "How connectors reach Claude Code": "34006c016bf1c53e17574a1d6cf71680e9886cb2810502b473acb9ed7937da3b",
       "Organization controls on connector tools": "170477b0eea7d92bcc72479641cad61153865cda729ba1fdf733bccbe6b784ea",
-      "Disable claude.ai connectors": "d4696014e7dd04a896dda1a6f4c520077451aec4c3184c45d3fc492c077dd516",
-      "Use Claude Code as an MCP server": "7d655fc48376f3a3c4ee317b0d20f7568d59725a146323417ae1fbbb0022a710",
+      "Disable claude.ai connectors": "6dd72c1695e55df7824a22a1cc38683b20baa642897eee966b3f8eb4198ed7cc",
+      "Use Claude Code as an MCP server": "2d41fba5f3d138b153c78b3a867ab18576a74e2c8418ca4fcd06565015298fcd",
       "Read a background command's output as an MCP client": "35c637bce741fcdcb514bbf11c654c88e98e66c044cf1686098cf50d2edf723f",
       "MCP output limits and warnings": "b3836ba8ac03cf61d90640bd77f9a6456e6a97af8dc2c44f16c9bca70149ba46",
       "Raise the limit for a specific tool": "0551bba09771695db587d6742f03d0ad777a3d59b34446d949fb9dff4ec1ed17",
@@ -532,7 +532,7 @@
       "Tools with invalid input schemas": "1caec38a65b163c7ad1918ba37eda547ccd931490be33fe4fe3d3b98c3e64065",
       "Tools whose input schema the API refuses": "62ef30e0d5f1d798b3e10f75a8e2e8e9192c756b582306975a5597cd9ac6ea75",
       "Tools with names longer than 128 characters": "1ae13cc01f7167cb986556a93da8ebc284e5585038f82b8ebc02a0065623eecb",
-      "Require approval for a specific tool": "0c0459e4b6993776a6238637edbf744713ce588651e8e972571f4c2b76fc658a",
+      "Require approval for a specific tool": "e5432ffc667a141673a0f8c73e0f723b8e434761540a400a97eae67543f95f3c",
       "Mark tools that are safe to call twice": "75f01ddcf7560238cedcf5c00545868e89e68f9f764ad1a43cd2fb2253a0999a",
       "Respond to MCP elicitation requests": "671a9f8bfbe1164061868b6146d2f3aeda6e351019b09d8bb2b5689ca7e92bd4",
       "Answer an elicitation request in a cloud session": "ee587d78997125cacff2cd20526fbab0206342d5bfc96614eae32e18988b6eb9",
@@ -550,12 +550,12 @@
       "Use skills from MCP servers": "ac370f055565652c0b86b3e099f9d14e2107209ed69a96715f86b6b259a3ce60",
       "Find and call MCP skills by name": "e9650bbf0228ce46a9841f7a26ea5a9f38b62a0c28f281d86d37cf00f58ea970",
       "Approvals for MCP skills": "0ac873a9686463451a12703e4616a1412b9441bce478ea2758da931b843cba0d",
-      "Security scanning for MCP skills": "33dcbf11c71f6397ca8ab9d845bf1cafe5c2d3d5c4f142c2d7e903f9b7559bf8",
+      "Security scanning for MCP skills": "652855eef0c8d3b35c6f9d25b49ad3da5a52d87e10c923ed851316e49cddadea",
       "MCP skill availability": "b9046dc08f02ae8711d10c9cb1f8693cb1d63bef31b26ab19d90cb18e09fdd89",
       "MCP skill limitations": "f2398261b015c9c426647026c29df90b012304ccd6b0a745cf1f045bd0e9ffb4",
       "Turn on MCP skills for organizations": "bc12dc8135e7c546747d69f36513f5217c8bd69a236e8eb541ec75412d62a0e6",
       "Troubleshoot MCP skills": "61c19c38b6835af64bde67096d0daeeebca777a5e948c17011f92c1e093db7f6",
-      "Add a connector from your terminal": "8cb214ad75c012697eeb447abec0b460111775b6a1da7ad78f31b7778adb8b69"
+      "Add a connector from your terminal": "02b1e177e1f4c6dc0758510b2a81e69410621b8f3f28972343be1c9608daf699"
     },
     "https://code.claude.com/docs/en/plugins/install": {
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
@@ -1527,7 +1527,7 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "ab68ad657af1ecaf31197344447958bae7c653d2a3ac753aae7755ba4a80076c",
+      "Variables": "f9eb7c54a83e88662c2d88f38d7cc2998d72d935a1b4c2040b73394604adef84",
       "What the subprocess environment scrub removes": "9f7f94ae106a81bd71d3aa76cc781b23b9e195c413a5c23f41ecff7ace1dc0e7",
       "Features that need feature-flag fetching": "576d75b27d1be0ed8367c5659b3f2c4dfa6b577beae3dae912f28b73068ebce8",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
@@ -1675,9 +1675,9 @@
       "Message Types": "13ef38c1a813479d17fdfca04da9d633d0eadd0bdd7877b3a0994f108a4c1b3a",
       "`SDKMessage`": "205c99ff0326bf5f9eed45d6ca1c4026a86d8211aea81411732318063d54f9be",
       "`SDKAssistantMessage`": "d0e9f765c4872f81434ccba05511f0c6902a15854ac47f9dd69b6f69d8143916",
-      "`SDKUserMessage`": "74386432388fcb3116e7dfa1b4fdad59e0db938833aa13450ccbc8c3dbf63270",
+      "`SDKUserMessage`": "590c2b5a52a2e1caea9411b082eceedc396abbecb07ee64d62a904d915f85954",
       "`SDKUserMessageReplay`": "7042e29e8f5c855bc13b18370dcc25390d5585d4e8d0b29ef19eaaf89dbf606c",
-      "`SDKResultMessage`": "e888cb24e30431d0335e74e91e1360dd240f3a72751cebbea7a6758219e88d3e",
+      "`SDKResultMessage`": "c8e57122d2d5148c5fc7623876c8950951f30a8d9d7d08adb6d757080c32b688",
       "`SDKSystemMessage`": "a0ec1e598b0a836f061a6616d8fa07425fd0dcbe0bc1d9d4895b363ee93548bf",
       "`SDKPartialAssistantMessage`": "fbec65a1042574f552e8f49c46017960f8127844a1f132b9b90e7af91544764b",
       "`SDKCompactBoundaryMessage`": "c9e3a563b6adb18ce8881d8f3c3c43c89f674934d8c92a0dbcdb60fe064b131e",
@@ -1686,7 +1686,7 @@
       "`SDKSessionWritesLostMessage`": "848e73dfe6b6a503fb30317fe8e22abb28a404b5cfc165e9fd3505c008f552f7",
       "`SDKPluginInstallMessage`": "ef09e85de354f8894fc3890e2bc93bc499944d3855bf912414d935b41999db7c",
       "`SDKPermissionDeniedMessage`": "404cf0ef38edd9f841c9047417148158c2a9f1893195c61b886f3e3dbbc185d0",
-      "`SDKPermissionDenial`": "4708f342b6e31e843a70896dd45839549a0278b42e87863a3fb4f4022909910c",
+      "`SDKPermissionDenial`": "617e640ae361b91da8666ca019816f777e2ff5089ea39a3423c57801677db1d1",
       "`SDKContextUsage`": "c77843dc8923f35a4074ddc541f72935f831e3bf83fff2c0ea6e6f9950a572df",
       "`SDKContextUsageCategory`": "b96202329a58938b423ffa6207651587059b0535acf5b156fc57ccf30c862007",
       "`SDKUsageReport`": "f6c005c91be5b413f5837b99a27d65cea85e7f8a8c53958e0119cd83dff0e6a5",
@@ -1793,7 +1793,7 @@
       "`SlashCommand`": "40d7f76c52923bc954ccfdb1dd040224051bdb29cd784c5971386b002ab09ee4",
       "`ModelInfo`": "9c89094054c3f424c8a7b069556330668913a5a8894c5b6e437a650f978a191b",
       "`AgentInfo`": "7fc43ed81ea10ad99937887fe919234cb433b60b53ab0e2c9f526bbed9747366",
-      "`McpServerProvenance`": "75b1bb311a343b7c1668eecd6f247b8f4c5422c29e4f7dd017c1cc72be451c2e",
+      "`McpServerProvenance`": "1c853e7656559125f6ef22ec8ab976ca4a59877e3623b4ad3621893a36e48754",
       "`McpServerStatus`": "41f47b8f93bd51827d75ba1aa158cba9d434083cf94ee196dc2f260d90ada809",
       "`McpServerStatusConfig`": "30048b17a5235643baf8a5ef23e59b4dd6cd26d023225339f72b42e754018631",
       "`AccountInfo`": "268c6c1fb69270626e68361cdd2de0d3e20cf5c7588e2a8fff73e94b764cc5e8",
@@ -1809,7 +1809,7 @@
       "`McpSetServersResult`": "590e20cb1dd923617b1ef7a38a16357a9a25475485dbef0f6d19a4bf02cdeb06",
       "`RewindFilesResult`": "b043838129552d11b107a0038e3b802d850e09ce5ab51447e0a2737b8aa50830",
       "`SDKStatusMessage`": "096815ee7f9f49212adfa5ce90e6fe5725ea002cfe5e23308556ec8b97e4cf38",
-      "`SDKTaskNotificationMessage`": "48aa4860a3fa01164c5d4d6c5e77ad65b93c9fbf6a96b0bec9ae61d1ac06a94a",
+      "`SDKTaskNotificationMessage`": "b2173d8065a0b3e2aad69c02f014734287afd8aea20c18af8b01de2912938137",
       "`SDKToolUseSummaryMessage`": "8de96b59b5bf2bea74ba67f82da148df38083a04c43f4e00e3afbe87cbc08ad3",
       "`SDKHookStartedMessage`": "8c95602d90a74da2c1382cf4fa05863dafe5b0c68da080afa686ae7b3bfc6af0",
       "`SDKHookProgressMessage`": "2d2f95c4cb4f67ec7846b311693d94ee827cc30bc0940c27d793b28b9d574b90",
@@ -1902,7 +1902,7 @@
       "What a developer can change": "01195a5aaf7cd185b1af53e41c329b20991c34d0c9fbd76d96e9e8cfd7b706c4",
       "Check that a policy is in force": "91b27d7654b6e92ddbf6f4d073c29522936c7b3a5643c4f7fcde2d9a4f908548",
       "Read the source in /status": "181f6ca24d354036cacb3d731fd0e602c36f18bbf89c37480a45c48a4d009eae",
-      "Find entries Claude Code dropped": "852f34fe07d6000f194682bb536c868cc6044cbbefeb54e57708cfd8341868b7",
+      "Find entries Claude Code dropped": "5eb776885b35c250bf2d0ca1bd767764d733734f6b45128a3eb4a2dcb059da3e",
       "Keys only a managed source can set": "031c7ac93436214ac6ac51317b5631a05e9e6cd612c340f18656ac2a9a0e9cc0",
       "Turn telemetry off for your organization": "9cea1da7aef2fc6bbdf0e67d9f9cea7312a8dcc087685d3ad31b89aa62259780",
       "See also": "942a4b30019adaa92f3cbccee429ec4ab308af02b29971ab6d985b01c009ab0d"
@@ -1951,16 +1951,16 @@
     "https://learn.chatgpt.com/docs/plugins": 0,
     "https://learn.chatgpt.com/docs/build-skills": 0,
     "https://developers.openai.com/codex/config-reference": 0,
-    "https://cursor.com/docs/plugins": 4,
+    "https://cursor.com/docs/plugins": 5,
     "https://cursor.com/docs/context/skills": 0,
     "https://cursor.com/docs/context/rules": 0,
-    "https://cursor.com/help/customization/rules": 4,
+    "https://cursor.com/help/customization/rules": 5,
     "agent-docs-manifest": 0,
     "https://code.claude.com/docs/en/hooks-guide": 0,
-    "https://cursor.com/docs/hooks": 4,
-    "https://cursor.com/docs/mcp": 4,
-    "https://cursor.com/docs/rules": 4,
-    "https://cursor.com/docs/skills": 4,
+    "https://cursor.com/docs/hooks": 5,
+    "https://cursor.com/docs/mcp": 5,
+    "https://cursor.com/docs/rules": 5,
+    "https://cursor.com/docs/skills": 5,
     "https://developers.openai.com/plugins/build/plugins": 0,
     "https://learn.chatgpt.com/docs/config-file/config-reference": 0,
     "https://learn.chatgpt.com/docs/extend/mcp": 0,
@@ -1990,8 +1990,8 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 9,
-    "https://cursor.com/docs/subagents": 4,
+    "https://github.com/openai/codex/pull/39837": 10,
+    "https://cursor.com/docs/subagents": 5,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
     "https://code.claude.com/docs/en/sessions": 0,
@@ -3785,6 +3785,196 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Find entries Claude Code dropped",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: the `managed-settings.d/` folder, `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Unreadable managed settings sources make sessions exit",
+      "changed": "Managed-settings.d, MDM profile and drop-in files are read; unreadable ones either start without policy (permission denied) or exit; row says these are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still shows only managed-settings.json and managed-mcp.json, as the row says. The note adds no new facts Kitden relies on, so the user sees no wrong value.",
+      "systems": "not checked",
+      "why": "The quote describes how the client behaves when managed sources cannot be read. It does not say that the client now reads managed-settings.d/ or other sources it did not read before, and the code (scan, _locks, _apply_org) is unchanged in what it reads. The row's wording is only possibly stale.",
+      "fix": "Check the managed-settings docs and, if drop-in files and MDM profiles are read, reword the row and add a code comment in src/kitden/clients/claude_code.py. No code change is needed otherwise.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Find entries Claude Code dropped",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Invalid allowedMcpServers enforced as empty allowlist",
+      "changed": "When allowedMcpServers is present but invalid, it is enforced as an empty allowlist so no user-added MCP servers are admitted; managedMcpServers and managed-mcp.json servers still load.\nManaged deniedMcpServers invalid entries are stripped and valid ones enforced; a wholly invalid value is dropped. The row says this key is not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden already does not read these keys, so its behaviour is unchanged; the note only adds how invalid values are treated.",
+      "systems": "not checked",
+      "why": "The code never reads allowedMcpServers or deniedMcpServers, so the new handling of invalid values changes nothing it shows; the row's note that these keys are not read stays true, but it could mention the new empty-allowlist behaviour. Kitden was already wrong in the same way for these keys before this change.",
+      "fix": "Optionally update the row in the claude_code.py comments to note that an invalid allowedMcpServers value now blocks all user-added servers.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Find entries Claude Code dropped",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not handled: `strictKnownMarketplaces` and `blockedMarketplaces`, which can stop `@skills-dir` plugins; under the `hooks` lock, the frontmatter hooks of skills, commands and agents from blocked sources stop (the item itself still loads); skills from `--add-dir` folders and from MCP servers under the `skills` lock (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Invalid strictKnownMarketplaces enforced as empty allowlist; blockedMarketplaces invalid entries str",
+      "changed": "An invalid strictKnownMarketplaces is enforced as an empty allowlist, admitting no marketplace source; invalid entries are stripped and the rest enforced.\nInvalid blockedMarketplaces entries are stripped and the rest enforced; uncompilable hostPattern is kept with a warning. Row says blockedMarketplaces is not handled.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's behaviour is unchanged: it still ignores both keys, as the row says. The row only lacks the new fallback rules for invalid values.",
+      "systems": "not checked",
+      "why": "The change only describes how the client treats invalid values of two keys that Kitden does not read (_locks and _apply_org ignore them). Kitden is no more wrong than before, but the row's description is now incomplete.",
+      "fix": "Add the invalid-value fallbacks for strictKnownMarketplaces and blockedMarketplaces to the row's note. No code change is needed in src/kitden/clients/claude_code.py.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Disable a server without removing it",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "",
+      "files": [],
+      "title": "Per-project enabledMcpServers opt-in list for built-in servers",
+      "changed": "Claude Code keeps a per-project `enabledMcpServers` list in `~/.claude.json` that turns on built-in servers that default to off, such as computer-use.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show built-in servers like computer-use as on when listed in enabledMcpServers.",
+      "systems": "not checked",
+      "why": "No row names enabledMcpServers or built-in MCP servers; CC-11 covers only disabledMcpServers and CC-10 the enabledMcpjsonServers approval keys.",
+      "fix": "Read `enabledMcpServers` under `projects.<path>` in `~/.claude.json` and show built-in servers it enables.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Disable a server without removing it",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "`disabledMcpServers` under `projects.<path>` in `~/.claude.json`: the servers the `/mcp` menu turned off in that project; Claude Code does not connect to them. Names of plugin and claude.ai servers in it are not read (2026-11-25). The `/mcp` panel turns a server off and on again per project; Kitden does not write this key (2026-11-26)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/local_gateway/views.py"
+      ],
+      "title": "disabledMcpServers now documented as covering plugin, managed, claude.ai and built-in servers",
+      "changed": "The doc says disabledMcpServers also holds claude.ai connectors (by display name such as `claude.ai Slack`), managed-settings servers and built-in servers, while the row says names of plugin and claude.ai servers are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "The row's note that plugin and claude.ai names are not read stays accurate, but the doc now says the list also covers managed and built-in servers, so the row and the code comment understate what the list does.",
+      "systems": "not checked",
+      "why": "scan's off_names logic applies only to mcp_items of the project's local scope, and the code comment already says names of plugin and claude.ai servers are not read. The change widens the documented coverage without altering the key or the format, so Kitden's gap existed before and the row text is merely incomplete.",
+      "fix": "Update the row and the comment in src/kitden/clients/claude_code.py to say disabledMcpServers also holds managed-settings servers, built-in servers and claude.ai connectors (by display name), and consider reading those names for the matching items.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Use pre-configured OAuth credentials",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "`claude mcp add-json -s user <name> '<json>'` takes the entry as an argument, no stdin or file",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "claude mcp add-json gains --client-secret flag and oauth object",
+      "changed": "`claude mcp add-json` now takes a `--client-secret` flag beside the JSON argument, and the JSON can carry an `oauth` object with `clientId` and `callbackPort`.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing visible changes: Kitden still writes entries with secrets directly to the file and adds others through the CLI as before. Only the code comment about the docs showing no other way to pass secrets is now out of date.",
+      "systems": "not checked",
+      "why": "The `add-json` argument form that `_add_entry` uses still works, so the command does not break and nothing wrong is shown. The `--client-secret` flag only makes the comment and row wording (\"no stdin or file\", secrets visible to `ps`) less complete.",
+      "fix": "In `src/kitden/clients/claude_code.py`, update the comment in `_add_entry` and the row to mention `--client-secret` and the `oauth` object. Then decide whether OAuth entries should go through the CLI.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Disable claude.ai connectors",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "`disabledMcpServers` under `projects.<path>` in `~/.claude.json`: the servers the `/mcp` menu turned off in that project; Claude Code does not connect to them. Names of plugin and claude.ai servers in it are not read (2026-11-25). The `/mcp` panel turns a server off and on again per project; Kitden does not write this key (2026-11-26)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/local_gateway/views.py"
+      ],
+      "title": "/mcp menu toggles claude.ai connectors per project",
+      "changed": "The /mcp menu can turn claude.ai connectors off per project; CC-11 says names of claude.ai servers in disabledMcpServers are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's row note that claude.ai server names in disabledMcpServers are not read stays accurate, but the new note shows that such names may now appear there. Kitden does not list claude.ai connectors as items, so it shows no wrong state for them.",
+      "systems": "not checked",
+      "why": "scan only applies disabledMcpServers to servers Kitden itself lists from mcpServers tables, and it never lists claude.ai connectors, so no wrong state is shown. The row's wording about the /mcp panel is merely incomplete: it should mention connector toggles.",
+      "fix": "Update the row and the comment in src/kitden/clients/claude_code.py (scan, mcp_offs) to say the /mcp menu also toggles claude.ai connectors per project, and that Kitden does not list or read those.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Disable claude.ai connectors",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "deniedMcpServers can block individual claude.ai connectors",
+      "changed": "deniedMcpServers can block individual claude.ai connectors by name or URL pattern; CC-56 says this key is not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still ignores deniedMcpServers and shows no per-connector block state; no wrong item is shown from this change alone.",
+      "systems": "not checked",
+      "why": "The row already says deniedMcpServers is not read, and the quote only adds that it can also block claude.ai connectors. Kitden does not list individual claude.ai connectors, so it shows no wrong state; the row's note about this key just covers one more use.",
+      "fix": "Optionally update the row in the claude_code.py comments to say deniedMcpServers also blocks claude.ai connectors by name or URL pattern, and that Kitden does not read it.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`SDKUserMessage`",
+      "client": "claude-code",
+      "title": "Mentions `.claude`",
+      "hint": true,
+      "changed": "The text of this page has the word `.claude`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`SDKUserMessage`",
+      "client": "claude-code",
+      "title": "Mentions `message.content`",
+      "hint": true,
+      "changed": "The text of this page has the word `message.content`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "`turnOrigin` is a top-level key of a `type` `user` entry that starts a turn (`message.content` is text; an entry with a tool's result has none), with `timestamp`, `cwd` and `entrypoint`; values seen `human`, `peer`, `host_synthetic`, `task_notification`, `scheduled`, `sdk`, `auto_continuation`, and turn entries with none (2026-11-29, Claude app 2.1.295 to 2.1.330)",
+      "files": [
+        "src/kitden/context/claude_log.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -3804,8 +3994,8 @@
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "39e44e6b0a7a0107aa4ed067cb0cc85875e938fb495716253f8105eeefa7243b",
-      "changed": "2026-12-05",
+      "hash": "3c9892470168845b41db12b55be1d395fd0e3c8153eb54d250748d46547358bb",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://code.claude.com/docs/en/claude-directory": {
@@ -3874,8 +4064,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "f18c0f1c9fe3717e95e980118ed87899884892e2e5e47047ca7cae4482620d12",
-      "changed": "2026-12-05",
+      "hash": "2643388d303bd307452cc11503948e2e390e88d501a5069e84bc3272d8563418",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/org": {
@@ -3884,13 +4074,13 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "66d38fc08333d7a5514c25dcc5c9f9d9c88766e2ab951ea1f1356b7114baf6f9",
-      "changed": "2026-12-05",
+      "hash": "4f17d6281b1f8ac5f89b30c8fa9c5a770f4d536903513782f352695ee11c8bf5",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://code.claude.com/docs/en/sessions": {
-      "hash": "adcf67dfa5ce9d0e6454763600913816ba925c5b652ea54ebe72eb037a7a53ac",
-      "changed": "2026-12-05",
+      "hash": "3bfacced683827cbf382af09ca0ca71805ba5214d12f4b0587468df3f436be5c",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/extend/mcp": {
@@ -3959,13 +4149,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "5c327df7d42c1adf58eeb54c49dac3bd46d3843d839d667887064e5ab11db62e",
-      "changed": "2026-12-05",
+      "hash": "0b1678ebee68d74f25fc5c40cd7b556df3febcdb329dc38d64f147af82c8e8f0",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "d7e80c8deea38d9ba8ae45ed38c2c9a0dc2622b11336ca50752d070ed679346f",
-      "changed": "2026-12-05",
+      "hash": "fb3922862d0720d46dfe9a53e3fccf3853054b67491a06cc373d3606e39d783d",
+      "changed": "2026-12-06",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -4061,7 +4251,7 @@
   },
   "stale_week": "2026-W49",
   "feed": {
-    "day": "2026-12-04",
+    "day": "2026-12-05",
     "wait": [
       {
         "day": "2026-11-24",
@@ -4568,6 +4758,18 @@
         "sections": [
           "GPT-5.6 Sol and Terra retirement"
         ]
+      },
+      {
+        "day": "2026-12-05",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/environments/network-file-systems.md",
+        "product": "codex",
+        "sections": [
+          "1. Stop Codex on every host",
+          "2. Exit the helpers and migrate on one host",
+          "Resume a conversation",
+          "Run without the daemon"
+        ]
       }
     ],
     "dropped": 0,
@@ -4575,13 +4777,7 @@
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/claude-projects",
-      "https://code.claude.com/docs/en/errors",
-      "https://code.claude.com/docs/en/plugins/mods/test",
-      "https://code.claude.com/docs/en/vs-code",
-      "https://learn.chatgpt.com/docs/build-plugins",
-      "https://learn.chatgpt.com/docs/enterprise/apps-and-connectors",
-      "https://learn.chatgpt.com/docs/models"
+      "https://learn.chatgpt.com/docs/environments/network-file-systems"
     ]
   }
 }
