@@ -457,6 +457,7 @@ def test_two_spellings_of_one_page_on_one_day_are_kept_once(twin):
     ("https://code.claude.com/docs/en/x.md", "claude-code"),
     ("https://cursor.com/docs/x.md", "cursor"),
     ("https://cursor.com/help/x.md", "cursor"),
+    ("https://docs.grok.com/build/agents-window/x.md", "cursor"),
     ("https://learn.chatgpt.com/docs/x.md", "codex"),
     ("https://developers.openai.com/codex/x.md", "codex"),
     ("https://developers.openai.com/plugins/x.md", "codex"),
