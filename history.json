@@ -7370,5 +7370,25 @@
     "startup": null
    }
   ]
+ },
+ {
+  "id": 47660360900,
+  "attempt": 1,
+  "unread_logs": 0,
+  "tries": 0,
+  "workflow": "latest-deps.yml",
+  "night": "2026-12-06",
+  "sha": "76bc022bbe71f3ac87220e072c236ae23679fba9",
+  "version": "1.1.1",
+  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47660360900",
+  "jobs": [
+   {
+    "name": "test",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47660360900/job/146116253039",
+    "failed_step": null,
+    "startup": null
+   }
+  ]
  }
 ]
