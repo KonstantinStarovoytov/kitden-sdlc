@@ -1,0 +1,101 @@
+# What: when a Kitden pull request changes docs/test-cases.md or .github/workflows/nightly.yml,
+# checks that the desk can still read it: the cases with their numbers and parts, and the
+# nightly's jobs, matrix values and step names against the names the desk knows.
+# Why: the desk reads both files every day. A file it cannot read should be seen while the
+# pull request is open, not as a grey panel the morning after.
+#
+# Reusable workflow. Needs no inputs and no secret. A script, not an agent: no model runs.
+# Kitden's main requires this check, so it runs on every pull request and passes in seconds
+# when neither file changed. It turns red only for what it finds in the two files.
+name: Check what the desk reads
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  # A required check is named "<caller's job> / <this job>": in Kitden, desk-check / desk-reads.
+  desk-reads:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the code
+    steps:
+      # No model runs here and the script reads no page, but uv fetches pyyaml: record the hosts.
+      - name: Watch where this job connects
+        uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
+        with:
+          egress-policy: audit
+      # Without these two the checkout below would fall back to the pull request's code.
+      - name: Make sure this workflow knows its own commit
+        env:
+          WORKFLOW_REPO: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "$WORKFLOW_REPO" ] || [ -z "$WORKFLOW_SHA" ]; then
+            echo "::error::job.workflow_repository or job.workflow_sha is empty"
+            exit 1
+          fi
+      # The pull request's files are untrusted, a fork's too: only git and the kitden-sdlc
+      # script read them, and nothing the pull request brings runs. Depth 2: the merge commit
+      # GitHub made for this run, and its parents.
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      # The pull request could commit .kitden-sdlc as a link; checkout would follow it.
+      - name: Clear the tools folder
+        run: rm -rf .kitden-sdlc
+      # This workflow's own repository, at the commit this workflow file comes from.
+      # `job.workflow_*` names the called workflow, not the caller.
+      - name: Check out kitden-sdlc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .kitden-sdlc
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.10"
+          enable-cache: false
+      # A file changed when its blob at the merge's first parent (the base the head was made
+      # from) and at the merge differ, a side with no such file included. Only a changed file
+      # is checked, so a pull request that only edits the cases is not red for the nightly.
+      # Each comes from git, not from the disk: the path could be a link to another file on
+      # the runner. It goes to the temp folder, outside the checkout. A file the pull request
+      # deleted is written empty, so the script names it.
+      - name: Get the files the pull request changed
+        run: |
+          if ! git rev-parse --verify --quiet "HEAD^1" > /dev/null; then
+            echo "::error::the checkout has no parent: run this on a pull request's merge commit"
+            exit 1
+          fi
+          take() { # path in Kitden, name in the temp folder
+            before=$(git rev-parse --verify --quiet "HEAD^1:$1" || true)
+            after=$(git rev-parse --verify --quiet "HEAD:$1" || true)
+            if [ "$before" = "$after" ]; then
+              return 0
+            fi
+            if [ -n "$after" ]; then
+              git show "HEAD:$1" > "$RUNNER_TEMP/$2"
+            else
+              : > "$RUNNER_TEMP/$2"
+            fi
+          }
+          take docs/test-cases.md cases.md
+          take .github/workflows/nightly.yml nightly.yml
+      # A flag only for a file the step above wrote; with neither, the script says so and
+      # passes. From the temp folder: uv runs a .venv/bin/python it finds in its folder or any
+      # folder above it, even with --no-project, and the pull request could bring one.
+      # --no-config: no uv.toml may change where uv installs from.
+      - name: Check the changed files
+        working-directory: ${{ runner.temp }}
+        run: |
+          set --
+          if [ -f cases.md ]; then set -- "$@" --cases cases.md; fi
+          if [ -f nightly.yml ]; then set -- "$@" --nightly nightly.yml; fi
+          uv run --no-project --no-config --with pyyaml \
+            python "$GITHUB_WORKSPACE/.kitden-sdlc/scripts/desk_check.py" "$@"

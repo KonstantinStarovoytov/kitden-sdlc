@@ -1,10 +1,13 @@
+import os
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
 import yaml
 
 from check_agent_workflows import HOSTS_ACTION, PINNED, _is_model_step, check_workflow
+from tests.fakes import _git, repo
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -527,6 +530,7 @@ def test_a_planted_python_is_looked_for_in_every_job_that_could_hold_one():
         return _someone_elses_checkout_on_top(doc, doc["jobs"][job])
 
     assert held("check.yml", "check") and held("list-check.yml", "check")
+    assert held("desk-check.yml", "desk-reads")
     assert held("review.yml", "claude") and held("review.yml", "luna")
     assert not held("review.yml", "post")
     assert not held("desk.yml", "measure") and not held("watch.yml", "fetch")
@@ -708,6 +712,308 @@ def test_the_list_check_cannot_turn_red_for_a_page():
     run = " ".join(str(_step(doc, "check", LIST_STEP)["run"]).split())
     assert "||" not in run and "exit" not in run
     assert check_workflow(doc, "list-check.yml") == []
+
+
+# --- desk-check.yml: Kitden calls it on every pull request, forks included, and main requires
+# --- it: it has to finish every time, and be red only for the two files the desk reads. The
+# --- pull request's files are untrusted; no model runs and no secret is near.
+
+DESK_CHECK = WORKFLOWS / "desk-check.yml"
+DESK_CALLER = ROOT / "examples/desk-check.yml"
+DESK_JOB = "desk-reads"
+DESK_FILES_STEP = "Get the files the pull request changed"
+DESK_STEP = "Check the changed files"
+DESK_TAKES = ("take docs/test-cases.md cases.md", "take .github/workflows/nightly.yml nightly.yml")
+
+
+def _desk_files_problems(step: dict | None) -> list[str]:
+    """Each changed file is written by `git show` into $RUNNER_TEMP, or as an empty file there
+    when the pull request deleted it. Nothing reads the files on disk: a path could be a link."""
+    if step is None:
+        return ["the step that writes the files is missing"]
+    lines = [line.strip() for line in str(step["run"]).splitlines()]
+    problems = []
+    reads = ('before=$(git rev-parse --verify --quiet "HEAD^1:$1" || true)',
+             'after=$(git rev-parse --verify --quiet "HEAD:$1" || true)',
+             'git show "HEAD:$1" > "$RUNNER_TEMP/$2"')
+    for line in lines:
+        if "$1" in line and not line.startswith(reads) and not line.startswith("take() {"):
+            problems.append(f"a file is read by something other than git: {line}")
+        if re.search(r"\b(?:cat|cp|ln|mv|readlink)\b|(?<!<)<(?![<(])", line):
+            problems.append(f"a file is read from the disk: {line}")
+        writes = re.findall(r"(?<![0-9&])> *([^\s;]+)", line)
+        if any(w != "/dev/null" and not w.startswith('"$RUNNER_TEMP/') for w in writes):
+            problems.append(f"a file is written outside the temp folder: {line}")
+    for wanted in (*reads, *DESK_TAKES):
+        if wanted not in lines:
+            problems.append(f"missing: {wanted}")
+    return problems
+
+
+def _desk_check_problems(text: str) -> list[str]:
+    doc = yaml.safe_load(text)
+    problems = []
+    if doc.get("on", doc.get(True)) != {"workflow_call": None}:
+        problems.append("it runs on something other than workflow_call, or takes inputs")
+    if doc.get("permissions") != {}:
+        problems.append("the top permissions are not {}")
+    if "secrets" in text:
+        problems.append("the file names secrets")
+    if list(doc["jobs"]) != [DESK_JOB]:
+        return [*problems, f"the one job is not {DESK_JOB}: the required check's name changes"]
+    job = doc["jobs"][DESK_JOB]
+    if job.get("permissions") != {"contents": "read"}:
+        problems.append("the job may do more than read the code")
+    if job.get("timeout-minutes") != 5:
+        problems.append("the job's timeout is not 5 minutes")
+    if job.get("continue-on-error") is not None or job.get("if") is not None:
+        problems.append("the job hides its own failures or may not run")
+    steps = job["steps"]
+    if any("if" in s or "continue-on-error" in s for s in steps):
+        problems.append("a step may be skipped or hide its failure")
+    first = steps[0]
+    if not str(first.get("uses", "")).startswith(HOSTS_ACTION + "@") or first.get("with") != {
+        "egress-policy": "audit"
+    }:
+        problems.append("the first step does not record the hosts")
+    if not all(PINNED.match(uses) for uses in _uses(doc)):
+        problems.append("an action is not pinned to a full SHA")
+    checkouts = [s for s in steps if "actions/checkout" in str(s.get("uses", ""))]
+    if len(checkouts) != 2 or any(
+        (s.get("with") or {}).get("persist-credentials") is not False for s in checkouts
+    ):
+        problems.append("a checkout keeps the token")
+    if checkouts and (checkouts[0].get("with") or {}).get("fetch-depth") != 2:
+        problems.append("the pull request's checkout does not bring the merge's parents")
+    if checkouts and (checkouts[-1].get("with") or {}).get("ref") != "${{ job.workflow_sha }}":
+        problems.append("kitden-sdlc is not checked out at this workflow's own commit")
+    if not _before(doc, DESK_JOB, "Clear the tools folder", "Check out kitden-sdlc"):
+        problems.append("the tools folder is not cleared before kitden-sdlc is checked out")
+    runs = [str(s["run"]) for s in steps if "run" in s]
+    if any("${{" in run for run in runs):
+        problems.append("an expression sits inside run")
+    if any("git fetch" in run for run in runs):
+        problems.append("a step fetches: the base is the merge's first parent")
+    # Only the step that checks the workflow's own commit gets an environment, and only that.
+    envs = [s.get("env") for s in steps if s.get("env")]
+    if envs != [{"WORKFLOW_REPO": "${{ job.workflow_repository }}",
+                 "WORKFLOW_SHA": "${{ job.workflow_sha }}"}]:
+        problems.append("a step gets an environment other than the workflow's own commit")
+    problems += _desk_files_problems(_step(doc, DESK_JOB, DESK_FILES_STEP))
+    if not _before(doc, DESK_JOB, DESK_FILES_STEP, DESK_STEP):
+        problems.append("the script does not run after the files are written")
+    step = _step(doc, DESK_JOB, DESK_STEP)
+    if step is None:
+        return [*problems, "the script step is missing"]
+    run = " ".join(str(step["run"]).split())
+    if ("uv run --no-project --no-config --with pyyaml" not in run
+            or '"$GITHUB_WORKSPACE/.kitden-sdlc/scripts/desk_check.py" "$@"' not in run):
+        problems.append("the script is not run with --no-project --no-config")
+    for flag, name in (("--cases", "cases.md"), ("--nightly", "nightly.yml")):
+        if f'if [ -f {name} ]; then set -- "$@" {flag} {name}; fi' not in run:
+            problems.append(f"{flag} is not given only for a file that changed")
+    if "docs/test-cases.md" in run or "nightly.yml " in run.replace("-f nightly.yml ", ""):
+        problems.append("the script reads a file other than the two written by git show")
+    if "||" in run or "exit" in run:
+        problems.append("the script step changes the script's answer")
+    return problems + _outside_folder_problems(text, "desk-check.yml")
+
+
+def test_the_desk_check_runs_kitden_sdlcs_script_and_nothing_the_pull_request_brings():
+    text = DESK_CHECK.read_text()
+    assert _desk_check_problems(text) == []
+    for guard, swap in (
+        ("  workflow_call:\n", "  workflow_call:\n  pull_request_target:\n"),
+        ("permissions: {}\n", "permissions: write-all\n"),
+        ("      contents: read", "      contents: write"),
+        ("timeout-minutes: 5", "timeout-minutes: 30"),
+        ("  desk-reads:\n", "  check:\n"),
+        ("egress-policy: audit", "egress-policy: none"),
+        ("persist-credentials: false", "persist-credentials: true"),
+        ("ref: ${{ job.workflow_sha }}", "ref: main"),
+        ("- name: Clear the tools folder", "- name: Something else"),
+        ("fetch-depth: 2", "fetch-depth: 1"),
+        ('"HEAD^1:$1"', '"origin/main:$1"'),
+        ('git show "HEAD:$1" > "$RUNNER_TEMP/$2"', 'cp "$1" "$RUNNER_TEMP/$2"'),
+        ('git show "HEAD:$1" > "$RUNNER_TEMP/$2"', 'git show "HEAD:$1" > "$2"'),
+        ("take docs/test-cases.md cases.md", "take docs/other.md cases.md"),
+        ("--no-project", ""),
+        ("--no-config", ""),
+        ("--with pyyaml", ""),
+        ('set -- "$@" --cases cases.md',
+         'set -- "$@" --cases "$GITHUB_WORKSPACE/docs/test-cases.md"'),
+        ("if [ -f nightly.yml ]; then ", ""),
+        ("working-directory: ${{ runner.temp }}", "working-directory: ."),
+        ("    steps:\n", "    continue-on-error: true\n    steps:\n"),
+        ("      - name: Check the changed files\n",
+         "      - name: Check the changed files\n        continue-on-error: true\n"),
+    ):
+        # The flags are cut where the step names them, not in the comment above it.
+        cut = _cut_last(text, guard) if guard.startswith("--") else text.replace(guard, swap, 1)
+        assert cut != text, guard
+        assert _desk_check_problems(cut) != [], guard
+    assert _desk_check_problems(text + "# secrets.GITHUB_TOKEN\n") != []
+    unpinned = re.sub(r"(harden-runner@)[0-9a-f]{40}", r"\1v2", text)
+    assert unpinned != text and _desk_check_problems(unpinned) != []
+    title = '"$GITHUB_WORKSPACE/.kitden-sdlc/scripts/desk_check.py" "$@"'
+    late = text.replace(title, title + ' "${{ github.event.pull_request.title }}"', 1)
+    assert late != text and _desk_check_problems(late) != []
+    fetched = text.replace("take docs/test-cases.md cases.md",
+                           "git fetch origin main\n          take docs/test-cases.md cases.md", 1)
+    assert fetched != text and _desk_check_problems(fetched) != []
+    swallowed = text.replace(title, title + " || true", 1)
+    assert swallowed != text and _desk_check_problems(swallowed) != []
+
+
+def test_the_desk_check_stops_red_when_the_checkout_is_not_a_merge():
+    run = str(_step(yaml.safe_load(DESK_CHECK.read_text()), DESK_JOB, DESK_FILES_STEP)["run"])
+    assert 'git rev-parse --verify --quiet "HEAD^1"' in run
+    assert run.count("::error::") == 1 and "exit 1" in run
+
+
+def test_the_desk_check_uses_the_same_pins_as_the_list_check():
+    doc = yaml.safe_load(DESK_CHECK.read_text())
+    listed = yaml.safe_load(LIST_CHECK.read_text())
+    assert set(_uses(doc)) == set(_uses(listed))
+    uv = next(s for s in _steps(doc, DESK_JOB) if "setup-uv" in str(s.get("uses")))
+    assert uv["with"] == {"version": "0.10.10", "enable-cache": False}
+
+
+def test_the_desk_check_and_its_caller_name_the_required_check():
+    # The required check in Kitden is "<caller's job> / <called job>": desk-check / desk-reads.
+    doc = yaml.safe_load(DESK_CHECK.read_text())
+    caller = yaml.safe_load(DESK_CALLER.read_text())
+    assert doc["name"] == caller["name"] == "Check what the desk reads"
+    assert list(doc["jobs"]) == ["desk-reads"] and list(caller["jobs"]) == ["desk-check"]
+    assert "desk-check / desk-reads" in (ROOT / "docs/owner.md").read_text()
+    assert check_workflow(doc, "desk-check.yml") == []
+
+
+def test_the_desk_check_caller_runs_on_every_pull_request_and_calls_main():
+    # A required check that does not run leaves the pull request waiting: no paths, no branches.
+    doc = yaml.safe_load(DESK_CALLER.read_text())
+    assert doc.get("on", doc.get(True)) == {"pull_request": None}
+    assert doc["permissions"] == {}
+    assert doc["concurrency"] == {
+        "group": "desk-check-${{ github.event.pull_request.number }}",
+        "cancel-in-progress": True,
+    }
+    assert doc["jobs"] == {"desk-check": {
+        "uses": "KonstantinStarovoytov/kitden-sdlc/.github/workflows/desk-check.yml@main",
+        "permissions": {"contents": "read"},
+    }}
+
+
+def _merged(folder, before: dict[str, str | None], after: dict[str, str | None]):
+    """A repository whose HEAD is a merge commit: its first parent has `before`, the merge has
+    `after` (a None text: no such file)."""
+    repo(folder, {"README.md": "Kitden\n", **{k: v for k, v in before.items() if v is not None}})
+    _git(folder, "checkout", "-q", "-b", "change")
+    for name, text in after.items():
+        path = folder / name
+        if text is None:
+            if path.exists():
+                _git(folder, "rm", "-q", name)
+            continue
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text)
+        _git(folder, "add", name)
+    who = ("-c", "user.name=Test", "-c", "user.email=test@example.com")
+    _git(folder, *who, "commit", "-q", "--allow-empty", "--no-verify", "-m", "Change")
+    _git(folder, "checkout", "-q", "main")
+    _git(folder, *who, "merge", "-q", "--no-ff", "--no-verify", "-m", "Merge", "change")
+    return folder
+
+
+def _run_step(name: str, folder, temp, path: str | None = None):
+    run = str(_step(yaml.safe_load(DESK_CHECK.read_text()), DESK_JOB, name)["run"])
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    env |= {"GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1",
+            "RUNNER_TEMP": str(temp), "GITHUB_WORKSPACE": str(folder)}
+    if path:
+        env["PATH"] = path + os.pathsep + env["PATH"]
+    # GitHub's shell for run on Linux.
+    return subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", run],
+                          cwd=folder, env=env, capture_output=True, text=True, check=False)
+
+
+CASES_PATH = "docs/test-cases.md"
+NIGHTLY_PATH = ".github/workflows/nightly.yml"
+
+
+@pytest.mark.parametrize(("before", "after", "written"), [
+    # One number changed in the cases: only the cases are written, as the merge has them.
+    ({CASES_PATH: "11 cases\n", NIGHTLY_PATH: "jobs: {}\n"}, {CASES_PATH: "12 cases\n"},
+     {"cases.md": "12 cases\n"}),
+    # Neither file changed: nothing is written.
+    ({CASES_PATH: "11 cases\n", NIGHTLY_PATH: "jobs: {}\n"}, {"src/app.py": "x = 1\n"}, {}),
+    # The pull request deleted the cases: an empty file, so the script names it.
+    ({CASES_PATH: "11 cases\n"}, {CASES_PATH: None}, {"cases.md": ""}),
+    # The pull request brought the nightly: it is written.
+    ({CASES_PATH: "11 cases\n"}, {NIGHTLY_PATH: "jobs: {engines: {}}\n"},
+     {"nightly.yml": "jobs: {engines: {}}\n"}),
+    # Both changed.
+    ({CASES_PATH: "a\n", NIGHTLY_PATH: "b\n"}, {CASES_PATH: "c\n", NIGHTLY_PATH: "d\n"},
+     {"cases.md": "c\n", "nightly.yml": "d\n"}),
+])
+def test_the_desk_check_writes_only_the_changed_files_from_git(tmp_path, before, after, written):
+    folder = _merged(tmp_path / "kitden", before, after)
+    # What is on the disk is never read: only git's copy counts.
+    if (folder / CASES_PATH).exists():
+        (folder / CASES_PATH).write_text("planted on the disk\n")
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    done = _run_step(DESK_FILES_STEP, folder, temp)
+    assert done.returncode == 0, done.stderr
+    assert {p.name: p.read_text() for p in temp.iterdir()} == written
+
+
+def test_the_desk_check_writes_a_link_as_its_text_not_what_it_points_to(tmp_path):
+    folder = _merged(tmp_path / "kitden", {CASES_PATH: "11 cases\n"}, {})
+    (folder / "secret.txt").write_text("not for the pull request\n")
+    (folder / CASES_PATH).unlink()
+    (folder / CASES_PATH).symlink_to("../secret.txt")
+    _git(folder, "add", "-A")
+    _git(folder, "-c", "user.name=Test", "-c", "user.email=test@example.com",
+         "commit", "-q", "--no-verify", "-m", "Link")
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    # Not a merge now, so the first parent is the commit before: enough to compare.
+    done = _run_step(DESK_FILES_STEP, folder, temp)
+    assert done.returncode == 0, done.stderr
+    assert (temp / "cases.md").read_text() == "../secret.txt"
+
+
+def test_the_desk_check_is_red_with_one_line_when_there_is_no_parent(tmp_path):
+    folder = repo(tmp_path / "kitden", {CASES_PATH: "11 cases\n"})
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    done = _run_step(DESK_FILES_STEP, folder, temp)
+    assert done.returncode == 1
+    assert done.stdout.startswith("::error::the checkout has no parent")
+    assert list(temp.iterdir()) == []
+
+
+@pytest.mark.parametrize(("files", "flags"), [
+    ([], ""),
+    (["cases.md"], "--cases cases.md"),
+    (["nightly.yml"], "--nightly nightly.yml"),
+    (["cases.md", "nightly.yml"], "--cases cases.md --nightly nightly.yml"),
+])
+def test_the_desk_check_gives_the_script_a_flag_only_for_a_changed_file(tmp_path, files, flags):
+    tools = tmp_path / "bin"
+    tools.mkdir()
+    (tools / "uv").write_text('#!/bin/sh\necho "$@"\n')
+    (tools / "uv").chmod(0o755)
+    temp = tmp_path / "temp"
+    temp.mkdir()
+    for name in files:
+        (temp / name).write_text("")
+    done = _run_step(DESK_STEP, temp, temp, path=str(tools))
+    assert done.returncode == 0, done.stderr
+    script = f"{temp}/.kitden-sdlc/scripts/desk_check.py"
+    wanted = f"run --no-project --no-config --with pyyaml python {script} {flags}".rstrip()
+    assert done.stdout.strip() == wanted
 
 
 def test_publish_starts_the_desk_on_main_as_the_release_app_with_actions_only():

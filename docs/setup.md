@@ -7,6 +7,8 @@ bumped at each release. Put them in your `.github/workflows/`:
   [agents-check.yml](../examples/agents-check.yml);
 - the check of a list of facts against their doc pages (Kitden's `docs/clients.md`):
   [list-check.yml](../examples/list-check.yml);
+- the check that the desk can read Kitden's `docs/test-cases.md` and `nightly.yml`, on every
+  pull request: [desk-check.yml](../examples/desk-check.yml);
 - the release flow: [release.yml](../examples/release.yml),
   [release-watch.yml](../examples/release-watch.yml),
   [release-prep.yml](../examples/release-prep.yml).
