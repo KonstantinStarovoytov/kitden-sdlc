@@ -27,7 +27,7 @@ NO_TEST_YET = "No test yet"
 HAND = "## By hand"
 TEST_FOLDER = "tests/browser/"
 MAX_PROBLEMS = 20
-MAX_CASES = 2000  # Kitden has about 100; more is not a document this reads
+MAX_CASES = 2000  # Kitden has 166; more is not a document this reads
 MAX_TABS = 40  # Kitden has 9; a document with more is not one this reads, and desk.json stays small
 
 
@@ -52,10 +52,11 @@ def _read_line(line: str, case: dict) -> bool:
 def read(text: str) -> tuple[dict | None, list[tuple[int, str]]]:
     """The index of the document and its problems, each (line number from 1, sentence), in the
     document's order and at most MAX_PROBLEMS. The index is None exactly when there is a problem:
-    no tab or more than MAX_TABS, a tab with no numbers line, numbers that do not agree with the
-    cases and bullets found, a test named twice, a case with no test, no why or no steps, or more
-    than MAX_CASES cases. The hand cases after "## By hand" are not read. The reader goes on after
-    a problem where it can, so one run names them all."""
+    no tab or more than MAX_TABS, a tab named twice, a tab with no numbers line, numbers that do
+    not agree with the cases and bullets found, a test named twice, a case with no test, no why or
+    no steps, or more than MAX_CASES cases. The hand cases after "## By hand" are not read. The
+    reader goes on after a problem where it can, so one run names them all. A line's "\r" at its
+    end is dropped first, so a copy with Windows line ends reads the same."""
     problems: list[tuple[int, str]] = []
     tabs: list[dict] = []
     heads: list[int] = []  # per tab: the line of its heading
@@ -66,6 +67,7 @@ def read(text: str) -> tuple[dict | None, list[tuple[int, str]]]:
     feature = case = None
     stopped = False
     for number, line in enumerate(text.split("\n"), 1):
+        line = line.removesuffix("\r")  # a copy with Windows line ends reads as the same document
         if line == HAND:
             break
         if (tab := TAB.match(line)):
@@ -73,6 +75,8 @@ def read(text: str) -> tuple[dict | None, list[tuple[int, str]]]:
                 problems.append((1, f"More than {MAX_TABS} tabs."))
                 stopped = True
                 break
+            if any(seen["name"] == tab.group(1) for seen in tabs):
+                problems.append((number, f"{tab.group(1)}: the tab is named twice."))
             tabs.append({"name": tab.group(1), "tested": None, "none": 0,
                          "cases": [], "none_yet": []})
             heads.append(number)

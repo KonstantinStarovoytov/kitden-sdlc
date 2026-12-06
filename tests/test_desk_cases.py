@@ -297,3 +297,31 @@ def test_a_tab_with_two_bullets_and_no_cases_reads_with_no_cases():
     found, problems = read(text)
     assert problems == []
     assert found["tabs"][0]["cases"] == [] and found["tabs"][0]["none_yet"] == ["first", "second"]
+
+
+def test_windows_line_ends_read_as_the_same_document():
+    crlf = TEXT.replace("\n", "\r\n")
+    assert read(crlf) == read(TEXT)
+    broken = without(TEXT, "**Test:** `test_plugins.py")
+    assert read(broken.replace("\n", "\r\n")) == read(broken)
+    assert read(broken)[1]
+
+
+def test_two_tabs_of_one_name_are_named_on_the_second_heading():
+    tab = ("## Tab\n\n0 cases with a test · 1 with no test yet.\n\n"
+           "<summary><b>No test yet</b> · 1</summary>\n\n- one\n\n")
+    found, problems = read(tab + tab)
+    assert found is None
+    assert problems == [(9, "Tab: the tab is named twice.")]
+
+
+def test_kitdens_whole_document_reads():
+    # Kitden's docs/test-cases.md at origin/main 76bc022, kept as it is.
+    text = (Path(__file__).parent / "fixtures" / "desk_check" / "test-cases.md").read_text(
+        encoding="utf-8")
+    found, problems = read(text)
+    assert problems == []
+    assert len(found["tabs"]) == 9
+    assert sum(t["tested"] for t in found["tabs"]) == len(found["cases"]) == 166
+    assert sum(t["none"] for t in found["tabs"]) == 30
+    assert sum(len(t["none_yet"]) for t in found["tabs"]) == 30

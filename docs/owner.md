@@ -80,8 +80,9 @@ the line in it:
   line names the list in kitden-sdlc's `scripts/` that holds it. Change that list in
   kitden-sdlc first. Once that is merged, push to Kitden's pull request again, or close and
   reopen it, and the check passes.
-- `nightly.yml`, anything else (a job with a `name:`, a matrix the desk cannot read, no jobs,
-  not YAML): fix the workflow in the pull request.
+- `nightly.yml`, anything else (a job with a `name:`, a matrix the desk cannot read, a matrix
+  whose keys changed order or got an `include` or `exclude`, no jobs, not YAML): fix the
+  workflow in the pull request.
 
 A red check with no line about the files is not about them: when one of the two files
 changed, the job also fetches uv and pyyaml, and that can fail; run it again. The check runs

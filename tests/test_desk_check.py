@@ -1,11 +1,13 @@
 """The check Kitden's pull requests run: can the desk read docs/test-cases.md and nightly.yml?
-The fixture nightly.yml is Kitden's own file, kept as it is."""
+The fixtures nightly.yml and test-cases.md are Kitden's own files (origin/main 76bc022), kept as
+they are."""
 import copy
 from pathlib import Path
 
 import yaml
 
 import desk
+import desk_cases
 import desk_post
 import desk_tests
 from desk_check import escape, main, nightly_problems
@@ -13,6 +15,7 @@ from desk_check import escape, main, nightly_problems
 FIXTURES = Path(__file__).parent / "fixtures"
 CASES = FIXTURES / "desk_cases" / "test-cases.md"
 NIGHTLY = FIXTURES / "desk_check" / "nightly.yml"
+WHOLE = FIXTURES / "desk_check" / "test-cases.md"  # Kitden's whole document at 76bc022
 FIRST = "in kitden-sdlc's scripts/"
 
 
@@ -52,9 +55,10 @@ def test_a_new_engine_is_named_with_what_to_do_first():
 def test_two_new_engines_are_two_sentences():
     wf = workflow()
     matrix(wf, "engines")["leg"] += ["edge", "opera"]
-    problems = nightly_problems(wf)
-    assert len(problems) == 2
-    assert '"edge"' in problems[0] and '"opera"' in problems[1]
+    assert nightly_problems(wf) == [
+        f'the desk does not know the engine "edge". Add it to ENGINES {FIRST}desk_bench.py first.',
+        f'the desk does not know the engine "opera". Add it to ENGINES {FIRST}desk_bench.py '
+        "first."]
 
 
 def test_an_engine_taken_out_of_the_workflow():
@@ -150,16 +154,61 @@ def test_the_measure_start_step_taken_out():
         "desk_bench.py first."]
 
 
+NO_BROWSER_STEP = ('the job "browser" has no step named "The browser tests". The desk reads '
+                   f"that step: keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.")
+
+
 def test_a_step_that_uses_an_action_never_matches():
     wf = workflow()
     wf["jobs"]["browser"]["steps"] = [{"uses": "actions/checkout@v1"}, "text", None]
-    assert len(nightly_problems(wf)) == 1
+    assert nightly_problems(wf) == [NO_BROWSER_STEP]
 
 
 def test_a_job_with_no_steps():
     wf = workflow()
     del wf["jobs"]["browser"]["steps"]
-    assert len(nightly_problems(wf)) == 1
+    assert nightly_problems(wf) == [NO_BROWSER_STEP]
+
+
+def test_a_run_block_is_named_by_its_first_line():
+    text = NIGHTLY.read_text(encoding="utf-8")
+    assert "      - run: uv run pytest -q\n" in text
+    text = text.replace("      - run: uv run pytest -q\n",
+                        "      - run: |\n          uv run pytest -q\n", 1)
+    wf = yaml.safe_load(text)
+    assert step(wf, "systems", "Run uv run pytest -q\n")
+    assert nightly_problems(wf) == []
+
+
+def keys_sentence(job, found, wanted):
+    return (f'the job "{job}" has the matrix keys {found}. The desk reads its runs by the keys '
+            f"{wanted}, in that order: keep them, with no include or exclude.")
+
+
+def test_the_matrix_keys_swapped():
+    wf = workflow()
+    m = matrix(wf, "systems")
+    wf["jobs"]["systems"]["strategy"]["matrix"] = {"python": m["python"], "os": m["os"]}
+    assert nightly_problems(wf) == [keys_sentence("systems", "python, os", "os, python")]
+
+
+def test_a_matrix_with_include():
+    wf = workflow()
+    matrix(wf, "systems")["include"] = [{"os": "windows-latest", "python": "3.13"}]
+    assert nightly_problems(wf) == [keys_sentence("systems", "os, python, include", "os, python")]
+
+
+def test_a_matrix_with_exclude():
+    wf = workflow()
+    matrix(wf, "clients")["exclude"] = [{"os": "macos-latest"}]
+    assert nightly_problems(wf) == [keys_sentence("clients", "os, exclude", "os")]
+
+
+def test_a_new_first_key_in_engines():
+    wf = workflow()
+    leg = matrix(wf, "engines")["leg"]
+    wf["jobs"]["engines"]["strategy"]["matrix"] = {"size": ["small"], "leg": leg}
+    assert nightly_problems(wf) == [keys_sentence("engines", "size, leg", "leg")]
 
 
 def test_the_order_is_jobs_matrices_steps():
@@ -199,7 +248,20 @@ def test_a_job_or_steps_of_another_shape():
     wf["jobs"]["clients"] = ["x"]
     wf["jobs"]["engines"]["steps"] = "run it"
     wf["jobs"]["engines"]["strategy"] = "x"
-    assert nightly_problems(wf)
+    assert nightly_problems(wf) == [
+        'the job "systems" has no matrix list "os" that the desk can read.',
+        'the job "systems" has no matrix list "python" that the desk can read.',
+        'the job "clients" has no matrix list "os" that the desk can read.',
+        'the job "engines" has no matrix list "leg" that the desk can read.',
+        'the job "systems" has no step named "Run uv run pytest -q". The desk reads that step: '
+        f"keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.",
+        'the job "engines" has no step named "The browser tests". The desk reads that step: '
+        f"keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.",
+        'the job "clients" has no step named "The contract tests". The desk reads that step: '
+        f"keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.",
+        'the job "systems" has no step named "Run uv run python scripts/measure-start.py". The '
+        f"desk reads that step: keep its name, or change STARTUP_STEP {FIRST}desk_bench.py "
+        "first."]
 
 
 def test_matrix_values_that_are_numbers_are_read_as_text():
@@ -291,8 +353,38 @@ def test_each_file_alone_and_none(capsys):
     assert main(["--nightly", str(NIGHTLY)]) == 0
     out = capsys.readouterr().out
     assert out == "nightly.yml: 4 jobs, as the desk reads them.\n"
-    assert main([]) == 0
-    assert capsys.readouterr().out == "Neither file changed: nothing to check.\n"
+
+
+
+def test_no_file_given_is_an_error(capsys):
+    assert main([]) == 1
+    assert capsys.readouterr().out == "::error::no file was given to check.\n"
+
+
+def test_kitdens_whole_document_and_nightly_pass(capsys):
+    assert main(["--cases", str(WHOLE), "--nightly", str(NIGHTLY)]) == 0
+    assert capsys.readouterr().out == ("9 tabs, 166 cases with a test, 30 with none.\n"
+                                       "nightly.yml: 4 jobs, as the desk reads them.\n")
+
+
+def test_windows_line_ends_read_as_the_desk_reads_them(tmp_path, capsys):
+    data = WHOLE.read_bytes().replace(b"\n", b"\r\n")
+    path = tmp_path / "cases.md"
+    path.write_bytes(data)
+    found, problems = desk_cases.read(data.decode())
+    assert problems == [] and len(found["tabs"]) == 9
+    assert main(["--cases", str(path)]) == 0
+    assert capsys.readouterr().out == "9 tabs, 166 cases with a test, 30 with none.\n"
+
+
+def test_old_mac_line_ends_are_red_as_on_the_desk(tmp_path, capsys):
+    data = WHOLE.read_bytes().replace(b"\n", b"\r")
+    path = tmp_path / "cases.md"
+    path.write_bytes(data)
+    assert desk_cases.index(data.decode()) is None
+    assert main(["--cases", str(path)]) == 1
+    assert capsys.readouterr().out == ("::error file=docs/test-cases.md,line=1::No tab was found.\n"
+                                       "The desk could not read this. See the lines above.\n")
 
 
 # --- the lists held together ---

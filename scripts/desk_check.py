@@ -5,11 +5,13 @@ No model, no network.
 
 - The cases: `desk_cases.read`. The script adds no rule of its own about the document.
 - The nightly: `nightly_problems` holds the parsed workflow against the names the desk keeps
-  (`desk.NIGHTLY`, `desk_bench`, `desk_tests`), both ways. Each sentence ends with what to do
-  first: the names live in kitden-sdlc, so it changes first and Kitden's pull request passes.
+  (`desk.NIGHTLY`, `desk_bench`, `desk_tests`), both ways, and the matrices' keys against the
+  order GitHub builds the job names from. Each sentence ends with what to do first: the names
+  live in kitden-sdlc, so it changes first and Kitden's pull request passes.
 
 Prints one `::error` line (GitHub's annotation) per problem and ends with 1, or prints what it
-read and ends with 0. A bad file is a problem, never a traceback.
+read and ends with 0. A bad file is a problem, never a traceback. With no file given it is an
+error too: the workflow decides whether a file changed, so the script is never green unchecked.
 Run with only pyyaml added: `uv run --no-project --no-config --with pyyaml python <this file>`.
 """
 
@@ -42,10 +44,30 @@ def _missing(thing: str, value: str, name: str, file: str) -> str:
             f"Take it out of {name} {IN}{file}.py first.")
 
 
+# The keys of each matrix, in order: GitHub builds the job's names from them, as
+# "systems (<os>, <python>)".
+KEYS = {"systems": ("os", "python"), "clients": ("os",), "engines": ("leg",)}
+
+
+def _matrix_of(job: object) -> object:
+    strategy = job.get("strategy") if isinstance(job, dict) else None
+    return strategy.get("matrix") if isinstance(strategy, dict) else None
+
+
+def _keys(jobs: dict, job: str) -> list[str]:
+    """A sentence when the job's matrix is a dict whose keys, in order, are not KEYS[job]: then
+    the job names the desk reads change (another order, or include and exclude add or take runs)."""
+    matrix = _matrix_of(jobs.get(job))
+    if not isinstance(matrix, dict) or tuple(matrix) == KEYS[job]:
+        return []
+    return [f'the job "{job}" has the matrix keys {", ".join(map(str, matrix))}. The desk reads '
+            f'its runs by the keys {", ".join(KEYS[job])}, in that order: keep them, with no '
+            "include or exclude."]
+
+
 def _values(job: object, key: str) -> list[str] | None:
     """The list `key` of the job's strategy.matrix as text, or None when it is not one."""
-    strategy = job.get("strategy") if isinstance(job, dict) else None
-    matrix = strategy.get("matrix") if isinstance(strategy, dict) else None
+    matrix = _matrix_of(job)
     found = matrix.get(key) if isinstance(matrix, dict) else None
     if not isinstance(found, list) or not all(isinstance(v, str | int | float) for v in found):
         return None
@@ -64,7 +86,8 @@ def _matrix(jobs: dict, job: str, key: str, thing: str, have: list[str], name: s
 
 
 def _step_names(job: object) -> list[str]:
-    """The names GitHub shows for a job's steps: the `name:`, else `Run ` and the `run:`."""
+    """The names GitHub shows for a job's steps: the `name:`, else `Run ` and the first line of
+    the `run:`, stripped (a `run: |` block shows so)."""
     steps = job.get("steps") if isinstance(job, dict) else None
     names = []
     for step in steps if isinstance(steps, list) else []:
@@ -73,7 +96,7 @@ def _step_names(job: object) -> list[str]:
         if isinstance(step.get("name"), str):
             names.append(step["name"])
         elif "name" not in step and isinstance(step.get("run"), str):
-            names.append(f"Run {step['run']}")
+            names.append("Run " + step["run"].split("\n", 1)[0].strip())
     return names
 
 
@@ -100,9 +123,12 @@ def nightly_problems(workflow: object) -> list[str]:
     systems = [row[0] for row in desk_bench.SYSTEMS]
     clients = [row[0] for row in desk_bench.CLIENT_SYSTEMS]
     engines = [row[0] for row in desk_bench.ENGINES]
+    problems += _keys(jobs, "systems")
     problems += _matrix(jobs, "systems", "os", "system", systems, "SYSTEMS")
     problems += _matrix(jobs, "systems", "python", "Python", list(desk_bench.PYTHONS), "PYTHONS")
+    problems += _keys(jobs, "clients")
     problems += _matrix(jobs, "clients", "os", "client system", clients, "CLIENT_SYSTEMS")
+    problems += _keys(jobs, "engines")
     problems += _matrix(jobs, "engines", "leg", "engine", engines, "ENGINES")
     for job, name in desk_tests.TEST_STEPS.items():
         problems += _step(jobs, job, name, "TEST_STEPS", "desk_tests")
@@ -121,8 +147,9 @@ def _error(file: str, sentence: str, line: int | None = None) -> str:
 
 
 def _read(path: str) -> str | None:
+    """The file's text as the desk reads it: its bytes decoded, line ends kept as they are."""
     try:
-        return Path(path).read_text(encoding="utf-8")
+        return Path(path).read_bytes().decode()
     except (OSError, UnicodeError):
         return None
 
@@ -162,8 +189,8 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--nightly", help="Kitden's .github/workflows/nightly.yml")
     args = parser.parse_args(argv)
     if args.cases is None and args.nightly is None:
-        print("Neither file changed: nothing to check.")
-        return 0
+        print("::error::no file was given to check.")
+        return 1
     out: list[str] = []
     problems: list[str] = []
     if args.cases is not None:
