@@ -38,6 +38,8 @@ tested in Node through pytest, GitHub Actions.
   today.
 - Work only in this worktree, on branch `desk-case-details`. Do not touch another worktree or
   the main checkout.
+- A fact about a client comes from Agent Docs or the vendor's page, with the address and the
+  date; a subagent that cannot reach them writes `not checked`. (No client facts here.)
 
 ## Review Focus
 
