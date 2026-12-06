@@ -10,6 +10,11 @@ the last one failed, a strip at the top shows its steps, read from GitHub every 
 step runs, else every five minutes. A red nightly test part also opens a `ci-failure` issue in
 Kitden, which notifies you.
 
+In the test cases by tab, a dot opens its case under the tab's row: the title, why, and the
+steps with what each should show. A hollow dot (no test yet) shows the document's one line for
+it. Kitden's pull requests are checked so the desk can keep reading the cases: see
+[below](#what-the-desk-reads-in-kitden).
+
 | You want to | You do |
 |---|---|
 | See the desk now | in kitden-sdlc: Actions → desk → Run workflow, on `main` |
@@ -58,6 +63,35 @@ reason.
 - **Agents:** none is paused, the watcher is within its two urgent issues a week, no agent job
   is a required check, none fails most of its runs.
 - **Queue:** nothing has waited for you for long.
+
+## What the desk reads in Kitden
+
+"Check what the desk reads" runs on every Kitden pull request. When the pull request changes
+`docs/test-cases.md` or `.github/workflows/nightly.yml`, it reads the file as the desk does;
+when it changes neither, it is green in seconds. Kitden's main requires it once you add it to
+main's ruleset, under the name `desk-check / desk-reads`: then a red one stops the merge.
+
+A red one means the desk could not read the file. Each line names the file, and for the cases
+the line in it:
+
+- `docs/test-cases.md`: fix the document in the pull request, for example a tab's numbers line
+  or a case's missing part.
+- `nightly.yml`, a name the desk does not know, or one it expects and the workflow lacks: the
+  line names the list in kitden-sdlc's `scripts/` that holds it. Change that list in
+  kitden-sdlc first. Once that is merged, push to Kitden's pull request again, or close and
+  reopen it, and the check passes.
+- `nightly.yml`, anything else (a job with a `name:`, a matrix the desk cannot read, a matrix
+  whose keys changed order or got an `include` or `exclude`, no jobs, not YAML): fix the
+  workflow in the pull request.
+
+A red check with no line about the files is not about them: when one of the two files
+changed, the job also fetches uv and pyyaml, and that can fail; run it again. The check runs
+kitden-sdlc's script at its `main`: a broken script there stops every Kitden pull request until
+it is fixed.
+
+After the change that added the check is merged in kitden-sdlc, run the desk once by hand
+(Actions → desk → Run workflow, on `main`), so `cases.json` exists. Until then the dots do not
+open.
 
 ## The switches
 

@@ -187,6 +187,35 @@ summary{cursor:pointer;color:var(--route);font-size:13px;width:fit-content}
 .dot{display:block;flex:none;width:11px;height:11px;border-radius:50%;background:var(--lamp-on)}
 .dot.none{background:transparent;border:1.5px dashed var(--lamp-off)}
 .dot.red{background:var(--lamp-bad);border-radius:2px}
+.tab .name a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent)}
+.tab .name a:hover{color:var(--route)}
+/* With the cases' texts each dot is a button, the dot in its middle. --p is its place to tap:
+   with a mouse the buttons touch, so the dots sit where they always did (11 px, 4 px apart);
+   on a touch screen each is 24 by 24 px. The margins keep the first dot where it was. */
+.dots.book{--p:15px;gap:0;padding-top:0;margin:calc(4px + (11px - var(--p)) / 2) calc((11px - var(--p)) / 2) calc((11px - var(--p)) / 2)}
+@media (pointer: coarse){ .dots.book{--p:24px} }
+.pick{display:flex;align-items:center;justify-content:center;flex:none;width:var(--p);height:var(--p);margin:0;padding:0;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer}
+.pick:focus-visible{outline-offset:-1px;border-radius:50%}
+@media (hover: hover){ .pick:hover .dot{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--ink-3)} }
+.pick[aria-expanded="true"] .dot{box-shadow:0 0 0 2px var(--panel),0 0 0 3.5px var(--route)}
+/* An open case: under its tab's row, across the row's three columns. */
+.case{grid-column:1/-1;display:flex;flex-direction:column;gap:8px;min-width:0;margin:8px 0 4px;padding:12px 14px 14px;border:1px solid var(--wire);border-radius:10px;background:var(--canvas)}
+.case:focus-visible{outline:2px solid var(--route);outline-offset:2px}
+.case:focus:not(:focus-visible){outline:none}
+.case .top{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
+.case .top .quiet{overflow-wrap:anywhere}
+.case .go{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.case .go button{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;padding:0 8px;border:1px solid var(--wire);border-radius:7px;background:var(--panel);color:var(--ink);font:inherit;font-size:16px;line-height:1;cursor:pointer}
+.case .go button:hover:not(:disabled){border-color:var(--ink-3)}
+.case .go button:disabled{color:var(--ink-3);opacity:.5;cursor:default}
+.case .place{padding:0 4px;font-size:12px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.case h3{font-size:15px;font-weight:600;letter-spacing:-.01em;line-height:1.35;overflow-wrap:anywhere}
+.case .state{display:inline-flex;align-items:center;gap:7px;width:fit-content;font-size:12.5px;color:var(--ink-2)}
+.case .state.red{color:var(--lamp-bad);font-weight:600}
+.case .why{color:var(--ink-2);overflow-wrap:anywhere}
+.case .fsteps{margin-top:0;background:var(--panel)}
+.case .foot{font-size:12.5px;color:var(--ink-2);overflow-wrap:anywhere}
+.sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 
 /* --- start-up by release --- */
 .controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;padding:14px 18px 6px}
@@ -240,6 +269,15 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
   .row .name,.row .cells{grid-column:1/-1}
   .row .strip{grid-column:1} .row .run{grid-column:2}
   .tab{grid-template-columns:1fr} .tab .n{text-align:left}
+  /* A step on a narrow screen: its number, the step, and under it what to expect. */
+  .fsteps table{min-width:0} .fsteps table,.fsteps tbody{display:block} .fsteps thead{display:none}
+  .fsteps tr{display:grid;grid-template-columns:auto minmax(0,1fr);border-bottom:1px solid var(--wire)}
+  .fsteps tr:last-child{border-bottom:0}
+  .fsteps td,.fsteps td:first-child,.fsteps td:last-child{border-bottom:0;overflow-wrap:anywhere}
+  .fsteps td:first-child{grid-row:span 2;padding:8px 0 8px 10px}
+  .fsteps td:nth-child(2){padding:8px 10px 3px}
+  .fsteps td:last-child{grid-column:2;padding:0 10px 8px}
+  .fsteps td:last-child::before{content:"Expect";display:block;font-size:11px;font-weight:600;color:var(--ink-3)}
 }
 @media (prefers-reduced-motion: reduce){ *,*::before,*::after{animation:none!important;transition:none!important} }
 </style>
@@ -271,7 +309,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
 <script type="module" blocking="render">
 // view.js?v= is the start of view.js's SHA-256 (tests/test_desk_page.py checks it), so a
 // browser never runs this page with an older view.js from its cache.
-import { view, figure, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=4087f216e2e2';
+import { view, caseBook, figure, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=22aa035bde42';
 document.documentElement.dataset.started = 'yes';
 
 const main = document.getElementById('main');
@@ -501,6 +539,13 @@ function trendPanel(u, c, first) {
 
 // --- What failed last night: one block per failed test, step or job not read ---
 
+// A case's steps, as What failed and an open case show them.
+function stepsTable(steps) {
+  const body = make('tbody', {}, ...steps.map((s, i) => make('tr', {}, make('td', {}, String(i + 1)), make('td', {}, s.step), make('td', {}, s.expect))));
+  return make('div', { class: 'fsteps' }, make('table', {},
+    make('thead', {}, make('tr', {}, make('th', { scope: 'col' }, '#'), make('th', { scope: 'col' }, 'Step'), make('th', { scope: 'col' }, 'Expect'))), body));
+}
+
 function failedPanel(f) {
   const ul = make('ul', { class: 'rows fails' });
   f.entries.forEach(e => {
@@ -517,12 +562,7 @@ function failedPanel(f) {
     if (e.note) legs.append(make('span', { class: 'quiet' }, e.note));
     if (e.nights) legs.append(nightStrip(e.nights));
     li.append(legs);
-    if (e.steps.length) {
-      const body = make('tbody', {}, ...e.steps.map((s, i) => make('tr', {}, make('td', {}, String(i + 1)), make('td', {}, s.step), make('td', {}, s.expect))));
-      li.append(make('details', {}, make('summary', {}, e.show),
-        make('div', { class: 'fsteps' }, make('table', {},
-          make('thead', {}, make('tr', {}, make('th', { scope: 'col' }, '#'), make('th', { scope: 'col' }, 'Step'), make('th', { scope: 'col' }, 'Expect'))), body))));
-    }
+    if (e.steps.length) li.append(make('details', {}, make('summary', {}, e.show), stepsTable(e.steps)));
     ul.append(li);
   });
   const p = panel(make('h2', {}, 'What failed'), f.run ? make('span', { class: 'quiet' }, link("Last night's run", f.run)) : '', ul,
@@ -531,7 +571,36 @@ function failedPanel(f) {
   return make('section', { 'aria-label': 'What failed' }, p);
 }
 
-// --- The test cases of each tab: one dot per case, the failed first ---
+// --- The test cases of each tab: one dot per case, in the document's order ---
+
+// The cases' texts (the parsed file), and the book caseBook makes of them for the cases drawn
+// last: what each dot's case shows. Without a book the dots are spans, as they always were.
+let casesFile = null, book = null, drawnCases = null, casesSection = null;
+
+/** An open case, and its two arrows beside it. `nav.before` and `nav.after` open the case
+ * before and after (null at the ends); `nav.close` closes it. Esc inside it closes it too. */
+function caseView(e, tab, nav) {
+  const button = (text, label, go) => {
+    const b = make('button', { type: 'button', 'aria-label': label, disabled: !go }, text);
+    if (go) b.addEventListener('click', go);
+    return b;
+  };
+  const before = button('‹', 'The case before', nav.before);
+  const after = button('›', 'The case after', nav.after);
+  const foot = [];
+  if (e.test) foot.push(make('span', {}, 'The test: ', e.test.url ? link(e.test.name, e.test.url) : e.test.name));
+  if (tab.url) foot.push(link('In the document', tab.url));
+  const box = make('div', { class: 'case', id: 'open-case', role: 'region', 'aria-label': e.name, tabindex: '-1' },
+    make('div', { class: 'top' }, make('span', { class: 'quiet' }, e.where),
+      make('span', { class: 'go' }, before, make('span', { class: 'place' }, e.place), after, button('×', 'Close', nav.close))),
+    make('h3', {}, e.title),
+    make('span', { class: `state ${e.state}` }, make('span', { class: `dot ${e.state}`, 'aria-hidden': 'true' }), e.label),
+    e.why.length ? make('p', { class: 'why' }, 'Why: ', e.why) : '',
+    e.steps.length ? stepsTable(e.steps) : '',
+    foot.length ? make('p', { class: 'foot' }, ...foot.flatMap((p, i) => (i ? [' · ', p] : [p]))) : '');
+  box.addEventListener('keydown', ev => { if (ev.key === 'Escape') { ev.preventDefault(); nav.close(); } });
+  return { box, before, after };
+}
 
 function casesPanel(c) {
   const bar = [make('h2', {}, 'Test cases by tab'), make('span', { class: 'quiet' }, 'one dot is one case')];
@@ -540,14 +609,78 @@ function casesPanel(c) {
   const t = c.totals;
   const total = (n, words, red) => make('span', {}, make('b', { class: red ? 'red' : undefined }, figure(n)), ` ${words}`);
   const key = (state, words) => make('span', {}, make('span', { class: `dot ${state}`, 'aria-hidden': 'true' }), words);
-  const tabs = make('div', { class: 'tabs' }, ...c.tabs.map(tab => make('div', { class: 'tab' },
-    make('span', { class: 'name' }, tab.name),
-    make('span', { class: 'dots', role: 'img', 'aria-label': tab.says }, ...tab.dots.map(d => make('span', { class: `dot ${d}` }))),
-    make('span', { class: 'n' }, tab.count))));
-  return make('section', { 'aria-label': 'Test cases by tab' }, panel(...bar,
+  // With a book each dot is a button that opens its case under its tab's row; one at a time.
+  const rows = [], picks = [];
+  const said = make('p', { class: 'sr', 'aria-live': 'polite' }); // the case ‹ or › opened
+  let open = null; // {i, n, box}: the tab, the dot, the open case
+  const isOpen = (i, n) => open !== null && open.i === i && open.n === n;
+  const close = back => {
+    if (!open) return;
+    const dot = picks[open.i][open.n];
+    open.box.remove();
+    dot.setAttribute('aria-expanded', 'false');
+    dot.removeAttribute('aria-controls');
+    open = null;
+    if (back) dot.focus();
+  };
+  // `from` is the arrow that opened it; focus stays there while it can, else goes to the case.
+  const show = (i, n, from) => {
+    close(false);
+    const cases = book[i];
+    const { box, before, after } = caseView(cases[n], c.tabs[i], {
+      before: n > 0 ? () => show(i, n - 1, 'before') : null,
+      after: n < cases.length - 1 ? () => show(i, n + 1, 'after') : null,
+      close: () => close(true),
+    });
+    rows[i].append(box);
+    picks[i][n].setAttribute('aria-expanded', 'true');
+    picks[i][n].setAttribute('aria-controls', box.id);
+    open = { i, n, box };
+    const arrow = from === 'before' ? before : from === 'after' ? after : null;
+    if (arrow && !arrow.disabled) { said.textContent = `${cases[n].says}, ${cases[n].place}`; arrow.focus(); } else box.focus();
+  };
+  const dots = (tab, i) => {
+    if (!book) return make('span', { class: 'dots', role: 'img', 'aria-label': tab.says }, ...tab.dots.map(d => make('span', { class: `dot ${d}` })));
+    picks[i] = book[i].map((e, n) => {
+      const b = make('button', { type: 'button', class: 'pick', 'aria-label': e.says, title: e.name, 'aria-expanded': 'false' },
+        make('span', { class: `dot ${e.state}`, 'aria-hidden': 'true' }));
+      b.addEventListener('click', () => (isOpen(i, n) ? close(true) : show(i, n)));
+      b.addEventListener('keydown', ev => { if (ev.key === 'Escape' && isOpen(i, n)) { ev.preventDefault(); close(true); } });
+      return b;
+    });
+    return make('span', { class: 'dots book', role: 'group', 'aria-label': tab.says }, ...picks[i]);
+  };
+  const tabs = make('div', { class: 'tabs' }, ...c.tabs.map((tab, i) => (rows[i] = make('div', { class: 'tab' },
+    make('span', { class: 'name' }, tab.url ? link(tab.name, tab.url) : tab.name),
+    dots(tab, i),
+    make('span', { class: 'n' }, tab.count)))));
+  return make('section', { 'aria-label': 'Test cases by tab' }, panel(bar[0],
+    make('span', { class: 'quiet' }, 'one dot is one case', c.url ? [' · ', link('The document', c.url)] : ''),
     make('div', { class: 'totals' }, total(t.tested, 'have a test'), total(t.none, 'have none yet'), t.failed ? total(t.failed, 'failed last night', true) : ''),
     make('div', { class: 'legend' }, key('green', 'has a test'), key('none', 'no test yet'), t.failed ? key('red', 'failed last night') : ''),
-    tabs));
+    tabs, book ? said : ''));
+}
+
+// The cases' texts, from the folder desk.json comes from, read once the desk is drawn and not
+// waited for. A file that is missing, too big, not JSON or not of this night leaves the dots
+// as they are, and nothing is said.
+const CASES = new URL('cases.json', DATA).href;
+const MAX_BOOK_BYTES = 4_000_000; // bytes, as Content-Length says
+function loadCases() {
+  fetch(CASES, GET)
+    .then(r => (r.ok && !(Number(r.headers.get('content-length')) > MAX_BOOK_BYTES) ? r.json() : null))
+    .then(file => {
+      if (file === null || !casesSection) return;
+      casesFile = file;
+      book = caseBook(drawnCases, file);
+      if (!book) return;
+      // Drawn again with buttons; a link that had focus keeps it.
+      const old = casesSection, at = [...old.querySelectorAll('a')].indexOf(document.activeElement);
+      casesSection = casesPanel(drawnCases);
+      old.replaceWith(casesSection);
+      if (at >= 0) casesSection.querySelectorAll('a')[at]?.focus();
+    })
+    .catch(() => {});
 }
 
 // --- The page ---
@@ -635,7 +768,10 @@ function render(v) {
     parts.push(make('section', { 'aria-label': 'Nightly' },
       panel(make('h2', {}, `Nightly${v.bench.night ? ` · ${v.bench.night}` : ''}`), '', ...body)));
   }
-  parts.push(casesPanel(v.cases));
+  drawnCases = v.cases;
+  book = caseBook(v.cases, casesFile);
+  casesSection = casesPanel(v.cases);
+  parts.push(casesSection);
 
   if (v.startup) parts.push(make('section', { 'aria-label': 'Start-up time by release' }, startupPanel(v.startup)));
   if (v.use) v.use.charts.forEach((c, i) => parts.push(make('section', { 'aria-label': c.title }, trendPanel(v.use, c, i === 0))));
@@ -742,12 +878,18 @@ window.renderRelease = (answers, now = new Date()) => releaseNow(async url => {
 
 const theme = new URLSearchParams(location.search).get('theme');
 if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
-// For a look at other data in the browser's console: renderDesk(desk).
-window.renderDesk = (desk, now = new Date()) => { chartState.sys = null; render(view(desk, now)); };
+// For a look at other data in the browser's console: renderDesk(desk, now, file), where `file`
+// is the parsed cases' texts; left out, the page keeps the ones it has.
+window.renderDesk = (desk, now = new Date(), file) => {
+  chartState.sys = null;
+  if (file !== undefined) casesFile = file;
+  render(view(desk, now));
+};
 
-const loaded = fetch(DATA, { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' })
+const GET = { cache: 'no-cache', credentials: 'omit', referrerPolicy: 'no-referrer' };
+const loaded = fetch(DATA, GET)
   .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
-  .then(desk => render(view(desk, new Date())))
+  .then(desk => { render(view(desk, new Date())); loadCases(); })
   .catch(e => fail(e instanceof SyntaxError ? 'Its data is not JSON' : e.message || 'No answer'));
 // This module blocks the first paint (blocking="render") until the desk is drawn, at most 2.5 s,
 // so coming from the map the page arrives whole instead of growing under the rail.

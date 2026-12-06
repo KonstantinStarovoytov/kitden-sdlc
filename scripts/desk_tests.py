@@ -24,13 +24,19 @@ and its leg is grey.
   red jobs whose tests could not be read, ten entries in all. The counts the page states (page
   and unit tests failed, those with a case, and per tab) are over every failed test; they are
   only the least when a page or unit job of the night was not read or its list was cut.
-- `cases` gives desk.json's `bench.cases`: each tab's numbers and the tests that failed in it.
+- `cases` gives desk.json's `bench.cases`: each tab's numbers and the tests that failed in it,
+  and its dots: one per case, in the document's order, red when its test failed last night
+  (`failed_cases`).
+- `book` gives cases.json: each tab's cases with their texts, and its "No test yet" lines.
 
 Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
-texts come from Kitden's docs/test-cases.md and are cut to the lengths below.
+texts come from Kitden's docs/test-cases.md and are cut to the lengths below; in cases.json a cut
+text ends with "…".
 """
 
+import json
 import re
+from collections.abc import Collection
 from datetime import UTC, datetime
 
 import desk_bench
@@ -158,8 +164,17 @@ TITLE_CUT = 200
 WHY_CUT = 300
 STEP_CUT = 400  # a step, and what it should show
 STEPS_CUT = 20  # steps kept per case
+# cases.json's own room: a step and what it should show, and a "No test yet" line. Kitden's longest
+# were 449 and 215 characters on 2026-12-06; MAX_BOOK bounds the file.
+BOOK_STEP_CUT = 1000
+BOOK_LINE_CUT = 400
+MARK = "…"  # ends a text of cases.json that was cut
+LINK = re.compile(r"\[([^\]]+)\]\([^)\s]*\)")  # a markdown link: its text is kept
 MAX_ENTRIES = 10  # failed tests, failed steps and unread jobs together
 CASES_URL = "https://github.com/{repo}/blob/{sha}/docs/test-cases.md"
+FILE_URL = "https://github.com/{repo}/blob/{sha}/{file}"
+FULL_COMMIT = re.compile(r"[0-9a-f]{40}")  # used with fullmatch
+MAX_BOOK = 2_000_000  # characters of cases.json; the page must not load a file of any size
 EVERYWHERE, SOME, COMES_AND_GOES = "everywhere", "some", "comes-and-goes"
 ORDER = (EVERYWHERE, SOME, COMES_AND_GOES)
 # The legs of each kind, in the page's order: how the page names each, and its job.
@@ -179,6 +194,11 @@ STEP_ROWS = (("latest-deps.yml", "Newest dependencies", desk_bench._is("test")),
 def _cut(text, length: int):
     """The text, cut to `length` characters; None when it is not a text."""
     return text[:length] if isinstance(text, str) else None
+
+
+def _cut_marked(text: str, length: int) -> str:
+    """The text, at most `length` characters; when it was cut, its last character is MARK."""
+    return text if len(text) <= length else text[:length - 1] + MARK
 
 
 def _read_tests(job: dict) -> dict | None:
@@ -346,14 +366,20 @@ def _cap(*groups: list[dict]) -> tuple[list[list[dict]], int]:
     return kept, sum(map(len, groups)) - sum(map(len, kept))
 
 
+def _nightly(history: list[dict], today) -> list[dict] | None:
+    """The nightly.yml lines, oldest first; None when there is none or the newest is old."""
+    nightly = [line for line in history if line.get("workflow") == "nightly.yml"]
+    return None if desk_bench._old(nightly[-1] if nightly else None, today) else nightly
+
+
 def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None:
     """desk.json's `bench.tests`: what failed in the newest nightly.yml line. `cases` is the index
     of the test cases (desk_cases.index), or None when it was not read. None when there is no
     nightly line or the newest is older than NIGHT_DAYS, as the rows are grey then. `count` and
     `tabs` are counted before `failed`, `steps` and `unread` are cut to MAX_ENTRIES."""
     today = now.astimezone(UTC).date()
-    nightly = [line for line in history if line.get("workflow") == "nightly.yml"]
-    if desk_bench._old(nightly[-1] if nightly else None, today):
+    nightly = _nightly(history, today)
+    if nightly is None:
         return None
     newest = nightly[-1]
     failed = sorted((_entry(test, kind, nightly, cases) for kind, test in _failed(newest)),
@@ -368,16 +394,87 @@ def tests(history: list[dict], cases: dict | None, now: datetime) -> dict | None
 # --- The cases of each tab ---
 
 
-def cases(index: dict | None, tests: dict | None, repo: str, sha: str | None) -> dict:
+def failed_cases(history: list[dict], cases: dict | None, now: datetime) -> list[str]:
+    """The keys of the cases whose test failed in the newest nightly line, sorted: the same
+    tests `tests` counts per tab, before the cap. None failed when `tests` would be None or the
+    cases were not read."""
+    nightly = _nightly(history, now.astimezone(UTC).date())
+    if cases is None or nightly is None:
+        return []
+    return sorted(test for kind, test in _failed(nightly[-1])
+                  if kind == "page" and test in cases["cases"])
+
+
+def anchor(name: str) -> str:
+    """The anchor GitHub gives a heading: lower case, every character that is not a letter, a
+    digit, a space, - or _ dropped, each space a -."""
+    return re.sub(r"[^\w\- ]", "", name.lower()).replace(" ", "-")
+
+
+def _commit(sha: str | None) -> str | None:
+    """The sha when it is a full commit, else None."""
+    return sha if isinstance(sha, str) and FULL_COMMIT.fullmatch(sha) else None
+
+
+def cases(index: dict | None, tests: dict | None, repo: str, sha: str | None,
+          failed: Collection[str] = ()) -> dict:
     """desk.json's `bench.cases`: each tab's numbers and how many of last night's failed tests
     are its cases (from `tests["tabs"]`, counted before the cap), and the document at the
-    night's commit. Not read without an index."""
+    night's commit. Each tab's dots, one per case in the document's order: "r" when its key is
+    in `failed` (failed_cases), else "g". Not read without an index."""
     if index is None:
         return {"read": False, "url": None, "tabs": []}
-    failed = (tests or {}).get("tabs") or {}
-    url = CASES_URL.format(repo=repo, sha=sha) \
-        if isinstance(sha, str) and desk_bench.COMMIT.fullmatch(sha) else None
-    return {"read": True, "url": url,
+    counted = (tests or {}).get("tabs") or {}
+    failed = set(failed)
+    sha = _commit(sha)
+    url = CASES_URL.format(repo=repo, sha=sha) if sha else None
+    return {"read": True, "sha": sha, "url": url,
             "tabs": [{"name": _cut(tab["name"], NAME_CUT), "tested": tab["tested"],
-                      "none": tab["none"], "failed": failed.get(_cut(tab["name"], NAME_CUT), 0)}
+                      "none": tab["none"], "failed": counted.get(_cut(tab["name"], NAME_CUT), 0),
+                      "dots": "".join("r" if key in failed else "g" for key in tab["cases"]),
+                      "url": f"{url}#{anchor(tab['name'])}" if url else None}
                      for tab in index["tabs"]]}
+
+
+def _book_steps(steps: list[list[str]]) -> list[list[str]]:
+    """At most STEPS_CUT rows: with more steps, the first STEPS_CUT - 1 and a row that says how
+    many more. A row stays two texts, as the page checks."""
+    rows = [[_cut_marked(step, BOOK_STEP_CUT), _cut_marked(expect, BOOK_STEP_CUT)]
+            for step, expect in steps]
+    if len(rows) <= STEPS_CUT:
+        return rows
+    more = len(rows) - (STEPS_CUT - 1)  # at least 2
+    return [*rows[:STEPS_CUT - 1], [f"and {more} more steps", "See the document."]]
+
+
+def _book_case(key: str, case: dict, repo: str, sha: str) -> dict:
+    """A case of cases.json: its test, texts and the test's file. A cut text ends with MARK."""
+    return {"test": _cut_marked(key, NAME_CUT),
+            "feature": _cut_marked(case["feature"], NAME_CUT),
+            "title": _cut_marked(case["title"], TITLE_CUT),
+            "why": _cut_marked(case["why"], WHY_CUT),
+            "steps": _book_steps(case["steps"]),
+            "url": FILE_URL.format(repo=repo, sha=sha, file=key.split("::", 1)[0])}
+
+
+def _book_line(line: str) -> str:
+    """A "No test yet" line: a markdown link kept as its text, then cut."""
+    return _cut_marked(LINK.sub(r"\1", line), BOOK_LINE_CUT)
+
+
+def book(index: dict | None, repo: str, sha: str | None) -> dict:
+    """cases.json: each tab's cases in the document's order, with their texts, and its "No test
+    yet" lines. Empty with no index, no full commit, or more than MAX_BOOK characters. A tab's
+    name is cut as in `cases`, with no mark: the page compares the two."""
+    sha = _commit(sha)
+    if index is None or sha is None:
+        return {"sha": None, "tabs": []}
+    found = {"sha": sha,
+             "tabs": [{"name": _cut(tab["name"], NAME_CUT),
+                       "cases": [_book_case(key, index["cases"][key], repo, sha)
+                                 for key in tab["cases"]],
+                       "none": [_book_line(line) for line in tab["none_yet"]]}
+                      for tab in index["tabs"]]}
+    if len(json.dumps(found, indent=1)) > MAX_BOOK:
+        return {"sha": None, "tabs": []}
+    return found

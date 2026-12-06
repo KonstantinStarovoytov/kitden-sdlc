@@ -1,5 +1,5 @@
-"""Read the desk's facts from GitHub and from files, and write desk.json, numbers.md and
-numbers.json.
+"""Read the desk's facts from GitHub and from files, and write desk.json, cases.json,
+numbers.md and numbers.json.
 
 Each fact is read on its own. One that cannot be read is None, never a default that looks like
 good news: it prints one `::warning::` line naming the field (never a token or an answer's text),
@@ -11,7 +11,8 @@ could not be read; it fails only when it cannot write its files.
 The bench (desk.json's `bench`) also holds last night's failed tests, read from the history, and
 the cases of each tab, read from Kitden's docs/test-cases.md at the newest night's commit
 (desk_cases.py, desk_tests.py). Without that document the failed tests are still shown, with
-no case.
+no case. cases.json holds the cases' texts, for the page to open a case; with no document it is
+the empty one.
 """
 
 import argparse
@@ -633,9 +634,10 @@ def _watch_days(watch_log: list[dict] | None, now: datetime) -> float | None:
 
 
 def _tests_and_cases(fetch: Fetch, repo: str, history: list[dict],
-                     now: datetime) -> tuple[dict | None, dict]:
-    """Last night's failed tests and the cases of each tab. The document is read at the commit
-    of the newest nightly line; no such line, or no commit, means it is not read."""
+                     now: datetime) -> tuple[dict | None, dict, dict]:
+    """Last night's failed tests, the cases of each tab and the book (cases.json). The document
+    is read at the commit of the newest nightly line; no such line, or no commit, means it is not
+    read."""
     nightly = [line for line in history if line.get("workflow") == TESTED]
     sha = nightly[-1].get("sha") if nightly else None
     if not (isinstance(sha, str) and re.fullmatch(r"[0-9a-f]{40}", sha)):
@@ -643,12 +645,17 @@ def _tests_and_cases(fetch: Fetch, repo: str, history: list[dict],
     index = None if sha is None else _read("test cases", lambda: desk_cases.index(
         fetch(CASES.format(repo=repo, sha=sha))))
     tests = _read("failed tests", lambda: desk_tests.tests(history, index, now))
-    return tests, desk_tests.cases(index, tests, repo, sha)
+    failed = _read("failed cases", lambda: desk_tests.failed_cases(history, index, now)) or []
+    # Each on its own, so a fault costs only the cases panel or the book, not the whole bench.
+    cases = _read("case dots", lambda: desk_tests.cases(index, tests, repo, sha, failed))
+    book = _read("case texts", lambda: desk_tests.book(index, repo, sha))
+    return (tests, cases or {"read": False, "url": None, "tabs": []},
+            book or {"sha": None, "tabs": []})
 
 
 def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
-               now: datetime) -> dict:
-    """desk.json's `bench`: every read on its own, a failed one None."""
+               now: datetime) -> tuple[dict, dict]:
+    """desk.json's `bench`, every read on its own, a failed one None; and the book."""
     seen = {
         "pypi": _read("PyPI", lambda: _pypi(fetch)),
         "homebrew": _read("Homebrew", lambda: _homebrew(fetch)),
@@ -656,7 +663,7 @@ def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
         "glama": _read("Glama", lambda: _glama(fetch)),
         "mcprush": _read("MCP Rush", lambda: _mcprush(fetch)),
     }
-    tests, cases = _tests_and_cases(fetch, repo, history, now)
+    tests, cases, book = _tests_and_cases(fetch, repo, history, now)
     return desk_bench.bench(
         history, now,
         gate_read=_read("checks of main's push", lambda: _gate(api, repo, facts.checks)),
@@ -664,7 +671,7 @@ def read_bench(api, fetch: Fetch, repo: str, facts: Facts, history: list[dict],
         seen=seen, issues=facts.issues, watch_days=_watch_days(facts.watch_log, now), repo=repo,
         use_chart=_read("CPU and memory chart",
                         lambda: json.loads(fetch(USE_CHART.format(repo=repo)))),
-        tests=tests, cases=cases)
+        tests=tests, cases=cases), book
 
 
 # --- All the facts ---
@@ -716,12 +723,13 @@ def main(argv: list[str], api=None, now: datetime | None = None) -> int:
     history = _read("history", lambda: update_history(api, fetch_url, args.repo, before_history))
     history = before_history if history is None else history
     desk = build(facts, roster, now)
-    desk["bench"] = _read("bench", lambda: read_bench(api, fetch_url, args.repo, facts, history,
-                                                      now))
+    bench = _read("bench", lambda: read_bench(api, fetch_url, args.repo, facts, history, now))
+    desk["bench"], book = bench or (None, {"sha": None, "tabs": []})
     try:
         args.out.mkdir(parents=True, exist_ok=True)
         (args.out / "history.json").write_text(json.dumps(history, indent=1) + "\n")
         (args.out / "desk.json").write_text(json.dumps(desk, indent=2) + "\n")
+        (args.out / "cases.json").write_text(json.dumps(book, indent=1) + "\n")
         if facts.reviews is not None:
             write_numbers(facts.reviews, args.out, now)
     except OSError:

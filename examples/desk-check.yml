@@ -1,0 +1,22 @@
+# What: on every pull request, runs kitden-sdlc's check of what the desk reads. When the pull
+# request changes docs/test-cases.md or .github/workflows/nightly.yml, it checks that the desk
+# can still read it, and is red with one line per problem, on the file's line.
+# Why: main requires this check, so it runs on every pull request, with no paths: a required
+# check that does not run would leave the pull request waiting. It is green in seconds when
+# neither file changed.
+name: Check what the desk reads
+
+on:
+  pull_request:
+
+permissions: {}
+
+concurrency:
+  group: desk-check-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  desk-check:
+    uses: KonstantinStarovoytov/kitden-sdlc/.github/workflows/desk-check.yml@main
+    permissions:
+      contents: read # check out the code
