@@ -188,26 +188,34 @@ def test_a_tab_with_no_numbers_line_is_named_on_its_heading():
 
 def test_a_case_with_no_test_why_or_steps_is_named_on_its_summary():
     text = without(TEXT, "**Test:** `test_plugins.py")
-    line, sentence = only(text)
-    assert text.split("\n")[line - 1].startswith("<summary>")
-    assert sentence.endswith(": the case has no **Test:** line.")
+    assert only(text) == (where(text, "<summary>S1."),
+                          "Catalog and sources, S1: the case has no **Test:** line.")
     text = without(TEXT, "**Why:** A person could not add a marketplace")
-    assert only(text)[1].endswith("the case has no **Why:** line.")
+    assert only(text) == (where(text, "<summary>S1."),
+                          "Catalog and sources, S1: the case has no **Why:** line.")
     rows = ("+ Add servers", "weather", "Show 5 more")
     text = "\n".join(line for line in TEXT.split("\n")
                      if not (line.startswith("| ") and any(row in line for row in rows)))
-    line, sentence = only(text)
-    assert text.split("\n")[line - 1].startswith("<summary>")
-    assert sentence.endswith(": the case has no steps.")
+    assert only(text) == (where(text, "<summary>S4."),
+                          "Catalog and sources, S4: the case has no steps.")
 
 
 def test_a_step_row_that_is_not_three_cells_is_named_on_its_own_line():
     row = "| 6 | Press Tab | Focus is on **Turn off superpowers** |"
     text = TEXT.replace(row, "| 6 | Press | Tab | Focus is on **Turn off superpowers** |")
-    line, sentence = only(text)
-    assert text.split("\n")[line - 1].startswith("| 6 | Press | Tab")
-    assert sentence.startswith("Context, ") and sentence.endswith(
-        ': the row is not "| n | step | expect |".')
+    assert only(text) == (where(text, "| 6 | Press | Tab"),
+                          'Context, C66: the row is not "| n | step | expect |".')
+
+
+def test_a_case_whose_only_row_is_wrong_is_named_once_by_the_row():
+    text = TEXT.replace("| 1 | Open **Gateway** and click **+ Add servers** | The heading",
+                        "| 1 | Open | Gateway | The heading")
+    lines = text.split("\n")
+    start = where(text, "| 1 | Open | Gateway")
+    del lines[start:start + 3]  # the other rows of S4
+    text = "\n".join(lines)
+    assert only(text) == (where(text, "| 1 | Open | Gateway"),
+                          'Catalog and sources, S4: the row is not "| n | step | expect |".')
 
 
 def test_a_case_outside_a_feature_or_under_no_test_yet_is_named_on_its_summary():
@@ -215,18 +223,19 @@ def test_a_case_outside_a_feature_or_under_no_test_yet_is_named_on_its_summary()
                         "<summary><b>No test yet</b> · 7</summary>")
     found, problems = read(text)
     assert found is None
-    line, sentence = problems[0]
-    assert text.split("\n")[line - 1].startswith("<summary>") and "Context, " in sentence
-    assert sentence.endswith(": the case is not under a feature.")
+    assert problems[0] == (where(text, "<summary>C66."),
+                           "Context, C66: the case is not under a feature.")
+    text = TEXT.replace('<details>\n<summary><b>Groups and plugins</b> · 7</summary>\n\n', "")
+    assert read(text)[1][0] == (where(text, "<summary>C66."),
+                                "Context, C66: the case is not under a feature.")
 
 
 def test_a_test_named_by_two_cases_names_the_first_one():
     text = TEXT.replace("test_catalog_skill.py::test_read_more_shows_a_long_description_once",
                         "test_plugins.py::test_a_plugin_added_from_this_computer_is_on_after_"
                         "apply_and_gone_after_undo")
-    line, sentence = only(text)
-    assert text.split("\n")[line - 1].startswith("<summary>")
-    assert sentence.endswith(".") and ": its test is also the test of " in sentence
+    assert only(text) == (where(text, "<summary>S2."),
+                          "Catalog and sources, S2: its test is also the test of S1.")
 
 
 def test_a_text_with_no_tab_or_no_text_says_so_on_line_1():

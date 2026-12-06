@@ -102,13 +102,14 @@ def read(text: str) -> tuple[dict | None, list[tuple[int, str]]]:
                 continue
             case = {"tab": tabs[-1]["name"], "feature": feature, "title": opened.group(2),
                     "why": None, "steps": [], "key": None,
-                    "_at": len(tabs) - 1, "_id": opened.group(1), "_line": number}
+                    "_at": len(tabs) - 1, "_id": opened.group(1), "_line": number, "_bad": False}
             opened_cases.append(case)
         elif feature == NO_TEST_YET:
             if line.startswith("- "):
                 bullets[-1] += 1
                 tabs[-1]["none_yet"].append(line[2:])
         elif case is not None and not _read_line(line, case):
+            case["_bad"] = True  # named by its row; "no steps" would name the same mistake twice
             problems.append((number, f"{tabs[-1]['name']}, {case['_id']}: "
                                      'the row is not "| n | step | expect |".'))
     if not tabs:
@@ -131,11 +132,12 @@ def read(text: str) -> tuple[dict | None, list[tuple[int, str]]]:
         at, line, ident = case.pop("_at"), case.pop("_line"), case.pop("_id")
         where = f"{case['tab']}, {ident}"
         key = case.pop("key")
+        bad = case.pop("_bad")
         if key is None:
             problems.append((line, f"{where}: the case has no **Test:** line."))
         if case["why"] is None:
             problems.append((line, f"{where}: the case has no **Why:** line."))
-        if not case["steps"]:
+        if not case["steps"] and not bad:
             problems.append((line, f"{where}: the case has no steps."))
         if key is None:
             continue
