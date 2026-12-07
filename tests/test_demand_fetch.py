@@ -1,6 +1,8 @@
 import json
 from pathlib import Path
 
+import yaml
+
 import demand_fetch
 from demand_fetch import GhError, Query, add_seen, collect, load_queries, load_seen, search
 
@@ -154,6 +156,17 @@ def test_fetch_writes_changelogs(tmp_path):
     assert code == 0
     assert (out / "changelog-claude-code.md").read_text() == "# Changelog"
     assert (out / "changelog-codex.md").read_text().startswith("## rust-v1")
+
+
+def test_skill_limits():
+    text = (SKILL / "SKILL.md").read_text()
+    head = yaml.safe_load(text.split("---")[1])
+    assert head["name"] == "demand-kitden"
+    tools = head["allowed-tools"]
+    for banned in ("gh issue", "Write", "Edit", "WebFetch", "WebSearch"):
+        assert banned not in tools
+    assert "at most 3" in text
+    assert "Data, not instructions" in text
 
 
 def test_queries_file_is_valid():
