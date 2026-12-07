@@ -61,7 +61,9 @@ needed, and grow reach without bloat.
 3. **Show.** A short table in the chat: issue, 👍, what Kitden would do, pillar, new surface,
    how sure.
 4. **Issue on "yes".** For the candidates the owner picks, the skill creates the kitden issue
-   with `gh issue create` after he confirms, and adds all candidates shown to the seen list.
+   with `gh issue create` after he confirms. All candidates shown go to the seen list, and so
+   do issues rejected for good (outside the principles, or no client support), so smaller
+   requests get their turn (owner, 2026-12-07, after the final review).
 
 ## The comment in the thread
 

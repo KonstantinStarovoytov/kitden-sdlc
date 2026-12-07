@@ -75,7 +75,14 @@ run `gh issue create --repo KonstantinStarovoytov/kitden --title "..." --body-fi
 
 ## Seen
 
-At the end, add every candidate you showed, picked or not:
+At the end, add to the seen list:
+
+- every candidate you showed, picked or not;
+- every issue you rejected for good: outside `PRINCIPLES.md`, or the client gives Kitden
+  nothing to read or write for it. Then smaller requests get their turn next time.
+
+Do not add an issue you dropped because Kitden already has it or the client may ship it soon:
+that can change, so it is judged again next run.
 
 ```
 uv run python scripts/demand_fetch.py seen --seen plugins/kitden-sdlc/skills/demand-kitden/seen.json <key> ...

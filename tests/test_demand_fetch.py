@@ -209,6 +209,12 @@ def test_skill_greps_changelogs():
     assert "do not read them whole" in text
 
 
+def test_skill_marks_rejected_for_good_as_seen():
+    text = (SKILL / "SKILL.md").read_text()
+    assert "rejected for good" in text
+    assert "Kitden already has it" in text
+
+
 def test_skill_waits_for_the_owner():
     text = (SKILL / "SKILL.md").read_text()
     assert "Claude Code asks" not in text
