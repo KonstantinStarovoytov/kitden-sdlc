@@ -1,7 +1,7 @@
 {
   "name": "kitden-sdlc",
-  "version": "0.1.1",
-  "description": "Skills that let an AI agent review Kitden pull requests and draft its releases.",
+  "version": "0.1.2",
+  "description": "Skills that let an AI agent review Kitden pull requests, draft its releases and find what people ask for that Kitden can give.",
   "author": {
     "name": "Konstantin Starovoytov"
   }

@@ -1,0 +1,13 @@
+[
+  {"repo": "anthropics/claude-code", "words": "skills"},
+  {"repo": "anthropics/claude-code", "words": "skill"},
+  {"repo": "anthropics/claude-code", "words": "mcp"},
+  {"repo": "anthropics/claude-code", "words": "plugin"},
+  {"repo": "anthropics/claude-code", "words": "CLAUDE.md"},
+  {"repo": "anthropics/claude-code", "words": "hook"},
+  {"repo": "openai/codex", "words": "skills"},
+  {"repo": "openai/codex", "words": "skill"},
+  {"repo": "openai/codex", "words": "mcp"},
+  {"repo": "openai/codex", "words": "AGENTS.md"},
+  {"repo": "openai/codex", "words": "plugin"}
+]

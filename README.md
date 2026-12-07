@@ -80,6 +80,13 @@ your merge the release runs with no model: PyPI, GitHub, the MCP Registry and Ho
   <img src="docs/images/release-dark.svg#gh-dark-mode-only" width="720" alt="Release, when you start it. The steps in order, with who does each. You: start Release prep in Kitden's Actions; Gather: what changed since the last tag; Claude: drafts the release notes, README, policy; Scripts: check it, set the version, record README pictures; Beacon: opens the pull request Kitden X.Y.Z; You: review it, edit if you like, merge; Beacon: tags vX.Y.Z; Build, test: then PyPI and GitHub release; Beacon: release branch, Homebrew PR; MCP Registry: and a table of every store; Kettle: keeps Homebrew up to date; Lantern: an issue if a store is behind.">
 </p>
 
+### Finds what people ask for
+
+A skill you run by hand, about once a month: `demand-kitden`. A script with no model fetches
+open issues in the Claude Code and Codex trackers. Claude checks which ones Kitden could answer
+and shows at most three, with proof that the client and Kitden both lack it. On your yes it
+opens an issue in Kitden from your own account, not through an app.
+
 Everything is posted by one of three GitHub Apps, so you see who did what:
 
 <img src="docs/images/apps/lantern.svg" width="20" alt=""> **Lantern** comments and opens issues ·
