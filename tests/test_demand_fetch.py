@@ -112,9 +112,30 @@ def test_seen_command(tmp_path):
     assert load_seen(path) == {"openai/codex#1": "2026-12-07"}
 
 
-def releases(*pairs):
-    return json.dumps([{"tag_name": tag, "published_at": f"{day}T00:00:00Z", "body": f"notes {tag}"}
-                       for tag, day in pairs])
+def releases(*pairs, pre=False, body=None):
+    return json.dumps([{"tag_name": tag, "published_at": f"{day}T00:00:00Z", "prerelease": pre,
+                        "body": body or f"notes {tag}"} for tag, day in pairs])
+
+
+def test_changelog_codex_skips_prereleases_and_pages():
+    pages = {
+        "1": releases(("rust-v0.176.0-alpha.1", "2026-12-07"), pre=True),
+        "2": releases(*[(f"rust-v0.17{n}.0", f"2026-12-0{n}") for n in range(6, 0, -1)],
+                      body="y" * 5000),
+        "3": releases(("rust-v0.160.0", "2026-11-01")),
+    }
+    calls = []
+
+    def run(args):
+        calls.append(args)
+        page = args[1].rsplit("page=", 1)[-1]
+        return pages[page]
+
+    text = demand_fetch.changelog(run, "openai/codex")
+    assert "alpha" not in text
+    assert text.count("## rust-v") == 5
+    assert text.startswith("## rust-v0.176.0 (2026-12-06)\n" + "y" * 4000 + "\n")
+    assert len(calls) == 2
 
 
 def test_changelog_claude_code_raw():
@@ -131,6 +152,8 @@ def test_changelog_claude_code_raw():
 
 def test_changelog_codex_releases():
     def run(args):
+        if not args[1].endswith("page=1"):
+            return "[]"
         return releases(("rust-v0.173.0", "2026-12-05"), ("rust-v0.172.0", "2026-12-01"))
 
     text = demand_fetch.changelog(run, "openai/codex")
