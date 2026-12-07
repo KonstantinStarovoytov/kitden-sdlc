@@ -110,6 +110,52 @@ def test_seen_command(tmp_path):
     assert load_seen(path) == {"openai/codex#1": "2026-12-07"}
 
 
+def releases(*pairs):
+    return json.dumps([{"tag_name": tag, "published_at": f"{day}T00:00:00Z", "body": f"notes {tag}"}
+                       for tag, day in pairs])
+
+
+def test_changelog_claude_code_raw():
+    calls = []
+
+    def run(args):
+        calls.append(args)
+        return "x" * 30000
+
+    text = demand_fetch.changelog(run, "anthropics/claude-code")
+    assert len(text) == 20000
+    assert "Accept: application/vnd.github.raw" in calls[0]
+
+
+def test_changelog_codex_releases():
+    def run(args):
+        return releases(("rust-v0.173.0", "2026-12-05"), ("rust-v0.172.0", "2026-12-01"))
+
+    text = demand_fetch.changelog(run, "openai/codex")
+    assert text.startswith("## rust-v0.173.0 (2026-12-05)\nnotes rust-v0.173.0")
+    assert "## rust-v0.172.0 (2026-12-01)" in text
+
+
+def test_fetch_writes_changelogs(tmp_path):
+    queries = tmp_path / "queries.json"
+    queries.write_text(json.dumps([{"repo": "openai/codex", "words": "skills"}]))
+    out = tmp_path / "out"
+    search_run = FakeRun({"skills": [item(1)]})
+
+    def run(args):
+        if "search/issues" in args:
+            return search_run(args)
+        if any("releases" in a for a in args):
+            return releases(("rust-v1", "2026-12-01"))
+        return "# Changelog"
+
+    code = demand_fetch.main(["fetch", "--queries", str(queries), "--seen",
+                              str(tmp_path / "seen.json"), "--out", str(out)], run=run)
+    assert code == 0
+    assert (out / "changelog-claude-code.md").read_text() == "# Changelog"
+    assert (out / "changelog-codex.md").read_text().startswith("## rust-v1")
+
+
 def test_queries_file_is_valid():
     queries = load_queries(SKILL / "queries.json")
     assert 8 <= len(queries) <= 12
