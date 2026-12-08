@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-07T23:58:04Z",
+  "updated": "2026-12-08T12:28:23Z",
   "repo": "KonstantinStarovoytov/kitden",
   "overall": "amber",
   "lights": [
@@ -40,7 +40,7 @@
     "issues_from_others": 0,
     "pulls_from_others": 3,
     "stars": 1,
-    "downloads": 2790
+    "downloads": 2794
   },
   "waiting": [
     {
@@ -48,16 +48,16 @@
       "title": "#306, reviewed with no findings",
       "url": "https://github.com/KonstantinStarovoytov/kitden/pull/306",
       "do": "Look at the change, then \ud83d\udc4d or \ud83d\udc4e on its Agent review comment.",
-      "days": 1.0
+      "days": 1.5
     }
   ],
   "week": [
     {
       "agent": "claude",
       "name": "Claude reviewer",
-      "runs": 53,
+      "runs": 57,
       "failed": 0,
-      "did": 28,
+      "did": 33,
       "agreed": 0,
       "disagreed": 1,
       "no_answer": 0
@@ -65,9 +65,9 @@
     {
       "agent": "luna",
       "name": "Luna reviewer",
-      "runs": 53,
+      "runs": 57,
       "failed": 0,
-      "did": 28,
+      "did": 33,
       "agreed": 0,
       "disagreed": 1,
       "no_answer": 0
@@ -84,22 +84,22 @@
     {
       "agent": "release-prep",
       "name": "Release prep",
-      "runs": 4,
+      "runs": 3,
       "failed": 1,
-      "did": 4,
+      "did": 3,
       "agreed": null,
       "disagreed": null
     }
   ],
   "review": {
-    "clean": 127,
-    "fixed": 57,
+    "clean": 132,
+    "fixed": 58,
     "days_to_merge": 0.0
   },
   "found_by": [
     {
       "month": "2026-12",
-      "review": 9,
+      "review": 10,
       "nightly": 5,
       "tester": null,
       "watcher": 0,
@@ -225,12 +225,12 @@
     "agents": [
       {
         "agent": "claude",
-        "runs": 53,
+        "runs": 57,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
         "agent": "luna",
-        "runs": 53,
+        "runs": 57,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
@@ -240,7 +240,7 @@
       },
       {
         "agent": "release-prep",
-        "runs": 4,
+        "runs": 3,
         "cap": "60 turns and 25 minutes, then one fix pass of 15 turns and 10 minutes"
       }
     ],
@@ -287,55 +287,55 @@
   },
   "bench": {
     "gate": {
-      "sha": "ab8ab5b5f2c5c3a79153b05e78b1bd607f1ca010",
-      "at": "2026-12-07T23:57:52Z",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016",
+      "sha": "b48192e82660ca5caf2439410b2c09e3e2c4d34e",
+      "at": "2026-12-08T12:28:09Z",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300",
       "state": "green",
       "steps": [
         {
           "name": "Lint",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Types",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Tests",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Real keyring",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512047"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446739168"
         },
         {
           "name": "Start-up time",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Workflow security",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Dependency audit",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Release check",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         },
         {
           "name": "Package",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/47947453016/job/147076512025"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/48057511300/job/147446738537"
         }
       ]
     },
@@ -1682,9 +1682,9 @@
         {
           "id": "homebrew",
           "name": "Homebrew",
-          "state": "amber",
+          "state": "green",
           "listed": false,
-          "version": "1.1.1",
+          "version": "1.2.0",
           "at": null,
           "url": "https://github.com/konstantinstarovoytov/homebrew-tap",
           "note": null
@@ -1712,9 +1712,9 @@
         {
           "id": "mcprush",
           "name": "MCP Rush",
-          "state": "amber",
+          "state": "green",
           "listed": false,
-          "version": "1.1.1",
+          "version": "1.2.0",
           "at": null,
           "url": "https://mcprush.com/konstantinstarovoytov/kitden-mcp",
           "note": null
@@ -1737,7 +1737,7 @@
     "upstream": {
       "confirmed": 0,
       "unconfirmed": 0,
-      "watcher_days": 1.0,
+      "watcher_days": 1.5,
       "url": "https://github.com/KonstantinStarovoytov/kitden/issues?q=is%3Aissue+is%3Aopen+label%3Aclient-change"
     },
     "use": {
