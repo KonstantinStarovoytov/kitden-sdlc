@@ -237,6 +237,33 @@ def test_an_old_newest_run_is_grey():
     assert {r["state"] for r in found[:-1]} == {"grey"}
 
 
+def test_the_build_jobs_named_for_people_are_read_as_the_build_job_on_its_runner():
+    assert job_parts("Tests and build (macOS)") == ("build", ("macos-latest",))
+    assert job_parts("Tests (Ubuntu, Python 3.14 and 3.13)") == ("build", ("ubuntu-latest",))
+    assert job_parts("README pictures still record") == ("README pictures still record", ())
+
+
+def test_a_release_before_and_after_the_build_job_got_its_name_is_on_one_line():
+    old = tagged(40, "0.11.0", "2026-12-01", "c" * 40, 0.5, 0.6)
+    new = record("release.yml",
+                 run(60, "2026-12-09", head_branch="v0.12.0", head_sha="f" * 40),
+                 [job("Tests and build (macOS)", job_id=60)], "0.12.0",
+                 {"Tests and build (macOS)": {"first": 0.7, "complete": 0.8}})
+    found = startup([old, new])
+    assert found["versions"] == ["0.11.0", "0.12.0"]
+    assert found["systems"][0]["first"] == [0.5, 0.7]  # macOS arm64, both releases
+
+
+def test_the_gate_reads_the_named_build_jobs_and_the_oldest_python_tests():
+    steps = [{"name": "Run uv run pytest -q --cov=kitden", "conclusion": "success"},
+             {"name": "The tests on the oldest Python (Ubuntu)", "conclusion": "failure"}]
+    jobs = [job("Tests and build (macOS)", job_id=1, steps=steps[:1]),
+            job("Tests (Ubuntu, Python 3.14 and 3.13)", "failure", 2, steps)]
+    found = gate(jobs, {"head_sha": "f" * 40})
+    assert [(s["name"], s["state"]) for s in found["steps"]] == [("Tests", "red")]
+    assert found["steps"][0]["url"] == JOB_URL.format(7, 2)
+
+
 def tagged(run_id, version, night, sha, first, complete):
     return record("release.yml", run(run_id, night, head_branch=f"v{version}", head_sha=sha),
                   [job("build (macos-latest)", job_id=run_id)], version,

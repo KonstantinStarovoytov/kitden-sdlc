@@ -9,7 +9,7 @@
 # changed it passes in seconds and fetches nothing but its actions and the two checkouts. When
 # one did, it also fetches uv and pyyaml: then it is red for what it finds in the files, or
 # when that fetch fails.
-name: Check what the desk reads
+name: Desk can read
 
 on:
   workflow_call:
@@ -17,8 +17,10 @@ on:
 permissions: {}
 
 jobs:
-  # A required check is named "<caller's job> / <this job>": in Kitden, desk-check / desk-reads.
+  # A required check is named "<caller's job> / <this job's name>": in Kitden,
+  # desk-check / test-cases.md and nightly.yml.
   desk-reads:
+    name: test-cases.md and nightly.yml
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

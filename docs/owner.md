@@ -66,10 +66,11 @@ reason.
 
 ## What the desk reads in Kitden
 
-"Check what the desk reads" runs on every Kitden pull request. When the pull request changes
+"Desk can read" runs on every Kitden pull request. When the pull request changes
 `docs/test-cases.md` or `.github/workflows/nightly.yml`, it reads the file as the desk does;
 when it changes neither, it is green in seconds. Kitden's main requires it once you add it to
-main's ruleset, under the name `desk-check / desk-reads`: then a red one stops the merge.
+main's ruleset, under the name `desk-check / test-cases.md and nightly.yml`: then a red one
+stops the merge.
 
 A red one means the desk could not read the file. Each line names the file, and for the cases
 the line in it:

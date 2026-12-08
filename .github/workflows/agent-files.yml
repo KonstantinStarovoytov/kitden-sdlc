@@ -6,7 +6,7 @@
 # Reusable workflow. Needs no inputs and no secret. A linter, not an agent: no model runs.
 # For the first weeks it only warns: an error shows as an annotation but never turns the check
 # red. Remove continue-on-error after 2027-01-05 if it stays quiet.
-name: Check the agent files
+name: Plugin and skill files
 
 on:
   workflow_call:
@@ -15,6 +15,7 @@ permissions: {}
 
 jobs:
   check:
+    name: agnix
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

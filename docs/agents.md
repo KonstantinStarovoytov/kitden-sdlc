@@ -231,8 +231,8 @@ It holds no secret and only reads. This repository runs the same in `checks.yml`
 
 Kitden's `desk-check.yml`, a copy of [the caller](../examples/desk-check.yml), calls
 [desk-check.yml](../.github/workflows/desk-check.yml) on every pull request, forks too, so that
-Kitden's main can require it, as `desk-check / desk-reads`. It is a script, not an agent: when
-the pull request changes `docs/test-cases.md` or `.github/workflows/nightly.yml`,
+Kitden's main can require it, as `desk-check / test-cases.md and nightly.yml`. It is a script,
+not an agent: when the pull request changes `docs/test-cases.md` or `.github/workflows/nightly.yml`,
 [desk_check.py](../scripts/desk_check.py) reads the file as the desk reads it, and the check is
 red with one line per problem. A file is changed when it differs between the merge's first
 parent and the merge; when neither is, the check passes in seconds without setting up uv. It holds no secret and only reads;
