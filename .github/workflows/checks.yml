@@ -1,5 +1,5 @@
 # What: on every push and pull request in this repository, runs the tests, ruff, the rule
-# checker, zizmor and actionlint.
+# checker, zizmor, actionlint and agnix.
 # Why: Kitden calls these workflows at `main`, so a broken or unsafe change here would reach
 # Kitden at once.
 name: Tests and checks
@@ -34,3 +34,9 @@ jobs:
           docker run --rm -v "$PWD:/repo" -w /repo
           rhysd/actionlint@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
           -config-file config/actionlint.yaml
+      # The plugin, marketplace, skills and AGENTS.md, as agent-files.yml checks Kitden's.
+      # Only warns until 2027-01-05, like there.
+      - run: >-
+          uvx --no-config agnix@0.65.1 --config config/agnix.toml
+          --ignore-inline-suppressions --format github .
+        continue-on-error: true

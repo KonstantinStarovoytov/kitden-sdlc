@@ -1,0 +1,70 @@
+# What: checks the calling repository's plugin and marketplace manifests, skills and AGENTS.md
+# with agnix, a linter for agent files, under our settings in config/agnix.toml.
+# Why: nothing else checks these files. A broken plugin.json or marketplace.json is not an
+# error anywhere: the client just does not load the plugin.
+#
+# Reusable workflow. Needs no inputs and no secret. A linter, not an agent: no model runs.
+# For the first weeks it only warns: an error shows as an annotation but never turns the check
+# red. Remove continue-on-error after 2027-01-05 if it stays quiet.
+name: Check the agent files
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read # check out the code
+    steps:
+      # No model runs here, but uv fetches agnix: record the hosts.
+      - name: Watch where this job connects
+        uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
+        with:
+          egress-policy: audit
+      # Without these two the checkout below would fall back to the pull request's code.
+      - name: Make sure this workflow knows its own commit
+        env:
+          WORKFLOW_REPO: ${{ job.workflow_repository }}
+          WORKFLOW_SHA: ${{ job.workflow_sha }}
+        run: |
+          if [ -z "$WORKFLOW_REPO" ] || [ -z "$WORKFLOW_SHA" ]; then
+            echo "::error::job.workflow_repository or job.workflow_sha is empty"
+            exit 1
+          fi
+      # The pull request's files are untrusted, a fork's too: only the pinned agnix reads
+      # them, and nothing the pull request brings runs.
+      - name: Check out the pull request
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # The pull request could commit .kitden-sdlc as a link; checkout would follow it.
+      - name: Clear the tools folder
+        run: rm -rf .kitden-sdlc
+      # This workflow's own repository, at the commit this workflow file comes from.
+      # `job.workflow_*` names the called workflow, not the caller.
+      - name: Check out kitden-sdlc
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ job.workflow_repository }}
+          ref: ${{ job.workflow_sha }}
+          path: .kitden-sdlc
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          version: "0.10.10"
+          enable-cache: false
+      # From the temp folder: uv must not run anything it finds in a folder the pull request
+      # controls. --no-config: no uv.toml may change where uv installs from. Our settings file
+      # and --ignore-inline-suppressions: an .agnix.toml or a comment in the pull request must
+      # not hide errors.
+      - name: agnix
+        continue-on-error: true # only warns for the first weeks, see the top
+        working-directory: ${{ runner.temp }}
+        run: >-
+          uvx --no-config agnix@0.65.1
+          --config "$GITHUB_WORKSPACE/.kitden-sdlc/config/agnix.toml"
+          --ignore-inline-suppressions --format github "$GITHUB_WORKSPACE"

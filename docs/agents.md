@@ -222,6 +222,13 @@ request changes `docs/clients.md`, forks too. It is a script, not an agent:
 or changes, and warns when an exact word of the row is not on its page. It holds no secret and
 only reads; nothing from the pull request runs. A warning never turns the check red.
 
+Kitden's `agent-files-check.yml`, a copy of [the caller](../examples/agent-files-check.yml),
+calls [agent-files.yml](../.github/workflows/agent-files.yml) when a pull request changes the
+plugin, a marketplace, a skill or `AGENTS.md`. It runs agnix 0.65.1, a linter for agent files,
+with our [settings](../config/agnix.toml): only errors count, and `tests/fixtures` is skipped.
+It holds no secret and only reads. This repository runs the same in `checks.yml`. Until
+2027-01-05 an error only shows as an annotation and never turns the check red.
+
 Kitden's `desk-check.yml`, a copy of [the caller](../examples/desk-check.yml), calls
 [desk-check.yml](../.github/workflows/desk-check.yml) on every pull request, forks too, so that
 Kitden's main can require it, as `desk-check / desk-reads`. It is a script, not an agent: when

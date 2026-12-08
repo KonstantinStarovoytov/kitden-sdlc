@@ -1,0 +1,7 @@
+# Our settings for agnix; a pull request's own .agnix.toml is never used.
+# Only errors turn the check red; warnings and notes show as annotations.
+severity = "Error"
+tools = ["claude-code", "codex"]
+# tests/fixtures: broken setups on purpose. .kitden-sdlc: this repository, checked out
+# next to the code by the workflow.
+exclude = ["tests/fixtures/**", ".kitden-sdlc/**"]
