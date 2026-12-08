@@ -1,15 +1,21 @@
-# What: on every push and pull request in this repository, runs the tests, ruff, the rule
-# checker, zizmor, actionlint and agnix.
+# What: on every pull request and push to main in this repository, runs the tests, ruff, the
+# rule checker, zizmor, actionlint and agnix.
 # Why: Kitden calls these workflows at `main`, so a broken or unsafe change here would reach
 # Kitden at once.
 name: Tests and checks
 
-on: [push, pull_request]
+# A push to another branch is checked by its pull request: both events ran the same checks
+# twice on every push to a pull request's branch.
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 permissions: {}
 
 jobs:
   checks:
+    name: Tests, lint, workflow safety, agnix
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

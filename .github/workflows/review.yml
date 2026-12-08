@@ -38,6 +38,7 @@ permissions: {}
 jobs:
   # Stop when this workflow has already run too often today.
   cap:
+    name: Daily limit
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -67,6 +68,7 @@ jobs:
           fi
 
   claude:
+    name: Claude reads the change
     needs: cap
     if: needs.cap.outputs.skip != 'true'
     runs-on: ubuntu-latest
@@ -155,6 +157,7 @@ jobs:
           retention-days: 1
 
   luna:
+    name: Luna reads the change
     needs: cap
     if: needs.cap.outputs.skip != 'true'
     # Not ubuntu-latest: on the ubuntu26 image the action's drop-sudo step fails before the
@@ -253,6 +256,7 @@ jobs:
   # No model here: this job only turns the two findings files into one comment. The app's
   # key is used by one step, to get a short-lived token that can only write to pull requests.
   post:
+    name: Post one comment
     needs: [cap, claude, luna]
     # With continue-on-error, success here means the job ended, not that the reviewer
     # answered; post_findings.py tells the two apart.

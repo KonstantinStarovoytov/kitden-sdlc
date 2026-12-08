@@ -6,7 +6,7 @@
 #
 # Reusable workflow. Needs no inputs and no secret. A script, not an agent: no model runs.
 # It only warns: a page that fails or a missing word never turns the check red.
-name: Check the list against the docs
+name: Client facts vs docs
 
 on:
   workflow_call:
@@ -15,6 +15,7 @@ permissions: {}
 
 jobs:
   check:
+    name: Words on doc pages
     runs-on: ubuntu-latest
     timeout-minutes: 10 # the script stops checking rows after 180 seconds
     permissions:

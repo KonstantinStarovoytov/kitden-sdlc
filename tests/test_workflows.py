@@ -777,7 +777,8 @@ def _desk_files_problems(step: dict | None) -> list[str]:
 
 def _desk_check_problems(text: str) -> list[str]:
     doc = yaml.safe_load(text)
-    # The job's id is part of the required check's name: desk-check / desk-reads.
+    # The job keeps its id; its name is part of the required check: desk-check / test-cases.md
+    # and nightly.yml.
     problems = _pr_checkout_problems(doc, text, DESK_JOB, 5)
     if DESK_JOB not in doc["jobs"]:
         return problems
@@ -900,12 +901,15 @@ def test_the_desk_check_uses_the_same_pins_as_the_list_check():
 
 
 def test_the_desk_check_and_its_caller_name_the_required_check():
-    # The required check in Kitden is "<caller's job> / <called job>": desk-check / desk-reads.
+    # The required check in Kitden is "<caller's job> / <called job's name>":
+    # desk-check / test-cases.md and nightly.yml.
     doc = yaml.safe_load(DESK_CHECK.read_text())
     caller = yaml.safe_load(DESK_CALLER.read_text())
-    assert doc["name"] == caller["name"] == "Check what the desk reads"
+    assert doc["name"] == caller["name"] == "Desk can read"
     assert list(doc["jobs"]) == ["desk-reads"] and list(caller["jobs"]) == ["desk-check"]
-    assert "desk-check / desk-reads" in (ROOT / "docs/owner.md").read_text()
+    assert doc["jobs"]["desk-reads"]["name"] == "test-cases.md and nightly.yml"
+    required = "desk-check / test-cases.md and nightly.yml"
+    assert required in " ".join((ROOT / "docs/owner.md").read_text().split())
     assert check_workflow(doc, "desk-check.yml") == []
 
 

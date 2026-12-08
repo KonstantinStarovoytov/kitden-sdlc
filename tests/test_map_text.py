@@ -37,6 +37,28 @@ def test_every_workflow_file_here_is_on_the_map_and_no_other():
     assert here == {path.name for path in (ROOT / ".github/workflows").glob("*.yml")}
 
 
+def test_a_named_job_here_shows_on_the_map_the_check_a_pull_request_shows():
+    """GitHub names a job's check after its `name`; a called job's after the caller's job
+    too, as `check / agnix`. The map says it under "On a pull request", for each job here that
+    has a name, and for no other."""
+    callers = {}
+    for path in (ROOT / "examples").glob("*.yml"):
+        for job_id, job in yaml.safe_load(path.read_text())["jobs"].items():
+            uses = job.get("uses", "")
+            if "/kitden-sdlc/.github/workflows/" in uses:
+                callers[uses.rsplit("/", 1)[1].split("@")[0]] = job_id
+    for _, repo, file, source in map_text._entries(HTML):
+        if repo != "s":
+            continue
+        shown = dict(re.findall(r"\{n:'([\w-]+)', check:'([^'\\]*)'", source))
+        jobs = yaml.safe_load((ROOT / ".github/workflows" / file).read_text())["jobs"]
+        named = {job_id: job["name"] for job_id, job in jobs.items() if "name" in job}
+        assert set(shown) == set(named), file
+        for job_id, name in named.items():
+            check = f"{callers[file]} / {name}" if file in callers else name
+            assert shown[job_id] == f"`{check}`", (file, job_id)
+
+
 def test_every_job_the_map_names_for_a_workflow_here_is_in_its_file():
     for wf_id, (repo, file) in map_ids(HTML).items():
         if repo == "s":

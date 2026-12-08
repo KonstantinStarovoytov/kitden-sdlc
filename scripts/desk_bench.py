@@ -57,13 +57,20 @@ STARTUP_KEYS = {"first usable": "first", "complete": "complete", "demo (medium)"
 BUDGETS = {"first": 2.0, "complete": 5.0}  # docs/development.md in Kitden, Speed
 VERSION = re.compile(r'^version\s*=\s*"(\d+\.\d+\.\d+)"', re.M)
 JOB = re.compile(r"^([\w-]+)(?: \(([^)]*)\))?$")
+# Kitden's release.yml names its build jobs for the people who read a pull request's checks
+# (it was "build (<runner>)" before 2026-12-08). The desk reads them as that job on that
+# runner, so a release's start-up times stay on the same line. Change both files together.
+NAMED = {
+    "Tests and build (macOS)": ("build", ("macos-latest",)),
+    "Tests (Ubuntu, Python 3.14 and 3.13)": ("build", ("ubuntu-latest",)),
+}
 ESCAPES = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 # The steps of Kitden's build job on main, by the start of their name, and how the page names
 # them. A step not listed here is not shown; one listed but missing is not shown either.
 GATE_STEPS = (
     ("Lint", ("Run uv run ruff check", "Run uv run ruff format")),
     ("Types", ("Run uv run pyright",)),
-    ("Tests", ("Run uv run pytest",)),
+    ("Tests", ("Run uv run pytest", "The tests on the oldest Python")),
     ("Real keyring", ("The real keyring",)),
     ("Page tests", ("Run node --test",)),
     ("Start-up time", ("Run uv run python scripts/measure-start.py",)),
@@ -110,7 +117,10 @@ def _day(text) -> str | None:
 
 
 def job_parts(name: str) -> tuple[str, tuple[str, ...]]:
-    """("systems", ("macos-latest", "3.14")) for "systems (macos-latest, 3.14)"."""
+    """("systems", ("macos-latest", "3.14")) for "systems (macos-latest, 3.14)"; a name in
+    NAMED gives what it stands for."""
+    if name in NAMED:
+        return NAMED[name]
     found = JOB.match(name or "")
     if not found:
         return name or "", ()

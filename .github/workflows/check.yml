@@ -4,7 +4,7 @@
 # change these tools can find as a red check before the merge.
 #
 # Reusable workflow. Needs no inputs or secrets.
-name: Check the workflows
+name: Workflow safety
 
 on:
   workflow_call:
@@ -13,6 +13,7 @@ permissions: {}
 
 jobs:
   check:
+    name: zizmor, actionlint, agent rules
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
