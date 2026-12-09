@@ -483,7 +483,7 @@ def test_a_red_job_at_another_step_with_green_tests_is_a_step_that_ran_and_a_gre
     entry = found["failed"][0]
     assert (entry["test"], entry["kind"], entry["case"]) == (UNIT, "unit", None)
     assert entry["legs"][0] == {"label": "macOS · arm64, Python 3.13", "state": "green",
-                                "url": JOB_URL.format(7, 0)}
+                                "url": JOB_URL.format(7, 0), "step": None, "line": None}
     assert [leg["label"] for leg in entry["legs"]][4:6] == [
         "Linux · x86_64, Python 3.13", "Linux · x86_64, Python 3.14"]
     assert entry["legs"][4]["state"] == "red" and entry["label"] == "some"
@@ -865,3 +865,110 @@ def test_a_book_over_two_million_characters_is_empty():
     small = {"tabs": [{**index["tabs"][0], "cases": keys[:50], "tested": 50}],
              "cases": index["cases"]}
     assert len(book(small, REPO, SHA)["tabs"][0]["cases"]) == 50
+
+
+# --- Where a failed test stopped: its line and the text it expected, and the case's step ---
+
+FIX = "tests/browser/test_worst_first.py::test_context_shows_the_fix_under_the_problem"
+FIX_CASE = {"tab": "Context", "feature": "The verdict", "title": "Context shows the fix",
+            "why": "The fix would hide.",
+            "steps": [["Setup: the medium sample", "—"],
+                      ["Open Context", 'The fix says "1.1%: all 24 skills fit"'],
+                      ["Press **Set to 1.1%** in the fix",
+                       'The button shows as pressed; the picture says "not measured (system '
+                       'prompt, MCP tools"']]}
+ONE_CASE = {"tab": "Library", "feature": "Details", "title": "The Library's line follows",
+            "why": "The Library would show the old state.",
+            "steps": [["Open **Context**", "The **Skill list limit** handle shows"],
+                      ["Click **Apply**", "**Undo** shows"],
+                      ["Open Details", "Details say \"In Claude Code's skill list: Off\""],
+                      ["Click **Undo**", "Details say \"In Claude Code's skill list: 2 skills\"; "
+                                         'no "Off"']]}
+BOTH_INDEX = {"tabs": [], "cases": {FIX: FIX_CASE, ONE: ONE_CASE}}
+RED_STEP = [step(BROWSER_STEP, "failure")]
+
+
+def test_the_log_of_8_dec_says_where_each_test_stopped():
+    found = job_tests(job("browser", steps=RED_STEP), log("chromium-8-dec"))
+    assert found["state"] == KNOWN and found["failed"] == [ONE, FIX]
+    assert found["at"] == {
+        ONE: {"line": 99, "expect": "In Claude Code's skill list: 2 skills"},
+        FIX: {"line": 69, "expect": "not measured (system prompt, MCP tools"}}
+
+
+def test_webkit_on_8_dec_stopped_at_the_same_line():
+    found = job_tests(job("engines (webkit)", steps=RED_STEP), log("webkit-8-dec"))
+    assert found["at"] == {FIX: {"line": 69, "expect": "not measured (system prompt, MCP tools"}}
+
+
+def test_a_test_with_no_text_expected_keeps_its_line_only():
+    text = built("___________ test_the_library_line_follows_an_apply[chromium] ___________",
+                 ">       expect(box).to_be_focused()",
+                 "E       AssertionError: Locator expected to be focused",
+                 "tests/browser/test_one_state.py:76: AssertionError",
+                 "======== short test summary info ========",
+                 f"FAILED {ONE}[chromium] - AssertionError: Locator expected to be focused",
+                 totals())
+    found = job_tests(job("browser", steps=RED_STEP), text)
+    assert found["at"] == {ONE: {"line": 76, "expect": None}}
+
+
+def test_an_error_at_teardown_and_a_frame_in_conftest_give_no_place():
+    text = built("___ ERROR at teardown of test_the_library_line_follows_an_apply ___",
+                 "tests/browser/conftest.py:317: Failed",
+                 "E       AssertionError: Locator expected to contain text 'Off'",
+                 "======== short test summary info ========",
+                 f"ERROR {ONE} - Failed: The page had errors:",
+                 totals("1 passed, 1 error in 3.10s"))
+    found = job_tests(job("browser", steps=RED_STEP), text)
+    assert found == {"state": KNOWN, "failed": [ONE]}
+
+
+def test_a_negated_or_long_expectation_is_not_kept():
+    lines = ["___________ test_the_library_line_follows_an_apply ___________",
+             "E       AssertionError: Locator expected not to contain text 'Off'",
+             "tests/browser/test_one_state.py:100: AssertionError",
+             f"FAILED {ONE} - AssertionError", totals()]
+    found = job_tests(job("browser", steps=RED_STEP), built(*lines))
+    assert found["at"] == {ONE: {"line": 100, "expect": None}}
+    long = "E       AssertionError: Locator expected to contain text '" + "x" * 300 + "'"
+    found = job_tests(job("browser", steps=RED_STEP), built(*lines[:1], long, *lines[2:]))
+    assert found["at"][ONE]["expect"] == "x" * 200
+
+
+def test_each_leg_says_the_step_of_the_case_where_the_test_stopped():
+    at = {ONE: {"line": 99, "expect": "In Claude Code's skill list: 2 skills"},
+          FIX: {"line": 69, "expect": "not measured (system prompt, MCP tools"}}
+    red = {"browser": {**known(ONE, FIX), "at": at},
+           "engines (webkit)": {**known(FIX), "at": {FIX: at[FIX]}},
+           "engines (chrome)": known(FIX)}  # a line read before `at` was kept
+    found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
+    by = {entry["test"]: entry for entry in found["failed"]}
+    assert [(leg["label"], leg["step"], leg["line"]) for leg in by[FIX]["legs"]] == [
+        ("Chromium", 3, 69), ("Chrome", None, None), ("Firefox", None, None), ("WebKit", 3, 69)]
+    assert [(leg["step"], leg["line"]) for leg in by[ONE]["legs"]] == [
+        (4, 99), (None, None), (None, None), (None, None)]
+
+
+def test_a_text_in_two_steps_or_in_none_names_no_step_but_keeps_the_line():
+    for expect in ("In Claude Code's skill list", "Nothing like this", None):
+        red = {"browser": {**known(ONE), "at": {ONE: {"line": 99, "expect": expect}}}}
+        found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
+        assert (found["failed"][0]["legs"][0]["step"], found["failed"][0]["legs"][0]["line"]) \
+            == (None, 99)
+
+
+def test_a_step_is_matched_without_its_marks_and_extra_spaces():
+    red = {"browser": {**known(ONE), "at": {ONE: {"line": 9, "expect": "Skill  list limit"}}}}
+    found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
+    assert found["failed"][0]["legs"][0]["step"] == 1
+
+
+def test_a_place_of_another_shape_is_left_out_and_the_tests_stay_known():
+    for at in ([1], {ONE: {"line": "99", "expect": None}}, {ONE: {"line": 99, "expect": 5}},
+               {ONE: {"line": 99, "expect": "x" * 201}}, {"not a test": {"line": 1}},
+               {ONE: {"line": 0, "expect": None}}, {ONE: {"line": True, "expect": None}}):
+        red = {"browser": {**known(ONE), "at": at}}
+        found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
+        leg = found["failed"][0]["legs"][0]
+        assert (leg["state"], leg["step"], leg["line"]) == ("red", None, None), at

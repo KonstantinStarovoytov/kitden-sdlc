@@ -391,8 +391,11 @@ export function marks(text) {
 
 const okSteps = v => Array.isArray(v) && v.every(p => Array.isArray(p) && p.length === 2 && p.every(isText));
 const okCase = c => c === null || (isObject(c) && [c.tab, c.title, c.why].every(isText) && okSteps(c.steps));
+// Where a test stopped in a leg: a step of its case and a line of its file, each a number from
+// 1 or null; desk.json written before they were kept has neither.
+const okPlace = v => v === undefined || v === null || (Number.isInteger(v) && v > 0);
 const okTest = e => isText(e.test) && isText(e.kind) && LABELS.includes(e.label) && okCase(e.case)
-  && every(e.legs, l => isText(l.label) && isText(l.state) && textOrNull(l.url))
+  && every(e.legs, l => isText(l.label) && isText(l.state) && textOrNull(l.url) && okPlace(l.step) && okPlace(l.line))
   && every(e.nights, n => textOrNull(n.night) && isText(n.state))
   && e.legs.some(l => l.state === 'red') && isCount(e.red_nights) && e.red_nights <= e.nights.length
   && (e.since === null || (isText(e.since) && dateOf(e.since) !== null));
@@ -418,7 +421,35 @@ function someWords(e) {
 const ofLegs = e => (e.kind === 'page' ? `In ${redLegs(e).length} of ${e.legs.length} browsers`
   : `On ${redLegs(e).length} of ${e.legs.length} systems`);
 
-const stepsOf = steps => steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect) }));
+const stepsOf = steps => steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect), here: '' }));
+
+/** "Chromium", "Chromium and WebKit", "Chromium, Chrome and WebKit". */
+const and = names => (names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
+
+/** Where the test stopped, from its red legs: "Failed at step 3 of 3." when every red leg says
+ * that step; "Failed at line 99 of test_one_state.py." when no step is known; per place with
+ * its browsers when they differ or some are not known. '' when no red leg says where. Each
+ * step it names gets `here`: "Failed here", or with the browsers when not every red leg. */
+function stopped(e, steps) {
+  const red = redLegs(e);
+  const file = line(e.test).split('::')[0].split('/').at(-1) || '?';
+  const places = new Map();
+  red.forEach(l => {
+    const step = Number.isInteger(l.step) && l.step <= steps.length ? l.step : null;
+    const key = step ? `step ${step} of ${steps.length}` : Number.isInteger(l.line) ? `line ${figure(l.line)} of ${file}` : null;
+    if (!key) return;
+    if (!places.has(key)) places.set(key, { step, legs: [] });
+    places.get(key).legs.push(nameOf(l.label));
+  });
+  const all = place => place.legs.length === red.length;
+  places.forEach(place => {
+    if (place.step) steps[place.step - 1].here = all(place) ? 'Failed here' : `Failed here in ${and(place.legs)}`;
+  });
+  if (!places.size) return '';
+  const [only] = places.values();
+  if (places.size === 1 && all(only)) return `Failed at ${[...places.keys()][0]}.`;
+  return `Failed at ${[...places].map(([key, place]) => `${key} in ${and(place.legs)}`).join(', at ')}.`;
+}
 
 /** A test's name in words: "tests/x.py::test_a_scan_works" is "A scan works". */
 const words = test => capital(line(line(test).split('::').at(-1).replace(/^test_/, '').replaceAll('_', ' '))) || '?';
@@ -431,6 +462,7 @@ function testEntry(e) {
   const said = e.label === 'everywhere' ? `${page ? 'Fails in every browser' : 'Fails on every system'}${read}`
     : e.label === 'comes-and-goes' ? `${someWords(e)}, ${e.red_nights} of the last ${Math.min(e.nights.length, NIGHTS)} nights` : '';
   const steps = c ? stepsOf(c.steps) : [];
+  const at = stopped(e, steps);
   return {
     tone: TONES[e.label],
     label: e.label === 'everywhere' ? (page ? 'A bug in the page' : grey ? ofLegs(e) : 'Fails everywhere')
@@ -441,12 +473,14 @@ function testEntry(e) {
     legs: e.legs.map(l => ({ label: nameOf(l.label), state: l.state === 'red' || l.state === 'green' ? l.state : 'grey', url: href(l.url) })),
     note: [said, e.since === null ? '' : `red since ${day(e.since)}`].filter(Boolean).join(' · '),
     nights: e.label === 'comes-and-goes' ? strip(e.nights) : null,
+    stopped: at,
     steps,
     show: steps.length ? `Show the ${count(steps.length, 'step', 'steps')}` : '',
+    open: steps.some(s => s.here),
   };
 }
 
-const plainEntry = { label: '', where: '', why: [], note: '', nights: null, steps: [], show: '' };
+const plainEntry = { label: '', where: '', why: [], note: '', nights: null, stopped: '', steps: [], show: '', open: false };
 /** A red job whose failed step names no test; its leg links to the job. */
 const stepEntry = s => ({
   ...plainEntry, tone: 'plain', label: 'Step failed', title: nameOf(s.leg),
