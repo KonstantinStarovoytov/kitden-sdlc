@@ -9,7 +9,7 @@ and its leg is grey.
 - `failed_tests` reads the test names pytest printed in the summary of the failed step.
 - `needs_log` says whether a job is one whose log the caller should fetch.
 - `job_tests` gives a job's state and the tests that failed (at most MAX_TESTS, with `cut`
-  when there were more):
+  when there were more), and `at`: where each stopped, as pytest's report of it says (`_where`):
   - a green job whose test step is green: "known", none failed;
   - a red job whose test step was skipped: "not-run" (a setup step failed), and no log;
   - a job that failed or was cancelled, or whose test step failed, with that step there and
@@ -19,8 +19,9 @@ and its leg is grey.
     nothing of pytest (no summary line, no totals): "known", none failed, as that step ran no
     tests (a node or start-up step);
   - any other job, and one with no step of that name: "unknown".
-- `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs, its
-  label, its last nights and its case; the red jobs whose failed step names no test; and the
+- `tests` gives desk.json's `bench.tests`: each test that failed last night, with its legs (in
+  each red one, the step of its case and the line of its file where it stopped), its label, its
+  last nights and its case; the red jobs whose failed step names no test; and the
   red jobs whose tests could not be read, ten entries in all. The counts the page states (page
   and unit tests failed, those with a case, and per tab) are over every failed test; they are
   only the least when a page or unit job of the night was not read or its list was cut.
@@ -29,7 +30,9 @@ and its leg is grey.
   (`failed_cases`).
 - `book` gives cases.json: each tab's cases with their texts, and its "No test yet" lines.
 
-Every name here has passed the pattern TEST: a log's text is never shown as it is. A case's
+Every name here has passed the pattern TEST: a log's text is never shown as it is. The text a
+test expected is read from the log only to find its case's step: it is kept in the history,
+never in desk.json. A case's
 texts come from Kitden's docs/test-cases.md and are cut to the lengths below; in cases.json a cut
 text ends with "…".
 """
@@ -103,6 +106,38 @@ def failed_tests(log: str) -> tuple[list[str], bool]:
     return names, totals and counted == named
 
 
+# Where a failed test stopped, from pytest's report of it in the failed step's part of the log.
+# A report starts with "____ test_name ____"; a setup or teardown error starts with "ERROR at"
+# and is no step of the test. Its place is the last line of the test's own file in the
+# traceback, and the text a Playwright `expect` wanted, when it wanted one: kept only to find the
+# case's step whose Expect says it, never shown.
+REPORT = re.compile(r"^\S+ _{3,} (.+?) _{3,}$")
+PLACE = re.compile(r"^\S+ (tests/[\w/.-]+\.py):(\d+): ")
+WANTED = re.compile(r"^\S+ E\s+AssertionError: Locator expected to (?:contain|have) text '(.*)'$")
+EXPECT_CUT = 200
+
+
+def _where(log: str, names: list[str]) -> dict[str, dict]:
+    """{test: {"line", "expect"}} for each test of `names` whose report gives a place in its own
+    file or a text it expected; either may be None."""
+    by_key = {name.split("::", 1)[1]: name for name in names}
+    found: dict[str, dict] = {}
+    test = None
+    for line in _failed_part(desk_bench.ESCAPES.sub("", log).split("\n")):
+        if (report := REPORT.match(line)):
+            test = by_key.get(BRACKETS.sub("", report.group(1)).replace(".", "::"))
+            if test is not None:
+                found[test] = {"line": None, "expect": None}
+            continue
+        if test is None:
+            continue
+        if (place := PLACE.match(line)) and place.group(1) == test.split("::", 1)[0]:
+            found[test]["line"] = int(place.group(2))
+        elif (wanted := WANTED.match(line)) and found[test]["expect"] is None:
+            found[test]["expect"] = wanted.group(1)[:EXPECT_CUT]
+    return {test: at for test, at in found.items() if at["line"] or at["expect"]}
+
+
 def _pytest_printed(log: str) -> bool:
     """Whether the failed step's part of the log has a pytest summary line or totals line."""
     lines = desk_bench.ESCAPES.sub("", log).split("\n")
@@ -145,8 +180,10 @@ def job_tests(job: dict, log: str | None) -> dict | None:
         names, complete = failed_tests(log) if log is not None else ([], False)
         if not complete:
             return {"state": UNKNOWN, "failed": []}
+        at = _where(log, names[:MAX_TESTS])
         return {"state": KNOWN, "failed": names[:MAX_TESTS],
-                **({"cut": True} if len(names) > MAX_TESTS else {})}
+                **({"cut": True} if len(names) > MAX_TESTS else {}),
+                **({"at": at} if at else {})}
     red = desk_bench.state(job.get("conclusion")) == "red"
     if step is not None and step.get("conclusion") == "skipped" and red:
         return {"state": NOT_RUN, "failed": []}
@@ -266,20 +303,66 @@ def _case(case: dict | None) -> dict | None:
                       for step, expect in case["steps"][:STEPS_CUT]]}
 
 
+def _place(found: dict | None, test: str) -> dict | None:
+    """The test's place in a job's tests from the history (_where), or None when it has none or
+    one of another shape."""
+    at = found.get("at") if found else None
+    place = at.get(test) if isinstance(at, dict) else None
+    if not isinstance(place, dict):
+        return None
+    number, expect = place.get("line"), place.get("expect")
+    if not (number is None or (type(number) is int and number > 0)):
+        return None
+    if not (expect is None or (isinstance(expect, str) and len(expect) <= EXPECT_CUT)):
+        return None
+    return {"line": number, "expect": expect}
+
+
+def _plain(text: str) -> str:
+    """The text without ** and backticks, its spaces as one."""
+    return " ".join(re.sub(r"\*\*|`", "", text).split())
+
+
+def _step(case: dict | None, expect: str | None) -> int | None:
+    """The number of the one step of the case whose Expect has the text; None when no step or
+    more than one has it."""
+    wanted = _plain(expect) if expect else ""
+    if case is None or not wanted:
+        return None
+    found = [number for number, (_, shown) in enumerate(case["steps"], 1)
+             if isinstance(shown, str) and wanted in _plain(shown)]
+    return found[0] if len(found) == 1 else None
+
+
+def _leg_place(newest: dict, match, test: str, case: dict | None) -> dict:
+    """Where the test stopped in a leg: the case's step and the line of its file, each None
+    when it is not known."""
+    places = [place for job in desk_bench._jobs(newest, match)
+              if (place := _place(_read_tests(job), test))]
+    if not places:
+        return {"step": None, "line": None}
+    return {"step": _step(case, places[0]["expect"]), "line": places[0]["line"]}
+
+
 def _entry(test: str, kind: str, nightly: list[dict], index: dict | None) -> dict:
-    """One failed test of the newest line: its legs, label, nights and case."""
+    """One failed test of the newest line: its legs (with where it stopped in each red one),
+    label, nights and case."""
     newest = nightly[-1]
-    legs = [{"label": label, "state": _leg_state(newest, match, test),
-             "url": next((j.get("url") for j in desk_bench._jobs(newest, match)
-                          if j.get("url")), None)}
-            for label, match in LEGS[kind]]
+    case = _case(index["cases"].get(test) if index is not None and kind == "page" else None)
+    legs = []
+    for label, match in LEGS[kind]:
+        state = _leg_state(newest, match, test)
+        legs.append({"label": label, "state": state,
+                     "url": next((j.get("url") for j in desk_bench._jobs(newest, match)
+                                  if j.get("url")), None),
+                     **(_leg_place(newest, match, test, case) if state == "red"
+                        else {"step": None, "line": None})})
     red = [match for (_, match), leg in zip(LEGS[kind], legs, strict=True)
            if leg["state"] == "red"]
     nights = _nights(nightly, red, test)
     since = desk_bench._since(
         nightly, lambda line: desk_bench.worst(_leg_state(line, m, test) for m in red))
-    case = index["cases"].get(test) if index is not None and kind == "page" else None
-    return {"test": test[:NAME_CUT], "kind": kind, "case": _case(case), "legs": legs,
+    return {"test": test[:NAME_CUT], "kind": kind, "case": case, "legs": legs,
             "label": _label(legs, nights), "nights": nights,
             "red_nights": sum(night["state"] == "red" for night in nights),
             "since": None if since == newest.get("night") else since}

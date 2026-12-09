@@ -78,7 +78,13 @@ page. Besides the lights and what waits, `desk.json` has a `bench`
   label (for example "A bug in the page", "Comes and goes", "Step failed"). The page shows it
   only when a test, a step or a job failed, and at most ten entries (tests, failed steps and
   jobs not read). When a page or unit job's tests were not read, or more than 50 failed in one
-  job, the count of failed tests says "At least".
+  job, the count of failed tests says "At least". Each failed test also says where it failed:
+  the step of its case ("Failed at step 3 of 3.", that row marked "Failed here" and the steps
+  shown open), or, when no step is found, the line of its test file. The place comes from
+  pytest's report of the test in the job's log: the last line of the test's own file in the
+  traceback, and the text a Playwright `expect` wanted, which picks the one step whose Expect
+  says it. That text is kept in `history.json` only to find the step and is never shown. When
+  browsers failed at different places, each place names its browsers.
 - **Test cases by tab:** from `bench.cases`: Kitden's `docs/test-cases.md`, read by
   [desk_cases.py](../scripts/desk_cases.py) into an index, one dot per test case (has a test,
   has none yet, failed last night). It is strict: when a tab's numbers do not agree with the

@@ -1,0 +1,54 @@
+2026-12-08T13:38:08.6916560Z ##[group]Run uv run --with playwright==1.64.1 python -m pytest -m browser -q
+2026-12-08T13:38:08.6917100Z [36;1muv run --with playwright==1.64.1 python -m pytest -m browser -q[0m
+2026-12-08T13:38:08.6947510Z shell: /bin/bash -e {0}
+2026-12-08T13:38:08.6947800Z env:
+2026-12-08T13:38:08.6948120Z   KITDEN_BROWSER: webkit
+2026-12-08T13:48:33.5353420Z =================================== FAILURES ===================================
+2026-12-08T13:48:33.5455750Z _________________ test_context_shows_the_fix_under_the_problem _________________
+2026-12-08T13:48:33.5555690Z 
+2026-12-08T13:48:33.5660750Z page = <Page url='http://127.0.0.1:47950/#context'>
+2026-12-08T13:48:33.5760100Z demo = Demo(home=PosixPath('/private/var/folders/q2/p1t6rgxj5fj32g1dc7dmd49r0000gn/T/pytest-of-runner/pytest-0/test_context_shows_the_fix_und0/demo/home'), url='http://127.0.0.1:47950/?token=REDACTED')
+2026-12-08T13:48:33.5796400Z 
+2026-12-08T13:48:33.5797810Z     def test_context_shows_the_fix_under_the_problem(page, demo):
+2026-12-08T13:48:33.5798540Z         # 05-P3: the fix showed only after a press on the small limit label.
+2026-12-08T13:48:33.5799220Z         page.evaluate("location.hash = '#context'")
+2026-12-08T13:48:33.5802640Z         fix = page.locator(".ctx-fix")
+2026-12-08T13:48:33.5803990Z         expect(fix).to_contain_text("1.1%: all 24 skills fit")
+2026-12-08T13:48:33.5805390Z         expect(fix).to_contain_text("more characters in every chat")
+2026-12-08T13:48:33.5806960Z         fix.get_by_role("button", name="Set to 1.1%").click()
+2026-12-08T13:48:33.5808500Z         expect(fix.get_by_role("button", name="Set to 1.1%")).to_have_attribute("aria-pressed", "true")
+2026-12-08T13:48:33.5811890Z         # 05-P6: what Kitden does not measure is said on the picture.
+2026-12-08T13:48:33.5814210Z >       expect(page.locator(".ctx-zoom")).to_contain_text("not measured (system prompt, MCP tools")
+2026-12-08T13:48:33.5816070Z E       AssertionError: Locator expected to contain text 'not measured (system prompt, MCP tools'
+2026-12-08T13:48:33.5848330Z E       Actual value: Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat 
+2026-12-08T13:48:33.5852230Z E       Call log:
+2026-12-08T13:48:33.5856960Z E         - Expect "to_contain_text" locator(".ctx-zoom") with timeout 15000ms
+2026-12-08T13:48:33.5858430Z E         - waiting for locator(".ctx-zoom")
+2026-12-08T13:48:33.5862020Z E           33 × locator resolved to <div class="ctx-zoom">…</div>
+2026-12-08T13:48:33.5863580Z E              - unexpected value "Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat"
+2026-12-08T13:48:33.5866170Z E       
+2026-12-08T13:48:33.5866670Z E       Aria snapshot:
+2026-12-08T13:48:33.5867460Z E       - text: Context window
+2026-12-08T13:48:33.5868090Z E       - 'button "MCP tools: 7 names · 176 characters"'
+2026-12-08T13:48:33.5870250Z E       - paragraph: "Rest of the window: not measured (system prompt, instruction files, hooks, the chat)"
+2026-12-08T13:48:33.5871360Z E       - text: "Skill list Sent Limit: 8,000 characters · 1% Next chats: 8,800 characters"
+2026-12-08T13:48:33.5871860Z E       - slider "Skill list limit"
+2026-12-08T13:48:33.5872090Z 
+2026-12-08T13:48:33.5872260Z tests/browser/test_worst_first.py:69: AssertionError
+2026-12-08T13:48:33.5872630Z =========================== short test summary info ============================
+2026-12-08T13:48:33.5873910Z FAILED tests/browser/test_worst_first.py::test_context_shows_the_fix_under_the_problem - AssertionError: Locator expected to contain text 'not measured (system prompt, MCP tools'
+2026-12-08T13:48:33.5875480Z Actual value: Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat 
+2026-12-08T13:48:33.5876350Z Call log:
+2026-12-08T13:48:33.5876910Z   - Expect "to_contain_text" locator(".ctx-zoom") with timeout 15000ms
+2026-12-08T13:48:33.5877510Z   - waiting for locator(".ctx-zoom")
+2026-12-08T13:48:33.5877920Z     33 × locator resolved to <div class="ctx-zoom">…</div>
+2026-12-08T13:48:33.5879270Z        - unexpected value "Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat"
+2026-12-08T13:48:33.5881030Z 
+2026-12-08T13:48:33.5881150Z Aria snapshot:
+2026-12-08T13:48:33.5881350Z - text: Context window
+2026-12-08T13:48:33.5881850Z - 'button "MCP tools: 7 names · 176 characters"'
+2026-12-08T13:48:33.5882380Z - paragraph: "Rest of the window: not measured (system prompt, instruction files, hooks, the chat)"
+2026-12-08T13:48:33.5883090Z - text: "Skill list Sent Limit: 8,000 characters · 1% Next chats: 8,800 characters"
+2026-12-08T13:48:33.5883720Z - slider "Skill list limit"
+2026-12-08T13:48:33.5885260Z 1 failed, 168 passed, 3428 deselected in 623.38s (0:10:23)
+2026-12-08T13:48:34.3161780Z ##[error]Process completed with exit code 1.

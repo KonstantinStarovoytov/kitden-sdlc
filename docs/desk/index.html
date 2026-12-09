@@ -171,6 +171,11 @@ summary{cursor:pointer;color:var(--route);font-size:13px;width:fit-content}
 .fsteps th,.fsteps td,.fsteps th:first-child,.fsteps td:first-child,.fsteps th:last-child,.fsteps td:last-child{text-align:left;white-space:normal;vertical-align:top;padding:8px 10px}
 .fsteps th:first-child{width:1%}
 .fsteps tr:last-child td{border-bottom:0}
+/* The step a test failed at: a red bar on its left and the words, so it differs by more than colour. */
+.fsteps tr.here td{background:color-mix(in srgb,var(--lamp-bad) 7%,var(--panel))}
+.fsteps tr.here td:first-child{box-shadow:inset 3px 0 0 var(--lamp-bad)}
+.fsteps .here-tag{display:block;margin-top:4px;font-size:11.5px;font-weight:600;color:var(--lamp-bad)}
+.fails .stopped{font-size:13px;font-weight:500;color:var(--lamp-bad)}
 .fmore{padding:12px 18px;border-top:1px solid var(--wire);font-size:13px}
 
 /* --- test cases by tab: one dot per case --- */
@@ -309,7 +314,7 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;p
 <script type="module" blocking="render">
 // view.js?v= is the start of view.js's SHA-256 (tests/test_desk_page.py checks it), so a
 // browser never runs this page with an older view.js from its cache.
-import { view, caseBook, figure, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=22aa035bde42';
+import { view, caseBook, figure, ticks, releaseNow, RELEASE_POLL, MEASURES, DATA, DATA_PAGE, HOW_TO, RUNS } from './view.js?v=5d76dca99a74';
 document.documentElement.dataset.started = 'yes';
 
 const main = document.getElementById('main');
@@ -541,7 +546,8 @@ function trendPanel(u, c, first) {
 
 // A case's steps, as What failed and an open case show them.
 function stepsTable(steps) {
-  const body = make('tbody', {}, ...steps.map((s, i) => make('tr', {}, make('td', {}, String(i + 1)), make('td', {}, s.step), make('td', {}, s.expect))));
+  const body = make('tbody', {}, ...steps.map((s, i) => make('tr', { class: s.here ? 'here' : undefined },
+    make('td', {}, String(i + 1)), make('td', {}, s.step, s.here ? make('span', { class: 'here-tag' }, s.here) : ''), make('td', {}, s.expect))));
   return make('div', { class: 'fsteps' }, make('table', {},
     make('thead', {}, make('tr', {}, make('th', { scope: 'col' }, '#'), make('th', { scope: 'col' }, 'Step'), make('th', { scope: 'col' }, 'Expect'))), body));
 }
@@ -562,7 +568,8 @@ function failedPanel(f) {
     if (e.note) legs.append(make('span', { class: 'quiet' }, e.note));
     if (e.nights) legs.append(nightStrip(e.nights));
     li.append(legs);
-    if (e.steps.length) li.append(make('details', {}, make('summary', {}, e.show), stepsTable(e.steps)));
+    if (e.stopped) li.append(make('p', { class: 'stopped' }, e.stopped));
+    if (e.steps.length) li.append(make('details', { open: e.open ? '' : undefined }, make('summary', {}, e.show), stepsTable(e.steps)));
     ul.append(li);
   });
   const p = panel(make('h2', {}, 'What failed'), f.run ? make('span', { class: 'quiet' }, link("Last night's run", f.run)) : '', ul,

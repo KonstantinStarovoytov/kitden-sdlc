@@ -555,7 +555,7 @@ def test_a_bug_in_the_page_is_bad_and_fails_in_every_browser():
         ("Chromium", "red"), ("Chrome", "red"), ("Firefox", "red"), ("WebKit", "red")]
     assert bug["legs"][0]["url"] == JOB_URL.format(3, 8)
     assert bug["nights"] is None
-    assert bug["steps"] == [{"step": ["Open Kitden"], "expect": ["The line shows"]}]
+    assert bug["steps"] == [{"step": ["Open Kitden"], "expect": ["The line shows"], "here": ""}]
     assert bug["show"] == "Show the 1 step"
 
 
@@ -570,7 +570,7 @@ def test_a_test_that_comes_and_goes_is_warn_with_its_own_nights():
     assert [n["state"] for n in flake["nights"]][-3:] == ["red", "green", "red"]
     assert flake["show"] == "Show the 3 steps"
     assert flake["steps"][0] == {"step": ["Open ", {"b": "Context"}],
-                                 "expect": ["The ", {"code": "group"}, " folds"]}
+                                 "expect": ["The ", {"code": "group"}, " folds"], "here": ""}
 
 
 @needs_node
@@ -693,7 +693,8 @@ def test_a_case_text_stays_text_and_no_link_is_made_from_it():
     view = seen(night([DEC_1], {"tabs": INDEX["tabs"], "cases": {CHROMIUM: case}}))
     entry = view["failed"]["entries"][0]
     assert entry["title"] == "<img src=x onerror=alert(1)>"
-    assert entry["steps"] == [{"step": ["[x](javascript:alert(1))"], "expect": ["<b>ok</b>"]}]
+    assert entry["steps"] == [{"step": ["[x](javascript:alert(1))"], "expect": ["<b>ok</b>"],
+                              "here": ""}]
     assert all(ALLOWED.match(h) for h in hrefs(view) if h)
 
 
@@ -897,8 +898,8 @@ def test_each_dot_opens_its_case_in_the_dots_order():
     assert first["why"] == ["A fixed limit would still be shown as a problem to a person."]
     assert first["steps"][:2] == [
         {"step": ['Open Kitden; on the "Skill list in Claude Code" card click ',
-                  {"b": "Set to 1.1%"}, "."], "expect": ["—"]},
-        {"step": ["Click ", {"b": "Apply"}, "."], "expect": [{"b": "Undo"}, " shows"]}]
+                  {"b": "Set to 1.1%"}, "."], "expect": ["—"], "here": ""},
+        {"step": ["Click ", {"b": "Apply"}, "."], "expect": [{"b": "Undo"}, " shows"], "here": ""}]
     assert (last["state"], last["label"], last["where"]) == ("none", "No test yet", "Overview")
     assert last["title"] == [{"b": "Your setup"}, " map: pointing at a card shows it there"]
     assert last["name"] == "Your setup map: pointing at a card shows it there"
@@ -1071,3 +1072,71 @@ def test_a_step_with_no_name_says_no_failed_step_is_named():
     d["bench"]["tests"]["steps"][0]["ran"] = True
     step = next(e for e in seen(d)["failed"]["entries"] if e["label"] == "Step failed")
     assert step["why"] == ["No failed step is named."]
+
+
+# --- Where a failed test stopped: the step of its case, or the line of its file ---
+
+THREE_STEPS = {**CASE, "steps": [["Open Kitden", "The line shows"],
+                                 ["Click **Apply**", "**Undo** shows"],
+                                 ["Open Details", 'Details say "2 skills"']]}
+
+
+def stopped_at(places, index=None):
+    """Last night's entry for CHROMIUM, failed in every leg; `places` maps a leg's job to where
+    the test stopped in it ({"line", "expect"}), and a leg not in it says nothing."""
+    red = {name: {**known(CHROMIUM), **({"at": {CHROMIUM: places[name]}} if name in places
+                                        else {})} for name in PAGE_LEGS}
+    index = index or {"tabs": INDEX["tabs"], "cases": {CHROMIUM: THREE_STEPS}}
+    return entry_of([nightly_line(3, "2026-12-01", red)], index)
+
+
+@needs_node
+def test_the_step_every_browser_failed_at_is_said_marked_and_open():
+    place = {"line": 99, "expect": "2 skills"}
+    entry = stopped_at(dict.fromkeys(PAGE_LEGS, place))
+    assert entry["stopped"] == "Failed at step 3 of 3."
+    assert [s["here"] for s in entry["steps"]] == ["", "", "Failed here"]
+    assert entry["open"] is True
+
+
+@needs_node
+def test_browsers_that_failed_at_other_places_are_each_named():
+    entry = stopped_at({"browser": {"line": 99, "expect": "2 skills"},
+                        "engines (chrome)": {"line": 99, "expect": "2 skills"},
+                        "engines (webkit)": {"line": 40, "expect": "Undo shows"},
+                        "engines (firefox)": {"line": 12, "expect": None}})
+    # In the legs' order: a place is said where its first browser is.
+    assert entry["stopped"] == ("Failed at step 3 of 3 in Chromium and Chrome, at line 12 of "
+                                "test_codex_top_limit.py in Firefox, at step 2 of 3 in WebKit.")
+    assert [s["here"] for s in entry["steps"]] == [
+        "", "Failed here in WebKit", "Failed here in Chromium and Chrome"]
+
+
+@needs_node
+def test_with_no_step_found_the_line_is_said_and_the_steps_stay_closed():
+    entry = stopped_at(dict.fromkeys(PAGE_LEGS, {"line": 1234, "expect": "nothing like it"}))
+    assert entry["stopped"] == "Failed at line 1,234 of test_codex_top_limit.py."
+    assert all(s["here"] == "" for s in entry["steps"]) and entry["open"] is False
+
+
+@needs_node
+def test_a_night_read_before_the_places_were_kept_says_nothing_of_them():
+    entry = stopped_at({})
+    assert (entry["stopped"], entry["open"]) == ("", False)
+    assert all(s["here"] == "" for s in entry["steps"])
+
+
+@needs_node
+def test_a_place_of_another_shape_in_desk_json_hides_what_failed():
+    d = night([nightly_line(3, "2026-12-01", {"browser": known(CHROMIUM)})])
+    for bad in (0, -1, 1.5, "3"):
+        broken = json.loads(json.dumps(d))
+        broken["bench"]["tests"]["failed"][0]["legs"][0]["step"] = bad
+        assert seen(broken)["failed"] is None, bad
+
+
+def test_the_page_draws_the_place_as_text():
+    panel = PAGE.split("function failedPanel(f) {", 1)[1].split("\n}\n", 1)[0]
+    assert "make('p', { class: 'stopped' }, e.stopped)" in panel
+    steps = PAGE.split("function stepsTable(steps) {", 1)[1].split("\n}\n", 1)[0]
+    assert "make('span', { class: 'here-tag' }, s.here)" in steps

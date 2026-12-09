@@ -1,0 +1,136 @@
+2026-12-08T13:38:11.5216211Z ##[group]Run uv run --with playwright==1.64.1 python -m pytest -m browser -q
+2026-12-08T13:38:11.5216827Z [36;1muv run --with playwright==1.64.1 python -m pytest -m browser -q[0m
+2026-12-08T13:38:11.5245909Z shell: /usr/bin/bash -e {0}
+2026-12-08T13:38:11.5246115Z env:
+2026-12-08T13:38:11.5246353Z   UV_PYTHON_INSTALL_DIR: /home/runner/work/_temp/uv-python-dir
+2026-12-08T13:45:26.8719192Z =================================== FAILURES ===================================
+2026-12-08T13:45:26.8719646Z ____________________ test_the_library_line_follows_an_apply ____________________
+2026-12-08T13:45:26.8719972Z 
+2026-12-08T13:45:26.8720394Z page = <Page url='http://127.0.0.1:47950/#library?kind=plugin&view=list&sel=plugin%3Asuperpowers%40demo-market'>
+2026-12-08T13:45:26.8721441Z demo = Demo(home=PosixPath('/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home'), url='http://127.0.0.1:47950/?token=REDACTED')
+2026-12-08T13:45:26.8722105Z 
+2026-12-08T13:45:26.8722270Z     def test_the_library_line_follows_an_apply(page, demo):
+2026-12-08T13:45:26.8722628Z         open_context(page)
+2026-12-08T13:45:26.8722922Z         turn_off(page, "superpowers@demo-market")
+2026-12-08T13:45:26.8723323Z         page.locator("#dock").get_by_role("button", name="Apply").click()
+2026-12-08T13:45:26.8723783Z         expect(page.get_by_role("button", name="Undo")).to_be_visible()
+2026-12-08T13:45:26.8724215Z         details = library(page, PLUGIN)
+2026-12-08T13:45:26.8724603Z         expect(details).to_contain_text("In Claude Code's skill list: Off")
+2026-12-08T13:45:26.8725028Z         page.get_by_role("button", name="Undo").click()
+2026-12-08T13:45:26.8725435Z         wait_until(lambda: change_states(page, demo) == ["undone"], 15)
+2026-12-08T13:45:26.8725820Z         details = library(page, PLUGIN)
+2026-12-08T13:45:26.8726225Z >       expect(details).to_contain_text("In Claude Code's skill list: 2 skills")
+2026-12-08T13:45:26.8726821Z E       AssertionError: Locator expected to contain text 'In Claude Code's skill list: 2 skills'
+2026-12-08T13:45:26.8732839Z E       Actual value: PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market 
+2026-12-08T13:45:26.8735205Z E       Call log:
+2026-12-08T13:45:26.8735629Z E         - Expect "to_contain_text" get_by_role("complementary", name="Details") with timeout 15000ms
+2026-12-08T13:45:26.8736177Z E         - waiting for get_by_role("complementary", name="Details")
+2026-12-08T13:45:26.8737083Z E           3 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-08T13:45:26.8737720Z E             - unexpected value "PluginClose"
+2026-12-08T13:45:26.8738638Z E           31 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-08T13:45:26.8742341Z E              - unexpected value "PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market"
+2026-12-08T13:45:26.8744765Z E       
+2026-12-08T13:45:26.8744973Z E       Aria snapshot:
+2026-12-08T13:45:26.8745230Z E       - complementary "Details":
+2026-12-08T13:45:26.8745504Z E         - text: Plugin
+2026-12-08T13:45:26.8745759Z E         - button "Close"
+2026-12-08T13:45:26.8746031Z E         - heading "superpowers" [level=1]
+2026-12-08T13:45:26.8746333Z E         - paragraph: demo-market
+2026-12-08T13:45:26.8746598Z E         - term: State
+2026-12-08T13:45:26.8746850Z E         - definition: "Off"
+2026-12-08T13:45:26.8747131Z E         - term: Inside
+2026-12-08T13:45:26.8747384Z E         - definition: 2 skills
+2026-12-08T13:45:26.8747642Z E         - term: Clients
+2026-12-08T13:45:26.8747928Z E         - definition: Claude Code, Cursor
+2026-12-08T13:45:26.8748220Z E         - term: Comes from
+2026-12-08T13:45:26.8748612Z E         - definition: All projects
+2026-12-08T13:45:26.8748939Z E         - paragraph: It is off in Claude Code and Cursor.
+2026-12-08T13:45:26.8749354Z E         - button "Add to Codex…"
+2026-12-08T13:45:26.8749696Z E         - button "Turn on for all projects…"
+2026-12-08T13:45:26.8749990Z E         - button "More"
+2026-12-08T13:45:26.8750228Z E         - paragraph:
+2026-12-08T13:45:26.8750743Z E           - text: "In Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat."
+2026-12-08T13:45:26.8751598Z E           - 'button "Show in Context: In Claude Code''s skill list: Off · was 2 skills, 215 characters in your last chat."': Show in Context
+2026-12-08T13:45:26.8752187Z E         - group: Technical details
+2026-12-08T13:45:26.8752385Z 
+2026-12-08T13:45:26.8752523Z tests/browser/test_one_state.py:99: AssertionError
+2026-12-08T13:45:26.8752946Z _________________ test_context_shows_the_fix_under_the_problem _________________
+2026-12-08T13:45:26.8753247Z 
+2026-12-08T13:45:26.8753395Z page = <Page url='http://127.0.0.1:47950/#context'>
+2026-12-08T13:45:26.8754205Z demo = Demo(home=PosixPath('/tmp/pytest-of-runner/pytest-0/test_context_shows_the_fix_und0/demo/home'), url='http://127.0.0.1:47950/?token=REDACTED')
+2026-12-08T13:45:26.8754888Z 
+2026-12-08T13:45:26.8755058Z     def test_context_shows_the_fix_under_the_problem(page, demo):
+2026-12-08T13:45:26.8755512Z         # 05-P3: the fix showed only after a press on the small limit label.
+2026-12-08T13:45:26.8755924Z         page.evaluate("location.hash = '#context'")
+2026-12-08T13:45:26.8756257Z         fix = page.locator(".ctx-fix")
+2026-12-08T13:45:26.8756616Z         expect(fix).to_contain_text("1.1%: all 24 skills fit")
+2026-12-08T13:45:26.8757037Z         expect(fix).to_contain_text("more characters in every chat")
+2026-12-08T13:45:26.8757443Z         fix.get_by_role("button", name="Set to 1.1%").click()
+2026-12-08T13:45:26.8757947Z         expect(fix.get_by_role("button", name="Set to 1.1%")).to_have_attribute("aria-pressed", "true")
+2026-12-08T13:45:26.8758628Z         # 05-P6: what Kitden does not measure is said on the picture.
+2026-12-08T13:45:26.8759171Z >       expect(page.locator(".ctx-zoom")).to_contain_text("not measured (system prompt, MCP tools")
+2026-12-08T13:45:26.8759816Z E       AssertionError: Locator expected to contain text 'not measured (system prompt, MCP tools'
+2026-12-08T13:45:26.8761524Z E       Actual value: Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat 
+2026-12-08T13:45:26.8762591Z E       Call log:
+2026-12-08T13:45:26.8763140Z E         - Expect "to_contain_text" locator(".ctx-zoom") with timeout 15000ms
+2026-12-08T13:45:26.8763582Z E         - waiting for locator(".ctx-zoom")
+2026-12-08T13:45:26.8763998Z E           34 × locator resolved to <div class="ctx-zoom">…</div>
+2026-12-08T13:45:26.8765363Z E              - unexpected value "Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat"
+2026-12-08T13:45:26.8766442Z E       
+2026-12-08T13:45:26.8766649Z E       Aria snapshot:
+2026-12-08T13:45:26.8766891Z E       - text: Context window
+2026-12-08T13:45:26.8767258Z E       - 'button "MCP tools: 7 names · 176 characters"'
+2026-12-08T13:45:26.8767780Z E       - paragraph: "Rest of the window: not measured (system prompt, instruction files, hooks, the chat)"
+2026-12-08T13:45:26.8768605Z E       - text: "Skill list Sent Limit: 8,000 characters · 1% Next chats: 8,800 characters"
+2026-12-08T13:45:26.8769048Z E       - slider "Skill list limit"
+2026-12-08T13:45:26.8769232Z 
+2026-12-08T13:45:26.8769378Z tests/browser/test_worst_first.py:69: AssertionError
+2026-12-08T13:45:26.8769764Z =========================== short test summary info ============================
+2026-12-08T13:45:26.8770602Z FAILED tests/browser/test_one_state.py::test_the_library_line_follows_an_apply - AssertionError: Locator expected to contain text 'In Claude Code's skill list: 2 skills'
+2026-12-08T13:45:26.8773751Z Actual value: PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market 
+2026-12-08T13:45:26.8775969Z Call log:
+2026-12-08T13:45:26.8776340Z   - Expect "to_contain_text" get_by_role("complementary", name="Details") with timeout 15000ms
+2026-12-08T13:45:26.8776870Z   - waiting for get_by_role("complementary", name="Details")
+2026-12-08T13:45:26.8777657Z     3 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-08T13:45:26.8778262Z       - unexpected value "PluginClose"
+2026-12-08T13:45:26.8779091Z     31 × locator resolved to <aside id="drawer" tabindex="-1" aria-label="Details" role="complementary" class="drawer floating open">…</aside>
+2026-12-08T13:45:26.8782082Z        - unexpected value "PluginClosesuperpowersdemo-marketStateOffInside2 skillsClientsClaude Code, CursorComes fromAll projectsIt is off in Claude Code and Cursor.Add to Codex…Turn on for all projects…MoreIn Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat. Show in ContextTechnical detailsPlugin folder/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/cache/demo-market/superpowers/7.0.0Marketplace/tmp/pytest-of-runner/pytest-0/test_the_library_line_follows_0/demo/home/.claude/plugins/marketplaces/demo-market"
+2026-12-08T13:45:26.8784219Z 
+2026-12-08T13:45:26.8784308Z Aria snapshot:
+2026-12-08T13:45:26.8784543Z - complementary "Details":
+2026-12-08T13:45:26.8784793Z   - text: Plugin
+2026-12-08T13:45:26.8785003Z   - button "Close"
+2026-12-08T13:45:26.8785238Z   - heading "superpowers" [level=1]
+2026-12-08T13:45:26.8785524Z   - paragraph: demo-market
+2026-12-08T13:45:26.8785760Z   - term: State
+2026-12-08T13:45:26.8785983Z   - definition: "Off"
+2026-12-08T13:45:26.8786207Z   - term: Inside
+2026-12-08T13:45:26.8786443Z   - definition: 2 skills
+2026-12-08T13:45:26.8786838Z   - term: Clients
+2026-12-08T13:45:26.8787069Z   - definition: Claude Code, Cursor
+2026-12-08T13:45:26.8787446Z   - term: Comes from
+2026-12-08T13:45:26.8787686Z   - definition: All projects
+2026-12-08T13:45:26.8787995Z   - paragraph: It is off in Claude Code and Cursor.
+2026-12-08T13:45:26.8788367Z   - button "Add to Codex…"
+2026-12-08T13:45:26.8788796Z   - button "Turn on for all projects…"
+2026-12-08T13:45:26.8789070Z   - button "More"
+2026-12-08T13:45:26.8789287Z   - paragraph:
+2026-12-08T13:45:26.8789747Z     - text: "In Claude Code's skill list: Off · was 2 skills, 215 characters in your last chat."
+2026-12-08T13:45:26.8790563Z     - 'button "Show in Context: In Claude Code''s skill list: Off · was 2 skills, 215 characters in your last chat."': Show in Context
+2026-12-08T13:45:26.8791121Z   - group: Technical details
+2026-12-08T13:45:26.8791884Z FAILED tests/browser/test_worst_first.py::test_context_shows_the_fix_under_the_problem - AssertionError: Locator expected to contain text 'not measured (system prompt, MCP tools'
+2026-12-08T13:45:26.8793661Z Actual value: Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat 
+2026-12-08T13:45:26.8794718Z Call log:
+2026-12-08T13:45:26.8795023Z   - Expect "to_contain_text" locator(".ctx-zoom") with timeout 15000ms
+2026-12-08T13:45:26.8795413Z   - waiting for locator(".ctx-zoom")
+2026-12-08T13:45:26.8795807Z     34 × locator resolved to <div class="ctx-zoom">…</div>
+2026-12-08T13:45:26.8797212Z        - unexpected value "Context windowMCP tools: 7 names · 176 charactersRest of the window: not measured (system prompt, instruction files, hooks, the chat)Skill listSentLimit: 8,000 characters · 1%Next chats: 8,800 characters1.1% · all 24 fit · about 660 more characters per chat"
+2026-12-08T13:45:26.8798215Z 
+2026-12-08T13:45:26.8798315Z Aria snapshot:
+2026-12-08T13:45:26.8798718Z - text: Context window
+2026-12-08T13:45:26.8799045Z - 'button "MCP tools: 7 names · 176 characters"'
+2026-12-08T13:45:26.8799555Z - paragraph: "Rest of the window: not measured (system prompt, instruction files, hooks, the chat)"
+2026-12-08T13:45:26.8800240Z - text: "Skill list Sent Limit: 8,000 characters · 1% Next chats: 8,800 characters"
+2026-12-08T13:45:26.8800662Z - slider "Skill list limit"
+2026-12-08T13:45:26.8800970Z 2 failed, 167 passed, 3428 deselected in 433.58s (0:07:13)
+2026-12-08T13:45:27.6645105Z ##[error]Process completed with exit code 1.
