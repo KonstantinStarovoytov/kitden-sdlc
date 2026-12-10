@@ -70,9 +70,9 @@ page. Besides the lights and what waits, `desk.json` has a `bench`
   audits, the release check, the package), each green, red or grey over both systems.
 - **Nightly**, in two groups, each row with the last 14 nights: **Supported platforms** block a
   release (each system by OS and architecture with Python 3.13 and 3.14, the end-to-end tests in
-  Chromium and in three browsers (Chrome, Firefox, WebKit), the start-up budget, the CPU and
-  memory run); **Compatibility** only informs (the newest Claude Code and Codex, the newest
-  dependencies), because a red there is often the other side's change.
+  three browsers (Chrome, Firefox, WebKit), the start-up budget, the CPU and memory run);
+  **Compatibility** only informs (the newest Claude Code and Codex, the newest dependencies),
+  because a red there is often the other side's change.
 - **What failed:** the failed tests of the newest `nightly.yml` run, from `bench.tests`
   ([desk_tests.py](../scripts/desk_tests.py)): each with its test case, the places it ran, and a
   label (for example "A bug in the page", "Comes and goes", "Step failed"). The page shows it
@@ -141,7 +141,7 @@ counts whatever started it, and so does a check whose start is not known. Releas
 by hand, scheduled runs and Dependabot's runs do not count.
 
 Works and Clients also judge Kitden's nightly tests: the newest finished scheduled run on
-`main` of `nightly.yml` (parts `systems`, `clients`, `browser`, `engines`), of
+`main` of `nightly.yml` (parts `systems`, `clients`, `engines`), of
 `latest-deps.yml` (part `test`) and of `use.yml` (part `use`). The jobs of one matrix are one
 part. A part is red when one of its jobs ended `failure`, `timed_out`, `action_required` or
 `startup_failure`, green when every one of its jobs passed, and grey otherwise. Grey covers a

@@ -18,7 +18,7 @@ from tests.test_desk_bench import JOB_URL, night_line, use_chart, use_line, use_
 from tests.test_desk_post import DESK
 from tests.test_desk_tests import (
     CASE,
-    CHROMIUM,
+    CHROME,
     DEC_1,
     FIXTURE_INDEX,
     INDEX,
@@ -26,6 +26,7 @@ from tests.test_desk_tests import (
     PAGE_LEGS,
     REPO,
     SHA,
+    WEBKIT,
     known,
 )
 from tests.test_desk_tests import NOW as DEC_2
@@ -328,7 +329,7 @@ def test_a_red_light_that_does_not_block_needs_a_look_and_a_red_works_blocks():
 def test_an_unfinished_gate_or_a_missing_platform_job_is_grey_not_green():
     assert node("view", desk(gate={**GATE, "state": "grey"}))["head"]["state"] == "grey"
     line = night_line(1, "2026-11-16")
-    line["jobs"] = [j for j in line["jobs"] if j["name"] != "browser"]
+    line["jobs"] = [j for j in line["jobs"] if j["name"] != "engines (chrome)"]
     assert node("view", desk([line]))["head"]["state"] == "grey"
 
 
@@ -524,12 +525,12 @@ def seen(d):
 
 
 def bug_and_flake():
-    """CHROMIUM fails in all four browsers last night; OTHER failed in Chromium on 29 Nov and
+    """CHROME fails in all three browsers last night; OTHER failed in Chrome on 29 Nov and
     1 Dec, not on 30 Nov."""
-    return [nightly_line(1, "2026-11-29", {"browser": known(OTHER)}),
+    return [nightly_line(1, "2026-11-29", {"engines (chrome)": known(OTHER)}),
             nightly_line(2, "2026-11-30"),
-            nightly_line(3, "2026-12-01", {"browser": known(CHROMIUM, OTHER),
-                                         **dict.fromkeys(PAGE_LEGS[1:], known(CHROMIUM))})]
+            nightly_line(3, "2026-12-01", {"engines (chrome)": known(CHROME, OTHER),
+                                         **dict.fromkeys(PAGE_LEGS[1:], known(CHROME))})]
 
 
 def entry_of(history, index=INDEX):
@@ -539,7 +540,7 @@ def entry_of(history, index=INDEX):
 @needs_node
 def test_a_bug_in_the_page_and_one_that_comes_and_goes_are_said_under_the_headline():
     view = seen(night(bug_and_flake(), {"tabs": INDEX["tabs"],
-                                        "cases": {CHROMIUM: CASE, OTHER: OTHER_CASE}}))
+                                        "cases": {CHROME: CASE, OTHER: OTHER_CASE}}))
     assert view["head"] == {"state": "red", "text": "2 test cases failed last night."}
     assert view["says"] == f"One is a bug in the page. One comes and goes. {STORES}"
 
@@ -552,8 +553,8 @@ def test_a_bug_in_the_page_is_bad_and_fails_in_every_browser():
     assert (bug["where"], bug["title"]) == ("Overview", "One window says one sentence")
     assert bug["why"] == ["A person would read two answers."]
     assert [(leg["label"], leg["state"]) for leg in bug["legs"]] == [
-        ("Chromium", "red"), ("Chrome", "red"), ("Firefox", "red"), ("WebKit", "red")]
-    assert bug["legs"][0]["url"] == JOB_URL.format(3, 8)
+        ("Chrome", "red"), ("Firefox", "red"), ("WebKit", "red")]
+    assert bug["legs"][0]["url"] == JOB_URL.format(3, 10)
     assert bug["nights"] is None
     assert bug["steps"] == [{"step": ["Open Kitden"], "expect": ["The line shows"], "here": ""}]
     assert bug["show"] == "Show the 1 step"
@@ -561,10 +562,10 @@ def test_a_bug_in_the_page_is_bad_and_fails_in_every_browser():
 
 @needs_node
 def test_a_test_that_comes_and_goes_is_warn_with_its_own_nights():
-    index = {"tabs": INDEX["tabs"], "cases": {CHROMIUM: CASE, OTHER: OTHER_CASE}}
+    index = {"tabs": INDEX["tabs"], "cases": {CHROME: CASE, OTHER: OTHER_CASE}}
     flake = seen(night(bug_and_flake(), index))["failed"]["entries"][1]
     assert (flake["tone"], flake["label"]) == ("warn", "Comes and goes")
-    assert flake["note"] == "Only Chromium, 2 of the last 3 nights"
+    assert flake["note"] == "Only Chrome, 2 of the last 3 nights"
     assert (flake["where"], flake["title"]) == ("Context", OTHER_CASE["title"])
     assert len(flake["nights"]) == desk_bench.NIGHTS
     assert [n["state"] for n in flake["nights"]][-3:] == ["red", "green", "red"]
@@ -576,11 +577,10 @@ def test_a_test_that_comes_and_goes_is_warn_with_its_own_nights():
 @needs_node
 def test_a_test_red_in_some_legs_is_plain_and_names_them():
     def some(*red):
-        return entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(red, known(CHROMIUM)))])
+        return entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(red, known(CHROME)))])
     webkit = some("engines (webkit)")
     assert (webkit["tone"], webkit["label"], webkit["note"]) == ("plain", "Only WebKit", "")
     assert some("engines (chrome)", "engines (webkit)")["label"] == "Only Chrome and WebKit"
-    assert some(*PAGE_LEGS[1:])["label"] == "In 3 of 4 browsers"
     systems = [f"systems ({runner}, 3.14)"
                for runner in ("macos-latest", "ubuntu-latest", "ubuntu-24.04-arm")]
     unit = entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(systems, known(UNIT_X)))])
@@ -610,14 +610,14 @@ def test_a_unit_test_with_no_case_shows_its_file_and_its_name_in_words():
 
 @needs_node
 def test_red_since_is_added_to_the_note():
-    from tests.test_desk_tests import chromium_nights
+    from tests.test_desk_tests import chrome_nights
 
-    steady = seen(night(chromium_nights(*"grrr")))
+    steady = seen(night(chrome_nights(*"grrr")))
     assert steady["failed"]["entries"][0]["note"] == "red since 29 Nov"
     assert steady["head"]["text"] == "1 test case failed last night."
-    assert steady["says"] == f"One fails only in Chromium. {STORES}"
-    flake = entry_of(chromium_nights(*"rgrr"))
-    assert flake["note"] == "Only Chromium, 3 of the last 4 nights · red since 30 Nov"
+    assert steady["says"] == f"One fails only in Chrome. {STORES}"
+    flake = entry_of(chrome_nights(*"rgrr"))
+    assert flake["note"] == "Only Chrome, 3 of the last 4 nights · red since 30 Nov"
 
 
 @needs_node
@@ -626,7 +626,7 @@ def test_a_step_that_failed_says_so_and_whether_the_tests_ran_there():
     step = next(e for e in view["failed"]["entries"] if e["label"] == "Step failed")
     assert (step["tone"], step["where"], step["title"]) == ("plain", "", "Firefox")
     assert step["why"] == ['"Install Firefox" failed. The tests did not run there.']
-    assert step["legs"] == [{"label": "Firefox", "state": "red", "url": JOB_URL.format(7, 12)}]
+    assert step["legs"] == [{"label": "Firefox", "state": "red", "url": JOB_URL.format(7, 11)}]
     ran = night([nightly_line(7, "2026-12-01",
                             steps={"systems (macos-latest, 3.13)": "Run node --test tests/js"})])
     assert seen(ran)["failed"]["entries"][0]["why"] == ['"Run node --test tests/js" failed.']
@@ -634,17 +634,26 @@ def test_a_step_that_failed_says_so_and_whether_the_tests_ran_there():
     assert seen(ran)["failed"]["entries"][0]["why"] == ['"Run node --test tests/js" failed.']
 
 
+def unread_night():
+    """1 Dec with a leg not read: Chrome failed three tests, Firefox did not install and the
+    log of WebKit was not read."""
+    return nightly_line(7, "2026-12-01", {"engines (chrome)": known(CHROME, *WEBKIT),
+                                          "engines (webkit)": UNREAD,
+                                          "engines (firefox)": {"state": "not-run", "failed": []}},
+                        steps={"engines (firefox)": "Install Firefox"})
+
+
 @needs_node
 def test_a_job_whose_tests_were_not_read_is_a_grey_entry_with_a_link_to_the_job():
-    view = seen(night([DEC_1]))
+    view = seen(night([unread_night()]))
     unread = view["failed"]["entries"][-1]
     assert (unread["tone"], unread["label"]) == ("grey", "")
-    assert unread["title"] == "Could not read which tests failed in Chrome."
-    assert unread["legs"] == [{"label": "Chrome", "state": "grey", "url": JOB_URL.format(7, 11)}]
+    assert unread["title"] == "Could not read which tests failed in WebKit."
+    assert unread["legs"] == [{"label": "WebKit", "state": "grey", "url": JOB_URL.format(7, 12)}]
     assert view["failed"]["run"] == "https://github.com/KonstantinStarovoytov/kitden/actions/runs/7"
     assert view["failed"]["more"] == ""
-    assert view["head"]["text"] == "At least 3 tests failed last night."  # Chrome not read
-    assert view["says"] == f"3 fail in some places. {STORES}"  # Chrome and Firefox not read
+    assert view["head"]["text"] == "At least 3 tests failed last night."  # WebKit not read
+    assert view["says"] == f"3 fail in some places. {STORES}"  # WebKit and Firefox not read
 
 
 @needs_node
@@ -690,7 +699,7 @@ def test_marks_make_bold_and_code_and_leave_every_other_mark_as_typed():
 def test_a_case_text_stays_text_and_no_link_is_made_from_it():
     case = {**CASE, "title": "<img src=x onerror=alert(1)>",
             "steps": [["[x](javascript:alert(1))", "<b>ok</b>"]]}
-    view = seen(night([DEC_1], {"tabs": INDEX["tabs"], "cases": {CHROMIUM: case}}))
+    view = seen(night([DEC_1], {"tabs": INDEX["tabs"], "cases": {CHROME: case}}))
     entry = view["failed"]["entries"][0]
     assert entry["title"] == "<img src=x onerror=alert(1)>"
     assert entry["steps"] == [{"step": ["[x](javascript:alert(1))"], "expect": ["<b>ok</b>"],
@@ -700,7 +709,7 @@ def test_a_case_text_stays_text_and_no_link_is_made_from_it():
 
 @needs_node
 def test_a_job_address_off_github_gives_no_link():
-    d = night([DEC_1])
+    d = night([unread_night()])
     found = d["bench"]["tests"]
     found["run"] = "https://evil.example/run"
     found["failed"][0]["legs"][0]["url"] = "javascript:alert(1)"
@@ -725,7 +734,7 @@ def test_the_headline_counts_every_failed_test_not_only_the_ten_shown():
 
 
 def counted(count, more=0):
-    d = night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})])
+    d = night([nightly_line(7, "2026-12-01", {"engines (chrome)": known(CHROME)})])
     d["bench"]["tests"] = {**d["bench"]["tests"], "count": count, "more": more}
     view = seen(d)
     return view["head"]["text"], view["failed"]["more"]
@@ -736,7 +745,7 @@ def test_the_headline_says_at_least_when_a_leg_was_not_read_or_its_list_was_cut(
     z = "tests/browser/test_a.py::test_z"
     many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(desk_tests.MAX_TESTS)]
     view = seen(night([nightly_line(7, "2026-12-01", {
-        "browser": known(z),
+        "engines (chrome)": known(z),
         "engines (webkit)": {"state": "known", "failed": many, "cut": True}})]))
     assert view["head"]["text"] == "At least 51 tests failed last night."
     assert view["failed"]["more"] == "and at least 41 more"
@@ -957,33 +966,33 @@ UNREAD = {"state": "unknown", "failed": []}
 
 @needs_node
 def test_a_test_red_where_other_legs_were_not_read_says_in_not_only():
-    grey = {"engines (chrome)": UNREAD, "engines (firefox)": UNREAD}
-    view = seen(night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM), **grey})]))
+    grey = {"engines (firefox)": UNREAD}
+    view = seen(night([nightly_line(7, "2026-12-01", {"engines (chrome)": known(CHROME), **grey})]))
     entry = view["failed"]["entries"][0]
-    assert (entry["label"], entry["note"]) == ("In Chromium", "")
-    assert view["says"] == f"One fails in Chromium. {STORES}"
-    read = seen(night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})]))
-    assert read["failed"]["entries"][0]["label"] == "Only Chromium"
-    assert read["says"] == f"One fails only in Chromium. {STORES}"
+    assert (entry["label"], entry["note"]) == ("In Chrome", "")
+    assert view["says"] == f"One fails in Chrome. {STORES}"
+    read = seen(night([nightly_line(7, "2026-12-01", {"engines (chrome)": known(CHROME)})]))
+    assert read["failed"]["entries"][0]["label"] == "Only Chrome"
+    assert read["says"] == f"One fails only in Chrome. {STORES}"
 
 
 @needs_node
 def test_a_bug_in_the_page_with_legs_not_read_fails_in_every_browser_that_was_read():
-    two = {"browser": known(CHROMIUM), "engines (chrome)": known(CHROMIUM),
-           "engines (firefox)": UNREAD, "engines (webkit)": UNREAD}
+    two = {"engines (chrome)": known(CHROME), "engines (firefox)": known(CHROME),
+           "engines (webkit)": UNREAD}
     bug = entry_of([nightly_line(7, "2026-12-01", two)])
     assert bug["label"] == "A bug in the page"
     assert bug["note"] == "Fails in every browser that was read"
-    four = entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(CHROMIUM)))])
-    assert four["note"] == "Fails in every browser"
+    every = entry_of([nightly_line(7, "2026-12-01", dict.fromkeys(PAGE_LEGS, known(CHROME)))])
+    assert every["note"] == "Fails in every browser"
 
 
 @needs_node
 def test_a_test_that_comes_and_goes_with_a_leg_not_read_says_in():
     webkit = "engines (webkit)"
-    flake = entry_of([nightly_line(1, "2026-11-29", {webkit: known(CHROMIUM)}),
+    flake = entry_of([nightly_line(1, "2026-11-29", {webkit: known(CHROME)}),
                       nightly_line(2, "2026-11-30"),
-                      nightly_line(3, "2026-12-01", {webkit: known(CHROMIUM),
+                      nightly_line(3, "2026-12-01", {webkit: known(CHROME),
                                                      "engines (chrome)": UNREAD})])
     assert flake["label"] == "Comes and goes"
     assert flake["note"].startswith("In WebKit, ")
@@ -992,7 +1001,7 @@ def test_a_test_that_comes_and_goes_with_a_leg_not_read_says_in():
 
 # --- Entries written by hand: the words for each mix of red and grey legs ---
 
-PAGE_NAMES = ["Chromium", "Chrome", "Firefox", "WebKit"]
+PAGE_NAMES = ["Chrome", "Firefox", "WebKit"]
 
 
 def hand_entry(label, states, kind="page", test="tests/x.py::test_x"):
@@ -1008,7 +1017,7 @@ def hand_entry(label, states, kind="page", test="tests/x.py::test_x"):
 
 
 def by_hand(*entries):
-    d = night([nightly_line(7, "2026-12-01", {"browser": known(CHROMIUM)})])
+    d = night([nightly_line(7, "2026-12-01", {"engines (chrome)": known(CHROME)})])
     d["bench"]["tests"] = {**d["bench"]["tests"], "failed": list(entries), "steps": [],
                            "unread": [], "more": 0}
     return seen(d)
@@ -1020,8 +1029,8 @@ def said(*entries):
 
 @needs_node
 def test_two_of_each_label_are_counted_in_one_sentence_each():
-    bug, unit = hand_entry("everywhere", "rrrr"), hand_entry("everywhere", "rrrrrrrr", "unit")
-    flake = hand_entry("comes-and-goes", "rgg-")
+    bug, unit = hand_entry("everywhere", "rrr"), hand_entry("everywhere", "rrrrrrrr", "unit")
+    flake = hand_entry("comes-and-goes", "rg-")
     assert said(bug, bug, unit, unit, flake, flake) == (
         "2 are bugs in the page. 2 fail everywhere. 2 come and go.")
 
@@ -1042,7 +1051,7 @@ def test_a_unit_test_red_on_every_system_that_was_read_says_so():
 
 @needs_node
 def test_a_bug_in_the_page_with_a_leg_not_read_is_still_a_bug_in_the_page():
-    bug = hand_entry("everywhere", "rr--")
+    bug = hand_entry("everywhere", "rr-")
     entry = by_hand(bug)["failed"]["entries"][0]
     assert entry["label"] == "A bug in the page"
     assert said(bug) == "One is a bug in the page."
@@ -1050,7 +1059,7 @@ def test_a_bug_in_the_page_with_a_leg_not_read_is_still_a_bug_in_the_page():
 
 @needs_node
 def test_some_places_say_only_when_every_leg_was_read():
-    read, grey = hand_entry("some", "rrgg"), hand_entry("some", "rrg-")
+    read, grey = hand_entry("some", "rrg"), hand_entry("some", "rr-")
     assert said(read) == "One fails only in some places."
     assert said(grey) == "One fails in some places."
     assert said(read, read, read) == "3 fail only in some places."
@@ -1058,9 +1067,9 @@ def test_some_places_say_only_when_every_leg_was_read():
 
 
 @needs_node
-def test_three_red_browsers_with_one_not_read_are_in_3_of_4_browsers():
-    entry = by_hand(hand_entry("some", "-rrr"))["failed"]["entries"][0]
-    assert entry["label"] == "In 3 of 4 browsers"
+def test_two_red_browsers_with_one_not_read_say_in():
+    entry = by_hand(hand_entry("some", "-rr"))["failed"]["entries"][0]
+    assert entry["label"] == "In Firefox and WebKit"
 
 
 @needs_node
@@ -1082,11 +1091,11 @@ THREE_STEPS = {**CASE, "steps": [["Open Kitden", "The line shows"],
 
 
 def stopped_at(places, index=None):
-    """Last night's entry for CHROMIUM, failed in every leg; `places` maps a leg's job to where
+    """Last night's entry for CHROME, failed in every leg; `places` maps a leg's job to where
     the test stopped in it ({"line", "expect"}), and a leg not in it says nothing."""
-    red = {name: {**known(CHROMIUM), **({"at": {CHROMIUM: places[name]}} if name in places
+    red = {name: {**known(CHROME), **({"at": {CHROME: places[name]}} if name in places
                                         else {})} for name in PAGE_LEGS}
-    index = index or {"tabs": INDEX["tabs"], "cases": {CHROMIUM: THREE_STEPS}}
+    index = index or {"tabs": INDEX["tabs"], "cases": {CHROME: THREE_STEPS}}
     return entry_of([nightly_line(3, "2026-12-01", red)], index)
 
 
@@ -1101,15 +1110,14 @@ def test_the_step_every_browser_failed_at_is_said_marked_and_open():
 
 @needs_node
 def test_browsers_that_failed_at_other_places_are_each_named():
-    entry = stopped_at({"browser": {"line": 99, "expect": "2 skills"},
-                        "engines (chrome)": {"line": 99, "expect": "2 skills"},
+    entry = stopped_at({"engines (chrome)": {"line": 99, "expect": "2 skills"},
                         "engines (webkit)": {"line": 40, "expect": "Undo shows"},
                         "engines (firefox)": {"line": 12, "expect": None}})
     # In the legs' order: a place is said where its first browser is.
-    assert entry["stopped"] == ("Failed at step 3 of 3 in Chromium and Chrome, at line 12 of "
+    assert entry["stopped"] == ("Failed at step 3 of 3 in Chrome, at line 12 of "
                                 "test_codex_top_limit.py in Firefox, at step 2 of 3 in WebKit.")
     assert [s["here"] for s in entry["steps"]] == [
-        "", "Failed here in WebKit", "Failed here in Chromium and Chrome"]
+        "", "Failed here in WebKit", "Failed here in Chrome"]
 
 
 @needs_node
@@ -1128,7 +1136,7 @@ def test_a_night_read_before_the_places_were_kept_says_nothing_of_them():
 
 @needs_node
 def test_a_place_of_another_shape_in_desk_json_hides_what_failed():
-    d = night([nightly_line(3, "2026-12-01", {"browser": known(CHROMIUM)})])
+    d = night([nightly_line(3, "2026-12-01", {"engines (chrome)": known(CHROME)})])
     for bad in (0, -1, 1.5, "3"):
         broken = json.loads(json.dumps(d))
         broken["bench"]["tests"]["failed"][0]["legs"][0]["step"] = bad

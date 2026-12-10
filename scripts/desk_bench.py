@@ -290,8 +290,6 @@ def rows(history: list[dict], now: datetime) -> list[dict] | None:
         found.append(_row("platforms", f"{os_name} · {arch}",
                           [(f"Python {py}", _is("systems", runner, py)) for py in PYTHONS],
                           nightly, today))
-    found.append(_row("platforms", "End-to-end in Chromium",
-                      [("Linux · x86_64", _is("browser"))], nightly, today))
     found.append(_row("platforms", "End-to-end in three browsers",
                       [(label, _is("engines", leg)) for leg, label in ENGINES], nightly, today))
     found.append(_row("platforms", "Start-up time",

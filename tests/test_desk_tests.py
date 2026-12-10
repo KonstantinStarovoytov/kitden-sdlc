@@ -120,7 +120,7 @@ def test_only_the_failed_steps_part_is_read():
 
 
 def test_a_name_loses_its_brackets_and_the_message_after_it():
-    text = built(f"FAILED {ONE}[chromium] - AssertionError: x", totals())
+    text = built(f"FAILED {ONE}[chrome] - AssertionError: x", totals())
     assert failed_tests(text) == ([ONE], True)
 
 
@@ -140,7 +140,7 @@ def test_a_path_that_does_not_match_is_dropped():
 
 
 def test_a_test_named_twice_is_named_once():
-    text = built(f"FAILED {ONE}[firefox] - boom", f"FAILED {ONE}[chromium] - boom",
+    text = built(f"FAILED {ONE}[firefox] - boom", f"FAILED {ONE}[chrome] - boom",
                  totals("2 failed in 3.10s"))
     assert failed_tests(text) == ([ONE], True)
 
@@ -207,12 +207,12 @@ def test_a_green_test_step_in_a_red_job_without_a_log_is_unknown():
 
 
 def test_a_red_test_step_with_a_log_that_has_totals_is_known():
-    red = job("browser", steps=[step(BROWSER_STEP, "failure")])
+    red = job("engines (chrome)", steps=[step(BROWSER_STEP, "failure")])
     assert job_tests(red, log("firefox-4-dec")) == {"state": KNOWN, "failed": [ONE]}
 
 
 def test_a_red_test_step_with_a_log_cut_before_the_totals_is_unknown():
-    red = job("browser", steps=[step(BROWSER_STEP, "failure")])
+    red = job("engines (chrome)", steps=[step(BROWSER_STEP, "failure")])
     assert job_tests(red, built(f"FAILED {ONE}")) == {"state": UNKNOWN, "failed": []}
 
 
@@ -276,13 +276,13 @@ def test_a_part_that_has_no_test_step_gives_none():
 
 def test_a_job_needs_its_log_when_it_is_red_and_its_test_step_ran():
     assert needs_log(job("systems (macos-latest, 3.13)", steps=[step(PYTEST_STEP, "failure")]))
-    assert needs_log(job("browser", "timed_out", [step(BROWSER_STEP, "cancelled")]))
+    assert needs_log(job("engines (chrome)", "timed_out", [step(BROWSER_STEP, "cancelled")]))
     assert needs_log(job("clients (ubuntu-latest)", steps=[step("The contract tests", "success"),
                                                           step("Keep the files", "failure")]))
     assert not needs_log(job("engines (webkit)", "startup_failure"))  # no step ran
-    assert not needs_log(job("browser", "success", [step(BROWSER_STEP, "success")]))
-    assert not needs_log(job("browser", "cancelled", [step(BROWSER_STEP, "skipped")]))
-    assert not needs_log(job("browser", None))
+    assert not needs_log(job("engines (chrome)", "success", [step(BROWSER_STEP, "success")]))
+    assert not needs_log(job("engines (chrome)", "cancelled", [step(BROWSER_STEP, "skipped")]))
+    assert not needs_log(job("engines (chrome)", None))
     assert not needs_log(job("use", "failure", [step("Run uv run pytest -q", "failure")]))
 
 
@@ -292,23 +292,23 @@ def test_a_job_needs_its_log_when_it_is_red_and_its_test_step_ran():
 NOW = datetime(2026, 12, 2, 7, tzinfo=UTC)
 REPO = "KonstantinStarovoytov/kitden"
 SHA = "b" * 40
-CHROMIUM = ("tests/browser/test_codex_top_limit.py::"
+CHROME = ("tests/browser/test_codex_top_limit.py::"
             "test_one_window_one_sentence_and_the_label_of_the_limit_set")
 WEBKIT = ["tests/browser/test_same_actions.py::"
           "test_with_a_project_picked_a_plugin_has_the_librarys_switches_on_context",
           "tests/browser/test_live_details.py::test_details_of_a_thing_that_is_gone_close"]
 UNIT = "tests/unit/test_scan.py::test_a_scan_reads_every_client"
-PAGE_LEGS = ["browser", "engines (chrome)", "engines (firefox)", "engines (webkit)"]
+PAGE_LEGS = ["engines (chrome)", "engines (firefox)", "engines (webkit)"]
 CASE = {"tab": "Overview", "feature": "Limits", "title": "One window says one sentence",
         "why": "A person would read two answers.", "steps": [["Open Kitden", "The line shows"]]}
 # In the reader's shape (desk_cases.index): each tab's keys in order and its "No test yet" lines.
-OVERVIEW_KEYS = [CHROMIUM, *(f"tests/browser/test_overview.py::test_{n}" for n in range(9))]
+OVERVIEW_KEYS = [CHROME, *(f"tests/browser/test_overview.py::test_{n}" for n in range(9))]
 CONTEXT_KEYS = [f"tests/browser/test_context.py::test_{n:02}" for n in range(76)]
 INDEX = {"tabs": [{"name": "Overview", "tested": 10, "none": 4, "cases": OVERVIEW_KEYS,
                    "none_yet": [f"Not tested {n}" for n in range(4)]},
                   {"name": "Context", "tested": 76, "none": 2, "cases": CONTEXT_KEYS,
                    "none_yet": ["Not tested 4", "Not tested 5"]}],
-         "cases": {CHROMIUM: CASE,
+         "cases": {CHROME: CASE,
                    **{key: {**CASE, "title": key[-7:]} for key in OVERVIEW_KEYS[1:]},
                    **{key: {**CASE, "tab": "Context", "title": key[-7:]}
                       for key in CONTEXT_KEYS}}}
@@ -332,18 +332,17 @@ def line(run_id, night, red=None, steps=None, tests=True):
     return found
 
 
-def chromium_nights(*states):
-    """One line per state, the last on 1 Dec: "r" is CHROMIUM failed in the browser job, "g"
+def chrome_nights(*states):
+    """One line per state, the last on 1 Dec: "r" is CHROME failed in the Chrome job, "g"
     not."""
     days = [(date(2026, 12, 1) - timedelta(days=len(states) - 1 - i)).isoformat()
             for i in range(len(states))]
-    return [line(10 + i, day, {"browser": known(CHROMIUM)} if state == "r" else None)
+    return [line(10 + i, day, {"engines (chrome)": known(CHROME)} if state == "r" else None)
             for i, (day, state) in enumerate(zip(days, states, strict=True))]
 
 
 DEC_1 = line(7, "2026-12-01",
-             {"browser": known(CHROMIUM), "engines (webkit)": known(*WEBKIT),
-              "engines (chrome)": {"state": UNKNOWN, "failed": []},
+             {"engines (chrome)": known(CHROME), "engines (webkit)": known(*WEBKIT),
               "engines (firefox)": {"state": NOT_RUN, "failed": []}},
              steps={"engines (firefox)": "Install Firefox"})
 
@@ -353,83 +352,81 @@ def legs(entry):
 
 
 def test_the_night_of_1_dec():
-    # Chromium and WebKit each failed their own test; Firefox did not install; Chrome's log
-    # was not read.
+    # Chrome and WebKit each failed their own test; Firefox did not install.
     found = night_tests([DEC_1], INDEX, NOW)
     by = {entry["test"].split("::")[1][:20]: entry for entry in found["failed"]}
-    chromium = by["test_one_window_one_"]
-    assert [(leg["label"], leg["state"]) for leg in chromium["legs"]] == [
-        ("Chromium", "red"), ("Chrome", "grey"), ("Firefox", "grey"), ("WebKit", "green")]
-    assert chromium["label"] == "some"
+    chrome = by["test_one_window_one_"]
+    assert [(leg["label"], leg["state"]) for leg in chrome["legs"]] == [
+        ("Chrome", "red"), ("Firefox", "grey"), ("WebKit", "green")]
+    assert chrome["label"] == "some"
     assert found["steps"] == [{"leg": "Firefox", "step": "Install Firefox", "ran": False,
-                               "url": JOB_URL.format(7, 12)}]
-    assert found["unread"] == [{"leg": "Chrome", "url": JOB_URL.format(7, 11)}]
+                               "url": JOB_URL.format(7, 11)}]
+    assert found["unread"] == []
 
 
 def test_the_night_of_1_dec_gives_each_test_its_kind_case_and_run():
     found = night_tests([DEC_1], INDEX, NOW)
     assert (found["night"], found["run"], found["more"]) == ("2026-12-01", RUN_URL.format(7), 0)
-    assert [entry["test"] for entry in found["failed"]] == [CHROMIUM, *sorted(WEBKIT)]
-    chromium = found["failed"][0]
-    assert chromium["kind"] == "page" and chromium["case"] == CASE
-    assert chromium["legs"][0]["url"] == JOB_URL.format(7, 8)
-    assert chromium["nights"] == [{"night": "2026-12-01", "state": "red"}]
-    assert (chromium["red_nights"], chromium["since"]) == (1, None)
+    assert [entry["test"] for entry in found["failed"]] == [CHROME, *sorted(WEBKIT)]
+    chrome = found["failed"][0]
+    assert chrome["kind"] == "page" and chrome["case"] == CASE
+    assert chrome["legs"][0]["url"] == JOB_URL.format(7, 10)
+    assert chrome["nights"] == [{"night": "2026-12-01", "state": "red"}]
+    assert (chrome["red_nights"], chrome["since"]) == (1, None)
     assert found["failed"][1]["case"] is None  # no case in the index
     assert legs(found["failed"][1]) == [
-        ("Chromium", "green"), ("Chrome", "grey"), ("Firefox", "grey"), ("WebKit", "red")]
+        ("Chrome", "green"), ("Firefox", "grey"), ("WebKit", "red")]
 
 
-def test_webkit_stopped_at_a_collection_error_is_grey_beside_a_red_chromium():
+def test_webkit_stopped_at_a_collection_error_is_grey_beside_a_red_chrome():
     webkit = job_tests(job("engines (webkit)", steps=[step(BROWSER_STEP, "failure")]),
                        built("ERROR tests/browser/test_broken.py", totals("1 error in 0.05s")))
     assert webkit == {"state": UNKNOWN, "failed": []}
-    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(CHROME),
                                                 "engines (webkit)": webkit})], INDEX, NOW)
     assert legs(found["failed"][0]) == [
-        ("Chromium", "red"), ("Chrome", "green"), ("Firefox", "green"), ("WebKit", "grey")]
-    assert found["unread"] == [{"leg": "WebKit", "url": JOB_URL.format(7, 13)}]
+        ("Chrome", "red"), ("Firefox", "green"), ("WebKit", "grey")]
+    assert found["unread"] == [{"leg": "WebKit", "url": JOB_URL.format(7, 12)}]
 
 
 def test_a_test_left_out_of_a_cut_list_is_grey_in_that_leg_never_green():
     z = "tests/browser/test_a.py::test_z"  # first by name, so it is not past the ten entries
     many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(MAX_TESTS)]
     found = night_tests([line(7, "2026-12-01", {
-        "browser": known(z), "engines (webkit)": {"state": KNOWN, "failed": many, "cut": True}})],
+        "engines (chrome)": known(z),
+        "engines (webkit)": {"state": KNOWN, "failed": many, "cut": True}})],
         INDEX, NOW)
     entry = next(entry for entry in found["failed"] if entry["test"] == z)
     assert legs(entry) == [
-        ("Chromium", "red"), ("Chrome", "green"), ("Firefox", "green"), ("WebKit", "grey")]
+        ("Chrome", "red"), ("Firefox", "green"), ("WebKit", "grey")]
     webkit = next(entry for entry in found["failed"] if entry["test"] == many[0])
-    assert legs(webkit)[3] == ("WebKit", "red")
+    assert legs(webkit)[2] == ("WebKit", "red")
 
 
-def test_a_test_red_in_all_four_legs_is_everywhere():
-    red = dict.fromkeys(PAGE_LEGS, known(CHROMIUM))
+def test_a_test_red_in_all_three_legs_is_everywhere():
+    red = dict.fromkeys(PAGE_LEGS, known(CHROME))
     found = night_tests([line(7, "2026-12-01", red)], INDEX, NOW)
     assert [entry["label"] for entry in found["failed"]] == ["everywhere"]
 
 
-def test_a_test_red_in_two_legs_with_two_grey_is_everywhere():
+def test_a_test_red_in_two_legs_with_one_grey_is_everywhere():
     unread = {"state": UNKNOWN, "failed": []}
-    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
-                                          "engines (chrome)": known(CHROMIUM),
-                                          "engines (firefox)": unread,
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(CHROME),
+                                          "engines (firefox)": known(CHROME),
                                           "engines (webkit)": unread})], INDEX, NOW)
-    assert legs(found["failed"][0]) == [
-        ("Chromium", "red"), ("Chrome", "red"), ("Firefox", "grey"), ("WebKit", "grey")]
+    assert legs(found["failed"][0]) == [("Chrome", "red"), ("Firefox", "red"), ("WebKit", "grey")]
     assert found["failed"][0]["label"] == "everywhere"
 
 
 def test_a_test_red_in_the_only_leg_that_is_not_grey_is_some():
     unread = {"state": UNKNOWN, "failed": []}
-    found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM),
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(CHROME),
                                           **dict.fromkeys(PAGE_LEGS[1:], unread)})], INDEX, NOW)
     assert found["failed"][0]["label"] == "some"
 
 
 def test_red_then_green_then_red_comes_and_goes():
-    found = night_tests(chromium_nights(*"ggrgr"), INDEX, NOW)
+    found = night_tests(chrome_nights(*"ggrgr"), INDEX, NOW)
     entry = found["failed"][0]
     assert [n["state"][0] for n in entry["nights"]] == list("ggrgr")
     assert entry["nights"][0]["night"] == "2026-11-27"
@@ -440,9 +437,9 @@ def test_red_then_green_then_red_comes_and_goes():
 
 def test_the_failed_tests_come_everywhere_first_then_some_then_comes_and_goes():
     z, a, b = (f"tests/browser/test_order.py::test_{name}" for name in "zab")
-    history = [line(1, "2026-11-29", {"browser": known(b)}),
+    history = [line(1, "2026-11-29", {"engines (chrome)": known(b)}),
                line(2, "2026-11-30"),
-               line(3, "2026-12-01", {"browser": known(z, a, b),
+               line(3, "2026-12-01", {"engines (chrome)": known(z, a, b),
                                       **dict.fromkeys(PAGE_LEGS[1:], known(z))})]
     found = night_tests(history, INDEX, NOW)
     assert [(entry["test"], entry["label"]) for entry in found["failed"]] == [
@@ -450,23 +447,23 @@ def test_the_failed_tests_come_everywhere_first_then_some_then_comes_and_goes():
 
 
 def test_the_nights_stop_at_fourteen_on_a_longer_history():
-    entry = night_tests(chromium_nights(*"r" * 15), INDEX, NOW)["failed"][0]
+    entry = night_tests(chrome_nights(*"r" * 15), INDEX, NOW)["failed"][0]
     assert len(entry["nights"]) == 14
     assert entry["nights"][0]["night"] == "2026-11-18"  # the second of the 15 lines
     assert entry["red_nights"] == 14
 
 
 def test_red_three_nights_running_says_since_the_first():
-    entry = night_tests(chromium_nights(*"grrr"), INDEX, NOW)["failed"][0]
+    entry = night_tests(chrome_nights(*"grrr"), INDEX, NOW)["failed"][0]
     assert entry["label"] == "some"
     assert entry["since"] == "2026-11-29"  # the first red night
     assert entry["red_nights"] == 3
 
 
 def test_an_old_line_without_tests_is_a_grey_night_and_never_comes_and_goes():
-    history = [line(1, "2026-11-29", {"browser": known(CHROMIUM)}),
+    history = [line(1, "2026-11-29", {"engines (chrome)": known(CHROME)}),
                line(2, "2026-11-30", tests=False),
-               line(3, "2026-12-01", {"browser": known(CHROMIUM)})]
+               line(3, "2026-12-01", {"engines (chrome)": known(CHROME)})]
     entry = night_tests(history, INDEX, NOW)["failed"][0]
     assert [n["state"] for n in entry["nights"]] == ["red", "grey", "red"]
     assert entry["label"] == "some"
@@ -554,16 +551,16 @@ def test_an_old_red_line_of_the_newest_dependencies_is_no_step():
 
 def test_tests_of_another_shape_in_the_history_are_unknown():
     for odd in ("known", {"state": "known"}, {"state": "fine", "failed": []},
-                known("../etc::x"), known(CHROMIUM, 7)):
-        found = night_tests([line(7, "2026-12-01", {"browser": odd})], INDEX, NOW)
+                known("../etc::x"), known(CHROME, 7)):
+        found = night_tests([line(7, "2026-12-01", {"engines (chrome)": odd})], INDEX, NOW)
         assert found["failed"] == [] and found["steps"] == []
-        assert found["unread"] == [{"leg": "Chromium", "url": JOB_URL.format(7, 8)}]
+        assert found["unread"] == [{"leg": "Chrome", "url": JOB_URL.format(7, 10)}]
 
 
 def test_a_cut_of_another_shape_in_the_history_is_unknown():
     for odd in (1, 0, "yes", None):
-        found = night_tests([line(7, "2026-12-01", {"browser": {**known(CHROMIUM), "cut": odd}})],
-                            INDEX, NOW)
+        red = {"engines (chrome)": {**known(CHROME), "cut": odd}}
+        found = night_tests([line(7, "2026-12-01", red)], INDEX, NOW)
         assert found["failed"] == [] and found["count"]["least"] is True
 
 
@@ -577,8 +574,8 @@ def test_fifty_tests_in_four_browsers_give_ten_entries_and_the_rest_counted():
 
 def test_the_cap_leaves_steps_and_unread_after_the_failed_tests():
     many = [f"tests/browser/test_many.py::test_{n:02}" for n in range(9)]
-    found = night_tests([line(7, "2026-12-01", {"browser": known(*many),
-                                          "engines (chrome)": {"state": UNKNOWN, "failed": []}},
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(*many),
+                                          "engines (firefox)": {"state": UNKNOWN, "failed": []}},
                         steps={"systems (macos-latest, 3.13)": "Run node --test tests/js"})],
                   INDEX, NOW)
     assert (len(found["failed"]), len(found["steps"]), found["unread"]) == (9, 1, [])
@@ -590,7 +587,7 @@ def test_a_long_title_long_steps_and_a_long_name_are_cut():
     case = {**CASE, "title": "t" * 500, "why": "w" * 500,
             "steps": [["s" * 500, "e" * 500]] * 30, "tab": "T" * 300, "feature": "f" * 300}
     index = {"tabs": INDEX["tabs"], "cases": {long_name: case}}
-    found = night_tests([line(7, "2026-12-01", {"browser": known(long_name)})], index, NOW)
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(long_name)})], index, NOW)
     entry = found["failed"][0]
     assert len(entry["test"]) == 200 and long_name.startswith(entry["test"])
     assert len(entry["case"]["title"]) == 200 and len(entry["case"]["why"]) == 300
@@ -600,7 +597,8 @@ def test_a_long_title_long_steps_and_a_long_name_are_cut():
 
 
 def test_a_newest_line_two_days_old_gives_none():
-    assert night_tests([line(7, "2026-11-30", {"browser": known(CHROMIUM)})], INDEX, NOW) is None
+    old = line(7, "2026-11-30", {"engines (chrome)": known(CHROME)})
+    assert night_tests([old], INDEX, NOW) is None
     assert night_tests([], INDEX, NOW) is None
 
 
@@ -608,7 +606,7 @@ def test_the_cases_of_each_tab_count_the_failed_tests_in_it():
     found = night_tests([DEC_1], INDEX, NOW)
     document = f"https://github.com/{REPO}/blob/{SHA}/docs/test-cases.md"
     failed = failed_cases([DEC_1], INDEX, NOW)
-    assert failed == [CHROMIUM]  # the WebKit tests have no case
+    assert failed == [CHROME]  # the WebKit tests have no case
     assert cases(INDEX, found, REPO, SHA, failed) == {
         "read": True, "sha": SHA, "url": document,
         "tabs": [{"name": "Overview", "tested": 10, "none": 4, "failed": 1,
@@ -644,9 +642,13 @@ def test_the_counts_of_1_dec_are_what_failed_shows():
     found = night_tests([DEC_1], INDEX, NOW)
     assert found["count"] == {"tests": len(found["failed"]),
                               "cases": sum(1 for e in found["failed"] if e["case"]),
-                              "least": True}  # Chrome's tests were not read
-    assert found["count"] == {"tests": 3, "cases": 1, "least": True}
+                              "least": False}  # every leg's tests were read or did not run
+    assert found["count"] == {"tests": 3, "cases": 1, "least": False}
     assert found["tabs"] == {"Overview": 1}
+    unread = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(CHROME),
+                                                 "engines (webkit)": {"state": UNKNOWN,
+                                                                      "failed": []}})], INDEX, NOW)
+    assert unread["count"]["least"] is True  # WebKit's tests were not read
 
 
 def test_a_failed_contract_test_is_not_counted():
@@ -666,19 +668,19 @@ def test_a_unit_test_with_no_case_is_counted_as_a_test_not_a_case():
 def test_the_count_is_at_least_when_a_leg_of_last_night_was_not_read_or_was_cut():
     z = "tests/browser/test_a.py::test_z"
     many = [f"tests/browser/test_many.py::test_{n:03}" for n in range(MAX_TESTS)]
-    cut = line(7, "2026-12-01", {"browser": known(z),
+    cut = line(7, "2026-12-01", {"engines (chrome)": known(z),
                                  "engines (webkit)": {"state": KNOWN, "failed": many, "cut": True}})
     assert night_tests([cut], INDEX, NOW)["count"] == {"tests": 51, "cases": 0, "least": True}
     unread = {"state": UNKNOWN, "failed": []}
-    for leg in ("engines (chrome)", "systems (ubuntu-latest, 3.14)"):
-        found = night_tests([line(7, "2026-12-01", {"browser": known(CHROMIUM), leg: unread})],
-                            INDEX, NOW)
+    for leg in ("engines (firefox)", "systems (ubuntu-latest, 3.14)"):
+        red = {"engines (chrome)": known(CHROME), leg: unread}
+        found = night_tests([line(7, "2026-12-01", red)], INDEX, NOW)
         assert found["count"]["least"] is True, leg
-    old = line(7, "2026-12-01", {"browser": known(CHROMIUM)})
+    old = line(7, "2026-12-01", {"engines (chrome)": known(CHROME)})
     del old["jobs"][-1]["tests"]  # a job read before the tests were kept
     assert night_tests([old], INDEX, NOW)["count"]["least"] is True
     # Contract tests are not counted, so a contract job not read leaves the count whole.
-    clients = line(7, "2026-12-01", {"browser": known(CHROMIUM),
+    clients = line(7, "2026-12-01", {"engines (chrome)": known(CHROME),
                                      "clients (macos-latest)": unread})
     assert night_tests([clients], INDEX, NOW)["count"]["least"] is False
 
@@ -690,7 +692,7 @@ FIXTURE_INDEX = desk_cases.index(
     (Path(__file__).parent / "fixtures" / "desk_cases" / "test-cases.md").read_text(
         encoding="utf-8"))
 THIRD = FIXTURE_INDEX["tabs"][0]["cases"][2]
-NIGHT = line(7, "2026-12-01", {"browser": known(THIRD)})
+NIGHT = line(7, "2026-12-01", {"engines (chrome)": known(THIRD)})
 
 
 def test_the_dots_are_in_the_documents_order_with_the_failed_case_red_in_its_place():
@@ -714,7 +716,8 @@ def test_the_number_of_red_dots_is_the_tabs_failed_on_a_real_night():
     # and a page test that has no case, which are no dot.
     overview, catalog = FIXTURE_INDEX["tabs"][0]["cases"], FIXTURE_INDEX["tabs"][1]["cases"]
     night = line(7, "2026-12-01", {
-        "browser": known(overview[0], catalog[3], "tests/browser/test_none.py::test_no_case"),
+        "engines (chrome)": known(overview[0], catalog[3],
+                                  "tests/browser/test_none.py::test_no_case"),
         "engines (webkit)": known(overview[0], overview[9]),
         "systems (macos-latest, 3.13)": known(UNIT),
         "clients (macos-latest)": known("tests/contract/test_codex.py::test_codex_reads")})
@@ -728,7 +731,7 @@ def test_the_number_of_red_dots_is_the_tabs_failed_on_a_real_night():
 
 def test_failed_cases_are_none_with_no_index_or_no_night_of_the_last_day():
     assert failed_cases([NIGHT], None, NOW) == []
-    old = line(7, "2026-11-30", {"browser": known(THIRD)})
+    old = line(7, "2026-11-30", {"engines (chrome)": known(THIRD)})
     assert failed_cases([old], FIXTURE_INDEX, NOW) == []
     assert failed_cases([], FIXTURE_INDEX, NOW) == []
 
@@ -816,7 +819,8 @@ def test_desk_json_keeps_its_own_cuts():
     long_case = {**FIXTURE_INDEX["cases"][key], "title": "t" * 500,
                  "steps": [["s" * 500, "e" * 500]] * 30}
     index = {**FIXTURE_INDEX, "cases": {**FIXTURE_INDEX["cases"], key: long_case}}
-    entry = night_tests([line(7, "2026-12-01", {"browser": known(key)})], index, NOW)["failed"][0]
+    found = night_tests([line(7, "2026-12-01", {"engines (chrome)": known(key)})], index, NOW)
+    entry = found["failed"][0]
     assert entry["case"]["title"] == "t" * 200
     assert len(entry["case"]["steps"]) == 20 and entry["case"]["steps"][0] == ["s" * 400, "e" * 400]
 
@@ -889,7 +893,7 @@ RED_STEP = [step(BROWSER_STEP, "failure")]
 
 
 def test_the_log_of_8_dec_says_where_each_test_stopped():
-    found = job_tests(job("browser", steps=RED_STEP), log("chromium-8-dec"))
+    found = job_tests(job("engines (chrome)", steps=RED_STEP), log("chromium-8-dec"))
     assert found["state"] == KNOWN and found["failed"] == [ONE, FIX]
     assert found["at"] == {
         ONE: {"line": 99, "expect": "In Claude Code's skill list: 2 skills"},
@@ -902,14 +906,14 @@ def test_webkit_on_8_dec_stopped_at_the_same_line():
 
 
 def test_a_test_with_no_text_expected_keeps_its_line_only():
-    text = built("___________ test_the_library_line_follows_an_apply[chromium] ___________",
+    text = built("___________ test_the_library_line_follows_an_apply[chrome] ___________",
                  ">       expect(box).to_be_focused()",
                  "E       AssertionError: Locator expected to be focused",
                  "tests/browser/test_one_state.py:76: AssertionError",
                  "======== short test summary info ========",
-                 f"FAILED {ONE}[chromium] - AssertionError: Locator expected to be focused",
+                 f"FAILED {ONE}[chrome] - AssertionError: Locator expected to be focused",
                  totals())
-    found = job_tests(job("browser", steps=RED_STEP), text)
+    found = job_tests(job("engines (chrome)", steps=RED_STEP), text)
     assert found["at"] == {ONE: {"line": 76, "expect": None}}
 
 
@@ -920,7 +924,7 @@ def test_an_error_at_teardown_and_a_frame_in_conftest_give_no_place():
                  "======== short test summary info ========",
                  f"ERROR {ONE} - Failed: The page had errors:",
                  totals("1 passed, 1 error in 3.10s"))
-    found = job_tests(job("browser", steps=RED_STEP), text)
+    found = job_tests(job("engines (chrome)", steps=RED_STEP), text)
     assert found == {"state": KNOWN, "failed": [ONE]}
 
 
@@ -929,37 +933,38 @@ def test_a_negated_or_long_expectation_is_not_kept():
              "E       AssertionError: Locator expected not to contain text 'Off'",
              "tests/browser/test_one_state.py:100: AssertionError",
              f"FAILED {ONE} - AssertionError", totals()]
-    found = job_tests(job("browser", steps=RED_STEP), built(*lines))
+    found = job_tests(job("engines (chrome)", steps=RED_STEP), built(*lines))
     assert found["at"] == {ONE: {"line": 100, "expect": None}}
     long = "E       AssertionError: Locator expected to contain text '" + "x" * 300 + "'"
-    found = job_tests(job("browser", steps=RED_STEP), built(*lines[:1], long, *lines[2:]))
+    found = job_tests(job("engines (chrome)", steps=RED_STEP), built(*lines[:1], long, *lines[2:]))
     assert found["at"][ONE]["expect"] == "x" * 200
 
 
 def test_each_leg_says_the_step_of_the_case_where_the_test_stopped():
     at = {ONE: {"line": 99, "expect": "In Claude Code's skill list: 2 skills"},
           FIX: {"line": 69, "expect": "not measured (system prompt, MCP tools"}}
-    red = {"browser": {**known(ONE, FIX), "at": at},
+    red = {"engines (chrome)": {**known(ONE, FIX), "at": at},
            "engines (webkit)": {**known(FIX), "at": {FIX: at[FIX]}},
-           "engines (chrome)": known(FIX)}  # a line read before `at` was kept
+           "engines (firefox)": known(FIX)}  # a line read before `at` was kept
     found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
     by = {entry["test"]: entry for entry in found["failed"]}
     assert [(leg["label"], leg["step"], leg["line"]) for leg in by[FIX]["legs"]] == [
-        ("Chromium", 3, 69), ("Chrome", None, None), ("Firefox", None, None), ("WebKit", 3, 69)]
+        ("Chrome", 3, 69), ("Firefox", None, None), ("WebKit", 3, 69)]
     assert [(leg["step"], leg["line"]) for leg in by[ONE]["legs"]] == [
-        (4, 99), (None, None), (None, None), (None, None)]
+        (4, 99), (None, None), (None, None)]
 
 
 def test_a_text_in_two_steps_or_in_none_names_no_step_but_keeps_the_line():
     for expect in ("In Claude Code's skill list", "Nothing like this", None):
-        red = {"browser": {**known(ONE), "at": {ONE: {"line": 99, "expect": expect}}}}
+        red = {"engines (chrome)": {**known(ONE), "at": {ONE: {"line": 99, "expect": expect}}}}
         found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
         assert (found["failed"][0]["legs"][0]["step"], found["failed"][0]["legs"][0]["line"]) \
             == (None, 99)
 
 
 def test_a_step_is_matched_without_its_marks_and_extra_spaces():
-    red = {"browser": {**known(ONE), "at": {ONE: {"line": 9, "expect": "Skill  list limit"}}}}
+    red = {"engines (chrome)": {**known(ONE),
+                                "at": {ONE: {"line": 9, "expect": "Skill  list limit"}}}}
     found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
     assert found["failed"][0]["legs"][0]["step"] == 1
 
@@ -968,7 +973,7 @@ def test_a_place_of_another_shape_is_left_out_and_the_tests_stay_known():
     for at in ([1], {ONE: {"line": "99", "expect": None}}, {ONE: {"line": 99, "expect": 5}},
                {ONE: {"line": 99, "expect": "x" * 201}}, {"not a test": {"line": 1}},
                {ONE: {"line": 0, "expect": None}}, {ONE: {"line": True, "expect": None}}):
-        red = {"browser": {**known(ONE), "at": at}}
+        red = {"engines (chrome)": {**known(ONE), "at": at}}
         found = night_tests([line(7, "2026-12-01", red)], BOTH_INDEX, NOW)
         leg = found["failed"][0]["legs"][0]
         assert (leg["state"], leg["step"], leg["line"]) == ("red", None, None), at

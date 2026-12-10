@@ -88,9 +88,9 @@ def test_a_grey_part_leaves_its_issue_alone_and_a_green_one_closes_it():
 
 def test_an_issue_of_a_job_that_is_gone_closes_only_when_no_row_is_grey():
     gh = FakeIssues([red_issue(6, "Nightly tests: old-job is red")])
-    post_nightly(gh, [row("systems", "green"), row("browser", "grey")])
+    post_nightly(gh, [row("systems", "green"), row("engines", "grey")])
     assert gh.closed == []
-    post_nightly(gh, [row("systems", "green"), row("browser", "green")])
+    post_nightly(gh, [row("systems", "green"), row("engines", "green")])
     assert gh.closed == [6]
 
 
@@ -148,8 +148,8 @@ def test_the_issue_lists_each_failed_job_linked_and_says_what_to_do():
 
 
 @pytest.mark.parametrize(("part", "means"), [
-    ("clients", "newest Claude Code or Codex"), ("browser", "in a real browser"),
-    ("test", "scheduled test run failed"), ("engines", "in one browser engine"),
+    ("clients", "newest Claude Code or Codex"), ("test", "scheduled test run failed"),
+    ("engines", "in one browser engine"),
     ("use", "uses clearly more CPU or memory")])
 def test_what_it_means_depends_on_the_part(part, means):
     assert means in ci_body(row(part, "red", since="2026-11-18"))
