@@ -56,7 +56,7 @@ def night_line(run_id, night, states=None, version="0.9.2", times=None):
     states = states or {}
     names = [f"systems ({runner}, {py})" for runner, _, _ in desk_bench.SYSTEMS
              for py in desk_bench.PYTHONS]
-    names += ["browser", "clients (macos-latest)", "clients (ubuntu-latest)"]
+    names += ["clients (macos-latest)", "clients (ubuntu-latest)"]
     names += [f"engines ({leg})" for leg, _ in desk_bench.ENGINES]
     jobs = []
     for i, name in enumerate(names):
@@ -100,9 +100,9 @@ def test_a_record_holds_each_jobs_state_failed_step_and_times():
     jobs = [job("systems (macos-latest, 3.14)", "failure", 1,
                 [{"name": "Run uv run pytest -q", "conclusion": "failure"},
                  {"name": STEP, "conclusion": "skipped"}]),
-            job("browser", "cancelled", 2)]
+            job("engines (chrome)", "cancelled", 2)]
     line = record("nightly.yml", run(7, "2026-11-16"), jobs, "0.9.2",
-                  {"browser": {"first": 0.5}})
+                  {"engines (chrome)": {"first": 0.5}})
     first, second = line["jobs"]
     assert line["night"] == "2026-11-16" and line["version"] == "0.9.2"
     assert first["state"] == "red" and first["failed_step"] == "Run uv run pytest -q"
@@ -112,9 +112,9 @@ def test_a_record_holds_each_jobs_state_failed_step_and_times():
 
 def test_a_record_carries_the_tests_of_the_jobs_named_and_of_no_other():
     tests = {"state": "known", "failed": ["tests/a.py::test_a"]}
-    jobs = [job("browser", "failure", 1), job("use", "success", 2)]
+    jobs = [job("engines (chrome)", "failure", 1), job("use", "success", 2)]
     first, second = record("nightly.yml", run(7, "2026-11-16"), jobs, "0.9.2", {},
-                           tests={"browser": tests})["jobs"]
+                           tests={"engines (chrome)": tests})["jobs"]
     assert first["tests"] == tests
     assert "tests" not in second
     assert all("tests" not in j for j in record("nightly.yml", run(7, "2026-11-16"), jobs,
@@ -128,9 +128,9 @@ def test_merge_keeps_every_release_and_the_newest_nightly_runs():
     merged = merge(releases, nights, keep=4)
     assert [line["id"] for line in merged if line["workflow"] == "release.yml"] == [100, 101, 102]
     assert [line["id"] for line in merged if line["workflow"] == "nightly.yml"] == [7, 8, 9, 10]
-    again = merge(merged, [night_line(10, "2026-11-10", {"browser": "failure"})], keep=4)
+    again = merge(merged, [night_line(10, "2026-11-10", {"engines (chrome)": "failure"})], keep=4)
     assert len(again) == len(merged)  # one line per run id: the newer read wins
-    assert next(j for j in again[-1]["jobs"] if j["name"] == "browser")["state"] == "red"
+    assert next(j for j in again[-1]["jobs"] if j["name"] == "engines (chrome)")["state"] == "red"
 
 
 def test_rows_follow_the_page_and_show_the_last_nights():
@@ -141,7 +141,6 @@ def test_rows_follow_the_page_and_show_the_last_nights():
         "macOS · x86_64 (Intel)",
         "Linux · x86_64",
         "Linux · arm64",
-        "End-to-end in Chromium",
         "End-to-end in three browsers",
         "Start-up time",
         "CPU and memory",
@@ -175,13 +174,6 @@ def test_a_grey_night_keeps_the_red_and_a_green_one_ends_it():
                night_line(5, "2026-11-16", {red: "failure"})]
     arm = next(r for r in rows(history, NOW) if r["name"] == "Linux · arm64")
     assert arm["since"] == "2026-11-14"
-
-
-def test_a_newest_night_without_the_rows_job_is_grey_not_green():
-    line = night_line(1, "2026-11-16")
-    line["jobs"] = [j for j in line["jobs"] if j["name"] != "browser"]
-    e2e = next(r for r in rows([line], NOW) if r["name"] == "End-to-end in Chromium")
-    assert e2e["state"] == "grey"
 
 
 def test_a_newest_night_without_one_engines_leg_is_grey_not_green():

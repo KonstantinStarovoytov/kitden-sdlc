@@ -36,7 +36,7 @@ def test_kitdens_own_files_pass(capsys):
     assert main(["--cases", str(CASES), "--nightly", str(NIGHTLY)]) == 0
     out = capsys.readouterr().out
     assert "3 tabs, 16 cases with a test, 4 with none." in out
-    assert "nightly.yml: 4 jobs, as the desk reads them." in out
+    assert "nightly.yml: 3 jobs, as the desk reads them." in out
     assert "::error" not in out
 
 
@@ -71,9 +71,9 @@ def test_an_engine_taken_out_of_the_workflow():
 
 def test_a_job_renamed_is_missing_and_unknown():
     wf = workflow()
-    wf["jobs"]["web"] = wf["jobs"].pop("browser")
+    wf["jobs"]["web"] = wf["jobs"].pop("clients")
     assert nightly_problems(wf) == [
-        'the desk expects the job "browser" and the workflow does not have it. Take it out '
+        'the desk expects the job "clients" and the workflow does not have it. Take it out '
         f"of NIGHTLY {FIRST}desk.py first.",
         'the desk does not know the job "web". Add it to NIGHTLY '
         f"{FIRST}desk.py first."]
@@ -154,20 +154,20 @@ def test_the_measure_start_step_taken_out():
         "desk_bench.py first."]
 
 
-NO_BROWSER_STEP = ('the job "browser" has no step named "The browser tests". The desk reads '
-                   f"that step: keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.")
+NO_CONTRACT_STEP = ('the job "clients" has no step named "The contract tests". The desk reads '
+                    f"that step: keep its name, or change TEST_STEPS {FIRST}desk_tests.py first.")
 
 
 def test_a_step_that_uses_an_action_never_matches():
     wf = workflow()
-    wf["jobs"]["browser"]["steps"] = [{"uses": "actions/checkout@v1"}, "text", None]
-    assert nightly_problems(wf) == [NO_BROWSER_STEP]
+    wf["jobs"]["clients"]["steps"] = [{"uses": "actions/checkout@v1"}, "text", None]
+    assert nightly_problems(wf) == [NO_CONTRACT_STEP]
 
 
 def test_a_job_with_no_steps():
     wf = workflow()
-    del wf["jobs"]["browser"]["steps"]
-    assert nightly_problems(wf) == [NO_BROWSER_STEP]
+    del wf["jobs"]["clients"]["steps"]
+    assert nightly_problems(wf) == [NO_CONTRACT_STEP]
 
 
 def test_a_run_block_is_named_by_its_first_line():
@@ -213,8 +213,8 @@ def test_a_new_first_key_in_engines():
 
 def test_the_order_is_jobs_matrices_steps():
     wf = workflow()
-    del wf["jobs"]["browser"]
-    wf["jobs"]["clients"]["name"] = "C"
+    del wf["jobs"]["clients"]
+    wf["jobs"]["engines"]["name"] = "E"
     matrix(wf, "engines")["leg"].append("edge")
     matrix(wf, "systems")["python"].append("3.15")
     step(wf, "engines", "The browser tests")["name"] = "x"
@@ -352,7 +352,7 @@ def test_each_file_alone_and_none(capsys):
     assert "3 tabs, 16 cases with a test, 4 with none." in out and "nightly.yml" not in out
     assert main(["--nightly", str(NIGHTLY)]) == 0
     out = capsys.readouterr().out
-    assert out == "nightly.yml: 4 jobs, as the desk reads them.\n"
+    assert out == "nightly.yml: 3 jobs, as the desk reads them.\n"
 
 
 
@@ -364,7 +364,7 @@ def test_no_file_given_is_an_error(capsys):
 def test_kitdens_whole_document_and_nightly_pass(capsys):
     assert main(["--cases", str(WHOLE), "--nightly", str(NIGHTLY)]) == 0
     assert capsys.readouterr().out == ("9 tabs, 166 cases with a test, 30 with none.\n"
-                                       "nightly.yml: 4 jobs, as the desk reads them.\n")
+                                       "nightly.yml: 3 jobs, as the desk reads them.\n")
 
 
 def test_windows_line_ends_read_as_the_desk_reads_them(tmp_path, capsys):

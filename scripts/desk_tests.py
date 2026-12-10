@@ -47,11 +47,10 @@ import desk_bench
 # The step of each nightly job that runs the tests, and how the page names what it runs.
 TEST_STEPS = {
     "systems": "Run uv run pytest -q",
-    "browser": "The browser tests",
     "engines": "The browser tests",
     "clients": "The contract tests",
 }
-KINDS = {"systems": "unit", "browser": "page", "engines": "page", "clients": "clients"}
+KINDS = {"systems": "unit", "engines": "page", "clients": "clients"}
 KNOWN, UNKNOWN, NOT_RUN = "known", "unknown", "not-run"
 MAX_TESTS = 50  # names kept per job
 
@@ -216,8 +215,7 @@ EVERYWHERE, SOME, COMES_AND_GOES = "everywhere", "some", "comes-and-goes"
 ORDER = (EVERYWHERE, SOME, COMES_AND_GOES)
 # The legs of each kind, in the page's order: how the page names each, and its job.
 LEGS = {
-    "page": [("Chromium", desk_bench._is("browser")),
-             *((label, desk_bench._is("engines", leg)) for leg, label in desk_bench.ENGINES)],
+    "page": [(label, desk_bench._is("engines", leg)) for leg, label in desk_bench.ENGINES],
     "unit": [(f"{os_name} · {arch}, Python {py}", desk_bench._is("systems", runner, py))
              for runner, os_name, arch in desk_bench.SYSTEMS for py in desk_bench.PYTHONS],
     "clients": [(os_name, desk_bench._is("clients", runner))

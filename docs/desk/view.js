@@ -43,7 +43,6 @@ export const KINDS = {
 export const MEANS = {
   systems: 'Kitden may not work on that system or Python.',
   clients: 'The newest Claude Code or Codex writes or answers something Kitden\'s tests do not expect.',
-  browser: 'A main flow of the page is broken in a real browser.',
   engines: 'A main flow of the page is broken in one browser engine: Chrome, Firefox or WebKit.',
   use: 'Main uses clearly more CPU or memory than allowed, or the measuring failed.',
 };
@@ -78,7 +77,6 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
 // A row's part, by its name, for MEANS; a row not named here is a `clients` row in
 // Compatibility and a `systems` row elsewhere.
 const PLATFORM_PARTS = {
-  'End-to-end in Chromium': 'browser',
   'End-to-end in three browsers': 'engines',
   'CPU and memory': 'use',
 };
@@ -423,7 +421,7 @@ const ofLegs = e => (e.kind === 'page' ? `In ${redLegs(e).length} of ${e.legs.le
 
 const stepsOf = steps => steps.map(([step, expect]) => ({ step: marks(step), expect: marks(expect), here: '' }));
 
-/** "Chromium", "Chromium and WebKit", "Chromium, Chrome and WebKit". */
+/** "Chrome", "Chrome and WebKit", "Chrome, Firefox and WebKit". */
 const and = names => (names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`);
 
 /** Where the test stopped, from its red legs: "Failed at step 3 of 3." when every red leg says

@@ -64,7 +64,7 @@ def job(name, conclusion="success", failed_step=None):
             "html_url": JOB_URL, "steps": steps}
 
 
-GREEN_JOBS = [job("systems (a, 3.13)"), job("systems (b, 3.12)"), job("clients"), job("browser"),
+GREEN_JOBS = [job("systems (a, 3.13)"), job("systems (b, 3.12)"), job("clients"),
               job("engines (chrome)"), job("engines (firefox)"), job("engines (webkit)")]
 GIVEN = object()
 
@@ -932,7 +932,8 @@ def test_an_issue_with_both_verdicts_is_read_as_having_none():
 
 
 def test_the_jobs_of_one_matrix_are_one_part():
-    assert part("systems (macos-15-intel, 3.13)") == "systems" and part("browser") == "browser"
+    assert part("systems (macos-15-intel, 3.13)") == "systems"
+    assert part("engines (chrome)") == "engines"
 
 
 def test_a_part_is_red_when_one_job_failed_and_names_the_job_and_its_step():
@@ -965,7 +966,6 @@ def test_an_expected_part_with_no_job_is_grey():
     assert [(r["part"], r["state"]) for r in rows if r["workflow"] == "nightly.yml"] == [
         ("systems", "green"),
         ("clients", "grey"),
-        ("browser", "grey"),
         ("engines", "grey"),
     ]
 
@@ -987,7 +987,7 @@ def test_a_red_clients_part_turns_clients_and_leaves_works():
 
 
 def test_a_grey_row_keeps_its_light_from_green():
-    assert light_works([OK], [], nightly=[row("browser", "grey")])["state"] == "grey"
+    assert light_works([OK], [], nightly=[row("engines", "grey")])["state"] == "grey"
 
 
 def test_who_found_what_counts_the_ci_failure_issues_of_the_month():
@@ -1034,7 +1034,6 @@ def test_a_row_has_every_key_and_the_latest_deps_workflow_has_its_own():
     assert states(rows) == [
         ("nightly.yml", "systems", "green"),
         ("nightly.yml", "clients", "green"),
-        ("nightly.yml", "browser", "green"),
         ("nightly.yml", "engines", "green"),
         ("latest-deps.yml", "test", "green"),
         ("use.yml", "use", "green"),
@@ -1124,18 +1123,19 @@ def test_a_run_dated_after_the_desk_says_so():
 
 def test_a_failure_beside_a_cancelled_job_is_red_and_names_only_the_failure():
     jobs = [job("systems (a)", "failure", failed_step="Run tests"), job("systems (b)", "cancelled"),
-            job("clients", "cancelled"), job("browser", "skipped")]
+            job("clients", "cancelled"), job("engines (chrome)", "skipped")]
     rows = nightly([night(jobs=jobs)], None, NOW)
     assert [r["state"] for r in rows[:3]] == ["red", "grey", "grey"]
     assert [f["job"] for f in rows[0]["failed"]] == ["systems (a)"]
     assert rows[1]["why"] == ("the nightly job clients ended cancelled in the run made "
                               "2026-11-15: stopped, or past its time limit.")
-    assert rows[2]["why"] == "the nightly job browser ended skipped in the run made 2026-11-15."
+    assert rows[2]["why"] == "the nightly job engines ended skipped in the run made 2026-11-15."
 
 
 def test_every_failed_ending_but_cancelled_is_red():
     for ending in ("failure", "timed_out", "action_required", "startup_failure"):
-        assert nightly([night(jobs=[job("browser", ending)])], None, NOW)[2]["state"] == "red"
+        rows = nightly([night(jobs=[job("engines (chrome)", ending)])], None, NOW)
+        assert rows[2]["state"] == "red"
 
 
 def test_a_job_red_without_a_failed_step_names_none():
@@ -1167,7 +1167,7 @@ def test_a_red_nightly_light_names_the_part_both_dates_and_links_the_run():
 
 
 def test_nightly_bad_news_wins_over_a_fact_that_was_not_read():
-    red = [row("systems", "red", since=NIGHT), row("browser", "grey")]
+    red = [row("systems", "red", since=NIGHT), row("engines", "grey")]
     works = light_works(None, nightly=red)
     assert works["state"] == "amber" and "no check run of main was read" in works["why"]
     clients = light_clients(None, None, NOW, nightly=[row("clients", "red", since=NIGHT)])
@@ -1184,7 +1184,7 @@ def test_lights_without_the_nightly_rows_are_grey_and_say_so():
 
 
 def test_a_grey_row_gives_its_reason_to_its_own_light_only():
-    rows = nightly([night(jobs=[job("systems (a)"), job("browser")])], None, NOW)
+    rows = nightly([night(jobs=[job("systems (a)"), job("engines (chrome)")])], None, NOW)
     works = light_works([OK], [], nightly=rows)
     clients = light_clients([], FRESH, NOW, nightly=rows)
     assert works["state"] == clients["state"] == "grey"
@@ -1216,68 +1216,68 @@ def test_who_found_counts_only_the_bots_ci_failure_issues_open_or_closed():
 
 # --- A grey night does not hide a problem that repeats ---
 
-CANCELLED = [job("systems (a)"), job("clients"), job("browser", "cancelled")]
+CANCELLED = [job("systems (a)"), job("clients"), job("engines (chrome)", "cancelled")]
 
 
-def browser(before, found=None):
-    """The browser row, after `before`, of a night whose browser job was cancelled."""
+def engines_row(before, found=None):
+    """The engines row, after `before`, of a night whose Chrome job was cancelled."""
     return nightly([found or night(jobs=CANCELLED)], before, NOW)[2]
 
 
 def yesterday(state, since=None, grey_since=None):
-    return [{"workflow": "nightly.yml", "part": "browser", "state": state, "since": since,
+    return [{"workflow": "nightly.yml", "part": "engines", "state": state, "since": since,
              "grey_since": grey_since}]
 
 
 def test_a_first_grey_night_starts_its_stretch():
-    first = browser(None)
+    first = engines_row(None)
     assert (first["since"], first["grey_since"], first["grey_nights"]) == (None, NIGHT, 1)
-    assert browser(yesterday("green"))["grey_since"] == NIGHT
-    assert first["why"] == ("the nightly job browser ended cancelled in the run made 2026-11-15: "
+    assert engines_row(yesterday("green"))["grey_since"] == NIGHT
+    assert first["why"] == ("the nightly job engines ended cancelled in the run made 2026-11-15: "
                             "stopped, or past its time limit.")
 
 
 def test_a_grey_night_keeps_the_red_since_and_the_grey_since_of_yesterday():
-    after_red = browser(yesterday("red", since="2026-11-12"))
+    after_red = engines_row(yesterday("red", since="2026-11-12"))
     assert (after_red["since"], after_red["grey_since"], after_red["grey_nights"]) == (
         "2026-11-12", NIGHT, 1)
-    after_grey = browser(yesterday("grey", since="2026-11-10", grey_since="2026-11-13"))
+    after_grey = engines_row(yesterday("grey", since="2026-11-10", grey_since="2026-11-13"))
     assert (after_grey["since"], after_grey["grey_since"], after_grey["grey_nights"]) == (
         "2026-11-10", "2026-11-13", 3)
 
 
 def test_a_red_night_after_grey_nights_keeps_the_red_since_it_had():
-    red = night(jobs=[job("systems (a)"), job("clients"), job("browser", "failure")])
-    again = browser(yesterday("grey", since="2026-11-10", grey_since="2026-11-13"), red)
+    red = night(jobs=[job("systems (a)"), job("clients"), job("engines (chrome)", "failure")])
+    again = engines_row(yesterday("grey", since="2026-11-10", grey_since="2026-11-13"), red)
     assert (again["state"], again["since"], again["grey_since"]) == ("red", "2026-11-10", None)
-    fresh = browser(yesterday("grey", grey_since="2026-11-13"), red)
+    fresh = engines_row(yesterday("grey", grey_since="2026-11-13"), red)
     assert fresh["since"] == NIGHT
     assert light_works([OK], [], nightly=[again])["state"] == "red"
 
 
 def test_a_grey_night_without_a_run_is_counted_from_yesterday():
-    no_run = browser(yesterday("grey", grey_since="2026-11-14"), night(run=None))
+    no_run = engines_row(yesterday("grey", grey_since="2026-11-14"), night(run=None))
     assert (no_run["night"], no_run["grey_since"], no_run["grey_nights"]) == (
         None, "2026-11-14", 2)
-    skipped = browser(None, night(made=days_ago(3)))
+    skipped = engines_row(None, night(made=days_ago(3)))
     assert (skipped["grey_since"], skipped["grey_nights"]) == ("2026-11-15", 1)
 
 
 def test_dates_of_yesterday_that_are_odd_or_after_tonight_are_not_kept():
     for odd in ("12 Nov", None, 7, "2026-11-20"):
-        grey = browser(yesterday("grey", since=odd, grey_since=odd))
+        grey = engines_row(yesterday("grey", since=odd, grey_since=odd))
         assert (grey["since"], grey["grey_since"]) == (None, NIGHT)
 
 
 def test_a_part_grey_for_3_nights_turns_its_light_amber():
-    why = ("the nightly job browser ended cancelled in the run made 2026-11-15: stopped, or "
+    why = ("the nightly job engines ended cancelled in the run made 2026-11-15: stopped, or "
            "past its time limit.")
-    two = [row("browser", "grey", grey_since="2026-11-14", grey_nights=2, why=why)]
-    three = [row("browser", "grey", grey_since="2026-11-13", grey_nights=3, why=why)]
+    two = [row("engines", "grey", grey_since="2026-11-14", grey_nights=2, why=why)]
+    three = [row("engines", "grey", grey_since="2026-11-13", grey_nights=3, why=why)]
     assert light_works([OK], [], nightly=two)["state"] == "grey"
     amber = light_works([OK], [], nightly=three)
     assert amber == {"id": "works", "name": "Works", "state": "amber", "url": RUN_URL,
-                     "why": "Nightly: browser has had no finished green or red run since "
+                     "why": "Nightly: engines has had no finished green or red run since "
                             f"2026-11-13 ({why[:-1]})."}
     clients = [row("clients", "grey", grey_since="2026-11-13", grey_nights=3, why="x.")]
     assert light_clients([], FRESH, NOW, nightly=clients)["state"] == "amber"

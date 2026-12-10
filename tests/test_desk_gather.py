@@ -138,7 +138,7 @@ ANSWERS = {
     runs_address(REPO, "release-prep.yml"): {"workflow_runs": []},
     night_runs("nightly.yml"): {"total_count": 1, "workflow_runs": [night_run(7, "Nightly tests")]},
     night_jobs(7): {"total_count": 4, "jobs": [night_job("systems (ubuntu-latest, 3.13)"),
-                                               night_job("clients"), night_job("browser"),
+                                               night_job("clients"), night_job("engines (chrome)"),
                                                night_job("engines (webkit)")]},
     night_runs("latest-deps.yml"): {"total_count": 1,
                                     "workflow_runs": [night_run(8, "Latest dependencies")]},
@@ -412,7 +412,7 @@ def test_nightly_holds_the_newest_finished_scheduled_run_and_its_jobs():
     assert [entry["workflow"] for entry in night] == ["nightly.yml", "latest-deps.yml", "use.yml"]
     assert night[0]["name"] == "Nightly tests" and night[0]["run"]["id"] == 7
     assert [job["name"] for job in night[0]["jobs"]] == [
-        "systems (ubuntu-latest, 3.13)", "clients", "browser", "engines (webkit)"]
+        "systems (ubuntu-latest, 3.13)", "clients", "engines (chrome)", "engines (webkit)"]
     assert night[1]["run"]["id"] == 8 and [job["name"] for job in night[1]["jobs"]] == ["test"]
 
 
@@ -502,15 +502,15 @@ def test_a_desk_file_without_rows_has_none_and_a_broken_one_warns(tmp_path, caps
 
 
 def test_main_reads_yesterdays_rows_before_it_writes_the_new_desk(tmp_path, monkeypatch):
-    (tmp_path / "desk.json").write_text(json.dumps({"nightly": [{"part": "browser"}]}))
+    (tmp_path / "desk.json").write_text(json.dumps({"nightly": [{"part": "engines"}]}))
     seen = []
     real = desk_gather.build
     monkeypatch.setattr(desk_gather, "build",
                         lambda facts, *args: seen.append(facts.before) or real(facts, *args))
     argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
     assert main(argv, api=FakeApi(ANSWERS), now=NOW) == 0
-    assert seen == [[{"part": "browser"}]]
-    assert json.loads((tmp_path / "desk.json").read_text())["nightly"][2]["part"] == "browser"
+    assert seen == [[{"part": "engines"}]]
+    assert json.loads((tmp_path / "desk.json").read_text())["nightly"][2]["part"] == "engines"
 
 
 # --- gh ---
@@ -981,7 +981,7 @@ BENCH = {
     HISTORY["tags"]: [{"name": "v0.9.2"}, {"name": "dev-notes-2026-11-09"}],
     HISTORY["release.yml"]: {"workflow_runs": [history_run(80, "2026-11-14T17:00:00Z", "v0.9.2")]},
     night_jobs(70): {"jobs": [measuring_job("systems (macos-latest, 3.14)", 701),
-                              {"id": 702, "name": "browser", "conclusion": "success",
+                              {"id": 702, "name": "engines (chrome)", "conclusion": "success",
                                "steps": []}]},
     night_jobs(80): {"jobs": [measuring_job("build (macos-latest)", 801)]},
 }
@@ -1184,46 +1184,46 @@ def with_jobs(jobs):
     return {**BENCH, night_jobs(70): {"jobs": jobs}}
 
 
-def browser(history):
+def chrome(history):
     return next(job for line in history if line["id"] == 70 for job in line["jobs"]
-                if job["name"] == "browser")
+                if job["name"] == "engines (chrome)")
 
 
 def test_a_red_job_gets_the_tests_its_log_names():
-    api = LogApi(with_jobs([stepped_job("browser", 702, "failure")]),
+    api = LogApi(with_jobs([stepped_job("engines (chrome)", 702, "failure")]),
                  logs={**LOGS, BROWSER_LOG: CHROMIUM})
     history = desk_gather.update_history(api, pyproject, REPO, [])
-    assert browser(history)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
+    assert chrome(history)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
     assert next(line for line in history if line["id"] == 70)["unread_logs"] == 0
 
 
 def test_a_green_job_has_no_failed_tests_and_its_log_is_not_asked_for():
-    api = LogApi(with_jobs([stepped_job("browser", 702, "success")]))
+    api = LogApi(with_jobs([stepped_job("engines (chrome)", 702, "success")]))
     history = desk_gather.update_history(api, pyproject, REPO, [])
-    assert browser(history)["tests"] == {"state": "known", "failed": []}
+    assert chrome(history)["tests"] == {"state": "known", "failed": []}
     assert BROWSER_LOG not in api.asked
 
 
 def test_a_red_job_whose_test_step_was_skipped_is_not_run_and_its_log_is_not_asked_for():
-    install = {**stepped_job("browser", 702, "failure", step="Install Chromium"),
-               "steps": [{"name": "Install Chromium", "conclusion": "failure"},
+    install = {**stepped_job("engines (chrome)", 702, "failure", step="Google Chrome"),
+               "steps": [{"name": "Google Chrome", "conclusion": "failure"},
                          {"name": "The browser tests", "conclusion": "skipped"}]}
     api = LogApi(with_jobs([install]))
     history = desk_gather.update_history(api, pyproject, REPO, [])
-    assert browser(history)["tests"] == {"state": "not-run", "failed": []}
+    assert chrome(history)["tests"] == {"state": "not-run", "failed": []}
     assert BROWSER_LOG not in api.asked
 
 
 def test_a_red_job_whose_log_cannot_be_read_is_unknown_and_read_again():
-    answers = with_jobs([stepped_job("browser", 702, "failure")])
+    answers = with_jobs([stepped_job("engines (chrome)", 702, "failure")])
     history = desk_gather.update_history(LogApi(answers), pyproject, REPO, [])
     line = next(line for line in history if line["id"] == 70)
     assert line["unread_logs"] == 1
-    assert browser(history)["tests"] == {"state": "unknown", "failed": []}
+    assert chrome(history)["tests"] == {"state": "unknown", "failed": []}
     api = LogApi(answers, logs={**LOGS, BROWSER_LOG: CHROMIUM})
     again = desk_gather.update_history(api, pyproject, REPO, history)
     assert night_jobs(70) in api.asked
-    assert browser(again)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
+    assert chrome(again)["tests"] == {"state": "known", "failed": [FAILED_TEST]}
 
 
 def test_a_red_job_that_measures_the_start_up_has_its_log_read_once():
@@ -1272,13 +1272,13 @@ def old_job(name, state, **extra):
 
 def test_a_green_night_read_before_the_tests_were_kept_is_read_again_so_a_test_comes_and_goes():
     # Red on 4 Dec, green on 5 Dec (read before the jobs kept their tests), red on 6 Dec.
-    known = [old_line(70, "2026-12-04", [old_job("browser", "red", tests={
+    known = [old_line(70, "2026-12-04", [old_job("engines (chrome)", "red", tests={
                  "state": "known", "failed": [FAILED_TEST]})]),
-             old_line(71, "2026-12-05", [old_job("browser", "green")])]
+             old_line(71, "2026-12-05", [old_job("engines (chrome)", "green")])]
     answers = {**BENCH, HISTORY["nightly.yml"]: {"workflow_runs": [
                    history_run(70 + i, f"2026-12-0{4 + i}T02:37:00Z") for i in range(3)]},
-               night_jobs(71): {"jobs": [stepped_job("browser", 711, "success")]},
-               night_jobs(72): {"jobs": [stepped_job("browser", 721, "failure")]}}
+               night_jobs(71): {"jobs": [stepped_job("engines (chrome)", 711, "success")]},
+               night_jobs(72): {"jobs": [stepped_job("engines (chrome)", 721, "failure")]}}
     api = LogApi(answers, logs={f"repos/{REPO}/actions/jobs/721/logs": CHROMIUM})
     history = desk_gather.update_history(api, pyproject, REPO, known)
     assert f"repos/{REPO}/actions/jobs/711/logs" not in api.asked  # a green night needs no log
@@ -1370,7 +1370,8 @@ def red_browser_night(run_id=70, night="2026-11-16", sha=SHA_A):
     """A nightly line whose browser job failed FAILED_TEST, the other jobs left out."""
     return {"id": run_id, "workflow": "nightly.yml", "night": night, "sha": sha,
             "url": f"https://github.com/{REPO}/actions/runs/{run_id}",
-            "jobs": [{"name": "browser", "state": "red", "failed_step": "The browser tests",
+            "jobs": [{"name": "engines (chrome)", "state": "red",
+                      "failed_step": "The browser tests",
                       "url": f"https://github.com/{REPO}/actions/runs/{run_id}/job/702",
                       "tests": {"state": "known", "failed": [FAILED_TEST]}}]}
 
@@ -1382,7 +1383,7 @@ def test_main_writes_the_failed_tests_and_the_cases(tmp_path, monkeypatch):
         return pyproject(url)
 
     monkeypatch.setattr(desk_gather, "fetch_url", fetch)
-    api = LogApi({**ANSWERS, **with_jobs([stepped_job("browser", 702, "failure")])},
+    api = LogApi({**ANSWERS, **with_jobs([stepped_job("engines (chrome)", 702, "failure")])},
                  logs={**LOGS, BROWSER_LOG: CHROMIUM})
     argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
     assert main(argv, api=api, now=NOW) == 0
@@ -1414,7 +1415,7 @@ def test_main_writes_the_empty_book_when_the_document_cannot_be_read(tmp_path, m
         return pyproject(url)
 
     monkeypatch.setattr(desk_gather, "fetch_url", fetch)
-    api = LogApi({**ANSWERS, **with_jobs([stepped_job("browser", 702, "failure")])},
+    api = LogApi({**ANSWERS, **with_jobs([stepped_job("engines (chrome)", 702, "failure")])},
                  logs={**LOGS, BROWSER_LOG: CHROMIUM})
     argv = ["--roster", str(ROOT / "config/agents.json"), "--out", str(tmp_path)]
     assert main(argv, api=api, now=NOW) == 0
