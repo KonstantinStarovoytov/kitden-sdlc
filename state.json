@@ -485,7 +485,8 @@
       "rust-v0.175.0": "a6cbb8c5b3ba43114504cc188e49b1e995f255b23f39ea080dec735657f4febc",
       "rust-v0.177.1": "3e0cec306e3f1f3713de5d00b7257eab6fd88c372acb0a131befcb3da10d01cb",
       "rust-v0.176.1": "537a682713c1082adad7d2a480f9fa2c0f55be99050dc9c73f3e202a1444f4b9",
-      "rust-v0.177.0": "1a16b9a8413007e9d962af1129c19a3bf285a9194f3e6fceb14c76eba369e209"
+      "rust-v0.177.0": "1a16b9a8413007e9d962af1129c19a3bf285a9194f3e6fceb14c76eba369e209",
+      "rust-v0.177.3": "de6eee9d7e00ed89c6ea7053433926a947346d3a9e69aceeb63e097ecebffa8f"
     },
     "https://code.claude.com/docs/en/mcp": {
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
@@ -1167,30 +1168,30 @@
       "Examples of useful MCP servers": "80ccc7ce9a5d3c265667ee96f408507ebbbb15f6c6776a1235ef344fe120ce75"
     },
     "https://code.claude.com/docs/en/hooks": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
-      "Hooks reference": "0bdad29d2615ce840f9f7ffd552151791a172fccbfaca65eca0f32b708e47a2b",
-      "Hook lifecycle": "6e2500a7708b001ed2ed310c6e278ac1a839a476e61d629a50d3aba6f4f9bcf2",
-      "How a hook resolves": "87c0d81d2144aef6cf12aa78501e0e2ba2be55c19bb30bf5841e11adc68d5f21",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
+      "Hooks reference": "bf5498d8eb1a420ccb4b34a8c82a7136cc123e84f624387a606c9a7e72e20c63",
+      "Hook lifecycle": "8d41092e286e61c2ed1cb5801f13910252839e8ad80f3295a95f48ec1fb7e284",
+      "How a hook resolves": "7b69b93dfa4093b197bc8f49bc1c82ea30c2097823a5158431c68b3ffcfabb59",
       "Configuration": "2c23308891e41599a17cf0b00ed53611189e3ab97d3c5562c3bbc43a10a19f27",
       "Hook locations": "9ee71cf99eb82e37454fda000d019c330b0ff44f4d0a93586416d589dedc498d",
-      "Matcher patterns": "5a8bc9a14e750f941b979224174b78ffec2b476b3b7b9bcc2c1d5d8b02926849",
-      "Hook handler fields": "f2a271af8ef8f60e1cb9459489a9e2e1b6e331b934b71382cc642400cb1a1b54",
-      "Reference scripts by path": "7f64ede74ec8986ccb4e049f6f304e170a5c2368b6cd13bf3469e374cfa6b153",
+      "Matcher patterns": "a8dce9c04c3ae37e353ad4d55ad36caa7e5731cd86d7ad05ae02e04d472b99cf",
+      "Hook handler fields": "30b06913f7ba2915e1df513ae26e3ba1afa6eaa97c61c236b79000a1dee71c5d",
+      "Reference scripts by path": "8db3400c10757e2618af979139c739018a80fdc817fff83cc55af8fd0580e1e2",
       "Hooks in skills and agents": "325cd7f1fcd4c417ec77064a7cddd556a9ff83dbdd8437d2a183a4e02f3bc934",
-      "The `/hooks` menu": "9a6814e743434695d5bda699e960d13bc03015dcbb241f98d2c12f17cf2a450e",
+      "The `/hooks` menu": "e0df3fe507bb67fa0214e7bc67d2dd3300f0a7ad2e2ad4f95268889744723910",
       "Disable or remove hooks": "cda08dafeac8c18a385263544b944fbd6a662bc1c3957825dd8a8af5fb13f1a1",
-      "Hook input and output": "b312c9b5207390016483a2a8454fc63c74d76859814d5313a5c163a31264cd28",
-      "Common input fields": "be109c43abf271dac8e9b04eb5403ba34ed4f0fdd1867660796a7f3b1f2bbf2e",
-      "Exit code output": "d8f6ad5d4da6da448dc830fc9c4d3ac23f2f11d92db7a9bc7af8705a88eb4999",
+      "Hook input and output": "751960df323f39b128d9d34208a26cff6beced61779fa01140e582c333ea6369",
+      "Common input fields": "8da35ac724a04be39ed29df3096d508155f9598fc6efef12197f854cf5913a1a",
+      "Exit code output": "24a4b736770186eabf01b48a2ba28ee323cce85d058efac594e85dc2c281ad7e",
       "HTTP response handling": "5937f7b750977ff28f8d0c07cf5b3ea5ae230133d8b8076a5b5b673f47e3f101",
-      "JSON output": "5c89b9a200157c879c63e9c2ebd067b84f443dcd9945b71fc2a3dda8b6c7b1fe",
+      "JSON output": "10d4b232712f23ec8a1e0f45141f76f38b3d9f09e576f4f9aad1b60f7a6efabf",
       "Hook events": "2d2f4e4fe6f8132c751cfda4c4dd0951bb1495b69da788371e800914339e5541",
-      "SessionStart": "e78cfbec6e4c448f66e062fc329c4f2958a2b998bd2eac27702f874fc263a606",
-      "Setup": "c087d91e4140da6a13ba396e6fd45d356aaa13fe763b8a50251d01e5366c2fe1",
-      "InstructionsLoaded": "6dc7a3bb6899aadcf285e6feb60675ffc0592c6d720104fa91aef5469b7225a0",
+      "SessionStart": "17367a5099bdbfa7dc11cae6b9250739505d6c64188a72c122cf0f35d8b1787b",
+      "Setup": "a904ee3d9ffc846a4085e46ed50e0e19b2d17acf8ce897e1556a40ac15141f0e",
+      "InstructionsLoaded": "b34bcf0ae8661a701b4d24b5b747d70052391fb9d3fba1e48cfd8b0494a86847",
       "UserPromptSubmit": "39a3d494c1459f3faf532cc391204853a90030c9a774a9c307a3fe516b31ab40",
       "UserPromptExpansion": "e052472dc5b4004fc67b30215ef77fb1ed30bb82bc9c51d202b8793bce2950d8",
-      "MessageDisplay": "d33efdd50ba9e75e06ca47c35df0b6856dfc3aefc2c660a1bb049f6591f2fff5",
+      "MessageDisplay": "2253d606e2913c9a0cbedf3ba527e7545abeaf87bfa5a62fd54d155d79a1b04f",
       "PreToolUse": "58077a7d29554f44eef964dcf09bb0d9ff09fc9fb9b7fcdae0bb0d82d3f4458f",
       "PermissionRequest": "30fecd5339688195a5e7c36a7830d25babed8445319fbbcfcf26a0c7bbe17177",
       "PostToolUse": "6acccdf303464a1a829a963b9a2d777ac898330d956de956ad6c39943d254687",
@@ -1539,9 +1540,9 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "13b654a8c3c273c9ef41b59a9bb15b6e30e94e0bb9f8134a84554932a71d041d",
-      "What the subprocess environment scrub removes": "9f7f94ae106a81bd71d3aa76cc781b23b9e195c413a5c23f41ecff7ace1dc0e7",
-      "Features that need feature-flag fetching": "de9116c39df3ed0b7353c6a3ad550ecad0ab0c2ebf016bbb084a169e79d4eefe",
+      "Variables": "80fc17636e842392f1cf287b5fb1ce8adcd27f6bbc14fbf44a1601b4b9111973",
+      "What the subprocess environment scrub removes": "b7168d8f9d51d11d48ab4f0af5500deaab5b40cd349525bf16467af978380828",
+      "Features that need feature-flag fetching": "87f10a38b55c4835ad1812d8b0dbd14d9960ff1d5911ec6cfbafb3ae5ebcabdb",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
       "See also": "7f644a410fd4c957ed9648c6a85f4b3f228a9717428e3bba4d6a4766651a4c84"
     },
@@ -2208,7 +2209,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 15,
+    "https://github.com/openai/codex/pull/39837": 16,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2223,7 +2224,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 2
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 3
   },
   "kept": [
     {
@@ -4521,6 +4522,134 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "effect": "unknown",
+      "severity": "medium",
+      "sure": true,
+      "title": "Cannot read https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md for 3 days",
+      "client": "claude-code",
+      "changed": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md could not be read",
+      "why": "The watcher cannot see new changes from this source.",
+      "user_gets": "Nothing yet.",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/env-vars#Features that need feature-flag fetching",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Synced plugins not loaded when feature-flag fetching is off",
+      "changed": "Besides syncClaudeAiPlugins, feature-flag fetching being off (env variables, third-party provider) stops the @\u2060synced plugins from loading.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user may see synced plugins as loaded when the client skips them because fetching is off.",
+      "systems": "not checked",
+      "why": "NO_SYNC_KEY is the only off-condition visible for @\u2060synced plugins, and the new condition (fetching off) is not read by anything in the visible code. The quote itself only describes the sync setting, and the extra condition comes from the change summary; the truncated file means I cannot confirm there is no other check.",
+      "fix": "In src/kitden/clients/claude_code.py, where NO_SYNC_KEY is applied, also mark @\u2060synced plugins Off or unknown when feature-flag fetching is off (env variables, third-party provider), taking account of the v2.1.341 exemption for DISABLE_TELEMETRY and DO_NOT_TRACK.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "",
+      "files": [],
+      "title": "Mods: plugins that register JavaScript function hooks",
+      "changed": "Claude Code has a new kind of plugin, a mod, that registers hooks as JavaScript functions run in its own process and can draw in the interface.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show mods or the function hooks they register.",
+      "systems": "not checked",
+      "why": "No row covers mods; the hook rows cover settings-file hooks and hooks/hooks.json, not function hooks from mods.",
+      "fix": "Read the mod files of installed plugins, and the settings that enable mods, to list their function hooks.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "Not read: a plugin's hooks in `hooks/hooks.json`, which run while the plugin is on (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code plugins can register function hooks (mods) besides hooks.json",
+      "changed": "Plugins can register hooks as JavaScript functions run inside Claude Code, not only in hooks/hooks.json; the row says plugin hooks are read from hooks/hooks.json.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's list of hooks stays as before. It still omits plugin hooks, and it also omits the new function hooks of mods, which the row does not mention.",
+      "systems": "not checked",
+      "why": "The code and the row both leave plugin hooks unread, and the change keeps hooks/hooks.json working as before. It only adds a second kind of plugin hook that the row does not mention, so the row is incomplete but not wrong.",
+      "fix": "Add a note to the row in the client table that plugin mods register function hooks in the Claude Code process, which Kitden does not read either.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
+      "client": "claude-code",
+      "title": "Mentions `.claude`",
+      "hint": true,
+      "changed": "The text of this page has the word `.claude`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
+      "client": "claude-code",
+      "title": "Mentions `claude-code`",
+      "hint": true,
+      "changed": "The text of this page has the word `claude-code`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "row": "Claude Desktop Code tab: `claude_desktop_config.json` with `mcpServers`, and bundled versions in a `claude-code` folder",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
+      "client": "claude-code",
+      "title": "Mentions `settings.`",
+      "hint": true,
+      "changed": "The text of this page has the word `settings.`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -4700,13 +4829,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "c47d226ae06f8e29387e933fbdf079acb3e05d3c660d4b649c2f6ea6efbb0723",
-      "changed": "2026-12-11",
+      "hash": "cc1e1ee626b1ba00a78669da1e5c5ed66960c6c2ffa19f23610d70c01b7152bd",
+      "changed": "2026-12-12",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "672c632a14b93ef6a449fff41347edd6692179ee5861a0a6b931c3273c6a066e",
-      "changed": "2026-12-11",
+      "hash": "9c04dc7f046ceb793be747c9b8a623652bab372450bdc7d84a4504a1fd65e148",
+      "changed": "2026-12-12",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -4770,8 +4899,8 @@
       "unstable": false
     },
     "https://docs.brew.sh/Formula-Cookbook": {
-      "hash": "f20764a1acb6ee562b7572c915ab3e85da4081a6f5977b03cd5278775cfea6e8",
-      "changed": "2026-12-07",
+      "hash": "1c3f56c831480188bdcb072e00b467df0df22b597df6c16b73174d335acdc6e7",
+      "changed": "2026-12-12",
       "unstable": false
     },
     "https://docs.brew.sh/Description-Guidelines": {
@@ -4802,7 +4931,7 @@
   },
   "stale_week": "2026-W50",
   "feed": {
-    "day": "2026-12-10",
+    "day": "2026-12-11",
     "wait": [
       {
         "day": "2026-12-08",
@@ -4970,13 +5099,16 @@
         ]
       },
       {
-        "day": "2026-12-10",
+        "day": "2026-12-11",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
         "product": "claude-code",
         "sections": [
           "When Claude asks to export Xcode agent skills",
-          "Use a device without giving Claude access"
+          "Use a device without giving Claude access",
+          "Test a tvOS or visionOS app",
+          "Control an Apple TV",
+          "Control an Apple Vision Pro"
         ]
       },
       {
@@ -5018,7 +5150,7 @@
         ]
       },
       {
-        "day": "2026-12-10",
+        "day": "2026-12-11",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/sandboxing.md",
         "product": "claude-code",
@@ -5026,7 +5158,13 @@
           "0-byte read-only files appear in your project",
           "Writes to an allowed path fail when your home directory is behind a symlink",
           "A command says you aren't logged in",
-          "A GPG-signed commit fails with `No secret key`"
+          "A GPG-signed commit fails with `No secret key`",
+          "Bash sandboxing overview",
+          "When to use Bash sandboxing",
+          "Commands that Bash sandboxing covers",
+          "Tools and programs that run outside the sandbox",
+          "How permissions and sandboxing work together",
+          "Start using Bash sandboxing"
         ]
       },
       {
@@ -5110,12 +5248,13 @@
         ]
       },
       {
-        "day": "2026-12-04",
+        "day": "2026-12-11",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/models.md",
         "product": "codex",
         "sections": [
-          "GPT-5.6 Sol and Terra retirement"
+          "GPT-5.6 Sol and Terra retirement",
+          "Additional models"
         ]
       },
       {
@@ -5332,39 +5471,150 @@
         "sections": [
           "Check whether auto mode's server-side review reaches your sessions"
         ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/eval-builder.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/sandbox-admin-config.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/sandbox-reference.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/sandbox-setup.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/sandbox-troubleshooting.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/cloud-environments.md",
+        "product": "claude-code",
+        "sections": [
+          "Turn off personal environments"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/code-review-local.md",
+        "product": "claude-code",
+        "sections": [
+          "Measure reviews with `/eval-builder`"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/glossary.md",
+        "product": "claude-code",
+        "sections": [
+          "Advisor",
+          "Agent view",
+          "Background session",
+          "Claude Ship",
+          "Code Mode",
+          "Dynamic workflow",
+          "Fork",
+          "Mod",
+          "Plugin marketplace",
+          "Projects",
+          "Scheduled task",
+          "U",
+          "Ultracode",
+          "Workspace trust"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/llm-gateway.md",
+        "product": "claude-code",
+        "sections": [
+          "Keep dynamic workflows off in gateway sessions"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability.md",
+        "product": "codex",
+        "sections": [
+          "Admin preview for ChatGPT Enterprise models"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/long-running-work.md",
+        "product": "codex",
+        "sections": [
+          "Use Persistent mode",
+          "Get started",
+          "Long-running tasks",
+          "Wait for new input",
+          "Iterate on visual work",
+          "Steer Codex while it works",
+          "Use Goal mode on other models"
+        ]
+      },
+      {
+        "day": "2026-12-11",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/security/plugin.md",
+        "product": "codex",
+        "sections": [
+          "Try a smaller container image"
+        ]
       }
     ],
     "dropped": 25,
-    "held": 77,
+    "held": 82,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/vs-code-guide",
-      "https://code.claude.com/docs/en/vs-code-settings",
-      "https://code.claude.com/docs/en/vs-code-troubleshooting",
-      "https://docs.grok.com/build/agents-window/api/origin/mcp",
-      "https://docs.grok.com/build/agents-window/enterprise/compliance-and-monitoring",
-      "https://docs.grok.com/build/agents-window/help/ai-features/coding-agents",
-      "https://docs.grok.com/build/agents-window/learn/agents",
-      "https://docs.grok.com/build/agents-window/learn/tool-calling",
-      "https://docs.grok.com/build/agents-window/models/muse-ember-1-1",
-      "https://code.claude.com/docs/en/approvals-policy",
-      "https://code.claude.com/docs/en/checkpointing",
-      "https://code.claude.com/docs/en/claude-apps-gateway",
+      "https://code.claude.com/docs/en/eval-builder",
+      "https://code.claude.com/docs/en/sandbox-admin-config",
+      "https://code.claude.com/docs/en/sandbox-reference",
+      "https://code.claude.com/docs/en/sandbox-setup",
+      "https://code.claude.com/docs/en/sandbox-troubleshooting",
+      "https://docs.grok.com/build/agents-window/models/gpt-6-3-astra",
+      "https://docs.grok.com/build/agents-window/origin/gt-cli",
+      "https://code.claude.com/docs/en/cloud-environments",
+      "https://code.claude.com/docs/en/code-review-local",
       "https://code.claude.com/docs/en/desktop-ios-simulator",
-      "https://code.claude.com/docs/en/headless",
-      "https://code.claude.com/docs/en/interactive-mode",
-      "https://code.claude.com/docs/en/permission-modes",
-      "https://code.claude.com/docs/en/plugins/mods/troubleshoot",
-      "https://code.claude.com/docs/en/prompt-caching",
+      "https://code.claude.com/docs/en/glossary",
+      "https://code.claude.com/docs/en/llm-gateway",
       "https://code.claude.com/docs/en/sandboxing",
-      "https://code.claude.com/docs/en/self-hosted-environments-deploy",
-      "https://code.claude.com/docs/en/vs-code",
-      "https://docs.grok.com/build/agents-window/cloud-agent/self-hosted/pool",
-      "https://docs.grok.com/build/agents-window/enterprise/tenancy-restriction",
-      "https://docs.grok.com/build/agents-window/help/ai-features/self-hosted-machines",
-      "https://docs.grok.com/build/agents-window/help/troubleshooting/network",
-      "https://docs.grok.com/build/agents-window/origin/settings"
+      "https://docs.grok.com/build/agents-window/cloud-agent/setup",
+      "https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export/wire",
+      "https://docs.grok.com/build/agents-window/vulnerability-remediation",
+      "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability",
+      "https://learn.chatgpt.com/docs/long-running-work",
+      "https://learn.chatgpt.com/docs/models",
+      "https://learn.chatgpt.com/docs/security/plugin"
     ]
   }
 }
