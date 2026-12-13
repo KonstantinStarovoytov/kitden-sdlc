@@ -486,7 +486,8 @@
       "rust-v0.177.1": "3e0cec306e3f1f3713de5d00b7257eab6fd88c372acb0a131befcb3da10d01cb",
       "rust-v0.176.1": "537a682713c1082adad7d2a480f9fa2c0f55be99050dc9c73f3e202a1444f4b9",
       "rust-v0.177.0": "1a16b9a8413007e9d962af1129c19a3bf285a9194f3e6fceb14c76eba369e209",
-      "rust-v0.177.3": "de6eee9d7e00ed89c6ea7053433926a947346d3a9e69aceeb63e097ecebffa8f"
+      "rust-v0.177.3": "de6eee9d7e00ed89c6ea7053433926a947346d3a9e69aceeb63e097ecebffa8f",
+      "rust-v0.177.4": "b374f894e1337f16343a002b691a9881e7e11fb0992afbf00e98965e3f2798af"
     },
     "https://code.claude.com/docs/en/mcp": {
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
@@ -936,18 +937,18 @@
       "Sitemap": "66e3535c43145e98ab5a24992a946d6b5b1549488bbdc815403064f8962663ea"
     },
     "https://code.claude.com/docs/en/hooks-guide": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Automate actions with hooks": "0fc1aed9cf79ed1bed4196d74acc1459ac714774fb31e4d859250650ea53ac2e",
       "Set up your first hook": "e92a3f5584c0343e9b66cca1e66c992d35297b3406a9d24d2b46d78890e8c3df",
       "What you can automate": "313264b78a917a2344211a9e103a723b349d68e7182aa686be2ff25f01a82ab4",
-      "Get notified when Claude needs input": "a3637c3f0d87a9412c3a96536ef0482d1ab901aff0680d25e6368bc9a9d2b6ba",
+      "Get notified when Claude needs input": "c1d80fb9ef47bea8e135586c66bf798f5dc565443508f5ed686e35418c954927",
       "Auto-format code after edits": "999c5c213b1f8ea95b9cefa8010a64759181ec991c4157ae6b4569d1c2f187b2",
-      "Block edits to protected files": "ae968a4d0dcdb1d71014480d7f1913e9b789aace3a84bc33c1abf9f46a0dc3fa",
+      "Block edits to protected files": "b61da9cdd012dd9ae498c901407e262e4318aac25ff99638351175d92c58efac",
       "Re-inject context after compaction": "43def6eec38ba0a0a2e5bd8ac64520037b477b4a47a7310ec5702c3c13cd633d",
       "Audit configuration changes": "2c28b9c6d3395d111b3c6a5841d4986a0f5ab3074ce24d0191e3bf53a5a57af2",
       "Reload environment when directory or files change": "a3600c6fab9e1df1d9fbcf787da51d210a3009542a9aaa5f421212f8158c7630",
       "Auto-approve specific permission prompts": "605f2ff398536e2042e1adba970d712e5559821042b1262bff3c0824f2b34e85",
-      "How hooks work": "27316a033308624e6faa9ac24d3a1ebc5c7c2e218e656382b6d6cb4d9c360550",
+      "How hooks work": "664c3f621a708b11294d4188e9f8b9d48791c15f7f1d54a549a89d4a37eb36a8",
       "Combine results from multiple hooks": "dbd58ec2a58343e8f5aef78527731371bf586f79f2aee48c80b4b3c308c54de8",
       "Read input and return output": "a21c60aa09a4c5f7be0c4835340d1898d8520ed3214e14ae11442ced2f61360e",
       "Filter hooks with matchers": "f61d77decd5622730e9dd485e1f7210b84cee4d0ece28c743e15ac9b395d3d69",
@@ -1192,18 +1193,18 @@
       "UserPromptSubmit": "39a3d494c1459f3faf532cc391204853a90030c9a774a9c307a3fe516b31ab40",
       "UserPromptExpansion": "e052472dc5b4004fc67b30215ef77fb1ed30bb82bc9c51d202b8793bce2950d8",
       "MessageDisplay": "2253d606e2913c9a0cbedf3ba527e7545abeaf87bfa5a62fd54d155d79a1b04f",
-      "PreToolUse": "58077a7d29554f44eef964dcf09bb0d9ff09fc9fb9b7fcdae0bb0d82d3f4458f",
-      "PermissionRequest": "30fecd5339688195a5e7c36a7830d25babed8445319fbbcfcf26a0c7bbe17177",
-      "PostToolUse": "6acccdf303464a1a829a963b9a2d777ac898330d956de956ad6c39943d254687",
+      "PreToolUse": "c7d673fa518344a691f8623fbd9cd03f7de520052df53af64860ad6fafcc5602",
+      "PermissionRequest": "837e105e5aecde1bebb9717060d813faa02938735ef2c7add281caa306d9c90c",
+      "PostToolUse": "a1530aedd61bba0ffdc18b58bae335229c7dbeff3e31bba2099cd0c294c1b7f7",
       "PostToolUseFailure": "9adc5dfb95fd724215654dae86a50ced675f4d640cf86d2e3294eaddeac5401c",
       "PostToolBatch": "78c792fd6f29f5a649c08611c1a0f0bd05713346b6027bb6e09da21675c71bbd",
       "PermissionDenied": "dc6c5706bb120227cfc6ca9d76aa72fa34eaf3182cd6527d33462ec01e8bee7c",
-      "Notification": "7f8bc24124842ff9ea903738f4e1974706ef64060a4579f8cab278b853d45bbf",
+      "Notification": "146e72db98f1cf8c00f170f203d7ba642b9a97d09b05420e0e65445e1c91b9e7",
       "SubagentStart": "84aaca432656f2cfc01228f95ed962fdc85fa291db0630584e27261c47214f84",
       "SubagentStop": "9a88b419e97e0a7ebcad5f722370505fcc6eebd6312e0202ffafe33b8567bcb3",
       "TaskCreated": "6e3f91e08b5e7a380148baf8832617e6bdf5a5f90cba1c55818c5b435b016e23",
       "TaskCompleted": "c4bcfaaa40aecf52ef8f10cc88fbb1acd4ba915b4f9311205de75bfb4334e8b1",
-      "Stop": "f7d1bf4c1ded644ba4483c4f38af00ab53d1cfca355c8aaf959cc7b097fdac80",
+      "Stop": "e6d64a4099aa189b84afec07e3ff6dd620c431712877223ba460b80860b5c52d",
       "StopFailure": "7cbc56684d0f970ed3c5724f6a9bea448333ea4884c9de55a2ae76732dcf99ab",
       "TeammateIdle": "1982e45b87f7984ffd4362b0c067bb80274457454e731c39ceb9e2de927fc570",
       "ConfigChange": "cbbdfa26a546a5d83264a938d54a2564b6f45a30650c276bdfc5e2c9d1b1447b",
@@ -1214,24 +1215,24 @@
       "WorktreeRemove": "06207077504859373a29a4667ad5ff0d61cce5591476115874a756dcecc17b53",
       "PreCompact": "88b5b413ac307f1e99c6c961eec944fc0f284c71f2a570ceb43061315cddb22d",
       "PostCompact": "89521d7e9aaa5974f57230bf0e8b610d955c4207612d7f24e6be1824e7931070",
-      "PreModelSwitch": "59a108165f66b60599f33edda9936d40097e89998ee5ff4bd48d087c9c83f6eb",
+      "PreModelSwitch": "85112073dc593ec653a99730eeaf8a68824d5a4ce9a00e9273fe1604832f892c",
       "PostModelSwitch": "b36249b26fa2543c611b58df81244eada97a82723f6cf2984e07f95153de9c59",
       "SessionEnd": "e673c6431c47b62dd00663af2ed30bceb06de68df125374c48ebe4a23165b1a9",
-      "Elicitation": "7f10c638616cf25b8b7a958fa78ae198af6f0344f8c4f502e908a28a2de0c3b8",
+      "Elicitation": "4128b3de85626a7a279b0b6d193ed1711c7518a0ad8051f2aa87e720b9f85198",
       "ElicitationResult": "63b33dacf63fa3e3877084795a761624514d8af7299124db4d47acd2a81c9534",
-      "Prompt-based hooks": "c69f4e2a78de7b69951670851b7b2951130dfc7c6d341bd3e96922d7b91069a5",
+      "Prompt-based hooks": "55aab5c36ee24896ea00e3c659ee2c50d2373a68c691c9e2d431c9baa7dc0ba0",
       "How prompt-based hooks work": "1d6f7f1b25138747ae78c95c8238e5775768250ffef3474320cef054c110de53",
       "Prompt hook configuration": "79916ce628da8107f8696dd39e97a67c6f2d0d774deafa082ec051c2e4dbf752",
-      "Response schema": "77edacb099d734ebda29692f89962040a08051f88c8fdf577d9a008e2a75898e",
+      "Response schema": "b836cc4a23405a4585a5965a2d1ff6a341395119d8dd9c9012d5d0b1ae556a14",
       "Check multiple conditions before stopping": "5d691aede9d964441cac7366d5e9bc6ea46e73da854430b1f17d3b3a686228ea",
       "Agent-based hooks": "bc54f91310b194515cd5669f21dd5863a61039a7e7ff55b50a4b059ffeb87f56",
-      "How agent hooks work": "9d5235c75e2f9abd57749ff12d934ef0b02138bf27f5cb3b4b89ea503e26ac65",
-      "Agent hook configuration": "b17c7d2a7c4e21dd6748d34fb5be1b808f2220a277cf350e35bdb6e8b13a3568",
-      "Run hooks in the background": "8fc62898364347e63fba0aa7c84b34effb59951e8fb2aa3e5bcbb4ee82b0195b",
-      "Configure an async hook": "631064281d8cdb4deca11f924458d41b437213479c50e295db466ce46fa7a1d3",
+      "How agent hooks work": "ef7e43e6cca7e0cf4087d73d2bcef8e20abb8507bdd2778e9710e54239a50678",
+      "Agent hook configuration": "4a62822495f9b732492d5734681c7af12f7e1a98738ec313971db20b24486453",
+      "Run hooks in the background": "e4f92da7fa8e083ef3cc1d815cacfa2f43119c2b94ebdc1956c6ed73edf8faa3",
+      "Configure an async hook": "b6d22eecf7072a1effeaf66c4e31a6bcaacef55397d73676c2a23704482666fa",
       "How async hooks execute": "bf4ceb025bf241846738b59756cddddf931be8a848870a92be89caaa52a2efa1",
       "Run tests after file changes": "3b95f4cdd273c7cf9164f4ad9d87442d1e2291041ac1ed513ea5eb6fbabff118",
-      "Limitations": "758efa0c2c501140394bfabd6cbb139b092b5909d94b6a40e89952591ecfae8a",
+      "Limitations": "37608142fc354c94f5340f6508a4e31bcd8760c244de9973a9f297ed84fe1124",
       "Security considerations": "6e52ffe2eb32f24c3da41be6515e30d32f04893760a74418c599ff88970c5305",
       "Disclaimer": "eb4aa2ed02279296951965ddd3c2ad78d74a94ee282e7dbd495e0c0191e652d9",
       "Workspace trust": "3ccf2f6da836aba18f8e0706b18d2a05fc70d86f58cd1504258533077efd22f1",
@@ -1239,7 +1240,8 @@
       "Windows PowerShell tool": "1e1489d2730bae59ae73ab6072548c245d4420478a7ebce99a532f17d84c5da3",
       "Reference scripts by path in PowerShell hooks": "36f7b45975d63649ea0c3d0e1d319ece4d35c99b1b7473fdecb73a9643e1156c",
       "Debug hooks": "8b85f6b17afc5bbbc194ca9196da3ac78a8a4861f3a2ee4b74ea5c8407b45c4f",
-      "PreSkillShellCommand": "0d2bdae9b034d9b6e4c7ba010d0dd44c432d037872493a57f0cd1501de6c8c34"
+      "PreSkillShellCommand": "0d2bdae9b034d9b6e4c7ba010d0dd44c432d037872493a57f0cd1501de6c8c34",
+      "Interrupt": "0c5885e490787cebdfea28e9f6be5b8ddece96e05faf79d934aa42df46417cf2"
     },
     "https://code.claude.com/docs/en/settings-reference": {
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
@@ -2209,7 +2211,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 16,
+    "https://github.com/openai/codex/pull/39837": 17,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2224,7 +2226,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 3
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 4
   },
   "kept": [
     {
@@ -4650,6 +4652,25 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Prompt-based hooks",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "Not handled: a settings file that fails the client's checks, which Claude Code leaves out when the user picks that at start, and one bad entry, such as an unknown hook event, which it skips; Kitden still shows their hooks (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Agent hook on PermissionRequest is skipped by Claude Code",
+      "changed": "An unsupported hook type on an event is skipped by Claude Code; Kitden still shows such hooks as active.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees an agent hook on PermissionRequest as running, but it never runs and permissions proceed without it.",
+      "systems": "not checked",
+      "why": "The row already states Kitden shows hooks Claude Code skips for bad entries; this is another such case (an unsupported hook type on an event). hook_items and _apply_hooks_rule show no per-event type check, but hook_items is not visible in full, so this is not certain.",
+      "fix": "In the hook reading code (hook_items in src/kitden/clients/base.py, applied from src/kitden/clients/claude_code.py), mark an agent-type hook on PermissionRequest as off with a reason such as 'Off: PermissionRequest does not support agent hooks'.",
+      "sure": false
     }
   ],
   "urgent": {
@@ -4829,13 +4850,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "cc1e1ee626b1ba00a78669da1e5c5ed66960c6c2ffa19f23610d70c01b7152bd",
-      "changed": "2026-12-12",
+      "hash": "033fe27524b364b3807f9ff0d14157273d826d0c0e4ddd013271ab8acb5001c5",
+      "changed": "2026-12-13",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "9c04dc7f046ceb793be747c9b8a623652bab372450bdc7d84a4504a1fd65e148",
-      "changed": "2026-12-12",
+      "hash": "0166a7fe3a994cccf949bec4aeb1fbbdff4df7fe0db4d4afd2a0baa163656bc9",
+      "changed": "2026-12-13",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -4914,8 +4935,8 @@
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx": {
-      "hash": "d4b48b322e12127aa226e06eebf64fa31fbde88ff0fd038e5d3e5aacf1cdc321",
-      "changed": "",
+      "hash": "4145cf617f5fc59e35b4e62c7bfe0edf3cad3d0eb5d43a77ae6a11b70652d77c",
+      "changed": "2026-12-13",
       "unstable": false
     },
     "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows": {
@@ -4931,7 +4952,7 @@
   },
   "stale_week": "2026-W50",
   "feed": {
-    "day": "2026-12-11",
+    "day": "2026-12-12",
     "wait": [
       {
         "day": "2026-12-08",
@@ -5295,12 +5316,13 @@
         ]
       },
       {
-        "day": "2026-12-08",
+        "day": "2026-12-12",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
         "product": "claude-code",
         "sections": [
-          "`fallback_check` in `metadata.user_id`"
+          "`fallback_check` in `metadata.user_id`",
+          "`cc_entrypoint` in `metadata.user_id`"
         ]
       },
       {
@@ -5595,26 +5617,7 @@
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/eval-builder",
-      "https://code.claude.com/docs/en/sandbox-admin-config",
-      "https://code.claude.com/docs/en/sandbox-reference",
-      "https://code.claude.com/docs/en/sandbox-setup",
-      "https://code.claude.com/docs/en/sandbox-troubleshooting",
-      "https://docs.grok.com/build/agents-window/models/gpt-6-3-astra",
-      "https://docs.grok.com/build/agents-window/origin/gt-cli",
-      "https://code.claude.com/docs/en/cloud-environments",
-      "https://code.claude.com/docs/en/code-review-local",
-      "https://code.claude.com/docs/en/desktop-ios-simulator",
-      "https://code.claude.com/docs/en/glossary",
-      "https://code.claude.com/docs/en/llm-gateway",
-      "https://code.claude.com/docs/en/sandboxing",
-      "https://docs.grok.com/build/agents-window/cloud-agent/setup",
-      "https://docs.grok.com/build/agents-window/enterprise/opentelemetry-export/wire",
-      "https://docs.grok.com/build/agents-window/vulnerability-remediation",
-      "https://learn.chatgpt.com/docs/enterprise/workspace-model-availability",
-      "https://learn.chatgpt.com/docs/long-running-work",
-      "https://learn.chatgpt.com/docs/models",
-      "https://learn.chatgpt.com/docs/security/plugin"
+      "https://code.claude.com/docs/en/llm-gateway-protocol"
     ]
   }
 }
