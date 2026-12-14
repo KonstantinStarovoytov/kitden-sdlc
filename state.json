@@ -459,7 +459,8 @@
       "2.1.340": "4634626c706f029440b8afefdd08de50e73d21d7a1d4431b2e4a5690178fe934",
       "2.1.341": "1e1762e57d87cfc731f22d732758b058ace65f00efe191ba70ea02a3c9ce58b8",
       "2.1.346": "528dc1828710bd4242929edb2c5957e0b26036f73140862a5a6f1ebf64af837e",
-      "2.1.345": "f7b1a5c95aa01cd387903124d5ef1da1a383e2e2dd36819451d5a249b5f48013"
+      "2.1.345": "f7b1a5c95aa01cd387903124d5ef1da1a383e2e2dd36819451d5a249b5f48013",
+      "2.1.347": "cdc3d6fcabbbf40cb1ef69aaba8247fff046f3af48a97a6f6514036b63bb9893"
     },
     "cursor-changelog": {
       "": "e5b8f5c5c6ee09b9887426171dee28823bb5185e4c32b8ba55d6e5e58e1c7b42",
@@ -950,15 +951,15 @@
       "Auto-approve specific permission prompts": "605f2ff398536e2042e1adba970d712e5559821042b1262bff3c0824f2b34e85",
       "How hooks work": "664c3f621a708b11294d4188e9f8b9d48791c15f7f1d54a549a89d4a37eb36a8",
       "Combine results from multiple hooks": "dbd58ec2a58343e8f5aef78527731371bf586f79f2aee48c80b4b3c308c54de8",
-      "Read input and return output": "a21c60aa09a4c5f7be0c4835340d1898d8520ed3214e14ae11442ced2f61360e",
-      "Filter hooks with matchers": "f61d77decd5622730e9dd485e1f7210b84cee4d0ece28c743e15ac9b395d3d69",
+      "Read input and return output": "7445611cdb64f49185f715a69124536e056006275206fc9a727994c530974a6b",
+      "Filter hooks with matchers": "0364acc032c0bd1a4a39d0c05963cdabd96275c2232ab3405666bd9c855ecdbb",
       "Configure hook location": "54946e1e69a747224dd894564021f1ea71e811bcad346607c4e0d193f4f6e16a",
       "Prompt-based hooks": "f0f556b95a5da2d11f8fd76b90bdc3299ef3da026a34873dd1712100307cd0d4",
-      "Agent-based hooks": "d6d35042c07ea1ca97dbdfd431113faae08b082076e6c0bba82666c18e25188a",
+      "Agent-based hooks": "141250385d410e35745268780deaab87db856ef31fd2d693d064e6d76c573e55",
       "HTTP hooks": "236325e66cf40a842bbe3dc7f335de3954417eb9337d49bb11afadf0d75c191a",
       "Limitations and troubleshooting": "2296bc3e04321b1f6f056ed52bdecda34ccb33ebf37f3c4a5cf46d994cab21e9",
-      "Limitations": "f51028d3aeca2ecbbbd55e522c3720366da8421d31df5902b28c356fcc0f9e90",
-      "Hooks and permission modes": "713619766e01801b749d302185717386d0fe55907d1e1e09c31edf2ec4317f10",
+      "Limitations": "2c12ae3991752cea1dcf1f202e9f99b9f5ba138dbba6fccc62fffce09bb663d9",
+      "Hooks and permission modes": "ccb388d623544952ec639fd05f2b9f2fcc693ee3ae34052dab90eafc1a6d4525",
       "Hook not firing": "b37d2fea2441b863b3f7c888e37ef08019ff7603ff239e00e1fc2cc9a199406b",
       "Hook error in output": "5368bcf48e5d434d788871e603885d4092b7c26a98af1c447ffb66ad3d25ddf0",
       "`/hooks` shows no hooks configured": "62d192f2bb30099ab838c96263259a67416729deb1a0be51541c5b2c470db63d",
@@ -1544,7 +1545,7 @@
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
       "Variables": "80fc17636e842392f1cf287b5fb1ce8adcd27f6bbc14fbf44a1601b4b9111973",
       "What the subprocess environment scrub removes": "b7168d8f9d51d11d48ab4f0af5500deaab5b40cd349525bf16467af978380828",
-      "Features that need feature-flag fetching": "87f10a38b55c4835ad1812d8b0dbd14d9960ff1d5911ec6cfbafb3ae5ebcabdb",
+      "Features that need feature-flag fetching": "1f0be75b6541ef23c1553bc5912697036a93ae09f2d17dcce62f5ad54082f3c7",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
       "See also": "7f644a410fd4c957ed9648c6a85f4b3f228a9717428e3bba4d6a4766651a4c84"
     },
@@ -1847,7 +1848,7 @@
       "`AbortError`": "04be24a45f6cbd46fd5aaf3dc0dba6ccaeca25e8303ff67c4fc7018aaf80367e",
       "Sandbox Configuration": "822fe7d278d5a2f7bbb8d113e57f45d0111d874f330255d6690c723d4f23a139",
       "`SandboxSettings`": "e21a3f31a6b39f2398ebb2628dbc61a3cd73233319b8a70af62cd966645a6460",
-      "`SandboxNetworkConfig`": "e5488f016258fb6c8d449a60176c186280d1eb51e07a09d0a9f2188072e252ad",
+      "`SandboxNetworkConfig`": "c583da8730fd54a2e301fdd53de0d059a0d3808f6062e0c3388ffeb19d836d77",
       "`SandboxFilesystemConfig`": "947479b64332e36831651cb6fff61cf2a1bb4eda8f7b212da2c13fa3930d5522",
       "Permissions Fallback for Unsandboxed Commands": "7c853ea81dfc814e2343014d643c64ba58651e597bc898fdb68e89ca9a044db4",
       "See also": "f7cfc6f802a91bace02b8def3dd70921b56cb99433a0f909870ba64f9307bbe7"
@@ -1872,27 +1873,27 @@
       "See also": "03f1f883d1054ea3a510aaefda03b6435674885561b7168b83c45f338c066af3"
     },
     "https://code.claude.com/docs/en/managed-mcp": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
-      "Control MCP server access for your organization": "c3d3313db4ee11b16c243dc53f4a293a5577dbf29322135d808b517132331a71",
-      "Choose a pattern": "a9549d1886a6c9eff81e7d69ec170f737ed834519bdb7b2402a149b63d90250b",
-      "Exclusive control with managed-mcp.json": "6610ab4c82ae8d7c842e91c062405cb01cb026fa42e577db925975edec905d51",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
+      "Control MCP server access for your organization": "4625c2935001dc19e5eb3bfe4284c4e5572b2d2553c5a95fb4189fb48ce40f58",
+      "Choose a pattern": "dc6425fb0307a97cfa75f7192a5a559bfe832e783f07eeaf0153525154270ecd",
+      "Exclusive control with managed-mcp.json": "87d890a34f3c4a882e0caf726a7f68283d009db4c183202b2dd01be87fc953af",
       "Deploy managed-mcp.json": "d721d7471eae0931a1835415d75c7b69c74ac81c8fc8621161eb11f87305ba8e",
       "Authenticate with per-user credentials": "dd1e6540a5fcd1820216d041a2f2700478710411e837239623c142a93f3eaf7d",
       "Servers passed with `--mcp-config` or `--strict-mcp-config`": "7b8dfa87f5568c2b93d2bdee80b756ab02b080f88b52f0be6167ceeecd8c6788",
-      "How allowlists and denylists apply to the managed set": "a93c5a54cc8d8ba5ce364f7ede012864acd26ee0e73dd32c99d01c09e212bc34",
+      "How allowlists and denylists apply to the managed set": "f4e37d6038cd47f6d56562f29259b767d572f8778ba27f4cfcbc35febf40b1a8",
       "Validate the configuration": "19523852409a8864fcadf89cb1031137f78873fe11333b5e4406300a2342feab",
-      "Disable MCP entirely": "d80202162812cc30dc6a6345b1d23f385966d2629aaf2c93e5b22d9248de6762",
+      "Disable MCP entirely": "c0121ce7799c9db57b4eff8c433133a6921fe060a56f2e678e2eecb8655c972f",
       "Allow claude.ai connectors alongside the managed set": "952aacde1b1e42493cab5889cc49f5939363dd57a52ffaf923b5a0ccb6e09299",
       "Allow Claude in Chrome alongside the managed set": "5f59906f653e3442bb06b824bc6155aaf3e11529ac4774e68c3bfcbddaee30f3",
       "Provide servers through managed settings": "3a1b06c7da6ed1a35cd4870d3f7426ca169fb84f75f90d221c141653fb61b1d9",
       "What an entry can contain": "25e5d37d9d04f65ca28c364f6313da1ac0a0a80dd763492a547305d071818e5d",
-      "How provided servers load": "e9e232d59de48ed9255dafed60cc3ee5ff0f639e0c3e7259ffa65adab9bb74f7",
+      "How provided servers load": "4a9686ffdfbe8711db43b9e1c1dd27a0ff52cc1c1b8c58a2f425c2dee2dc45f6",
       "What users can see and change": "30b4973586a7fa26397835f95aa636378d3c72751d76705a2c71787998f74b11",
       "Where `managedMcpServers` applies": "b4c535436e3b7de5c9947e68c3d410ae10e97e2872f7dc59e22938649eb06a84",
       "When provided servers connect": "a25e5b55e3179f89e3ca2e33e9a5ae27e2a38a49eb322b89fc2e61759a03ec67",
-      "Policy-based control with allowlists and denylists": "351bb951a3617b8a72bbc2457c1e77cc8e1351651bbf552f00dbcdee14873c7d",
-      "Match servers by URL, command, or name": "875cb30901f82604efc5eb4b3ef852565bb12efe0aacd0c6869518c41545d2f4",
-      "How a server is evaluated": "6ea284008be507faec00495cf779fa80627dc529b2e10e9de44cfce2db4dd071",
+      "Policy-based control with allowlists and denylists": "7a45e8c480026b2bfdca2dd3e0d8c863e41bc2c26d234c4aeb893e459d7d87bd",
+      "Match servers by URL, command, or name": "a8fcf45f4e70ca8e09ea067b6e25ea34b7edde62d2264f79147dc45243725d5b",
+      "How a server is evaluated": "1f6709c91d6a8c8be0cd4202f3e39c34bdfe88d234bba185d03ade8fa6ef3089",
       "Example configuration": "fc272bcc0dd8af9adae19c43642331ee2f3744e08d2ad42281a7bcc7727c2194",
       "Restrict the allowlist to managed settings only": "03b140e7094852eae489de8ad92acb018f7a485626a1e9c339d663b822e1f175",
       "How restrictions appear to users": "a3643a996e11a64fa6c59526a893cb04be355995d9eb311538dca7cf52868821",
@@ -2211,7 +2212,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 17,
+    "https://github.com/openai/codex/pull/39837": 18,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2226,43 +2227,9 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 4
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 5
   },
   "kept": [
-    {
-      "piece": "https://code.claude.com/docs/en/hooks#Hooks in skills and agents",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/hooks",
-      "row": "",
-      "files": [],
-      "title": "strictPluginOnlyCustomization managed setting locks hooks to plugins",
-      "changed": "A managed setting, strictPluginOnlyCustomization, can lock hooks (and other customization) to plugins and managed settings, so hooks in the user's own settings files and skill frontmatter do not run.",
-      "effect": "gap",
-      "severity": "major",
-      "user_gets": "Kitden shows hooks from settings files as active even when this managed setting stops them from running.",
-      "systems": "not checked",
-      "why": "No row covers strictPluginOnlyCustomization; CC-39 covers only disableAllHooks, and CC-37 only names the hooks key of settings files.",
-      "fix": "Read the strictPluginOnlyCustomization setting from managed settings and mark non-plugin hooks as off when it locks hooks.",
-      "sure": true
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/memory#Choose which instruction files load",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/memory",
-      "row": "",
-      "files": [],
-      "title": "Project instructions setting via pluginConfigs decides which instruction files load",
-      "changed": "A built-in plugin cc-plugin-agents-md@builtin with an instructionFiles option in pluginConfigs in ~/.claude/settings.json decides whether CLAUDE.md, AGENTS.md or neither load.",
-      "effect": "gap",
-      "severity": "major",
-      "user_gets": "Kitden does not show AGENTS.md files Claude loads, nor that managed-only or claude-md settings exclude CLAUDE.md and rules files it lists.",
-      "systems": "not checked",
-      "why": "No row covers the pluginConfigs key or the instructionFiles setting that selects which instruction files load, nor the built-in plugin.",
-      "fix": "Read pluginConfigs.\"cc-plugin-agents-md@builtin\".options.instructionFiles (and the older agents-md@builtin ID) in user settings to decide which instruction files load.",
-      "sure": true
-    },
     {
       "piece": "https://code.claude.com/docs/en/settings-reference#Settings index",
       "client": "claude-code",
@@ -2312,6 +2279,23 @@
       "systems": "not checked",
       "why": "No row covers deniedMcpServers; CC-10 and CC-11 cover only the enabledMcpjsonServers, disabledMcpjsonServers and disabledMcpServers keys.",
       "fix": "Read deniedMcpServers from every settings file and mark matching servers as blocked.",
+      "sure": true
+    },
+    {
+      "piece": "codex-releases#rust-v0.175.0",
+      "client": "codex",
+      "version": "rust-v0.175.0",
+      "url": "https://github.com/openai/codex/releases",
+      "row": "",
+      "files": [],
+      "title": "Codex plugin hooks declared in plugin.json",
+      "changed": "Codex plugins can declare hooks in their plugin.json manifest.",
+      "effect": "gap",
+      "severity": "major",
+      "user_gets": "Hooks that a Codex plugin contributes are not shown in Kitden.",
+      "systems": "not checked",
+      "why": "No Codex row is about hooks; the hook rows are for Claude Code and Cursor.",
+      "fix": "Read the hooks key of each installed plugin's .codex-plugin/plugin.json and list them with their approval state.",
       "sure": true
     },
     {
@@ -2433,6 +2417,21 @@
       "files": [],
       "version": "",
       "url": "https://cursor.com/help/customization/rules"
+    },
+    {
+      "effect": "unknown",
+      "severity": "medium",
+      "sure": true,
+      "title": "Cannot read https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md for 3 days",
+      "client": "claude-code",
+      "changed": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md could not be read",
+      "why": "The watcher cannot see new changes from this source.",
+      "user_gets": "Nothing yet.",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
     },
     {
       "piece": "https://code.claude.com/docs/en/memory#Organize rules with `.claude/rules/`",
@@ -2639,6 +2638,108 @@
       "sure": true
     },
     {
+      "piece": "https://code.claude.com/docs/en/settings-reference#`allowManagedPermissionRulesOnly`",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "row": "",
+      "files": [],
+      "title": "allowManagedMcpServersOnly managed setting restricts MCP servers",
+      "changed": "A managed setting allowManagedMcpServersOnly decides which MCP servers are allowed to load.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden may show MCP servers as on that the organization's allowlist setting stops.",
+      "systems": "not checked",
+      "why": "CC-72 names allowedMcpServers and deniedMcpServers but no row covers allowManagedMcpServersOnly, which decides which servers load.",
+      "fix": "Read allowManagedMcpServersOnly from the organization's managed settings and show non-managed MCP servers as Off when it is true.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/claude-directory#Explore the directory",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/claude-directory",
+      "row": "",
+      "files": [],
+      "title": "Workflows folder .claude/workflows as a source of slash commands",
+      "changed": "Project `.claude/workflows/` holds `.js` workflow files that load at startup when workflows are on, and each runs as a `/<name>` command.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show saved workflows that load as commands in a project.",
+      "systems": "not checked",
+      "why": "No row covers `.claude/workflows/`; it is a different folder and kind from skills, commands, agents and rules.",
+      "fix": "Read `.js` files in `<project>/.claude/workflows/` and show them as loaded items.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/claude-directory#Explore the directory",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/claude-directory",
+      "row": "",
+      "files": [],
+      "title": "Output styles as a source of instructions with outputStyle setting",
+      "changed": "The doc describes custom output styles kept for the user and for projects, chosen with the `outputStyle` settings key; a project style wins over a user style of the same name.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show which output styles are installed or which one the `outputStyle` key selects, though they change what instructions the client loads.",
+      "systems": "not checked",
+      "why": "No row covers output styles or the `outputStyle` key; the instruction-file rows name CLAUDE.md, rules, commands and agents only.",
+      "fix": "Read the output style files in the user and project `.claude` folders and the `outputStyle` key of the settings files.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/claude-directory#Cleaned up automatically",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/claude-directory",
+      "row": "",
+      "files": [],
+      "title": "plugins/mcpb folder holds extracted MCP bundles for plugin servers",
+      "changed": "Plugins can declare packaged MCP bundles (mcpb), which Claude Code extracts into plugins/mcpb/.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "MCP servers that plugins ship as mcpb bundles are not shown.",
+      "systems": "not checked",
+      "why": "No row covers MCP bundles of plugins or the plugins/mcpb folder.",
+      "fix": "Read plugins/mcpb and the plugin manifests' mcpb declarations to list those MCP servers.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "",
+      "files": [],
+      "title": "Mods: plugins that register JavaScript function hooks",
+      "changed": "Claude Code has a new kind of plugin, a mod, that registers hooks as JavaScript functions run in its own process and can draw in the interface.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show mods or the function hooks they register.",
+      "systems": "not checked",
+      "why": "No row covers mods; the hook rows cover settings-file hooks and hooks/hooks.json, not function hooks from mods.",
+      "fix": "Read the mod files of installed plugins, and the settings that enable mods, to list their function hooks.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#Disable MCP entirely",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "",
+      "files": [],
+      "title": "desktopMcpServersListScope setting for Desktop MCP server lists",
+      "changed": "A setting desktopMcpServersListScope decides whether Claude Desktop's own lists of allowed servers apply to Desktop servers in local Code tab sessions.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show that Desktop servers are stopped or allowed by this setting.",
+      "systems": "not checked",
+      "why": "No row covers desktopMcpServersListScope; CC-66 only covers claude_desktop_config.json servers and CC-75 says allowedMcpServers is not read.",
+      "fix": "Read desktopMcpServersListScope and the Desktop-side allowedMcpServers and allowManagedMcpServersOnly to mark Desktop servers on or off.",
+      "sure": false
+    },
+    {
       "piece": "https://learn.chatgpt.com/docs/config-file/config-reference#`config.toml`",
       "client": "codex",
       "version": "",
@@ -2713,6 +2814,84 @@
       "systems": "not checked",
       "why": "The quoted line only adds that the skill is also blocked from subagent preload and scheduled tasks. This does not change the auto-loading meaning that waits_to_be_asked() relies on. The boolean-variant claim is not in the quote, so Kitden's wrong output cannot be named.",
       "fix": "",
+      "sure": false
+    },
+    {
+      "piece": "claude-code-changelog#2.1.347",
+      "client": "claude-code",
+      "version": "2.1.347",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "row": "`CLAUDE_CONFIG_DIR` replaces `~/.claude`: settings, plugins and chats; not set, or empty, the folder is `~/.claude`. Wherever this table says `~/.claude` or `~/.claude.json` for Claude Code, Kitden uses that folder. It reads the variable only from its own environment, not from the `env` of a settings file (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "title": "CLAUDE_CONFIG_DIR set: ~/.claude instructions no longer load",
+      "changed": "With CLAUDE_CONFIG_DIR set, instructions in ~/.claude no longer load; only the moved folder's CLAUDE.md and rules are read unless the user imports or links them.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "The user may see instruction files from ~/.claude presented as loaded, or the imported ones missing, but the code shown does not decide that, so the real effect is unclear.",
+      "systems": "not checked",
+      "why": "claude_folder.py only resolves paths and never decides which instruction files load. Whether Kitden lists ~/.claude/CLAUDE.md as loaded depends on scan code that was not provided, so the wrong output cannot be pinned to a specific line.",
+      "fix": "Check the instruction-file scan code for the CLAUDE_CONFIG_DIR case. When the variable is set, read only the moved folder's CLAUDE.md and rules, and follow an @~/.claude/CLAUDE.md import or a rules link if present. Then update the row in the table.",
+      "sure": false
+    },
+    {
+      "piece": "claude-code-changelog#2.1.347",
+      "client": "claude-code",
+      "version": "2.1.347",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "row": "Chats, skills, `CLAUDE.md`, `rules`, `commands`, `agents` and `skills/synced` in a moved folder were not seen on an install; `~/.claude/local` (the old place of the command) is taken not to move",
+      "files": [
+        "src/kitden/clients/claude_folder.py",
+        "src/kitden/changes/client_cli.py"
+      ],
+      "title": "CLAUDE_CONFIG_DIR stops loading ~/.claude instructions",
+      "changed": "Row states what lives in a moved folder (CLAUDE.md, rules); the note changes which instruction files load when it is set.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "In the common case the user sees the right instruction files, but an @-import or a rules symlink pointing to ~/.claude may be missing from Kitden's view.",
+      "systems": "not checked",
+      "why": "claude_folder() already takes only the moved folder when CLAUDE_CONFIG_DIR is set, which agrees with the new behaviour. The quote does not show that Kitden mishandles the optional import or link, so no wrong output can be named from the code given.",
+      "fix": "Check whether the instruction-file scan follows @-imports and symlinked rules folders from a moved config folder. Update the row text to say that ~/.claude instructions no longer load under CLAUDE_CONFIG_DIR.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How provided servers load",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "The organization's `managed-mcp.json`, in the same folder, holds its MCP servers under `mcpServers`; Kitden lists them read-only. With this file only its servers load: every user, local, project and plugin server is Off with the organization's reason. Also seen on an install, version 2.1.334 on Linux (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "title": "managed-mcp.json loads together with provided servers",
+      "changed": "With provided servers also deployed, managed-mcp.json servers load together with them, rather than only managed-mcp.json servers loading.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Kitden may show plugin servers as off when managed-mcp.json is present, but the quote does not say what the client loads. The provided servers may be ones Kitden does not list.",
+      "systems": "not checked",
+      "why": "The quote adds loading of 'provided servers' next to managed-mcp.json servers, but does not define them or say whether they are plugin or user servers. Kitden's `cut` in _apply_org may or may not conflict with this, and that cannot be told from the quote.",
+      "fix": "Check the managed-mcp docs to see what 'provided servers' are. If they include plugin or user servers, narrow `cut` in _apply_org in src/kitden/clients/claude_code.py and update the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How provided servers load",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Provided servers keep loading under the mcp lock",
+      "changed": "Provided servers keep loading under strictPluginOnlyCustomization mcp lock.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Possibly a server shown Off under an mcp lock that Claude Code still loads, but the note does not make that clear.",
+      "systems": "not checked",
+      "why": "_apply_org marks user, local and project MCP servers off when 'mcp' is in the locks (the `server and \"mcp\" in locks` clause). The quote only says 'provided servers' keep loading, which may mean plugin or managed servers that Kitden already leaves alone, so no wrong output can be named.",
+      "fix": "Check what 'provided servers' means in the Claude Code docs on a real install. If it covers the user's or a project's own servers, stop _apply_org in src/kitden/clients/claude_code.py from turning them off under the mcp lock.",
       "sure": false
     },
     {
@@ -4011,6 +4190,392 @@
       "sure": false
     },
     {
+      "piece": "https://code.claude.com/docs/en/mcp#Execute MCP prompts",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "A server the user configured is spelled in a tool's name by the plugin rule too: every character outside `A-Z`, `a-z`, `0-9`, `_` and `-` becomes `_`. The docs give only `.` and spaces for such a server; Kitden takes the rest to be the same",
+      "files": [
+        "src/kitden/context/claude_tools.py",
+        "src/kitden/views/context_view.py"
+      ],
+      "title": "Docs state full server-name sanitizing rule for MCP prompt commands",
+      "changed": "The docs now state the full rule (every character outside A-Z, a-z, 0-9, _ and - becomes _) for a server's name in the prompt command form, which bears on the row's guess about user-configured servers.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's behaviour is unchanged; the row's note that this is a guess is now backed by the docs for the prompt command form.",
+      "systems": "not checked",
+      "why": "wire_name() already applies the full rule the docs now state, so Kitden shows nothing wrong. The row's claim that the docs give only . and spaces is no longer true, though the quote covers the prompt command form, not tool names.",
+      "fix": "Update the row in the facts table to say the docs state the full rule for the prompt command form, and change its source from guess to docs, noting that it is confirmed only for the prompt form.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings#Fix a broken settings file",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings",
+      "row": "Not handled: a settings file that fails the client's checks, which Claude Code leaves out when the user picks that at start, and one bad entry, such as an unknown hook event, which it skips; Kitden still shows their hooks (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code skips invalid settings entries and keeps the rest",
+      "changed": "Describes how a settings file with a bad entry (unknown hook event) is skipped and the rest stays in effect, and a file with invalid JSON or schema errors can be left out; this is what the row says Kitden does not handle.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "No new error: Kitden still lists hooks with an unknown event name that Claude Code skips, as it did before this change.",
+      "systems": "not checked",
+      "why": "The quote describes behaviour the row already lists as not handled, so Kitden was wrong the same way before and the change adds nothing new. The row's date and wording may need a refresh, but no code behaviour changes.",
+      "fix": "Optionally update the row in the client notes to cite the Settings Warning wording; no code change is needed in src/kitden/clients/claude_code.py.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings-reference#Settings index",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings-reference",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "allowedMcpServers listed as settable in any settings file",
+      "changed": "The index lists allowedMcpServers with scope Any file, while the row says Kitden does not read it; it can be set in user, project, local or managed files.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's picture of MCP servers is unchanged. It still does not apply the allowlist, as the row states, so the row's wording on where the key may live is only slightly stale.",
+      "systems": "not checked",
+      "why": "The quote only says which files may hold allowedMcpServers. It does not say the client now enforces anything new, and the code did not read this key before either. The row still says 'Not read', which stays true, but its scope note may be incomplete.",
+      "fix": "Optionally update the row and the comment near _approval/_apply_org in src/kitden/clients/claude_code.py to say allowedMcpServers can be set in any settings file, and that Kitden still does not read it.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`Query` object",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "SDK applyFlagSettings merges session-only settings at runtime",
+      "changed": "Settings given for one session can also be merged at runtime through the SDK, another way for session settings Kitden does not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still shows what the settings files say; the row's list of unread session-only sources lacks the SDK runtime route, which adds nothing for most users.",
+      "systems": "not checked",
+      "why": "The code only reads settings files and ignores the flag settings layer, as the row says. applyFlagSettings is one more session-only source in that layer, so Kitden's behaviour is unchanged and only the row wording is incomplete. It is also an SDK method, not the installed client program.",
+      "fix": "Optionally add the SDK's applyFlagSettings to the row's list of unread session-only settings sources; no code change in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "row": "Not read: a plugin's hooks in `hooks/hooks.json`, which run while the plugin is on (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code plugins can register function hooks (mods) besides hooks.json",
+      "changed": "Plugins can register hooks as JavaScript functions run inside Claude Code, not only in hooks/hooks.json; the row says plugin hooks are read from hooks/hooks.json.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's list of hooks stays as before. It still omits plugin hooks, and it also omits the new function hooks of mods, which the row does not mention.",
+      "systems": "not checked",
+      "why": "The code and the row both leave plugin hooks unread, and the change keeps hooks/hooks.json working as before. It only adds a second kind of plugin hook that the row does not mention, so the row is incomplete but not wrong.",
+      "fix": "Add a note to the row in the client table that plugin mods register function hooks in the Claude Code process, which Kitden does not read either.",
+      "sure": false
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "docs/en/permissions changed after its facts were checked",
+      "client": "claude-code",
+      "changed": "The page changed on 2026-12-14, after this fact was checked: CC-53.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://code.claude.com/docs/en/permissions"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "docs/build-skills changed after its facts were checked",
+      "client": "codex",
+      "changed": "The page changed on 2026-12-14, after these 9 facts were checked: CX-17; CX-21; CX-23; CX-24; CX-25; CX-33; CX-54; CX-56; CX-61.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://learn.chatgpt.com/docs/build-skills"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "build/agents-window/mcp changed after its facts were checked",
+      "client": "cursor",
+      "changed": "The page changed on 2026-12-10, after these 4 facts were checked: CU-01; CU-02; CU-03; CU-04.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.grok.com/build/agents-window/mcp"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "build/agents-window/plugins changed after its facts were checked",
+      "client": "cursor",
+      "changed": "The page changed on 2026-12-10, after these 2 facts were checked: CU-12; CU-13.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.grok.com/build/agents-window/plugins"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "build/agents-window/rules changed after its facts were checked",
+      "client": "cursor",
+      "changed": "The page changed on 2026-12-10, after this fact was checked: CU-21.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.grok.com/build/agents-window/rules"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "build/agents-window/hooks changed after its facts were checked",
+      "client": "cursor",
+      "changed": "The page changed on 2026-12-10, after this fact was checked: CU-23.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.grok.com/build/agents-window/hooks"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "publishing/troubleshooting changed after its facts were checked",
+      "client": "Store rules",
+      "changed": "The page changed on 2026-12-10, after this fact was checked: PyPI (project.description in pyproject.toml), line 169.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.pypi.org/publishing/troubleshooting/"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "project-management/storage-limits changed after its facts were checked",
+      "client": "Store rules",
+      "changed": "The page changed on 2026-12-10, after this fact was checked: PyPI (project.description in pyproject.toml), line 172.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.pypi.org/project-management/storage-limits/"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "modelcontextprotocol-io/github-actions.mdx changed after its facts were checked",
+      "client": "Store rules",
+      "changed": "The page changed on 2026-12-14, after this fact was checked: Publishing (.github/workflows/publish.yml), line 217.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "how-tos/reuse-automations/reuse-workflows changed after its facts were checked",
+      "client": "Store rules",
+      "changed": "The page changed on 2026-12-08, after this fact was checked: Publishing (.github/workflows/publish.yml), line 226.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows"
+    },
+    {
+      "effect": "outdated",
+      "severity": "minor",
+      "sure": true,
+      "title": "reference/workflows-and-actions/variables changed after its facts were checked",
+      "client": "Store rules",
+      "changed": "The page changed on 2026-12-08, after this fact was checked: Publishing (.github/workflows/publish.yml), line 226.",
+      "fix": "Read the page and check each fact named here against it. Change the fact if it no longer holds, and its date in either case: a row id is a row of docs/clients.md in Kitden, a heading and line are a rule of docs/platform-rules.md in kitden-sdlc.",
+      "why": "Each fact names the page it was checked against and the day. The page changed after that day, so the fact may no longer be true.",
+      "user_gets": "not checked",
+      "systems": "",
+      "row": "",
+      "files": [],
+      "version": "",
+      "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/variables"
+    },
+    {
+      "piece": "claude-code-changelog#2.1.347",
+      "client": "claude-code",
+      "version": "2.1.347",
+      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
+      "row": "A plugin set `true` only in a project's `.claude/settings.json` does not load at start until it is installed. With no install record for that project, and no `true` in the user or local settings, Kitden shows it as unknown, not off: a seed folder or a local marketplace can still load it (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Plugins in enabledPlugins not yet installed now load",
+      "changed": "Plugins enabled in settings but not yet installed now load, relevant to the row's 'does not load until installed' behavior.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still shows an uninstalled project-enabled plugin as unknown with a hint that it may not load, while the new client version may load it; the state is not shown as wrong.",
+      "systems": "not checked",
+      "why": "The code in claude_code.py shows Enabled.UNKNOWN, not OFF, for this case, and the hint says 'may not load', so Kitden stays hedged. The quote speaks of 'your own enabledPlugins settings', which may mean user settings rather than project settings, so the comment about project settings may no longer be fully true.",
+      "fix": "Re-check the behaviour on the new client version for project-only enabledPlugins, then update the comment above _install_counts and the PROJECT_NOT_INSTALLED hint in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How provided servers load",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Provided MCP servers skip allowedMcpServers, can be blocked by deniedMcpServers",
+      "changed": "deniedMcpServers blocks provided servers; they skip allowedMcpServers.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden stays as before: a provided server blocked by deniedMcpServers may still show as on, but that gap is already stated in the row.",
+      "systems": "not checked",
+      "why": "The row already says deniedMcpServers and allowedMcpServers are not read, and the code never reads them (see _apply_org). The change only adds detail on how they treat provided servers, so the row's note is incomplete but Kitden's behaviour is no worse than before.",
+      "fix": "Optionally add to the row in the docs that provided servers skip allowedMcpServers and can be blocked by deniedMcpServers in managed or user settings.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How provided servers load",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Per-run --mcp-config replaces provided servers of the same name",
+      "changed": "--mcp-config and --strict-mcp-config affect which servers load for one run; Kitden shows only settings files.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing visibly changes: Kitden still shows the settings-file view, and the row already says per-run settings are not read.",
+      "systems": "not checked",
+      "why": "The change describes a per-run override via --mcp-config, which is one more case of the per-session settings the row already states Kitden does not read. The code (settings-file readers) is unchanged in behaviour, so only the row's list of unread per-run inputs may be incomplete.",
+      "fix": "Optionally add --mcp-config and --strict-mcp-config to the list of unread per-run inputs in the row; no code change in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#Policy-based control with allowlists and denylists",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "allowedMcpServers and deniedMcpServers filter which servers load",
+      "changed": "The doc says these lists filter which configured servers load, including servers passed with --mcp-config, and that --strict-mcp-config does not bypass them; the row says these keys are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still lists servers as on that these lists may block; the row already records the keys as not read, so the user's picture is unchanged by this change.",
+      "systems": "not checked",
+      "why": "The row already says these keys are not read, and the quote only restates that they filter servers; it does not say a new behaviour started with this client version. Kitden was equally wrong before this change, so it is not newly wrong-data.",
+      "fix": "Optionally update the row and comment in src/kitden/clients/claude_code.py to cite the docs sentence that these lists filter servers, including --mcp-config ones; reading the keys would be a separate feature.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How a server is evaluated",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Docs describe which managed MCP servers skip the allowlist check",
+      "changed": "The page describes how allowedMcpServers, deniedMcpServers and managedMcpServers are evaluated, including which managed servers skip the allowlist check; the row says these keys are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "No new wrong display is shown by this change; the row's not-read statement is still true, though the docs now describe how these keys are evaluated.",
+      "systems": "not checked",
+      "why": "The quote only explains which managed servers skip the allowlist; Kitden's _apply_org and _managed_files code is unchanged in what it reads. It looks like documentation of existing behaviour, so the row may need a refresh but no new misreport is attributable to this change.",
+      "fix": "Update the row in the client-change table to note that managedMcpServers entries and managed-mcp.json entries without ${VAR} expansion outside env skip the allowlist, and re-check whether Kitden should read these keys.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-mcp#How a server is evaluated",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-mcp",
+      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "deniedMcpServers also read from the --settings flag",
+      "changed": "Denylist entries are also taken from the `--settings` flag, which relates to the row on settings given for one session.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden stays as before: it does not read --settings, so a server denied only through that flag shows as it did earlier; the row's wording is the same.",
+      "systems": "not checked",
+      "why": "The shown code has no deniedMcpServers handling, so the change does not make Kitden wrong in a new way; the Kitden row already says --settings is not read, and the quote only confirms the client honours it there. Kitden was already blind to --settings, so this is a known gap, not something caused by this change.",
+      "fix": "Optionally note in the row and the comments in src/kitden/clients/claude_code.py that deniedMcpServers can also come from --settings, which Kitden does not read.",
+      "sure": false
+    },
+    {
       "piece": "https://code.claude.com/docs/en/memory#Organize rules with `.claude/rules/`",
       "client": "claude-code",
       "version": "",
@@ -4079,343 +4644,6 @@
       "sure": false
     },
     {
-      "piece": "claude-code-changelog#2.1.339",
-      "client": "claude-code",
-      "version": "2.1.339",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "User servers live in `~/.claude.json` under `mcpServers`; local servers under `projects.<path>.mcpServers`; Claude Code rewrites the file in normal use",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Windows VS Code worktrees use main checkout's trust and MCP servers",
-      "changed": "On Windows in VS Code, a worktree now uses the main checkout's MCP servers and trust, so local servers added under a worktree path in ~/.claude.json are no longer used.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "A user in a Windows VS Code worktree may see servers listed as loaded that Claude Code no longer uses, and may see the worktree's trust state instead of the main checkout's.",
-      "systems": "Windows (VS Code worktrees only)",
-      "why": "remove_step and is_trusted key local servers and trust by the exact project path in ~/.claude.json, with no mapping from a worktree to its main checkout. The scan code that lists local servers is not visible, so the effect is likely but unconfirmed.",
-      "fix": "In src/kitden/clients/claude_code.py, on Windows when the project is a worktree launched from VS Code, resolve its trust and local MCP servers from the main checkout (via main_checkout) instead of the worktree path; confirm in the scan code first.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.339",
-      "client": "claude-code",
-      "version": "2.1.339",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "Project servers in `<project>/.mcp.json`, approved by `enabledMcpjsonServers` and `enableAllProjectMcpServers` and rejected by `disabledMcpjsonServers`, settings keys of any settings file; a rejection in any file wins; a folder not trusted takes approval only from `~/.claude/settings.json`. Trust is `hasTrustDialogAccepted` under `projects.<path>` in `~/.claude.json`, of the folder or, in a git repository, a folder above it up to the root. Earlier versions kept the three keys there under `projects.<path>`; 2.1.311 moves them to `.claude/settings.local.json` the next time it starts in the folder, so Kitden reads both (2026-11-15, version 2.1.311, macOS). In the home folder, and in a folder whose `.claude` is `CLAUDE_CONFIG_DIR`, the local settings file approves without trust (2026-11-25)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Worktrees use the main checkout's trust and MCP servers on Windows",
-      "changed": "Worktrees now share the main checkout's trust and MCP servers, which affects the trust lookup (hasTrustDialogAccepted) and approvals.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "A project .mcp.json server in a Windows worktree may be shown as pending or unknown approval when Claude Code actually trusts the folder and loads it.",
-      "systems": "Windows (the note is a Windows fix); other systems not checked.",
-      "why": "is_trusted() and git_root() do not follow a worktree to its main checkout. The code comment lists this as a known gap, but the new behaviour makes the trust state shown wrong. The note is vague about how far the trust sharing goes, so this is partly a guess.",
-      "fix": "In src/kitden/clients/claude_code.py, make is_trusted() also check the main checkout's path (via main_checkout) when the folder is a worktree, so trust and approvals match Claude Code.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/mcp#Execute MCP prompts",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/mcp",
-      "row": "A server the user configured is spelled in a tool's name by the plugin rule too: every character outside `A-Z`, `a-z`, `0-9`, `_` and `-` becomes `_`. The docs give only `.` and spaces for such a server; Kitden takes the rest to be the same",
-      "files": [
-        "src/kitden/context/claude_tools.py",
-        "src/kitden/views/context_view.py"
-      ],
-      "title": "Docs state full server-name sanitizing rule for MCP prompt commands",
-      "changed": "The docs now state the full rule (every character outside A-Z, a-z, 0-9, _ and - becomes _) for a server's name in the prompt command form, which bears on the row's guess about user-configured servers.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden's behaviour is unchanged; the row's note that this is a guess is now backed by the docs for the prompt command form.",
-      "systems": "not checked",
-      "why": "wire_name() already applies the full rule the docs now state, so Kitden shows nothing wrong. The row's claim that the docs give only . and spaces is no longer true, though the quote covers the prompt command form, not tool names.",
-      "fix": "Update the row in the facts table to say the docs state the full rule for the prompt command form, and change its source from guess to docs, noting that it is confirmed only for the prompt form.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/settings#Fix a broken settings file",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/settings",
-      "row": "Not handled: a settings file that fails the client's checks, which Claude Code leaves out when the user picks that at start, and one bad entry, such as an unknown hook event, which it skips; Kitden still shows their hooks (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Claude Code skips invalid settings entries and keeps the rest",
-      "changed": "Describes how a settings file with a bad entry (unknown hook event) is skipped and the rest stays in effect, and a file with invalid JSON or schema errors can be left out; this is what the row says Kitden does not handle.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "No new error: Kitden still lists hooks with an unknown event name that Claude Code skips, as it did before this change.",
-      "systems": "not checked",
-      "why": "The quote describes behaviour the row already lists as not handled, so Kitden was wrong the same way before and the change adds nothing new. The row's date and wording may need a refresh, but no code behaviour changes.",
-      "fix": "Optionally update the row in the client notes to cite the Settings Warning wording; no code change is needed in src/kitden/clients/claude_code.py.",
-      "sure": true
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/settings#Exceptions to managed settings precedence",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/settings",
-      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "syncClaudeAiPlugins false now honored from local settings and any managed source",
-      "changed": "A false value of syncClaudeAiPlugins is honored from any managed source, --settings, user settings and the project's local file, not only user or organization settings; a false in project settings.json is ignored.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "The user sees synced Claude account plugins as loaded when Claude Code has switched them off through the local settings file.",
-      "systems": "not checked",
-      "why": "The row says only user and organization settings are read for NO_SYNC_KEY, and the client now also honors the local file, --settings and any managed source. Kitden's check is outside the excerpt, so the exact code is a guess.",
-      "fix": "In src/kitden/clients/claude_code.py, also read syncClaudeAiPlugins false from the project's .claude/settings.local.json (the folder's local files), and treat a false in any managed source as final even when the winning managed source says true. Keep ignoring .claude/settings.json, and update the row.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/settings-reference#Settings index",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/settings-reference",
-      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "allowedMcpServers listed as settable in any settings file",
-      "changed": "The index lists allowedMcpServers with scope Any file, while the row says Kitden does not read it; it can be set in user, project, local or managed files.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden's picture of MCP servers is unchanged. It still does not apply the allowlist, as the row states, so the row's wording on where the key may live is only slightly stale.",
-      "systems": "not checked",
-      "why": "The quote only says which files may hold allowedMcpServers. It does not say the client now enforces anything new, and the code did not read this key before either. The row still says 'Not read', which stays true, but its scope note may be incomplete.",
-      "fix": "Optionally update the row and the comment near _approval/_apply_org in src/kitden/clients/claude_code.py to say allowedMcpServers can be set in any settings file, and that Kitden still does not read it.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/settings-reference#`allowManagedPermissionRulesOnly`",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/settings-reference",
-      "row": "",
-      "files": [],
-      "title": "allowManagedMcpServersOnly managed setting restricts MCP servers",
-      "changed": "A managed setting allowManagedMcpServersOnly decides which MCP servers are allowed to load.",
-      "effect": "gap",
-      "severity": "medium",
-      "user_gets": "Kitden may show MCP servers as on that the organization's allowlist setting stops.",
-      "systems": "not checked",
-      "why": "CC-72 names allowedMcpServers and deniedMcpServers but no row covers allowManagedMcpServersOnly, which decides which servers load.",
-      "fix": "Read allowManagedMcpServersOnly from the organization's managed settings and show non-managed MCP servers as Off when it is true.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.339",
-      "client": "claude-code",
-      "title": "Mentions `.claude.json`",
-      "hint": true,
-      "changed": "The text of 2.1.339 has the word `.claude.json`.",
-      "version": "2.1.339",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
-      "files": [
-        "src/kitden/clients/claude_folder.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "claude-code-changelog#2.1.339",
-      "client": "claude-code",
-      "title": "Mentions `CLAUDE.md`",
-      "hint": true,
-      "changed": "The text of 2.1.339 has the word `CLAUDE.md`.",
-      "version": "2.1.339",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "Chats, skills, `CLAUDE.md`, `rules`, `commands`, `agents` and `skills/synced` in a moved folder were not seen on an install; `~/.claude/local` (the old place of the command) is taken not to move",
-      "files": [
-        "src/kitden/clients/claude_folder.py",
-        "src/kitden/changes/client_cli.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "claude-code-changelog#2.1.339",
-      "client": "claude-code",
-      "title": "Mentions `<name>`",
-      "hint": true,
-      "changed": "The text of 2.1.339 has the word `<name>`.",
-      "version": "2.1.339",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "`claude mcp add-json -s user <name> '<json>'` takes the entry as an argument, no stdin or file",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "claude-code-changelog#2.1.340",
-      "client": "claude-code",
-      "version": "2.1.340",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "`disable-model-invocation: true` in SKILL.md keeps the description out of context (2026-11-06)",
-      "files": [
-        "src/kitden/clients/base.py"
-      ],
-      "title": "Claude Code skips skills with frontmatter over 64 KB",
-      "changed": "Skill, command and agent files with frontmatter over 64 KB no longer load; this is a new limit on SKILL.md frontmatter.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "The user sees a skill shown as loaded by Claude Code that the client no longer loads because its frontmatter is over 64 KB.",
-      "systems": "not checked",
-      "why": "skills_in() and skill_items() set Enabled.ON for every folder with a SKILL.md and never check the frontmatter size, so an over-limit skill still appears as loaded. Whether other code reads the frontmatter is not shown, and the quote does not say whether user-level skills are also affected.",
-      "fix": "In src/kitden/clients/base.py, have skill_items() mark a Claude Code project or plugin skill as not loaded when its frontmatter before the closing --- is over 64 KB, and set the matching state or hint.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.340",
-      "client": "claude-code",
-      "version": "2.1.340",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "A `CLAUDE.md` or `CLAUDE.local.md` over 4 MiB is skipped; Kitden shows it Off with the reason. A sub-folder's `CLAUDE.md` and a rules file over their own limit are cut, not skipped, and Kitden does not show that (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Claude Code skips skills, commands and agents with frontmatter over 64 KB",
-      "changed": "A new size limit skips skill, command and agent files with frontmatter over 64 KB; the row lists size limits for instruction files.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "A skill, command or agent with frontmatter over 64 KB appears as on in Kitden, but Claude Code skips it.",
-      "systems": "not checked",
-      "why": "_skip_reason has size checks only for CLAUDE.md (TOO_BIG) and reserved names; it has no check of frontmatter size for skills, commands or agents, so _apply_skips leaves them on.",
-      "fix": "In _skip_reason in src/kitden/clients/claude_code.py, for skills, commands and agents read the frontmatter at the top of the file, and if it is over 64 KB return an Off reason. Also cover plugin items, which the OWN_SCOPES check now excludes.",
-      "sure": true,
-      "overflow": true
-    },
-    {
-      "piece": "codex-releases#rust-v0.175.0",
-      "client": "codex",
-      "version": "rust-v0.175.0",
-      "url": "https://github.com/openai/codex/releases",
-      "row": "",
-      "files": [],
-      "title": "Codex plugin hooks declared in plugin.json",
-      "changed": "Codex plugins can declare hooks in their plugin.json manifest.",
-      "effect": "gap",
-      "severity": "major",
-      "user_gets": "Hooks that a Codex plugin contributes are not shown in Kitden.",
-      "systems": "not checked",
-      "why": "No Codex row is about hooks; the hook rows are for Claude Code and Cursor.",
-      "fix": "Read the hooks key of each installed plugin's .codex-plugin/plugin.json and list them with their approval state.",
-      "sure": true
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/claude-directory#Explore the directory",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/claude-directory",
-      "row": "",
-      "files": [],
-      "title": "Workflows folder .claude/workflows as a source of slash commands",
-      "changed": "Project `.claude/workflows/` holds `.js` workflow files that load at startup when workflows are on, and each runs as a `/<name>` command.",
-      "effect": "gap",
-      "severity": "medium",
-      "user_gets": "Kitden does not show saved workflows that load as commands in a project.",
-      "systems": "not checked",
-      "why": "No row covers `.claude/workflows/`; it is a different folder and kind from skills, commands, agents and rules.",
-      "fix": "Read `.js` files in `<project>/.claude/workflows/` and show them as loaded items.",
-      "sure": true
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/claude-directory#Explore the directory",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/claude-directory",
-      "row": "",
-      "files": [],
-      "title": "Output styles as a source of instructions with outputStyle setting",
-      "changed": "The doc describes custom output styles kept for the user and for projects, chosen with the `outputStyle` settings key; a project style wins over a user style of the same name.",
-      "effect": "gap",
-      "severity": "medium",
-      "user_gets": "Kitden does not show which output styles are installed or which one the `outputStyle` key selects, though they change what instructions the client loads.",
-      "systems": "not checked",
-      "why": "No row covers output styles or the `outputStyle` key; the instruction-file rows name CLAUDE.md, rules, commands and agents only.",
-      "fix": "Read the output style files in the user and project `.claude` folders and the `outputStyle` key of the settings files.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.340",
-      "client": "claude-code",
-      "title": "Mentions `~/.claude`",
-      "hint": true,
-      "changed": "The text of 2.1.340 has the word `~/.claude`.",
-      "version": "2.1.340",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "`CLAUDE_CONFIG_DIR` replaces `~/.claude`: settings, plugins and chats; not set, or empty, the folder is `~/.claude`. Wherever this table says `~/.claude` or `~/.claude.json` for Claude Code, Kitden uses that folder. It reads the variable only from its own environment, not from the `env` of a settings file (2026-11-25)",
-      "files": [
-        "src/kitden/clients/claude_folder.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "claude-code-changelog#2.1.340",
-      "client": "claude-code",
-      "title": "Mentions `~/.claude.json`",
-      "hint": true,
-      "changed": "The text of 2.1.340 has the word `~/.claude.json`.",
-      "version": "2.1.340",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "User servers live in `~/.claude.json` under `mcpServers`; local servers under `projects.<path>.mcpServers`; Claude Code rewrites the file in normal use",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "claude-code-changelog#2.1.341",
-      "client": "claude-code",
-      "version": "2.1.341",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "Not read: `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Claude Code applies macOS managed preferences settings under a Settings key",
-      "changed": "Settings in a macOS managed preferences profile nested under a `Settings` key are now applied, bearing on the macOS managed preferences source.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "On macOS with such a profile, Kitden may show plugins, skills, hooks or servers as on when the organization's profile now turns them off or locks them.",
-      "systems": "macOS",
-      "why": "The row says macOS managed preferences are not read, and _managed_files only reads the JSON files. Claude Code now applies this source in more cases, so the gap matters more, but the quote does not say which keys the profile holds, and Kitden was already blind to profiles that did not use the Settings key.",
-      "fix": "Read the macOS managed preferences profile (com.anthropic.claudecode), including the `Settings` key, in `_managed_files` in `src/kitden/clients/claude_code.py` and merge it with the managed settings, or show the state as unknown on macOS.",
-      "sure": false
-    },
-    {
       "piece": "https://code.claude.com/docs/en/claude-directory#Cleaned up automatically",
       "client": "claude-code",
       "version": "",
@@ -4431,267 +4659,27 @@
       "why": "No row covers mods or a dev-mods folder; rows cover plugins, skills, hooks and servers only.",
       "fix": "Read ~/.claude/dev-mods/<session>/ to list session mods.",
       "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/claude-directory#Cleaned up automatically",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/claude-directory",
-      "row": "",
-      "files": [],
-      "title": "plugins/mcpb folder holds extracted MCP bundles for plugin servers",
-      "changed": "Plugins can declare packaged MCP bundles (mcpb), which Claude Code extracts into plugins/mcpb/.",
-      "effect": "gap",
-      "severity": "medium",
-      "user_gets": "MCP servers that plugins ship as mcpb bundles are not shown.",
-      "systems": "not checked",
-      "why": "No row covers MCP bundles of plugins or the plugins/mcpb folder.",
-      "fix": "Read plugins/mcpb and the plugin manifests' mcpb declarations to list those MCP servers.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/claude-directory#Cleaned up automatically",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/claude-directory",
-      "row": "A chat's log is `~/.claude/projects/<project>/<session-id>.jsonl`: its file name is the session id and holds no folder. Context's chat menu uses it as the chat's id in the page's address, and finds the log again by that name only (2026-11-30)",
-      "files": [
-        "src/kitden/context/claude_log.py"
-      ],
-      "title": "Claude Code keeps set-aside orphaned transcripts beside session logs",
-      "changed": "Log files with .orphaned-... or .jsonl.superseded-... names exist besides <session>.jsonl, which affects the log name/id assumption.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "The user may see a skill list from a set-aside old transcript presented as a chat the client treats as current, or a chat entry the client's picker does not show.",
-      "systems": "not checked",
-      "why": "last_claude_list globs `*/*.jsonl` and _read_chat sets chat=path.stem, so orphaned files count as chats. Whether the orphaned files hold skill_listing lines, and whether they are newer than the real chat, is a guess.",
-      "fix": "In src/kitden/context/claude_log.py, skip files whose stem does not pass chat_id_ok without a `.orphaned-` part, or match only `<uuid>.jsonl` names, in the globs of last_claude_list and earlier_descriptions.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.341",
-      "client": "claude-code",
-      "title": "Mentions `CLAUDE_CONFIG_DIR`",
-      "hint": true,
-      "changed": "The text of 2.1.341 has the word `CLAUDE_CONFIG_DIR`.",
-      "version": "2.1.341",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "`CLAUDE_CONFIG_DIR` replaces `~/.claude`: settings, plugins and chats; not set, or empty, the folder is `~/.claude`. Wherever this table says `~/.claude` or `~/.claude.json` for Claude Code, Kitden uses that folder. It reads the variable only from its own environment, not from the `env` of a settings file (2026-11-25)",
-      "files": [
-        "src/kitden/clients/claude_folder.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`Query` object",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
-      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "SDK applyFlagSettings merges session-only settings at runtime",
-      "changed": "Settings given for one session can also be merged at runtime through the SDK, another way for session settings Kitden does not read.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden still shows what the settings files say; the row's list of unread session-only sources lacks the SDK runtime route, which adds nothing for most users.",
-      "systems": "not checked",
-      "why": "The code only reads settings files and ignores the flag settings layer, as the row says. applyFlagSettings is one more session-only source in that layer, so Kitden's behaviour is unchanged and only the row wording is incomplete. It is also an SDK method, not the installed client program.",
-      "fix": "Optionally add the SDK's applyFlagSettings to the row's list of unread session-only settings sources; no code change in src/kitden/clients/claude_code.py.",
-      "sure": false
-    },
-    {
-      "piece": "claude-code-changelog#2.1.346",
-      "client": "claude-code",
-      "title": "Mentions `AGENTS.md`",
-      "hint": true,
-      "changed": "The text of 2.1.346 has the word `AGENTS.md`.",
-      "version": "2.1.346",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md",
-      "row": "`AGENTS.md` and `.claude/AGENTS.md` are read, from 2.1.277, only when no `CLAUDE.md`, `.claude/CLAUDE.md` or `CLAUDE.local.md` is in the working folder or a folder above it; `~/.claude/CLAUDE.md` does not count. `AGENTS.local.md`, `AGENTS.override.md` and `.agents/` are never read. Kitden lists the project folder's own two, not those of the folders above (2026-12-01)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "effect": "unknown",
-      "severity": "medium",
-      "sure": true,
-      "title": "Cannot read https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md for 3 days",
-      "client": "claude-code",
-      "changed": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md could not be read",
-      "why": "The watcher cannot see new changes from this source.",
-      "user_gets": "Nothing yet.",
-      "systems": "",
-      "row": "",
-      "files": [],
-      "version": "",
-      "url": "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md"
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/env-vars#Features that need feature-flag fetching",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/env-vars",
-      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Synced plugins not loaded when feature-flag fetching is off",
-      "changed": "Besides syncClaudeAiPlugins, feature-flag fetching being off (env variables, third-party provider) stops the @\u2060synced plugins from loading.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "The user may see synced plugins as loaded when the client skips them because fetching is off.",
-      "systems": "not checked",
-      "why": "NO_SYNC_KEY is the only off-condition visible for @\u2060synced plugins, and the new condition (fetching off) is not read by anything in the visible code. The quote itself only describes the sync setting, and the extra condition comes from the change summary; the truncated file means I cannot confirm there is no other check.",
-      "fix": "In src/kitden/clients/claude_code.py, where NO_SYNC_KEY is applied, also mark @\u2060synced plugins Off or unknown when feature-flag fetching is off (env variables, third-party provider), taking account of the v2.1.341 exemption for DISABLE_TELEMETRY and DO_NOT_TRACK.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/hooks",
-      "row": "",
-      "files": [],
-      "title": "Mods: plugins that register JavaScript function hooks",
-      "changed": "Claude Code has a new kind of plugin, a mod, that registers hooks as JavaScript functions run in its own process and can draw in the interface.",
-      "effect": "gap",
-      "severity": "medium",
-      "user_gets": "Kitden does not show mods or the function hooks they register.",
-      "systems": "not checked",
-      "why": "No row covers mods; the hook rows cover settings-file hooks and hooks/hooks.json, not function hooks from mods.",
-      "fix": "Read the mod files of installed plugins, and the settings that enable mods, to list their function hooks.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/hooks#Hooks reference",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/hooks",
-      "row": "Not read: a plugin's hooks in `hooks/hooks.json`, which run while the plugin is on (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Claude Code plugins can register function hooks (mods) besides hooks.json",
-      "changed": "Plugins can register hooks as JavaScript functions run inside Claude Code, not only in hooks/hooks.json; the row says plugin hooks are read from hooks/hooks.json.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden's list of hooks stays as before. It still omits plugin hooks, and it also omits the new function hooks of mods, which the row does not mention.",
-      "systems": "not checked",
-      "why": "The code and the row both leave plugin hooks unread, and the change keeps hooks/hooks.json working as before. It only adds a second kind of plugin hook that the row does not mention, so the row is incomplete but not wrong.",
-      "fix": "Add a note to the row in the client table that plugin mods register function hooks in the Claude Code process, which Kitden does not read either.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
-      "client": "claude-code",
-      "title": "Mentions `.claude`",
-      "hint": true,
-      "changed": "The text of this page has the word `.claude`.",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/env-vars",
-      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
-      "files": [
-        "src/kitden/clients/claude_folder.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
-      "client": "claude-code",
-      "title": "Mentions `claude-code`",
-      "hint": true,
-      "changed": "The text of this page has the word `claude-code`.",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/env-vars",
-      "row": "Claude Desktop Code tab: `claude_desktop_config.json` with `mcpServers`, and bundled versions in a `claude-code` folder",
-      "files": [
-        "src/kitden/clients/claude_code.py",
-        "src/kitden/system.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/env-vars#Variables",
-      "client": "claude-code",
-      "title": "Mentions `settings.`",
-      "hint": true,
-      "changed": "The text of this page has the word `settings.`.",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/env-vars",
-      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "effect": "unknown",
-      "severity": "minor",
-      "sure": false,
-      "user_gets": "not checked",
-      "systems": "not checked",
-      "why": "The word is in the text; the model reported nothing for this row."
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/hooks#Prompt-based hooks",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/hooks",
-      "row": "Not handled: a settings file that fails the client's checks, which Claude Code leaves out when the user picks that at start, and one bad entry, such as an unknown hook event, which it skips; Kitden still shows their hooks (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Agent hook on PermissionRequest is skipped by Claude Code",
-      "changed": "An unsupported hook type on an event is skipped by Claude Code; Kitden still shows such hooks as active.",
-      "effect": "wrong-data",
-      "severity": "major",
-      "user_gets": "The user sees an agent hook on PermissionRequest as running, but it never runs and permissions proceed without it.",
-      "systems": "not checked",
-      "why": "The row already states Kitden shows hooks Claude Code skips for bad entries; this is another such case (an unsupported hook type on an event). hook_items and _apply_hooks_rule show no per-event type check, but hook_items is not visible in full, so this is not certain.",
-      "fix": "In the hook reading code (hook_items in src/kitden/clients/base.py, applied from src/kitden/clients/claude_code.py), mark an agent-type hook on PermissionRequest as off with a reason such as 'Off: PermissionRequest does not support agent hooks'.",
-      "sure": false
     }
   ],
   "urgent": {
-    "week": "2026-W50",
-    "count": 2
+    "week": "2026-W51",
+    "count": 0
   },
-  "summary_week": "2026-W50",
+  "summary_week": "2026-W51",
   "tries": {},
   "doc_format": 2,
   "page_start": 0,
   "skips": {},
   "moved": {
-    "week": "2026-W50",
+    "week": "2026-W51",
     "told": {}
   },
   "rule_start": 0,
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "9344808ea7bc1abb4385bdd464af4fc126ba27c2de4d99fffc05ded78ef916e7",
-      "changed": "2026-12-11",
+      "hash": "0fb7d65d4e21e67e725377664ad126ba6b3a828250c912265d74d32271ffe5ad",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/claude-directory": {
@@ -4705,13 +4693,13 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/mcp": {
-      "hash": "34aa47b6f411c1aad8b9e2b8c5bb0f89dd0472ab3dfcdaed03f161fefc1f8e3b",
-      "changed": "2026-12-11",
+      "hash": "045979835a8d6429b4ab65823ee6bd18ed794403f28d1990dc6dfb55d5e2d12a",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/install": {
-      "hash": "5237cd347516f51a514c2a860457095aa5d31c5c60e8d699a7fc8253fdc6c44d",
-      "changed": "2026-12-11",
+      "hash": "448c0a33a6460537dee1291d21baf82fb295a21f68da11824f1bc193d188601d",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/cli-reference": {
@@ -4725,8 +4713,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "981e42e3e6c783b2bd9a9ea2d8a99680eb9853b3c25f721a17206f8e343f13cf",
-      "changed": "2026-12-11",
+      "hash": "1ee61be48678a0bea9abae115fb1e31dd69a0976084d59b3b0d3c6a341a2d36f",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings": {
@@ -4735,8 +4723,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/skills": {
-      "hash": "d6a4e4a5eacaf099077a303a657a53f518754055350abf170f45d7b2f1f814a4",
-      "changed": "2026-12-11",
+      "hash": "a92b5f754ae4e91e6d40a231490d315f54eace7f51a8da9fd6fbd568283a8727",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/memory": {
@@ -4745,8 +4733,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/permissions": {
-      "hash": "71ee479bc7cc350c51f4835365d550c3e1cd372aa19818405a0112c187e13bf1",
-      "changed": "2026-12-11",
+      "hash": "afdb6d98552a54ba59ac04bb03b453f10e8efcd283ea0b3fc0859cc126f21303",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks-guide": {
@@ -4760,8 +4748,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/managed-settings": {
-      "hash": "63627e9baf8f41db39827a1e1888c841c92c577f9fd7959e0f20e08991fca25f",
-      "changed": "2026-12-11",
+      "hash": "6d6b407cb101ae9781768c7126ddff0ce922863f667b24ecd2f175df7e488307",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/managed-mcp": {
@@ -4775,8 +4763,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "8ef1bf621fb23e8ed77e1c7729f3be6b59d20f1601e3bb1ec97a8de8f3170c31",
-      "changed": "2026-12-11",
+      "hash": "063a3ae795dec1451063cb37eaa18617027d3d660216ad87409d55ff9207fa7e",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/sessions": {
@@ -4785,18 +4773,18 @@
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/extend/mcp": {
-      "hash": "cc43d0a256fe804c0b4d8abedffa30d5c29313d17772beac9767826b59d42c3e",
-      "changed": "2026-12-04",
+      "hash": "f8c08f83a1734c511992ff533640526b9e98f34c5278f31c194f67b072b91776",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/config-file/config-reference": {
-      "hash": "bcbe7741b04ca8e48c0bec8214d12007531cd6091dbc3c587530456d38055a23",
-      "changed": "2026-12-11",
+      "hash": "e4d10b37aa7e0f5cbd90b3f70c29e10a182525bcc6eded45074128c388b9c90e",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://developers.openai.com/plugins/build/plugins": {
-      "hash": "8d6360558cf447e16aab1e03e7c00b545c524e0a5fa84180dd8aa1b40d4cb707",
-      "changed": "2026-12-09",
+      "hash": "80924a8fb92f8ba49b1d41d3c4264be68420957b8fd2d849811f7714286de006",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": {
@@ -4805,8 +4793,8 @@
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/build-skills": {
-      "hash": "60f306a3ef178315822f7b38f25da4e9929b53ea5e924491035ce615ce72aad4",
-      "changed": "",
+      "hash": "fc9437a1955dde79000c66cecd72ea24018fa4586b8e31cda381446fd11549d8",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/agent-configuration/agents-md": {
@@ -4850,13 +4838,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "033fe27524b364b3807f9ff0d14157273d826d0c0e4ddd013271ab8acb5001c5",
-      "changed": "2026-12-13",
+      "hash": "83e0022ebc40d1d3754169d8fcc89a45764b751d527212e36976bf40a2239b31",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "0166a7fe3a994cccf949bec4aeb1fbbdff4df7fe0db4d4afd2a0baa163656bc9",
-      "changed": "2026-12-13",
+      "hash": "14aee5f98e16211f487ed44bf5e62faeef62ba4d99d3391bcf1a3732cbd193a7",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -4935,8 +4923,8 @@
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx": {
-      "hash": "4145cf617f5fc59e35b4e62c7bfe0edf3cad3d0eb5d43a77ae6a11b70652d77c",
-      "changed": "2026-12-13",
+      "hash": "2e194fce3ba3ceefa452bdf1afbe768a341ba3cd7850543199aa52af113178bc",
+      "changed": "2026-12-14",
       "unstable": false
     },
     "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows": {
@@ -4950,9 +4938,9 @@
       "unstable": false
     }
   },
-  "stale_week": "2026-W50",
+  "stale_week": "2026-W51",
   "feed": {
-    "day": "2026-12-12",
+    "day": "2026-12-13",
     "wait": [
       {
         "day": "2026-12-08",
@@ -4990,18 +4978,6 @@
         ]
       },
       {
-        "day": "2026-11-29",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/plugins/mods/interface.md",
-        "product": "claude-code",
-        "sections": [
-          "Animate a backdrop with a shader",
-          "Style messages in the Desktop app",
-          "Add sound to a theme",
-          "Handle missing `$.store` values in cloud sessions"
-        ]
-      },
-      {
         "day": "2026-12-10",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/plugins/mods/troubleshoot.md",
@@ -5010,27 +4986,6 @@
           "`call refused` or `result withheld`",
           "An audio clip doesn't play",
           "`no command.run hook answered it` or `no answer came back`"
-        ]
-      },
-      {
-        "day": "2026-11-29",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/routines.md",
-        "product": "claude-code",
-        "sections": [
-          "Warnings under History",
-          "A scheduled task turned off with a usage credits notice"
-        ]
-      },
-      {
-        "day": "2026-11-29",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/artifacts.md",
-        "product": "claude-code",
-        "sections": [
-          "Sync a design system from your repository",
-          "Move a design system from standalone Claude Design",
-          "Check why `/design-sync` didn't publish an artifact"
         ]
       },
       {
@@ -5612,12 +5567,10 @@
         ]
       }
     ],
-    "dropped": 25,
+    "dropped": 28,
     "held": 82,
     "gone": 0,
     "failed": 0,
-    "taken": [
-      "https://code.claude.com/docs/en/llm-gateway-protocol"
-    ]
+    "taken": []
   }
 }
