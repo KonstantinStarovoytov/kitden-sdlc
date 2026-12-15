@@ -9460,5 +9460,243 @@
     "startup": null
    }
   ]
+ },
+ {
+  "id": 49353740270,
+  "attempt": 1,
+  "unread_logs": 0,
+  "tries": 0,
+  "workflow": "nightly.yml",
+  "night": "2026-12-14",
+  "sha": "ee065bf2939dca4722f7c1e9b91c1309284f4548",
+  "version": "1.3.0",
+  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
+  "jobs": [
+   {
+    "name": "engines (firefox)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881756552",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "engines (webkit)",
+    "state": "grey",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757008",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "unknown",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (macos-latest, 3.14)",
+    "state": "grey",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757275",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "unknown",
+     "failed": []
+    }
+   },
+   {
+    "name": "engines (chrome)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757296",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (macos-15-intel, 3.13)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757303",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 1.1,
+     "complete": 2.0,
+     "demo": 0.4
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "clients (macos-latest)",
+    "state": "grey",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757316",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "unknown",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (ubuntu-latest, 3.14)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757319",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 0.5,
+     "complete": 0.7,
+     "demo": 0.1
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (macos-15-intel, 3.14)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757350",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 1.4,
+     "complete": 2.2,
+     "demo": 0.3
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "clients (ubuntu-latest)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757434",
+    "failed_step": null,
+    "startup": null,
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (macos-latest, 3.13)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757515",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 0.6,
+     "complete": 0.8,
+     "demo": 0.2
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (ubuntu-24.04-arm, 3.13)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757591",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 0.4,
+     "complete": 0.6,
+     "demo": 0.1
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (ubuntu-latest, 3.13)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757737",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 0.3,
+     "complete": 0.3,
+     "demo": 0.1
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   },
+   {
+    "name": "systems (ubuntu-24.04-arm, 3.14)",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757831",
+    "failed_step": null,
+    "startup": "green",
+    "times": {
+     "first": 0.2,
+     "complete": 0.3,
+     "demo": 0.1
+    },
+    "tests": {
+     "state": "known",
+     "failed": []
+    }
+   }
+  ]
+ },
+ {
+  "id": 49373297593,
+  "attempt": 1,
+  "unread_logs": 0,
+  "tries": 0,
+  "workflow": "use.yml",
+  "night": "2026-12-14",
+  "sha": "ee065bf2939dca4722f7c1e9b91c1309284f4548",
+  "version": "1.3.0",
+  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593",
+  "jobs": [
+   {
+    "name": "use",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593/job/151951695766",
+    "failed_step": null,
+    "startup": null
+   },
+   {
+    "name": "use-store",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593/job/151961598065",
+    "failed_step": null,
+    "startup": null
+   }
+  ]
+ },
+ {
+  "id": 49408814493,
+  "attempt": 1,
+  "unread_logs": 0,
+  "tries": 0,
+  "workflow": "latest-deps.yml",
+  "night": "2026-12-14",
+  "sha": "ee065bf2939dca4722f7c1e9b91c1309284f4548",
+  "version": "1.3.0",
+  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493",
+  "jobs": [
+   {
+    "name": "test",
+    "state": "green",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493/job/152078169436",
+    "failed_step": null,
+    "startup": null
+   }
+  ]
  }
 ]

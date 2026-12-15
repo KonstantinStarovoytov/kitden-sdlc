@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated": "2026-12-13T22:18:04Z",
+  "updated": "2026-12-15T02:45:44Z",
   "repo": "KonstantinStarovoytov/kitden",
   "overall": "amber",
   "lights": [
@@ -8,14 +8,14 @@
       "id": "works",
       "name": "Works",
       "state": "amber",
-      "why": "Nightly: engines has been red since 2026-12-13; its newest run was made 2026-12-13.",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+      "why": "Nightly: engines was red since 2026-12-13; it has had no finished green or red run since 2026-12-14 (the nightly job engines ended cancelled in the run made 2026-12-14: stopped, or past its time limit). Also not measured: the nightly job systems ended cancelled in the run made 2026-12-14: stopped, or past its time limit.",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
     },
     {
       "id": "clients",
       "name": "Clients",
-      "state": "green",
-      "why": ""
+      "state": "grey",
+      "why": "Not measured yet: the nightly job clients ended cancelled in the run made 2026-12-14: stopped, or past its time limit."
     },
     {
       "id": "bugs",
@@ -40,16 +40,24 @@
     "issues_from_others": 0,
     "pulls_from_others": 4,
     "stars": 1,
-    "downloads": 2395
+    "downloads": 2073
   },
-  "waiting": [],
+  "waiting": [
+    {
+      "kind": "spot-check",
+      "title": "#354, reviewed with no findings",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/pull/354",
+      "do": "Look at the change, then \ud83d\udc4d or \ud83d\udc4e on its Agent review comment.",
+      "days": 1.1
+    }
+  ],
   "week": [
     {
       "agent": "claude",
       "name": "Claude reviewer",
-      "runs": 46,
+      "runs": 43,
       "failed": 0,
-      "did": 28,
+      "did": 25,
       "agreed": 1,
       "disagreed": 0,
       "no_answer": 0
@@ -57,9 +65,9 @@
     {
       "agent": "luna",
       "name": "Luna reviewer",
-      "runs": 46,
+      "runs": 43,
       "failed": 0,
-      "did": 28,
+      "did": 25,
       "agreed": 1,
       "disagreed": 0,
       "no_answer": 0
@@ -76,23 +84,23 @@
     {
       "agent": "release-prep",
       "name": "Release prep",
-      "runs": 2,
-      "failed": 1,
-      "did": 2,
+      "runs": 1,
+      "failed": 0,
+      "did": 1,
       "agreed": null,
       "disagreed": null
     }
   ],
   "review": {
-    "clean": 144,
-    "fixed": 60,
+    "clean": 148,
+    "fixed": 63,
     "days_to_merge": 0.0
   },
   "found_by": [
     {
       "month": "2026-12",
-      "review": 12,
-      "nightly": 10,
+      "review": 15,
+      "nightly": 11,
       "tester": null,
       "watcher": 0,
       "owner": 1,
@@ -123,46 +131,40 @@
       "workflow": "nightly.yml",
       "name": "Nightly tests",
       "part": "systems",
-      "state": "green",
+      "state": "grey",
       "failed": [],
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
-      "night": "2026-12-13",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
+      "night": "2026-12-14",
       "since": null,
-      "grey_since": null,
-      "grey_nights": null,
-      "why": ""
+      "grey_since": "2026-12-14",
+      "grey_nights": 1,
+      "why": "the nightly job systems ended cancelled in the run made 2026-12-14: stopped, or past its time limit."
     },
     {
       "workflow": "nightly.yml",
       "name": "Nightly tests",
       "part": "clients",
-      "state": "green",
+      "state": "grey",
       "failed": [],
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
-      "night": "2026-12-13",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
+      "night": "2026-12-14",
       "since": null,
-      "grey_since": null,
-      "grey_nights": null,
-      "why": ""
+      "grey_since": "2026-12-14",
+      "grey_nights": 1,
+      "why": "the nightly job clients ended cancelled in the run made 2026-12-14: stopped, or past its time limit."
     },
     {
       "workflow": "nightly.yml",
       "name": "Nightly tests",
       "part": "engines",
-      "state": "red",
-      "failed": [
-        {
-          "job": "engines (webkit)",
-          "step": "The browser tests",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139273"
-        }
-      ],
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
-      "night": "2026-12-13",
+      "state": "grey",
+      "failed": [],
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
+      "night": "2026-12-14",
       "since": "2026-12-13",
-      "grey_since": null,
-      "grey_nights": null,
-      "why": ""
+      "grey_since": "2026-12-14",
+      "grey_nights": 1,
+      "why": "the nightly job engines ended cancelled in the run made 2026-12-14: stopped, or past its time limit."
     },
     {
       "workflow": "latest-deps.yml",
@@ -170,8 +172,8 @@
       "part": "test",
       "state": "green",
       "failed": [],
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49156079365",
-      "night": "2026-12-13",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493",
+      "night": "2026-12-14",
       "since": null,
       "grey_since": null,
       "grey_nights": null,
@@ -183,8 +185,8 @@
       "part": "use",
       "state": "green",
       "failed": [],
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49143525501",
-      "night": "2026-12-13",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593",
+      "night": "2026-12-14",
       "since": null,
       "grey_since": null,
       "grey_nights": null,
@@ -199,12 +201,12 @@
     "agents": [
       {
         "agent": "claude",
-        "runs": 46,
+        "runs": 43,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
         "agent": "luna",
-        "runs": 46,
+        "runs": 43,
         "cap": "Kitden's AGENTS_REVIEW_DAILY_CAP reviews a day (23 today; 20 without it), 5 findings each"
       },
       {
@@ -214,7 +216,7 @@
       },
       {
         "agent": "release-prep",
-        "runs": 2,
+        "runs": 1,
         "cap": "60 turns and 25 minutes, then one fix pass of 15 turns and 10 minutes"
       }
     ],
@@ -261,55 +263,55 @@
   },
   "bench": {
     "gate": {
-      "sha": "be0c01ffd544856974ac7f9260b6f39d05cba00d",
-      "at": "2026-12-13T17:09:33Z",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085",
+      "sha": "6bb8b0afae1fdac1074d3d0e770990f0047b4b06",
+      "at": "2026-12-14T23:17:39Z",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876",
       "state": "green",
       "steps": [
         {
           "name": "Lint",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Types",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Tests",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Real keyring",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102739125"
         },
         {
           "name": "Start-up time",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Workflow security",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Dependency audit",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660001"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Release check",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660427"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         },
         {
           "name": "Package",
           "state": "green",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49137523085/job/151154660427"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49415761876/job/152102738700"
         }
       ]
     },
@@ -317,29 +319,24 @@
       {
         "group": "platforms",
         "name": "macOS \u00b7 arm64",
-        "state": "green",
+        "state": "grey",
         "cells": [
           {
             "label": "Python 3.13",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139358"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757515"
           },
           {
             "label": "Python 3.14",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139432"
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757275"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -404,6 +401,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
@@ -415,24 +417,19 @@
           {
             "label": "Python 3.13",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139489"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757303"
           },
           {
             "label": "Python 3.14",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139440"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757350"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -497,6 +494,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "green",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
@@ -508,24 +510,19 @@
           {
             "label": "Python 3.13",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139398"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757737"
           },
           {
             "label": "Python 3.14",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139387"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757319"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -590,6 +587,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "green",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
@@ -601,24 +603,19 @@
           {
             "label": "Python 3.13",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139412"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757591"
           },
           {
             "label": "Python 3.14",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139314"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757831"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -683,46 +680,40 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "green",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
       {
         "group": "platforms",
         "name": "End-to-end in three browsers",
-        "state": "red",
+        "state": "grey",
         "cells": [
           {
             "label": "Chrome",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139235"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757296"
           },
           {
             "label": "Firefox",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139251"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881756552"
           },
           {
             "label": "WebKit",
-            "state": "red",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139273"
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757008"
           }
         ],
-        "since": "2026-12-13",
-        "failed": [
-          {
-            "job": "engines (webkit)",
-            "step": "The browser tests",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139273"
-          }
-        ],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "since": null,
+        "failed": [],
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "red",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "red",
@@ -787,45 +778,45 @@
             "night": "2026-12-13",
             "state": "red",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
       {
         "group": "platforms",
         "name": "Start-up time",
-        "state": "green",
+        "state": "grey",
         "cells": [
           {
             "label": "macOS \u00b7 arm64",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139358"
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757275"
           },
           {
             "label": "macOS \u00b7 x86_64",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139440"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757303"
           },
           {
             "label": "Linux \u00b7 x86_64",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139387"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757319"
           },
           {
             "label": "Linux \u00b7 arm64",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139314"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757591"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -890,6 +881,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
@@ -901,19 +897,14 @@
           {
             "label": "Linux \u00b7 x86_64",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49143525501/job/151173722419"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593/job/151951695766"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49143525501",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46260510013"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -978,35 +969,35 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49143525501"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "green",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49373297593"
           }
         ]
       },
       {
         "group": "compatibility",
         "name": "Claude Code and Codex, newest",
-        "state": "green",
+        "state": "grey",
         "cells": [
           {
             "label": "macOS",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139057"
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757316"
           },
           {
             "label": "Linux",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139268"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270/job/151881757434"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46254540835"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -1071,6 +1062,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "grey",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270"
           }
         ]
       },
@@ -1082,19 +1078,14 @@
           {
             "label": "macOS \u00b7 arm64",
             "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49156079365/job/151213821944"
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493/job/152078169436"
           }
         ],
         "since": null,
         "failed": [],
-        "night": "2026-12-13",
-        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49156079365",
+        "night": "2026-12-14",
+        "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493",
         "nights": [
-          {
-            "night": "2026-11-29",
-            "state": "green",
-            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/46271464823"
-          },
           {
             "night": "2026-11-30",
             "state": "green",
@@ -1159,6 +1150,11 @@
             "night": "2026-12-13",
             "state": "green",
             "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49156079365"
+          },
+          {
+            "night": "2026-12-14",
+            "state": "green",
+            "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49408814493"
           }
         ]
       }
@@ -1251,7 +1247,7 @@
             0.6,
             0.8,
             0.5,
-            0.65
+            0.8
           ],
           "runs": [
             0,
@@ -1279,7 +1275,7 @@
             3,
             1,
             1,
-            2
+            1
           ]
         },
         {
@@ -1312,7 +1308,7 @@
             1.1,
             2.1,
             1.2,
-            1.3
+            1.25
           ],
           "complete": [
             1.4,
@@ -1340,7 +1336,7 @@
             1.4,
             2.4,
             1.5,
-            1.75
+            2.1
           ],
           "runs": [
             1,
@@ -1401,7 +1397,7 @@
             0.4,
             0.5,
             0.3,
-            0.45
+            0.4
           ],
           "complete": [
             null,
@@ -1429,7 +1425,7 @@
             0.55,
             0.6,
             0.3,
-            0.55
+            0.5
           ],
           "runs": [
             0,
@@ -1490,7 +1486,7 @@
             0.4,
             0.6,
             0.5,
-            0.4
+            0.3
           ],
           "complete": [
             0.6,
@@ -1518,7 +1514,7 @@
             0.5,
             0.5,
             0.6,
-            0.55
+            0.45
           ],
           "runs": [
             1,
@@ -1554,7 +1550,7 @@
         "first": 2.0,
         "complete": 5.0
       },
-      "main_night": "2026-12-13"
+      "main_night": "2026-12-14"
     },
     "stores": {
       "newest": {
@@ -1631,7 +1627,7 @@
     "upstream": {
       "confirmed": 0,
       "unconfirmed": 0,
-      "watcher_days": 0.9,
+      "watcher_days": 1.1,
       "url": "https://github.com/KonstantinStarovoytov/kitden/issues?q=is%3Aissue+is%3Aopen+label%3Aclient-change"
     },
     "use": {
@@ -1866,255 +1862,23 @@
       ]
     },
     "tests": {
-      "night": "2026-12-13",
-      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887",
-      "failed": [
-        {
-          "test": "tests/browser/test_live_details.py::test_a_redraw_keeps_focus_and_scroll",
-          "kind": "page",
-          "case": {
-            "tab": "Library",
-            "feature": "Details after a rescan",
-            "title": "A redraw of open Details keeps the focused button and the scroll place",
-            "why": "A keyboard user would lose their place each time the page rescans in the background",
-            "steps": [
-              [
-                "Setup: the medium sample with the skill duo in ~/.claude/skills and ~/.cursor/skills; a window 1280 by 420",
-                "\u2014"
-              ],
-              [
-                "Open the Library skill list with duo picked",
-                "**Copies in Cursor** lists .claude/skills"
-              ],
-              [
-                "Focus the first **Keep this one\u2026** button; scroll the Details panel to its bottom",
-                "The panel has scrolled down"
-              ],
-              [
-                "Setup: a new skill \"other\" is written to ~/.claude/skills; wait until the page rescans and draws the Details again",
-                "The panel is at the same scroll place; the same button has focus"
-              ]
-            ]
-          },
-          "legs": [
-            {
-              "label": "Chrome",
-              "state": "green",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139235",
-              "step": null,
-              "line": null
-            },
-            {
-              "label": "Firefox",
-              "state": "green",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139251",
-              "step": null,
-              "line": null
-            },
-            {
-              "label": "WebKit",
-              "state": "red",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139273",
-              "step": null,
-              "line": null
-            }
-          ],
-          "label": "some",
-          "nights": [
-            {
-              "night": "2026-11-29",
-              "state": "green"
-            },
-            {
-              "night": "2026-11-30",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-01",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-03",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-04",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-05",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-06",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-07",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-08",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-09",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-10",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-11",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-12",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-13",
-              "state": "red"
-            }
-          ],
-          "red_nights": 1,
-          "since": null
-        },
-        {
-          "test": "tests/browser/test_one_state.py::test_a_waiting_change_is_marked_on_every_row_and_card",
-          "kind": "page",
-          "case": {
-            "tab": "Every page",
-            "feature": "One state on every tab",
-            "title": "A change waiting in the tray is marked on every list row and map card",
-            "why": "A person would not see which items a pending change touches when they switch between list and map or tabs.",
-            "steps": [
-              [
-                "Setup: Codex's browser plugin is off in atlas's config; website's settings set the skill list share to 1.5%; atlas's local settings set release-notes to Name only",
-                "\u2014"
-              ],
-              [
-                "In the Library, open **demo-market**, superpowers' Details, click **Turn off for all projects\u2026**",
-                "The tray mentions \"superpowers\""
-              ],
-              [
-                "Show the Library plugins as a list, then as a map",
-                "The superpowers row says \"in preview\"; the superpowers card on the map says \"in preview\""
-              ],
-              [
-                "Click **Cancel** in the tray; on the Gateway list open files' Details and click the delete_file tool switch",
-                "The tray mentions \"delete_file\""
-              ],
-              [
-                "Press Escape; then show the Gateway as a map",
-                "The files row says \"in preview\"; the files card on the map says \"in preview\""
-              ]
-            ]
-          },
-          "legs": [
-            {
-              "label": "Chrome",
-              "state": "green",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139235",
-              "step": null,
-              "line": null
-            },
-            {
-              "label": "Firefox",
-              "state": "green",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139251",
-              "step": null,
-              "line": null
-            },
-            {
-              "label": "WebKit",
-              "state": "red",
-              "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49134853887/job/151146139273",
-              "step": null,
-              "line": null
-            }
-          ],
-          "label": "comes-and-goes",
-          "nights": [
-            {
-              "night": "2026-11-29",
-              "state": "green"
-            },
-            {
-              "night": "2026-11-30",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-01",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-03",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-04",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-05",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-06",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-07",
-              "state": "red"
-            },
-            {
-              "night": "2026-12-08",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-09",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-10",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-11",
-              "state": "red"
-            },
-            {
-              "night": "2026-12-12",
-              "state": "green"
-            },
-            {
-              "night": "2026-12-13",
-              "state": "red"
-            }
-          ],
-          "red_nights": 3,
-          "since": null
-        }
-      ],
+      "night": "2026-12-14",
+      "run": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/49353740270",
+      "failed": [],
       "steps": [],
       "unread": [],
       "more": 0,
       "count": {
-        "tests": 2,
-        "cases": 2,
-        "least": false
+        "tests": 0,
+        "cases": 0,
+        "least": true
       },
-      "tabs": {
-        "Library": 1,
-        "Every page": 1
-      }
+      "tabs": {}
     },
     "cases": {
       "read": true,
-      "sha": "3ce2708568a85ab922bcd3522dfa78b2f6f59769",
-      "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md",
+      "sha": "ee065bf2939dca4722f7c1e9b91c1309284f4548",
+      "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md",
       "tabs": [
         {
           "name": "Overview",
@@ -2122,31 +1886,31 @@
           "none": 4,
           "failed": 0,
           "dots": "ggggggggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#overview"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#overview"
         },
         {
           "name": "Every page",
           "tested": 13,
           "none": 2,
-          "failed": 1,
-          "dots": "rgggggggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#every-page"
+          "failed": 0,
+          "dots": "ggggggggggggg",
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#every-page"
         },
         {
           "name": "Library",
-          "tested": 32,
+          "tested": 69,
           "none": 8,
-          "failed": 1,
-          "dots": "ggggggggggggggggggggggggrggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#library"
+          "failed": 0,
+          "dots": "ggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#library"
         },
         {
           "name": "Context",
-          "tested": 82,
+          "tested": 94,
           "none": 2,
           "failed": 0,
-          "dots": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#context"
+          "dots": "gggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggggg",
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#context"
         },
         {
           "name": "Gateway",
@@ -2154,7 +1918,7 @@
           "none": 8,
           "failed": 0,
           "dots": "gggggggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#gateway"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#gateway"
         },
         {
           "name": "Catalog and sources",
@@ -2162,15 +1926,15 @@
           "none": 0,
           "failed": 0,
           "dots": "ggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#catalog-and-sources"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#catalog-and-sources"
         },
         {
           "name": "Apply and Undo",
-          "tested": 9,
+          "tested": 13,
           "none": 5,
           "failed": 0,
-          "dots": "ggggggggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#apply-and-undo"
+          "dots": "ggggggggggggg",
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#apply-and-undo"
         },
         {
           "name": "Update and agents",
@@ -2178,7 +1942,7 @@
           "none": 1,
           "failed": 0,
           "dots": "gg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#update-and-agents"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#update-and-agents"
         },
         {
           "name": "Not about the page",
@@ -2186,7 +1950,7 @@
           "none": 0,
           "failed": 0,
           "dots": "gggg",
-          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/3ce2708568a85ab922bcd3522dfa78b2f6f59769/docs/test-cases.md#not-about-the-page"
+          "url": "https://github.com/KonstantinStarovoytov/kitden/blob/ee065bf2939dca4722f7c1e9b91c1309284f4548/docs/test-cases.md#not-about-the-page"
         }
       ]
     }
