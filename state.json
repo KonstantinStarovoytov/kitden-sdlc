@@ -944,7 +944,7 @@
       "Automate actions with hooks": "0fc1aed9cf79ed1bed4196d74acc1459ac714774fb31e4d859250650ea53ac2e",
       "Set up your first hook": "e92a3f5584c0343e9b66cca1e66c992d35297b3406a9d24d2b46d78890e8c3df",
       "What you can automate": "313264b78a917a2344211a9e103a723b349d68e7182aa686be2ff25f01a82ab4",
-      "Get notified when Claude needs input": "c1d80fb9ef47bea8e135586c66bf798f5dc565443508f5ed686e35418c954927",
+      "Get notified when Claude needs input": "6a5ae828088ccdadb2d59bfc6e4c978e626257e5271693ad5890fa151954d3cb",
       "Auto-format code after edits": "999c5c213b1f8ea95b9cefa8010a64759181ec991c4157ae6b4569d1c2f187b2",
       "Block edits to protected files": "b61da9cdd012dd9ae498c901407e262e4318aac25ff99638351175d92c58efac",
       "Re-inject context after compaction": "43def6eec38ba0a0a2e5bd8ac64520037b477b4a47a7310ec5702c3c13cd633d",
@@ -1196,13 +1196,13 @@
       "UserPromptSubmit": "397a1086fe836d40356843d283fa539a3cb2b4f841ce899e160f601c92c90609",
       "UserPromptExpansion": "e052472dc5b4004fc67b30215ef77fb1ed30bb82bc9c51d202b8793bce2950d8",
       "MessageDisplay": "2253d606e2913c9a0cbedf3ba527e7545abeaf87bfa5a62fd54d155d79a1b04f",
-      "PreToolUse": "d12c22af1008e768ffee85ea04328e425f923d359456f65b947f3fe38dfe5bb0",
+      "PreToolUse": "94b395106cd68876637d900200aff48f3fc1526a14575e4ccd0f3c03c57b439b",
       "PermissionRequest": "837e105e5aecde1bebb9717060d813faa02938735ef2c7add281caa306d9c90c",
       "PostToolUse": "a1530aedd61bba0ffdc18b58bae335229c7dbeff3e31bba2099cd0c294c1b7f7",
       "PostToolUseFailure": "9adc5dfb95fd724215654dae86a50ced675f4d640cf86d2e3294eaddeac5401c",
       "PostToolBatch": "78c792fd6f29f5a649c08611c1a0f0bd05713346b6027bb6e09da21675c71bbd",
       "PermissionDenied": "dc6c5706bb120227cfc6ca9d76aa72fa34eaf3182cd6527d33462ec01e8bee7c",
-      "Notification": "146e72db98f1cf8c00f170f203d7ba642b9a97d09b05420e0e65445e1c91b9e7",
+      "Notification": "d27e53436eee7bc55cdf19cfcd70bcd9f46d6f03741a0ccbea36a9ab8b62b06f",
       "SubagentStart": "84aaca432656f2cfc01228f95ed962fdc85fa291db0630584e27261c47214f84",
       "SubagentStop": "9a88b419e97e0a7ebcad5f722370505fcc6eebd6312e0202ffafe33b8567bcb3",
       "TaskCreated": "6e3f91e08b5e7a380148baf8832617e6bdf5a5f90cba1c55818c5b435b016e23",
@@ -1214,7 +1214,7 @@
       "CwdChanged": "97b4de00503a9b112b2b3275ba2bc12dfbc4680c0441a06f1d4cd432caeddf72",
       "DirectoryAdded": "f2f1d04df49cdb03011f33575f323c05095a2228757bb6e9aeabfac82f10a00b",
       "FileChanged": "6f95204fb5b0ceb6553fde99156e5c80b6ac84606ca2fce2650f3be1f86d47fd",
-      "WorktreeCreate": "62b3b83a0e92240d45f1a95c774927dc300b1ff374c69c0bae16d94ab1b26d6f",
+      "WorktreeCreate": "0193fadc3b48319fcc35742d78ac8daaa8714fc127dddbaa60e658977a84b86d",
       "WorktreeRemove": "06207077504859373a29a4667ad5ff0d61cce5591476115874a756dcecc17b53",
       "PreCompact": "88b5b413ac307f1e99c6c961eec944fc0f284c71f2a570ceb43061315cddb22d",
       "PostCompact": "89521d7e9aaa5974f57230bf0e8b610d955c4207612d7f24e6be1824e7931070",
@@ -1545,7 +1545,7 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "896714d3edca4cfa2023875d9ccff731ca3d58a29bf686a7e159043c0f5639ae",
+      "Variables": "7b6ad1047fa4b5045871fafceb821b1b3747380d6b5079da0e58a832bbe1bd5d",
       "What the subprocess environment scrub removes": "b7168d8f9d51d11d48ab4f0af5500deaab5b40cd349525bf16467af978380828",
       "Features that need feature-flag fetching": "a4e2ded03f3901e929b771e2ea45681d3bb3dad03a22c6cc8d51311309ea42a9",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
@@ -1666,7 +1666,7 @@
       "`renameSession()`": "06c0d6812816d3c1e903257cae83e35772b341f5b0c3b37c4f0c61134458e553",
       "`tagSession()`": "7976c3bc74b7aa79d6a1e1e042236113b8df78691b08b2667fef4711feaf48d4",
       "`forkSession()`": "f3fadb6405f4a6f75c5da99dcba13b37db6ed67225897740912e9ae44393d955",
-      "`resolveSettings()`": "586aa713ad541268276ffb05ba69fc942f5827d9bc2edae43620d25db1475e4a",
+      "`resolveSettings()`": "5a25ba0519f8a0c7c3bd1732c41e25aa9cf17435c9535bfdae27682214f7ceba",
       "`matchDeniedModels()`": "e26132f1580c84d5a3390146239f7a4e2b96475fe11885479a8e16cb15fa1f98",
       "Types": "d3501a7dcfa1381a6da5936cfbc54568288cfa6d68304d6725d36311896e982c",
       "`Options`": "0d8caf3c4d4edb13876d7efdaee72afd9640f87f64a4971ace182ac319d746a3",
@@ -1770,7 +1770,7 @@
       "Read (2)": "f359ffad24ecfafa867c754ce81adefa556943465617004774536e598167925b",
       "Write (2)": "a3cc7dc1a73bc1b006ad418ecd73ad00d29e587af08466d661696344cf0e72a4",
       "Glob (2)": "c2cf5cdaf4b523829151b3f6b274d83fb90bc09d8de0bb5ecc06fbf1893292ad",
-      "Grep (2)": "25ce4ac47dfda1244a33c8b32e99f60cc8945db4f8cca1ebedf1db8a12cd0183",
+      "Grep (2)": "a611900e00efc4cabce6aa7529e5e08ec3ffefe54b25dd281b2f60871b6c9eae",
       "TaskStop (2)": "f7984e0f470c0ec4b03f6fa53eb113ae41194b685474fdb06048d595aaf6672e",
       "NotebookEdit (2)": "f0e1eadd1cd94d527dd862bef7f86d1f6244d28611fe3b1a57486b1e91ae6007",
       "WebFetch (2)": "677f0290b15bddafb0b88795454ca6a2df035bfd31a7965b0d2bf79c9788d1cb",
@@ -1823,7 +1823,7 @@
       "`SDKMcpResourceLink`": "17099794f1c7c4ee354afb21bc056c39a58fbdfbd608a024ec6076c024db9093",
       "`ThinkingConfig`": "a3186794c77dbdc3ae8b6f1b9793830bcf13a5d3777f7358bdf4acef6dc5d1e4",
       "`SpawnedProcess`": "e92dec6b43662c1be465f76200d8f6b124a6564abdd108922d8c03c94663df5d",
-      "`SpawnOptions`": "c38c67e2759da159a4aff7b578834ed793b56c9472e7d6d32b252800f7965bac",
+      "`SpawnOptions`": "df14c634df12aca4462e30237211d65a54fb57dc73e294e01a08892db879692b",
       "`McpSetServersResult`": "590e20cb1dd923617b1ef7a38a16357a9a25475485dbef0f6d19a4bf02cdeb06",
       "`RewindFilesResult`": "0404720cf205a66df2c670961283ec07a1653c8ee3a64d72a4479c613853aa16",
       "`SDKStatusMessage`": "096815ee7f9f49212adfa5ce90e6fe5725ea002cfe5e23308556ec8b97e4cf38",
@@ -1900,25 +1900,25 @@
       "Restrict the allowlist to managed settings only": "00ddd4f11f07695c4c47436fc7bd0ba539ba3d33fa35f8f120d81281f41f0c07",
       "How restrictions appear to users": "a3643a996e11a64fa6c59526a893cb04be355995d9eb311538dca7cf52868821",
       "Monitor MCP usage": "19dd333deb7d9d514f20e0c9b962eb820c800cea48de423af549e7a8dba2414b",
-      "Configuration summary": "523f9a8d76308b1d56e9ba5b8ac0818141fed945a4a9188e568ba7fd2e364dc4",
+      "Configuration summary": "0e100afb0e33c1cc5e24530c57a9b9a5369ac60d6c5f1ee27b63f6df2c7eb410",
       "Related resources": "0c4c7ca14497f0cf9a434355cd1d943964ed681b6d78ef90da77d6da0657df54",
       "How managed lists apply to servers users add to Claude Desktop": "58db98f7b86af0cd2f707e3e46bc5ce1a746ba14b11ba48c8c89635dd8852a3f"
     },
     "https://code.claude.com/docs/en/managed-settings": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Deploy managed settings": "2ab0d92b3329916ed523d3266ba6ab609b380f04b77f2a68ce78c0e6392b3e4b",
-      "Deploy a managed settings file": "ce817656ebf5bd3a2963bf52c2125f0fd7386ae6e0c4be7791bf9e3904946262",
-      "Choose a delivery mechanism": "0f10139bb8d6b759733624e687e20e42d4d426e25af43e05fc0d18811b86425a",
+      "Deploy a managed settings file": "4fd1b241463959a21a8ceec87c4d2757f93c609e760d3a59999ed1d5f1c259b0",
+      "Choose a delivery mechanism": "e1bcdc8855222d51c9c9d58fd1004ce564ade69a7be9c05e1a546e42debe080a",
       "Where and when a policy applies": "6bb1f00a38adc7884483d63309f7aea5afe07be97f2aeccc0e15da02e7c62d8c",
-      "Where each mechanism stores the policy": "04178ea3b48b1b54365c63341d7e814ff9677f4bc4dbc76a6e009cc6d1f95706",
+      "Where each mechanism stores the policy": "3c8b4ee73f312b7e2eeed337a136db863f6c92af409bd58f1cb2b9fcf49a7062",
       "Split a file-based policy across teams": "72b2b69018dfcaa6ecee089e625ec9f32422e93851fcb2ec23630033433a4050",
-      "How Claude Code combines managed sources": "9faee42946dbe52530334b29af4d145dd01b5ca0f15c6d0e4e39a4afa5125ab4",
+      "How Claude Code combines managed sources": "ec7069f5b85f600263e2c6ec3949cae9fd5f5ca5d64e992c20b051c1619c763e",
       "When an admin document counts as present": "b8f3019d0d6475b260190db78b3ac21da21fb0acfb56d34361da49af6caae5d6",
-      "Keys read from every admin source": "39fd5fb5a5d06932f18f20aa3a6d261c4937b3561381d21a45ce61a09e0da12b",
-      "Compose every managed source": "3c29eb4c3cdf8b40865e441b4e2be2c0a58bfd0940e4c098bfdc8a3b8fe77fde",
+      "Keys read from every admin source": "b779b1d95ee3d38a0c7a288a2c48e394a1a50532cd72fea5d54f4162beb3949e",
+      "Compose every managed source": "a3e93955fa3918eabc9d9d24a6e5c99aba9aea288a96981c437e0d984976c29a",
       "Compute the policy with a helper program": "22828b13ea03b72af98d94158828a72754755d08d2256b7285f87f842bbcf5df",
       "Let an embedding host add policy": "29a51eb460c048800fa815f502e0883b1ee3c21871b7a5783c71e9b3c0e285d3",
-      "What a developer can change": "01195a5aaf7cd185b1af53e41c329b20991c34d0c9fbd76d96e9e8cfd7b706c4",
+      "What a developer can change": "807280da3cb63ac2978378379d73849214443175c6ee1c8cd1bfee157742e849",
       "Check that a policy is in force": "91b27d7654b6e92ddbf6f4d073c29522936c7b3a5643c4f7fcde2d9a4f908548",
       "Read the source in /status": "181f6ca24d354036cacb3d731fd0e602c36f18bbf89c37480a45c48a4d009eae",
       "Find entries Claude Code dropped": "5eb776885b35c250bf2d0ca1bd767764d733734f6b45128a3eb4a2dcb059da3e",
@@ -2215,7 +2215,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 19,
+    "https://github.com/openai/codex/pull/39837": 20,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2230,7 +2230,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 6
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 7
   },
   "kept": [
     {
@@ -4776,6 +4776,254 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Choose a delivery mechanism",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "The organization's `managed-mcp.json`, in the same folder, holds its MCP servers under `mcpServers`; Kitden lists them read-only. With this file only its servers load: every user, local, project and plugin server is Off with the organization's reason. Also seen on an install, version 2.1.334 on Linux (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "title": "Managed MCP servers can also come from managedMcpServers key",
+      "changed": "Managed MCP servers can come from managed-mcp.json or from the managedMcpServers key, deployed together.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Possibly managed MCP servers from the managedMcpServers key are not listed, but the quote does not say how that key behaves.",
+      "systems": "not checked",
+      "why": "The quote only mentions a second source, the managedMcpServers key, without saying whether it also limits other servers. The code (_apply_org, MANAGED_MCP) handles only managed-mcp.json, and the effect of the key cannot be judged from this sentence.",
+      "fix": "Check the managed-mcp docs for managedMcpServers and, if it limits or adds servers, read it in _managed_files and _apply_org in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Choose a delivery mechanism",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code reads managed settings from Windows HKCU registry",
+      "changed": "Managed settings can be read from a Windows HKCU registry value, checked every 30 minutes.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "A Windows user whose org policy sits in the HKCU registry sees items as on that Claude Code actually blocks.",
+      "systems": "Windows and WSL",
+      "why": "_managed_files() and _apply_org() never read the HKCU registry, which the row lists among sources not read. The quote adds HKCU as a source of managed settings. It is a low-priority source, and the quote does not say whether it can carry strictPluginOnlyCustomization or enabledPlugins, so this is partly a guess.",
+      "fix": "In src/kitden/clients/claude_code.py, read the HKCU managed-settings registry value on Windows/WSL as the lowest-priority managed source, used only when no admin document exists. Otherwise show the org state as unknown there, and update the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Where each mechanism stores the policy",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "The organization's `managed-settings.json` is in `/Library/Application Support/ClaudeCode/` on macOS and `/etc/claude-code/` on Linux, not in the home folder; one Kitden cannot read is a problem (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "title": "Managed settings folder documented for Windows",
+      "changed": "Adds the Windows system folder, says the legacy ProgramData path is not read, and says files can be symlinks, with a warning when the target is outside the folder.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing changes on macOS and Linux; Kitden only supports those two systems, so the new Windows folder is not covered.",
+      "systems": "Windows is added by the change; macOS and Linux paths are unchanged and Kitden does not support Windows.",
+      "why": "claude_managed_dir() and _managed_files() still point to the right folders on macOS and Linux. The Windows path and the symlink behaviour are not handled, but Kitden does not run on Windows, so the row is only incomplete.",
+      "fix": "Optionally update the row in the docs to mention C:\\Program Files\\ClaudeCode\\ on Windows and the unread legacy ProgramData path; no code change is needed for macOS or Linux.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#How Claude Code combines managed sources",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "",
+      "files": [],
+      "title": "managedSourcesBehavior setting decides which managed sources apply",
+      "changed": "A setting, first-wins by default or merge, decides whether only the highest-ranked managed source or all admin sources are applied.",
+      "effect": "gap",
+      "severity": "major",
+      "user_gets": "Kitden may show managed settings or items from sources Claude Code ignores, or miss ones it merges.",
+      "systems": "not checked",
+      "why": "No row covers the setting that selects among managed sources.",
+      "fix": "Read managedSourcesBehavior from the winning managed settings and apply first-wins or merge to Kitden's managed reading.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#How Claude Code combines managed sources",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Organization settings now taken from only the highest-ranked source by default",
+      "changed": "The organization's settings such as strictPluginOnlyCustomization may come from a higher source (remote, MDM) and the managed file is ignored under first-wins.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees own items shown as Off by the organization that Claude Code still loads, when a higher-priority source overrides the managed file.",
+      "systems": "not checked",
+      "why": "_managed_files() and _apply_org() always apply the managed file's lock, with no check for a higher-ranked source. The quote does not say which sources a given machine has, nor that the file is skipped on any particular one, so whether Kitden is wrong depends on the machine's setup.",
+      "fix": "In src/kitden/clients/claude_code.py, make the managed-settings read aware of the first-wins source ranking. Where a higher-ranked source (remote or MDM) cannot be read, show the lock state as unknown instead of Off.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#How Claude Code combines managed sources",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "`enabledPlugins` in the organization's settings wins over every other file: `true` turns a plugin on and `false` turns it off at every scope, and `claude plugin enable` and `disable` refuse to change it. Kitden lists the organization's value as its own item; the plugin's user, project and local items and its parts take that state, with no switch and no commands. Also seen on an install by what loads; there `claude plugin list` showed the user's value instead (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/views/commands.py"
+      ],
+      "title": "Organization settings use only the highest-ranked admin source",
+      "changed": "The organization's enabledPlugins only applies from the winning admin source; other sources are skipped by default.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "A plugin may be shown as turned on or off by the organization when Claude Code ignores that file's value and loads the plugin differently.",
+      "systems": "not checked",
+      "why": "_apply_org and _managed_files treat the managed file as the organization's source, but the quote says lower-ranked sources are skipped under first-wins; the quote does not say whether enabledPlugins is among the keys read from every source, and Kitden does not read the other source types.",
+      "fix": "In src/kitden/clients/claude_code.py, make _managed_files and _apply_org apply the first-wins source ranking, or show the state as unknown when a higher-ranked admin source may exist.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#How Claude Code combines managed sources",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: `allowedMcpServers`, `deniedMcpServers`, `allowAllClaudeAiMcps`, and servers in the `managedMcpServers` key of the organization's settings, which load beside those of `managed-mcp.json` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code reads managed settings only from the highest-ranked source",
+      "changed": "Keys in the organization's settings are read only from the winning source unless merge is set.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "Kitden may show items as turned off by the organization, or plugins as on or off, from a managed file that Claude Code ignores, or miss the policy from the source that wins.",
+      "systems": "not checked",
+      "why": "_managed_files() and _merge() always combine managed-settings.json with its drop-ins, and _locks() and _apply_org() use the result. The quote says other sources are ignored unless merge is set, but the change gives no ranking, so whether this code is wrong in practice is not established.",
+      "fix": "In src/kitden/clients/claude_code.py, find which admin source wins (or treat the managed state as unknown when several sources exist) before applying _locks() and _apply_org(), and update the row's note.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#How Claude Code combines managed sources",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Not read: `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "MDM policies rank above managed settings files",
+      "changed": "macOS plist and HKLM registry are ranked sources above managed files; the row says macOS managed preferences are not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing changes in what Kitden shows; the existing limitation of not reading MDM policies stays, and the row's note may need to mention the precedence order.",
+      "systems": "not checked",
+      "why": "The quote describes precedence of MDM sources over managed files, which the row already lists as not read; _managed_files() is unchanged in behaviour. Whether this is a behaviour change is not clear from the quote.",
+      "fix": "Optionally update the row or comment near MANAGED_SETTINGS in src/kitden/clients/claude_code.py to say MDM sources outrank managed files and are not read.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Keys read from every admin source",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "syncClaudeAiPlugins false honored from any admin source",
+      "changed": "A false in any admin source, not only the selected one, turns off syncClaudeAiPlugins, and a false in user or local settings also does. The row only reads the user's or the organization's settings.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Kitden might show synced plugins as on when a false from another admin source (for example a drop-in file or another managed source) turns them off, but this cannot be confirmed.",
+      "systems": "not checked",
+      "why": "The quote only says a false from any admin source turns the behaviour off. The code that reads NO_SYNC_KEY is not in the shown file, and Kitden may already read the managed-settings.d drop-ins through _managed_files, so I cannot name what it gets wrong.",
+      "fix": "Check where NO_SYNC_KEY is applied. Make sure it reads a false from every admin source Claude Code merges (managed-settings.json, the managed-settings.d drop-ins and any other admin source), then update the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/managed-settings#Compose every managed source",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/managed-settings",
+      "row": "Every `*.json` file in `managed-settings.d/`, beside `managed-settings.json`, merges after it in name order; hidden files and other files are skipped. A later single value replaces an earlier one, lists join without repeats, and blocks such as `enabledPlugins` merge key by key. Kitden reads them the same way and names the file whose value of a plugin wins (2026-12-09)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "managedSourcesBehavior \"merge\" combines all admin sources",
+      "changed": "A setting makes Claude Code combine every managed source instead of reading only the highest-ranked one, which may differ from how Kitden reads managed-settings.json and managed-settings.d.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "Plugins, skills or servers that the organization's other admin sources turn off or lock may show as on and unlocked in Kitden.",
+      "systems": "not checked",
+      "why": "_managed_files and _apply_org only read managed-settings.json and managed-settings.d, and never consider managedSourcesBehavior or other admin sources. The quote does not say how Kitden's sources relate to the merged ones, so this is a guess.",
+      "fix": "In src/kitden/clients/claude_code.py, read managedSourcesBehavior in the managed settings and show the managed state as unknown, or read the other admin sources, when it is \"merge\".",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`resolveSettings()`",
+      "client": "claude-code",
+      "title": "Mentions `.claude`",
+      "hint": true,
+      "changed": "The text of this page has the word `.claude`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`resolveSettings()`",
+      "client": "claude-code",
+      "title": "Mentions `settings.`",
+      "hint": true,
+      "changed": "The text of this page has the word `settings.`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`resolveSettings()`",
+      "client": "claude-code",
+      "title": "Mentions `policyHelper`",
+      "hint": true,
+      "changed": "The text of this page has the word `policyHelper`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "Not read: `policyHelper`, settings sent through the Claude account, macOS managed preferences (the `com.anthropic.claudecode` profile) and a managed `CLAUDE.md` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -4795,7 +5043,7 @@
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "e03c286292cada1ca93c77afa6fa0c6f0afa80d5ee184b0d402f4a10dc9c5b77",
+      "hash": "c56089c243881a7d66032735bcc84901697ec027efd0ae9ccaf5a766e9e837df",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -4805,23 +5053,23 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/loading": {
-      "hash": "b177de5407fa7f11f23b17f2dc7036e3b385b594f52ced34ab49a0cf4f1d7090",
-      "changed": "2026-12-11",
+      "hash": "11fe7c842617712f37c68323b6ac5cb65d048fe3c93262c914cf2e7d9cb3548b",
+      "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/mcp": {
-      "hash": "157f5977b5df120040b051ef6f2c91258d9acca1b1f386b62efab19002aacc72",
+      "hash": "23a935284eeb389393070b9742433874efe23173d2713d76fa8b70d4c39aeab8",
       "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/install": {
-      "hash": "448c0a33a6460537dee1291d21baf82fb295a21f68da11824f1bc193d188601d",
-      "changed": "2026-12-14",
+      "hash": "689107f1851a50f639d4489a0e572c42818603cc6896a34078bc66c64ae27c34",
+      "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/cli-reference": {
-      "hash": "593da36ee5db87774c343d09749df41f59b3e104cb9bb90e76430667ab1ff1b3",
-      "changed": "2026-12-11",
+      "hash": "3564d1322c3f5fc91696b1f9ff4f553511cb16f3d49cac658161ef79690a8595",
+      "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/worktrees": {
@@ -4830,7 +5078,7 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "0ff9deb70ad25a6b347dec177958c41dd267426ffd59f4dc9fe7d521e9fba1d6",
+      "hash": "54eb5a347a652259446b4a4dbc5603baf38585f77e2af5be41954cb832260c3e",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -4840,7 +5088,7 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/skills": {
-      "hash": "296148c81794b64d831df02f537b32128aa2b0909f78b8f3e5f994b37f792257",
+      "hash": "3d93b9c9fd9c7628e6077907d7b7a8a98deec619828bfa94a396cb6983b35ba6",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -4850,17 +5098,17 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/permissions": {
-      "hash": "afdb6d98552a54ba59ac04bb03b453f10e8efcd283ea0b3fc0859cc126f21303",
-      "changed": "2026-12-14",
+      "hash": "a206c8d38aed8d061c92384cc0d0f109b976dd9feac38510ce8fc68d392b4d34",
+      "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks-guide": {
-      "hash": "4d49fbd214cde4eefe06f682064826dc3a8acee232751d7aedb212a022016efc",
-      "changed": "2026-12-11",
+      "hash": "07a1031b9a62a7080b917b899ac4fc744fa58c8e2fd333150166798735b3d5d9",
+      "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks": {
-      "hash": "8aa4058644d43ebfe920d88361789b1ba9b217c937f19adc5a526dab2a30cab2",
+      "hash": "96b3bea7dc4b1988a075d41ddc8a0813c5797d6d0d8bd82db148b06e63c1bfbe",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -4875,12 +5123,12 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/org": {
-      "hash": "a908607844cba117e444d6bac09cd242e795431232b5dfdf355d6c8cd8bd108b",
+      "hash": "1a551bf3f99d5d0b0f36994bdf18e4c5099a30159d7b9f7668a05662f7ec2f85",
       "changed": "2026-12-16",
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "f940a653d2f6c6de7577fca37af683c2adea85ba6af605465c10659ec6ed43f9",
+      "hash": "67eab8ee830efee6be4f90250d4962bed7bfd76daa838bfdfeac075d6b850737",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -4955,12 +5203,12 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "24b6b54d52e86e87a9fb1f1f956587aef7fd67a792c972fff68d81e3c52a210a",
+      "hash": "e00facbedda85b0c476b415d88d5fef40dcc89faae0f71b4bb41c9133631f609",
       "changed": "2026-12-16",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "96b2925eeedab684a87de736643b064637870d77723a33b4bddd4b61eb6d4717",
+      "hash": "a3082ab47bd3e38ffee302d17893977c4f3bcc0b73b51cfcfbb937d8a5a7220d",
       "changed": "2026-12-16",
       "unstable": false
     },
@@ -5057,7 +5305,7 @@
   },
   "stale_week": "2026-W51",
   "feed": {
-    "day": "2026-12-15",
+    "day": "2026-12-16",
     "wait": [
       {
         "day": "2026-12-08",
@@ -5116,13 +5364,14 @@
         ]
       },
       {
-        "day": "2026-12-02",
+        "day": "2026-12-16",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/desktop.md",
         "product": "claude-code",
         "sections": [
           "Sign in to an MCP server on an SSH host",
-          "SSH session stops or fails to start"
+          "SSH session stops or fails to start",
+          "Talk to Claude in a voice call"
         ]
       },
       {
@@ -5192,7 +5441,7 @@
         ]
       },
       {
-        "day": "2026-12-11",
+        "day": "2026-12-16",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
         "product": "claude-code",
@@ -5201,7 +5450,9 @@
           "Use a device without giving Claude access",
           "Test a tvOS or visionOS app",
           "Control an Apple TV",
-          "Control an Apple Vision Pro"
+          "Control an Apple Vision Pro",
+          "When every running simulator is in use",
+          "When simulators shut down"
         ]
       },
       {
@@ -5461,23 +5712,25 @@
         ]
       },
       {
-        "day": "2026-12-10",
+        "day": "2026-12-16",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/permission-modes.md",
         "product": "claude-code",
         "sections": [
           "Reads outside the working directories",
-          "Deny tool calls that need approval with dontAsk mode"
+          "Deny tool calls that need approval with dontAsk mode",
+          "Plan in a sidebar"
         ]
       },
       {
-        "day": "2026-12-15",
+        "day": "2026-12-16",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/remote-control.md",
         "product": "claude-code",
         "sections": [
           "\"Trusted devices now required \u2014 run /remote-control to start a new session\"",
-          "Remote Control availability"
+          "Remote Control availability",
+          "Device-bound sign-ins"
         ]
       },
       {
@@ -5837,12 +6090,13 @@
         ]
       },
       {
-        "day": "2026-12-15",
+        "day": "2026-12-16",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost.md",
         "product": "codex",
         "sections": [
-          "ChatGPT usage and cost"
+          "ChatGPT usage and cost",
+          "Explain usage in the combined composer"
         ]
       },
       {
@@ -5931,42 +6185,79 @@
         "sections": [
           "Give ChatGPT a task"
         ]
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/desktop-ssh-admin.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/desktop-ssh.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
+        "product": "claude-code",
+        "sections": [
+          "Connect Claude Desktop to a Claude apps gateway",
+          "Set gateway sign-in keys in a managed source"
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/enterprise/admin-setup.md",
+        "product": "codex",
+        "sections": [
+          "Model defaults when Chat and Work come together"
+        ]
+      },
+      {
+        "day": "2026-12-16",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/enterprise/workspace-analytics.md",
+        "product": "codex",
+        "sections": [
+          "Read Chat and Work usage in the combined view"
+        ]
       }
     ],
     "dropped": 28,
-    "held": 82,
+    "held": 88,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://learn.chatgpt.com/docs/features/skydive",
-      "https://learn.chatgpt.com/docs/get-started-with-chatgpt",
-      "https://code.claude.com/docs/en/artifacts",
-      "https://code.claude.com/docs/en/cloud-environments",
-      "https://code.claude.com/docs/en/code-review-local",
-      "https://code.claude.com/docs/en/hipaa-setup",
-      "https://code.claude.com/docs/en/llm-gateway-protocol",
-      "https://code.claude.com/docs/en/plugins/anthropic-marketplaces",
-      "https://code.claude.com/docs/en/pr-steward-setup",
-      "https://code.claude.com/docs/en/pr-steward-troubleshooting",
+      "https://code.claude.com/docs/en/desktop-ssh-admin",
+      "https://code.claude.com/docs/en/desktop-ssh-troubleshooting",
+      "https://code.claude.com/docs/en/desktop-ssh",
+      "https://docs.grok.com/build/agents-window/account/teams/agentic-settings",
+      "https://docs.grok.com/build/agents-window/cloud-agent/nested-virtualization",
+      "https://docs.grok.com/build/agents-window/enterprise/custom-roles",
+      "https://code.claude.com/docs/en/claude-apps-gateway-config",
+      "https://code.claude.com/docs/en/desktop-ios-simulator",
+      "https://code.claude.com/docs/en/desktop",
+      "https://code.claude.com/docs/en/permission-modes",
       "https://code.claude.com/docs/en/remote-control",
-      "https://code.claude.com/docs/en/workflows",
-      "https://learn.chatgpt.com/docs/amazon-bedrock",
-      "https://learn.chatgpt.com/docs/browser",
-      "https://learn.chatgpt.com/docs/dots",
-      "https://learn.chatgpt.com/docs/enterprise/admin-plugin",
-      "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security",
-      "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security",
-      "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview",
+      "https://docs.grok.com/build/agents-window/cloud-agent/setup",
+      "https://docs.grok.com/build/agents-window/origin/gt-cli",
+      "https://docs.grok.com/build/agents-window/security/network-controls",
+      "https://learn.chatgpt.com/docs/enterprise/admin-setup",
       "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost",
-      "https://learn.chatgpt.com/docs/enterprise/compliance-api",
-      "https://learn.chatgpt.com/docs/enterprise/usage-insights",
-      "https://learn.chatgpt.com/docs/enterprise/work-admin-faq",
-      "https://learn.chatgpt.com/docs/personalize",
-      "https://learn.chatgpt.com/docs/projects",
-      "https://learn.chatgpt.com/docs/prompting",
-      "https://learn.chatgpt.com/docs/web-search",
-      "https://learn.chatgpt.com/docs/web",
-      "https://learn.chatgpt.com/docs/working-with-agents"
+      "https://learn.chatgpt.com/docs/enterprise/workspace-analytics"
     ]
   }
 }

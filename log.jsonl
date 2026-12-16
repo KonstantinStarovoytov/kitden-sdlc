@@ -29,3 +29,4 @@
 {"date": "2026-12-13", "pieces": 20, "judged": 20, "failed": 0, "findings": 6, "urgent": 0, "summary": 0, "paused": false, "feed": {"mode": "shadow", "pieces": 0, "waiting": 64, "dropped": 25, "held": 82, "gone": 0, "failed": 0}}
 {"date": "2026-12-14", "pieces": 20, "judged": 18, "failed": 0, "findings": 21, "urgent": 0, "summary": 166, "paused": false, "feed": {"mode": "shadow", "pieces": 0, "waiting": 61, "dropped": 28, "held": 82, "gone": 0, "failed": 0}}
 {"date": "2026-12-16", "pieces": 20, "judged": 14, "failed": 0, "findings": 8, "urgent": 0, "summary": 0, "paused": false, "feed": {"mode": "shadow", "pieces": 0, "waiting": 86, "dropped": 28, "held": 82, "gone": 0, "failed": 0}}
+{"date": "2026-12-16", "pieces": 20, "judged": 17, "failed": 0, "findings": 15, "urgent": 0, "summary": 0, "paused": false, "feed": {"mode": "shadow", "pieces": 0, "waiting": 92, "dropped": 28, "held": 88, "gone": 0, "failed": 0}}
