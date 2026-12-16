@@ -25,6 +25,8 @@ PART_CHARS = 4000  # a long piece is screened in parts: the model misses less in
 PROMPTS = Path(__file__).resolve().parent.parent / "prompts"
 DISAGREED = " A second look disagreed."
 GRAVE = ("breaks", "wrong-data")
+EFFECTS = ("breaks", "wrong-data", "unknown", "outdated", "gap")  # the gravest first
+LINE = "_line"  # the lines of the piece a finding rests on; it never leaves the judge
 SEVERITIES = ("major", "medium", "minor")  # docs/watch-effects.md
 NOTHING = {"", "nothing", "none", "n/a", "-"}
 MARKS = str.maketrans({c: None for c in "`'\"\u2018\u2019\u201c\u201d"})
@@ -155,12 +157,38 @@ def _join(to_assess: list[dict], change: dict) -> list[dict]:
     return [*to_assess, change]
 
 
+def _rank(f: dict) -> tuple:
+    """Sure before unsure, then the gravest effect and severity."""
+    return (not f["sure"], EFFECTS.index(f["effect"]), SEVERITIES.index(f["severity"]))
+
+
+def one_per_change(findings: list[dict]) -> list[dict]:
+    """The findings of one piece, one for each change. The model checks every row of the list
+    on its own, so one sentence that touches two rows comes back as two findings; findings
+    that rest on the same lines of the piece are one change. The surest and gravest of them
+    stays, with the files of all of them."""
+    out: list[dict] = []
+    at: dict[str, int] = {}
+    for f in findings:
+        line = f.get(LINE, "")
+        n = at.get(line) if line else None
+        if n is None:
+            if line:
+                at[line] = len(out)
+            out.append(f)
+            continue
+        best, other = sorted((out[n], f), key=_rank)
+        files = list(dict.fromkeys([*best["files"], *other["files"]]))
+        out[n] = {**best, "files": files}
+    return [{k: v for k, v in f.items() if k != LINE} for f in out]
+
+
 def build_graph(model: Model, late=lambda: False):
     def settle(state: State, update: dict) -> dict:
         new = {**state, **update, "calls": state["calls"] + 1}
         if not new["to_assess"] and not new["to_refute"]:
             new["judged"] = [*new["judged"], new["inp"]["pieces"][new["i"]]["id"]]
-            new["findings"] = [*new["findings"], *new["current"]]
+            new["findings"] = [*new["findings"], *one_per_change(new["current"])]
             new["current"], new["i"], new["streak"] = [], new["i"] + 1, 0
         return new
 
@@ -175,15 +203,15 @@ def build_graph(model: Model, late=lambda: False):
             label = change.get("row", "none")
             if not quoted(change.get("quote", ""), part["text"]):
                 continue
+            line = lines_of(change.get("quote", ""), part["text"])
             if label == "gap":
-                current.append(_finding(inp, piece, "", None, effect="gap",
-                                        severity=_severity(change.get("severity")),
-                                        systems="not checked", **{
-                                            k: change.get(k, "") for k in
-                                            ("title", "changed", "user_gets", "why", "fix")},
-                                        sure=change.get("sure", False)))
+                current.append({**_finding(inp, piece, "", None, effect="gap",
+                                           severity=_severity(change.get("severity")),
+                                           systems="not checked", **{
+                                               k: change.get(k, "") for k in
+                                               ("title", "changed", "user_gets", "why", "fix")},
+                                           sure=change.get("sure", False)), LINE: line})
             elif (piece["client"], label) in rows:
-                line = lines_of(change.get("quote", ""), part["text"])
                 to_assess = _join(to_assess, {**change, "row": label, "line": line})
         if state["part"] + 1 < len(parts):  # more of this piece to read before the next step
             return {"current": current, "to_assess": to_assess, "part": state["part"] + 1,
@@ -207,6 +235,7 @@ def build_graph(model: Model, late=lambda: False):
                      effect=effect, severity=severity, sure=sure,
                      **{k: got.get(k, "") for k in ("title", "user_gets", "systems", "why",
                                                     "fix")})
+        f[LINE] = change.get("line", "")
         update = {"to_assess": rest}
         if f["effect"] == "none":  # the code shows Kitden is not touched: no finding
             pass
@@ -220,7 +249,8 @@ def build_graph(model: Model, late=lambda: False):
         inp = state["inp"]
         f, *rest = state["to_refute"]
         row = _rows(inp["list"])[(f["client"], f["row"])]
-        if _call(f, model.refute, f, row, _files(row, inp)):
+        shown = {k: v for k, v in f.items() if k != LINE}
+        if _call(f, model.refute, shown, row, _files(row, inp)):
             f = {**f, "sure": False, "why": f["why"] + DISAGREED}
         return settle(state, {"to_refute": rest, "current": [*state["current"], f]})
 

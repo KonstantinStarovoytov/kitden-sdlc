@@ -425,3 +425,104 @@ def test_assess_gets_the_line_of_its_quote():
     screen = [{**SCREEN_ROW[0], "quote": "Changed skillOverrides"}]
     judge(INP, Seeing(screen=screen, assess=ASSESS_BREAK))
     assert seen and seen[0]["line"] == "Changed skillOverrides."
+
+
+# One change that touches several rows of the list is one finding. In the summary of
+# kitden issue 364 the 2.1.340 note on frontmatter over 64 KB came four times (two urgent
+# issues and two items), once for each row it touched.
+TWO_ROWS = (
+    "## Claude Code\n\n| What | Kind | Files | Seen in | Systems | Source |\n"
+    "|---|---|---|---|---|---|\n"
+    "| Skills in `~/.claude/skills`, each a folder with `SKILL.md` | path | "
+    "`src/kitden/clients/base.py` | 2.1 | all | https://x |\n"
+    f"| Instruction files: `CLAUDE.md`, `commands/*.md`, `agents/*.md` | path | `{FILE}` "
+    "| 2.1 | all | https://x |\n"
+)
+NOTE_340 = ("## 2.1.340\n\n"
+            "- Skills, commands and agents whose frontmatter is over 64 KB are now skipped "
+            "with a warning\n"
+            "- Fixed `/doctor` output on narrow terminals\n")
+SKILLS_ROW = "Skills in `~/.claude/skills`, each a folder with `SKILL.md`"
+FILES_ROW = "Instruction files: `CLAUDE.md`, `commands/*.md`, `agents/*.md`"
+
+
+class ByRow(Fake):
+    """Screens the given rows; assesses each row as `by_row` says."""
+
+    def __init__(self, screen, by_row):
+        super().__init__(screen=screen)
+        self.by_row = by_row
+
+    def assess(self, change, row, files):
+        self.assess_calls += 1
+        return {**ASSESS_BREAK, "effect": "wrong-data", **self.by_row[change["row"]]}
+
+
+def inp_340():
+    p = piece("claude-code-changelog#2.1.340", NOTE_340)
+    return {"pieces": [p], "list": TWO_ROWS,
+            "files": {FILE: {"text": "x", "same_in_release": True},
+                      "src/kitden/clients/base.py": {"text": "y", "same_in_release": True}},
+            "release": "v1", "known_titles": [], "state": {}}
+
+
+def test_one_change_that_touches_two_rows_is_one_finding():
+    screen = [
+        {"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB are now skipped",
+         "title": "Claude Code skips skills with frontmatter over 64 KB", "changed": "c"},
+        {"row": FILES_ROW, "quote": "Skills, commands and agents whose frontmatter is over 64 KB",
+         "title": "Claude Code skips skills, commands and agents with frontmatter over 64 KB",
+         "changed": "c"},
+    ]
+    model = ByRow(screen, {SKILLS_ROW: {"sure": False, "title": "Skills over 64 KB"},
+                           FILES_ROW: {"sure": True, "title": "Frontmatter over 64 KB"}})
+    inp = inp_340()
+    out = judge(inp, model)
+    assert model.assess_calls == 2
+    assert len(out["findings"]) == 1
+    f = out["findings"][0]
+    # The surest, gravest finding stands for the change; it names the files of both rows.
+    assert f["title"] == "Frontmatter over 64 KB" and f["sure"] is True
+    assert f["row"] == FILES_ROW
+    assert f["files"] == [FILE, "src/kitden/clients/base.py"]
+    assert check(out, inp) == out["findings"]
+
+
+def test_two_changes_on_two_lines_stay_two_findings():
+    screen = [
+        {"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB are now skipped",
+         "title": "a", "changed": "c"},
+        {"row": FILES_ROW, "quote": "Fixed `/doctor` output on narrow terminals",
+         "title": "b", "changed": "c"},
+    ]
+    model = ByRow(screen, {SKILLS_ROW: {"title": "a"}, FILES_ROW: {"title": "b"}})
+    out = judge(inp_340(), model)
+    assert sorted(f["title"] for f in out["findings"]) == ["a", "b"]
+
+
+def test_a_gap_and_a_row_on_one_line_are_one_finding():
+    gap = {"row": "gap", "quote": "Skills, commands and agents whose frontmatter",
+           "title": "g", "changed": "c", "user_gets": "u", "why": "w", "fix": "f",
+           "severity": "minor", "sure": False}
+    screen = [{"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB", "title": "a",
+               "changed": "c"}, gap]
+    out = judge(inp_340(), ByRow(screen, {SKILLS_ROW: {"title": "a"}}))
+    assert [f["title"] for f in out["findings"]] == ["a"]
+
+
+def test_the_second_look_does_not_see_the_line_key():
+    seen = []
+
+    class Seeing(ByRow):
+        def refute(self, finding, row, files):
+            seen.append(finding)
+            return False
+
+    screen = [{"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB", "title": "a",
+               "changed": "c"}]
+    judge(inp_340(), Seeing(screen, {SKILLS_ROW: {"title": "a"}}))
+    assert seen and set(seen[0]) == KEYS
+
+
+def test_the_judge_orders_the_effects_the_route_knows():
+    assert watch_judge.EFFECTS == EFFECTS

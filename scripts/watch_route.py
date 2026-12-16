@@ -110,6 +110,13 @@ def _grade(f: dict) -> int:
     return 2 + 10 * SEVERITIES.index(severity) + EFFECTS.index(effect)
 
 
+def _place(f: dict) -> tuple[str, str] | None:
+    """The piece and the row of a finding. A doc section changed on two days is judged on
+    both, and the second finding about the same row is the same change under another title.
+    Within a run the judge already makes one finding a row and piece."""
+    return (f["piece"], f["row"]) if f.get("piece") and f.get("row") else None
+
+
 def _not_judged(piece: dict) -> dict:
     title = f"Could not judge {piece['id']}"
     if SECRET_LIKE.search(title):
@@ -130,10 +137,18 @@ def route(findings: list[dict], state: dict, judged: list[str], inp: dict, today
         new["urgent"] = {"week": this_week, "count": 0}
     titles = set(inp["known_titles"]) | {k["title"] for k in new["kept"]}
     urgent, grave_rows = [], set()
+    earlier = {_place(k): k for k in new["kept"] if _place(k)}
     for f in copy.deepcopy(findings):
         if f["title"] in titles or f"{client_name(f)}: {f['title']}" in titles:
             continue
         titles.add(f["title"])
+        old = earlier.pop(_place(f), None)
+        if old is not None:  # one change seen on two days: the graver stays, else the newer;
+            # a word hit gives way to what the model found
+            new["kept"].remove(old)
+            if (bool(old.get("hint")), _grade(old)) < (bool(f.get("hint")), _grade(f)):
+                new["kept"].append(old)
+                continue
         if f["effect"] in ("breaks", "wrong-data") and f["sure"] and f["severity"] == "major":
             first = (f["client"], f["row"]) not in grave_rows
             grave_rows.add((f["client"], f["row"]))
