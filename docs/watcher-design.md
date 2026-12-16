@@ -176,9 +176,13 @@ Three jobs, in the shape the reviewers use.
    A gap is a new kind, place or setting of the things Kitden shows: MCP servers, skills,
    plugins, hooks, marketplaces and instruction files. Any other new client feature is not
    reported (call). It also gets the titles of the open watcher issues, of this week's kept items
-   and of what it found earlier in the run, and skips what is already there. A piece whose model
-   call fails is skipped; after three failed pieces in a row the run stops. A piece that fails
-   on three runs is marked seen and goes to the summary as "Could not judge".
+   and of what it found earlier in the run, and skips what is already there. Findings of one
+   piece that rest on the same lines of it are one change: the surest and gravest stays, with
+   the files of all. A finding with the piece and row of an item kept from an earlier run (a doc
+   section changed on two days) takes its place, or gives way when that item is graver. A
+   piece whose model call fails is skipped; after three failed pieces in a row the run stops.
+   A piece that fails on three runs is marked seen and goes to the summary as "Could not
+   judge".
 3. **Post**, no model. Checks the findings file (schema, every source address is one that was
    fetched, every Kitden file exists, nothing that looks like a secret), then opens issues in
    `kitden` as Lantern and saves the memory.

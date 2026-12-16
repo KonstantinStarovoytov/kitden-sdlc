@@ -189,3 +189,18 @@ Problems found while building the reviewers, and what changed because of each.
   now redirect to `docs.grok.com/build/agents-window/`, and a redirect to a host off the list
   is refused, so no Cursor page of Kitden's list was read. Now the list has the new host.
   Kept by: `tests/test_doc_address.py::test_location_gives_the_new_host_of_a_cursor_page`.
+
+## 2026-12-16
+
+- **The weekly summary listed one client change two or more times.** In Kitden issue 364, five
+  changes came twice each, and the 2.1.340 note on frontmatter over 64 KB also opened two
+  urgent issues (332 and 333). The screen step checks every row of the list on its own, so one
+  sentence that touches two rows came back as two findings under two titles, and the summary
+  dropped a repeat only by its exact title. A doc section that changed on two days was also
+  judged twice. Now the findings of one piece that rest on the same lines of it are one
+  finding, the surest and gravest, with the files of all; and a finding with the piece and row
+  of an item already kept from an earlier run takes that item's place, or gives way to it when
+  that one is graver. No prompt or model changed.
+  Kept by: `tests/test_watch_judge.py::test_one_change_that_touches_two_rows_is_one_finding`,
+  `::test_two_changes_on_two_lines_stay_two_findings`
+  and `tests/test_watch_route.py::test_a_piece_and_row_kept_from_an_earlier_run_is_one_item`.

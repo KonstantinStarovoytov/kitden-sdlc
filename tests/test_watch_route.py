@@ -462,3 +462,50 @@ def test_a_feed_piece_failed_three_times_is_could_not_judge_and_leaves_the_queue
     pieces, after = plan(state, [])
     assert pieces == [] and after["feed"]["wait"] == []
     assert "agent-docs-feed" not in after["sources"]
+
+
+# A doc section that changes on two days is judged twice. In kitden issue 364 items 8 and 10
+# were the same env-vars section against the same row, from the runs of 12 and 14 December.
+DOC = "https://code.claude.com/docs/en/env-vars#Features that need feature-flag fetching"
+
+
+def doc_finding(**kw):
+    return finding(**{"piece": DOC, "version": "", "effect": "wrong-data", "sure": False,
+                      "url": "https://code.claude.com/docs/en/env-vars", **kw})
+
+
+def doc_inp():
+    p = {**piece(), "id": DOC, "version": "", "url": "https://code.claude.com/docs/en/env-vars",
+         "kind": "doc", "source": "https://code.claude.com/docs/en/env-vars"}
+    return make_inp([p])
+
+
+def test_a_piece_and_row_kept_from_an_earlier_run_is_one_item():
+    old = doc_finding(title="Synced plugins not loaded when feature-flag fetching is off")
+    new = doc_finding(title="Synced plugins also need feature-flag fetching on")
+    plan = route([new], base_state(kept=[old]), [DOC], doc_inp(), NOW)
+    assert [k["title"] for k in plan.state["kept"]] == [new["title"]]
+
+
+def test_the_graver_of_the_two_stays():
+    old = doc_finding(title="old")
+    new = doc_finding(title="new", effect="outdated", severity="minor")
+    plan = route([new], base_state(kept=[old]), [DOC], doc_inp(), NOW)
+    assert [k["title"] for k in plan.state["kept"]] == ["old"]
+
+
+def test_another_row_or_piece_kept_earlier_stays_apart():
+    old = doc_finding(title="old", row="")
+    other = {**doc_finding(title="other"), "piece": PID, "version": "2.1.320", "url": URL}
+    new = doc_finding(title="new")
+    plan = route([new], base_state(kept=[old, other]), [DOC], doc_inp(), NOW)
+    assert [k["title"] for k in plan.state["kept"]] == ["old", "other", "new"]
+
+
+def test_a_word_hit_gives_way_to_a_finding_of_the_same_piece_and_row():
+    hit = doc_finding(title="Mentions `x`", effect="unknown", severity="minor", hint=True)
+    real = doc_finding(title="real", effect="outdated", severity="minor")
+    plan = route([real], base_state(kept=[hit]), [DOC], doc_inp(), NOW)
+    assert [k["title"] for k in plan.state["kept"]] == ["real"]
+    plan = route([hit], base_state(kept=[real]), [DOC], doc_inp(), NOW)
+    assert [k["title"] for k in plan.state["kept"]] == ["real"]
