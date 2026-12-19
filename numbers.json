@@ -1,25 +1,25 @@
 {
-  "updated": "2026-12-17",
+  "updated": "2026-12-19",
   "days": 90,
   "reviews": {
-    "prs": 227,
+    "prs": 228,
     "up": 27,
     "down": 4
   },
   "reviewers": {
     "claude": {
-      "prs": 226,
+      "prs": 227,
       "findings": 46,
       "shared": 12
     },
     "luna": {
-      "prs": 224,
+      "prs": 225,
       "findings": 103,
       "shared": 12
     }
   },
   "summary": {
-    "clean": 156,
+    "clean": 157,
     "fixed": 67,
     "days_to_merge": 0.0
   }
