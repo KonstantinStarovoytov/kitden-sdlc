@@ -1,5 +1,5 @@
 {
- "sha": "c26725dc18b8e3d7cddf73ae96b43aa2fc88629b",
+ "sha": "c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80",
  "tabs": [
   {
    "name": "Overview",
@@ -23,7 +23,7 @@
        "The \"Skill list in Claude Code\" card says \"The limit was changed after this chat: it is 1.1% now.\"; the **Needs attention** group does not hold that card"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_counts.py::test_the_lede_counts_the_cards_it_shows",
@@ -40,7 +40,7 @@
        "The lede says \"need your attention\"; the first attention card shows; the number in the lede equals the number of attention cards; there is one \"load more than once\" card"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_counts.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_counts.py"
     },
     {
      "test": "tests/browser/test_worst_first.py::test_the_first_card_is_the_skill_list_and_leads_to_its_skills",
@@ -61,7 +61,7 @@
        "Context opens; its fix has **Set to 1.1%**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_worst_first.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_worst_first.py"
     },
     {
      "test": "tests/browser/test_worst_first.py::test_many_copy_cards_fold_into_one_row",
@@ -86,7 +86,7 @@
        "The cards are hidden"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_worst_first.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_worst_first.py"
     },
     {
      "test": "tests/browser/test_worst_first.py::test_the_unreadable_file_card_names_its_project_and_copies_its_path",
@@ -103,7 +103,7 @@
        "The \"Could not read mcp.json\" card says \"In project website\" and has a **Copy path** button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_worst_first.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_worst_first.py"
     },
     {
      "test": "tests/browser/test_verdict_link.py::test_see_on_the_overview_shows_the_four_skills_on_context",
@@ -124,7 +124,7 @@
        "**Set to 1.1%** is offered in the fix; the preview has no **Apply**; the page sent no change or preview request"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_verdict_link.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_verdict_link.py"
     },
     {
      "test": "tests/browser/test_verdict_link.py::test_a_rescan_after_see_does_not_show_the_skills_again",
@@ -141,7 +141,7 @@
        "The page reads Context again; the count link keeps the focus"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_verdict_link.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_verdict_link.py"
     },
     {
      "test": "tests/browser/test_context_tools.py::test_the_overview_says_which_servers_did_not_connect",
@@ -158,7 +158,7 @@
        "Needs attention holds \"2 servers did not connect\" with \"In your last Claude Code chat: linear needs sign-in, postgres did not answer.\"; the lede's number is 3, the number of attention cards (2 without this one)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_tools.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_tools.py"
     },
     {
      "test": "tests/browser/test_context_counts.py::test_the_copies_card_of_a_skill_a_plugin_also_has_says_keep_one_only_where_it_can",
@@ -179,7 +179,7 @@
        "Details show the list **Copies in Cursor** with 2 copies"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_counts.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_counts.py"
     },
     {
      "test": "tests/browser/test_numbers.py::test_keep_one_lands_on_the_skill_with_its_copies_named",
@@ -200,7 +200,7 @@
        "Details mention dup-skill; the dup-skill row is on screen; **Copies in Cursor** has 2 items, naming ~/.claude/skills and ~/.cursor/skills"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_numbers.py"
     },
     {
      "test": "tests/browser/test_numbers.py::test_keep_one_copy_goes_through_preview_apply_and_undo",
@@ -229,7 +229,7 @@
        "The change is recorded as undone; both SKILL.md files are byte for byte as before; the restored folder holds only SKILL.md"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_numbers.py"
     },
     {
      "test": "tests/browser/test_numbers.py::test_the_library_counts_the_copies_the_overview_counts",
@@ -246,7 +246,7 @@
        "The card says \"Two copies\"; the dup-skill row in the Library says \"Cursor loads it twice\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_numbers.py"
     },
     {
      "test": "tests/browser/test_flows.py::test_the_page_opens_on_the_sample",
@@ -259,7 +259,7 @@
        "The title is \"Overview \u00b7 Kitden\"; Claude Code, Codex and Cursor are shown; the server says it runs the demo"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_flows.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_flows.py"
     }
    ],
    "none": [
@@ -299,7 +299,7 @@
        "The files row says \"in preview\"; the files card on the map says \"in preview\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_adds_moves_and_every_client_a_change_reaches_are_marked",
@@ -332,7 +332,7 @@
        "The tray mentions \"analytics\"; the analytics row says \"in preview\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_same_actions.py::test_where_a_client_has_no_switch_the_page_says_so_there",
@@ -357,7 +357,7 @@
        "Details say \"Kitden has no switch to turn it off in Claude Code\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_same_actions.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_same_actions.py"
     },
     {
      "test": "tests/browser/test_page_change.py::test_gateway_to_context_keeps_the_old_page_at_its_own_width",
@@ -378,7 +378,7 @@
        "The old page fades out as a picture; the Gateway is more than 100 px wider than Context; the fading picture is as wide as the Gateway was, within 1 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_page_change.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_page_change.py"
     },
     {
      "test": "tests/browser/test_page_change.py::test_context_to_gateway_keeps_the_old_page_at_its_own_width",
@@ -399,7 +399,7 @@
        "The old page fades out as a picture; Context is more than 100 px narrower than the Gateway; the fading picture is as wide as Context was, within 1 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_page_change.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_page_change.py"
     },
     {
      "test": "tests/browser/test_page_change.py::test_with_reduced_motion_a_page_change_draws_the_new_page_at_once",
@@ -420,7 +420,7 @@
        "The page had no errors"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_page_change.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_page_change.py"
     },
     {
      "test": "tests/browser/test_worst_first.py::test_one_search_box_finds_a_server_from_the_overview",
@@ -441,7 +441,7 @@
        "The page goes to the Gateway; the search box keeps focus"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_worst_first.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_worst_first.py"
     },
     {
      "test": "tests/browser/test_top_bar.py::test_the_magnifier_and_slash_sit_ten_pixels_inside_the_box",
@@ -454,7 +454,7 @@
        "The magnifier is 10 px from the box's left edge and \"/\" 10 px from its right edge, within 0.5 px; the project switch lines up with the box, within 1 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_top_bar.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_top_bar.py"
     },
     {
      "test": "tests/browser/test_top_bar.py::test_the_chip_and_slash_keep_their_room_while_a_search_counts",
@@ -467,7 +467,7 @@
        "The count chip shows a count; \"/\" is still 10 px from the box's right edge, within 0.5 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_top_bar.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_top_bar.py"
     },
     {
      "test": "tests/browser/test_top_bar.py::test_at_800_px_the_search_box_keeps_its_room_and_the_page_does_not_scroll_sideways",
@@ -484,7 +484,7 @@
        "The magnifier and \"/\" are 10 px inside the box, within 0.5 px; the page does not scroll sideways"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_top_bar.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_top_bar.py"
     },
     {
      "test": "tests/browser/test_rail_row.py::test_the_mark_stays_on_its_link_when_the_count_changes",
@@ -501,7 +501,7 @@
        "After each value the highlight sits on the Library link, within 0.5 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_rail_row.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_rail_row.py"
     },
     {
      "test": "tests/browser/test_rail_row.py::test_the_icons_are_spaced_evenly_with_no_count",
@@ -518,7 +518,7 @@
        "All menu links are the same width and the gaps between them are equal, within 0.5 px"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_rail_row.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_rail_row.py"
     },
     {
      "test": "tests/browser/test_back.py::test_back_to_the_first_page_opens_the_overview",
@@ -539,7 +539,7 @@
        "The heading is \"Overview\"; the Overview link is marked as the current page"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_back.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_back.py"
     }
    ],
    "none": [
@@ -569,7 +569,7 @@
        "The Library opens; Details show \"superpowers\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_groups.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_groups.py"
     },
     {
      "test": "tests/browser/test_context_groups.py::test_a_plugins_skill_in_the_library_says_what_it_takes_and_opens_its_group",
@@ -586,7 +586,7 @@
        "Context opens; the superpowers group's toggle has focus"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_groups.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_groups.py"
     },
     {
      "test": "tests/browser/test_codex_nested.py::test_removing_the_outer_skill_names_the_inner_one_and_undo_brings_both_back",
@@ -619,7 +619,7 @@
        "The change is \"undone\"; hybrid-search's file is back; its row is back"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_codex_nested.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_codex_nested.py"
     },
     {
      "test": "tests/browser/test_last_tails.py::test_keep_is_not_offered_where_a_codex_skills_config_names_a_copy",
@@ -640,7 +640,7 @@
        "Details show \"cxplain\"; **Copies in Codex** lists 2 copies; 2 **Keep this one\u2026** buttons"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_last_tails.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_last_tails.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_a_plugins_copy_offers_no_keep",
@@ -657,7 +657,7 @@
        "**Copies in Cursor** has one **Keep this one\u2026**; **Copies in Claude Code** lists 2 copies, says \"a plugin's\" and has no **Keep this one\u2026**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_a_projects_copy_offers_no_keep",
@@ -674,7 +674,7 @@
        "**Copies in Codex** lists 2 copies; no **Keep this one\u2026**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_remove_names_the_projects_left_without_the_skill",
@@ -699,7 +699,7 @@
        "The **Review change** panel says \"Claude Code still loads another copy of brainstorming, but none in website.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_a_projects_copy_is_named_as_that_projects_with_a_line_where_to_remove",
@@ -716,7 +716,7 @@
        "**Copies in Codex** says \"atlas's own\"; Details say \"To remove the copy all projects load, pick All projects.\" and \"Codex loads a copy from atlas.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_remove_names_the_project_that_keeps_its_own_copy",
@@ -741,7 +741,7 @@
        "The tray says \"Removed px from Codex and Cursor for all projects\"; ~/.agents/skills/px is gone; atlas's own px is still there"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_keep_plain.py::test_a_review_opened_while_details_read_again_stays",
@@ -770,7 +770,7 @@
        "The **Review change** panel still says \"Codex still loads another copy of px in atlas.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_keep_plain.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_keep_plain.py"
     },
     {
      "test": "tests/browser/test_map_stacks.py::test_a_selected_client_lights_only_its_own_skills_on_a_stack_that_mixes_two",
@@ -799,7 +799,7 @@
        "Claude Code is no longer selected; the badge is back to what it was; the stack looks as before (no dim card, one edge colour, same label)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_stacks.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_stacks.py"
     },
     {
      "test": "tests/browser/test_map_stacks.py::test_pointing_at_a_client_does_the_same_until_the_pointer_leaves_it",
@@ -828,7 +828,7 @@
        "The badge is back to what it was; the stack looks as before (no dim card, one edge colour, same label)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_stacks.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_stacks.py"
     },
     {
      "test": "tests/browser/test_map_stacks.py::test_a_selection_keeps_the_page_and_tells_the_stacks_beside_it_apart",
@@ -853,7 +853,7 @@
        "For each: the group has more than 12 skills; of the five cards shown (6th to 10th), only the client's own are lit; the stack before (first five) and the stack after (11th on) each hold some of the client's skills and some not; each of the two stacks is lit, its badge counts the client's skills in it, the client's cards are in front and lit, others behind and dim, accent edge on lit cards only; both stacks keep their place (the page did not turn)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_stacks.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_stacks.py"
     },
     {
      "test": "tests/browser/test_map_stacks.py::test_a_stack_with_none_of_the_clients_cards_dims_whole_and_keeps_its_front",
@@ -878,7 +878,7 @@
        "The **Your skills** stack is lit; the demo-market stack is not lit; the whole demo-market stack is dimmed (opacity 0.4, saturate 0.6); its cards are the same as before, none dim one by one, one edge colour"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_stacks.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_stacks.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_library_details_say_nothing_of_a_list_context_cannot_read",
@@ -907,7 +907,7 @@
        "Details show \"brandkit\" and \"Shows only its name in Claude Code's skill list.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_a_plugins_line_in_the_library_is_its_group_line_on_context",
@@ -932,7 +932,7 @@
        "Details say \"Sends its description (186 characters)\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_the_library_line_follows_an_apply",
@@ -961,7 +961,7 @@
        "The change is recorded as undone; Details say \"In Claude Code's skill list: 2 skills\"; no \"Off\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_a_project_view_offers_codexs_own_switch_for_a_plugin_its_settings_set",
@@ -978,7 +978,7 @@
        "**Turn on in this project\u2026** shows; Details say \"Codex's setting for this comes from atlas's shared settings.\"; no \"None yet\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_a_skill_set_to_name_only_in_a_projects_local_file_says_so_in_the_library",
@@ -995,7 +995,7 @@
        "Details say \"Name only in Claude Code\"; the row's Claude Code cell says \"Name only\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_same_actions.py::test_a_skill_turned_off_in_the_library_turns_on_and_takes_name_only_there",
@@ -1024,7 +1024,7 @@
        "2 changes are recorded; **Undo** shows; Claude Code's settings.json no longer mentions brandkit"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_same_actions.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_same_actions.py"
     },
     {
      "test": "tests/browser/test_account_plugins.py::test_the_library_groups_them_and_turns_one_off_with_undo",
@@ -1049,7 +1049,7 @@
        "The change is recorded as undone; settings have no garden@inline entry"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_account_plugins.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_account_plugins.py"
     },
     {
      "test": "tests/browser/test_plugins.py::test_a_sample_plugin_removed_from_claude_code_is_gone_from_its_settings",
@@ -1066,7 +1066,7 @@
        "**Undo** shows; pr-review@demo-market is gone from enabledPlugins"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_plugins.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_plugins.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_a_copy_moved_out_leaves_open_details",
@@ -1087,7 +1087,7 @@
        "The Details no longer mention .claude/skills; no **Keep this one\u2026** button; the heading duo is still shown"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_details_of_a_thing_that_is_gone_close",
@@ -1108,7 +1108,7 @@
        "The Details panel closes"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_a_redraw_keeps_focus_and_scroll",
@@ -1133,7 +1133,7 @@
        "The panel is at the same scroll place; the same button has focus"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_a_change_in_preview_stays",
@@ -1158,7 +1158,7 @@
        "**Copies in Cursor** has exactly one **In preview** button; the tray text is the same as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_more_and_a_fold_stay_open",
@@ -1183,7 +1183,7 @@
        "**More** is still open; **Technical details** is still open"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_live_details.py::test_a_step_waits_and_the_card_is_drawn_again_after_back",
@@ -1212,7 +1212,7 @@
        "The Details no longer mention .claude/skills; no **Keep this one\u2026** button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_live_details.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_live_details.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_details_opened_as_an_undo_ends_show_its_result",
@@ -1233,7 +1233,7 @@
        "Details say \"In Claude Code's skill list: 2 skills\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_lighter_page.py::test_escape_gives_focus_back_to_the_row_not_to_its_add_cell",
@@ -1254,7 +1254,7 @@
        "Focus is on the same row"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_lighter_page.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_lighter_page.py"
     },
     {
      "test": "tests/browser/test_lighter_page.py::test_escape_after_an_arrival_gives_focus_to_the_selected_row",
@@ -1271,7 +1271,7 @@
        "Details close; focus is on the picked row"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_lighter_page.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_lighter_page.py"
     },
     {
      "test": "tests/browser/test_lighter_page.py::test_escape_after_a_click_on_a_row_gives_focus_to_that_row",
@@ -1288,7 +1288,7 @@
        "Details close; focus is on that row"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_lighter_page.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_lighter_page.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_kit_compares_with_a_project_and_keeps_every_row",
@@ -1313,7 +1313,7 @@
        "The rows are compared for Codex; the tray stays empty"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_cancelled_pick_leaves_the_add_panel_as_it_was",
@@ -1326,7 +1326,7 @@
        "\"Add a plugin or skill\" and **Open a Kit\u2026** still show; nothing is sent"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_keys_only_open_pick_read_the_rows_and_escape_back",
@@ -1351,7 +1351,7 @@
        "The panel closes; focus is on **+ Add**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_an_older_answer_never_replaces_the_newer_rows",
@@ -1372,7 +1372,7 @@
        "Cursor's rows show; the held answer's row was never drawn"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_closing_drops_the_kit_and_a_new_open_starts_fresh",
@@ -1389,7 +1389,7 @@
        "\"Choose a project.\" and no rows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_an_invalid_file_says_why_and_another_file_replaces_it",
@@ -1410,7 +1410,7 @@
        "Six rows; no message"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_file_over_2_mib_is_refused_before_it_is_sent",
@@ -1423,7 +1423,7 @@
        "\"The file is larger than 2 MiB.\"; no rows; nothing is sent"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_rescan_marks_the_rows_and_compare_again_reads_them",
@@ -1440,7 +1440,7 @@
        "The rows are read again; the message and the button go"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_narrow_window_compares_in_the_drawer",
@@ -1461,7 +1461,7 @@
        "The drawer closes"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_rescan_while_comparing_leaves_no_old_rows",
@@ -1482,7 +1482,7 @@
        "Codex's rows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_share_a_public_skill_and_plugin_and_leave_a_private_skill_out",
@@ -1511,7 +1511,7 @@
        "`kitden-kit-website.json`, byte for byte the server's text, with no private name"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_skill_is_checked_against_github_only_after_a_yes",
@@ -1532,7 +1532,7 @@
        "The request says yes; lint is shared, \"Matches this public copy\"; **Download** shows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_no_public_item_says_so_with_each_reason",
@@ -1545,7 +1545,7 @@
        "\"None of these items can be shared.\"; \"Left out \u00b7 2\" with reasons; no **Choose a public copy\u2026**, no GitHub line, no Download; one request"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_closing_share_setup_sends_nothing_and_keeps_nothing",
@@ -1566,7 +1566,7 @@
        "\"Choose a project.\" and no items"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_keys_only_share_download_and_escape_back",
@@ -1587,7 +1587,7 @@
        "The panel closes; focus is on **Share setup\u2026**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_change_after_the_kit_was_made_asks_again",
@@ -1612,7 +1612,7 @@
        "The items are read again; none ticked; **Make Kit** disabled"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_the_panel_keeps_its_content_after_make_kit_and_back",
@@ -1633,7 +1633,7 @@
        "The same"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_make_kit_stays_in_view_in_a_long_list",
@@ -1658,7 +1658,7 @@
        "The head, the list and **Make Kit** are fully shown"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_kit_shared_in_one_home_is_all_here_in_another_and_both_stay_the_same",
@@ -1679,7 +1679,7 @@
        "A is the same byte for byte; B too, but for the catalog results + Add's first search keeps; no address asked holds the private skill's name"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_choosing_a_public_copy_sends_the_name_only_on_search",
@@ -1704,7 +1704,7 @@
        "The review, asked again; focus on the row's **Choose a public copy\u2026**; **Back** again: the skill is still ticked"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_second_press_while_asking_sends_nothing_and_a_late_answer_leaves_no_rows",
@@ -1729,7 +1729,7 @@
        "lint is shared, \"Matches this public copy\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_include_files_packs_an_own_skill_and_leaves_a_secret_out",
@@ -1758,7 +1758,7 @@
        "**Include files** is off again; the request has no `with_files`"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_share_link_copies_a_gist_address_or_says_why",
@@ -1783,7 +1783,7 @@
        "\"Link copied\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_gist_link_from_the_start_address_waits_for_open",
@@ -1816,7 +1816,7 @@
        "The address says `#library`; **Kit link** holds that gist's address; no request"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_link_put_in_the_address_while_the_page_starts_wins",
@@ -1841,7 +1841,7 @@
        "**Kit link** holds the second gist's address; the address says `#library`; no request to read a link"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_checked_kit_previews_in_the_tray_and_cancel_writes_nothing",
@@ -1878,7 +1878,7 @@
        "The rows say \"Checked\" again; the home is the same, folders and links included"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_kit_add_applies_reads_again_and_undo_restores_the_home",
@@ -1903,7 +1903,7 @@
        "The toast says \"The previous settings are back.\"; the home is as before, folders included"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_failed_second_step_is_put_back_and_said_as_the_engine_says",
@@ -1916,7 +1916,7 @@
        "The change is \"restored\" and its error ends with \"The original settings were restored.\"; the bar says \"Nothing was changed\", \"\u2026 did not go through.\" and \"Kitden put the files back.\"; **Try again**; the home is as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_undo_keeps_a_newer_edit_of_the_added_skill",
@@ -1929,7 +1929,7 @@
        "The toast says \"Undo stopped: \" and why; the edited file keeps the line"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_the_demo_never_checks_a_source",
@@ -1942,7 +1942,7 @@
        "No check box, no **Check selected sources**, no word of GitHub; no source check asked"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_an_occupied_tray_is_kept_and_the_kit_waits_for_it",
@@ -1959,7 +1959,7 @@
        "\"Checked\"; **Preview selected** can be pressed"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_failed_row_beside_a_passed_one_waits_to_be_unticked",
@@ -1976,7 +1976,7 @@
        "The reason goes; row 1 only is asked; **Preview selected** adds only tidy"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_rescan_after_the_check_drops_the_results",
@@ -1993,7 +1993,7 @@
        "tidy is still ticked; **Check selected sources** shows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_keys_only_tick_check_preview_and_cancel",
@@ -2022,7 +2022,7 @@
        "The panel closes"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_mixed_kit_lets_only_its_missing_skills_be_ticked",
@@ -2035,7 +2035,7 @@
        "api-style says \"Same files\", code-review \"Multiple copies\"; only tidy and fmt have a check box; nothing is asked"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_refused_apply_keeps_the_draft_and_says_why",
@@ -2052,7 +2052,7 @@
        "\"Your setup was read again.\"; the ticks are kept; no **Preview selected**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_only_the_ticked_reference_is_asked_from_github",
@@ -2065,7 +2065,7 @@
        "Row 1 only is asked; GitHub is asked for the file list at that commit and tidy's file, nothing with `skills/fmt`; fmt still says \"Missing\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_tray_filled_while_the_check_is_out_keeps_the_kit_out",
@@ -2086,7 +2086,7 @@
        "tidy says \"Checked\"; \"Apply or cancel the changes in preview first.\" in place of the buttons: no **Preview selected**, no **Check selected sources**; the tray is as it was"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_kit_with_files_adds_a_skill_and_undo_takes_it_away",
@@ -2119,7 +2119,7 @@
        "`.agents/skills` is as before, byte for byte"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_preview_refused_for_one_row_says_so_on_that_row",
@@ -2136,7 +2136,7 @@
        "\"Add fmt to Codex\u2026\" in the tray"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_row_refused_at_preview_can_be_checked_again_at_once",
@@ -2157,7 +2157,7 @@
        "\"2 changes in preview\" in the tray"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_task_menu.py::test_keys_pick_a_task_escape_and_clear_task",
@@ -2186,7 +2186,7 @@
        "The button says \"Task\"; only test-plan shows; the search stays; focus is on the button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_task_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_task_menu.py"
     },
     {
      "test": "tests/browser/test_task_menu.py::test_a_correction_in_details_moves_the_counts_and_use_automatic_brings_them_back",
@@ -2215,7 +2215,7 @@
        "Files in the home, the Changes list and the preview tray are the same as before step 2"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_task_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_task_menu.py"
     },
     {
      "test": "tests/browser/test_task_menu.py::test_the_open_menu_stays_inside_a_narrow_window",
@@ -2236,7 +2236,7 @@
        "The same"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_task_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_task_menu.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_keys_build_a_kit_from_two_tasks",
@@ -2293,7 +2293,7 @@
        "The page sent nothing but reads"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_kits_client_keeps_its_whole_name_in_its_column_head",
@@ -2310,7 +2310,7 @@
        "**Choose project and client** opens"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_a_rows_kit_button_shows_only_where_the_name_keeps_its_room_three_clients",
@@ -2323,7 +2323,7 @@
        "At 520 px no row shows a Kit button. At 768 px all four do, and each name is as wide as without it, or 96 px at least"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_a_rows_kit_button_shows_only_where_the_name_keeps_its_room_one_client",
@@ -2336,7 +2336,7 @@
        "**Add 4 to Kit**; all four rows show a Kit button, and each name is as wide as without it"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_a_flagged_rows_kit_button_shows_only_where_its_name_keeps_its_room",
@@ -2349,7 +2349,7 @@
        "At 768 px the row shows no Kit button; it shows only where the name cell is 380 px or more, and there the name keeps its room"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_at_390_px_keys_review_the_kit_and_resume_it_from_the_map",
@@ -2370,7 +2370,7 @@
        "The List draws; focus is on **Kit \u00b7 4**, which is open"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_all_skills_adds_nine_and_their_review_has_eight_ready",
@@ -2391,7 +2391,7 @@
        "One export; \"8 ready \u00b7 1 left out\"; design-tokens: \"Skill \u00b7 Changed since it was added\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_the_ten_skill_run_reviews_and_downloads_five_references",
@@ -2436,7 +2436,7 @@
        "The address and the page's storage hold none of the picks' ids"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_review_with_nothing_to_share_says_why_and_offers_no_download",
@@ -2453,7 +2453,7 @@
        "Focus on **Review Kit**; **Kit \u00b7 1**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_an_obsolete_review_answer_never_offers_download",
@@ -2478,7 +2478,7 @@
        "**Download** shows; four exports in all, none with the download flag"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_pick_removed_while_a_public_copy_is_chosen_is_asked_again",
@@ -2499,7 +2499,7 @@
        "The review closes; no export"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_resume_kit_focuses_kit_line_once_a_held_list_is_in",
@@ -2520,7 +2520,7 @@
        "The List draws; **Kit \u00b7 3** has no focus"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_at_390_px_keys_add_a_same_name_skill_from_its_details",
@@ -2541,7 +2541,7 @@
        "\"Another source has a skill with this name\"; **Kit \u00b7 4**; focus on **Remove from Kit**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_at_390_px_a_long_name_in_the_kit_keeps_its_remove_in_the_window",
@@ -2558,7 +2558,7 @@
        "**Kit \u00b7 4**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_project_menu_shows_whole_in_share_setup_and_the_kit_chooser",
@@ -2579,7 +2579,7 @@
        "The project is picked; focus stays on the project menu"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_review_kit_ends_where_the_list_ends",
@@ -2592,7 +2592,7 @@
        "The right edge of **Review Kit** is the List's right edge"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_two_presses_on_one_spot_never_pick_the_neighbour",
@@ -2613,7 +2613,7 @@
        "The same, for the last removal"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_view_on_its_way_takes_no_kit_add",
@@ -2638,7 +2638,7 @@
        "**Add 3 to Kit**; no pick"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_rescan_drops_the_document_before_its_reads_end",
@@ -2663,7 +2663,7 @@
        "\"2 ready \u00b7 1 left out\"; the file is the answer's text, without test-plan"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_fiftieth_pick_and_its_removal_move_no_row",
@@ -2684,7 +2684,7 @@
        "\"50 selected, the most a Kit holds.\" on the Kit line; the List's top did not move"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_pick_that_no_longer_fits_is_named_on_the_line",
@@ -2701,7 +2701,7 @@
        "\"test-plan \u00b7 Not installed\" where **Review Kit** stood, and said; **Kit \u00b7 3** stays shut; the line's height and the List's top did not change"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_room_words_start_where_they_show_at_50_picks",
@@ -2714,7 +2714,7 @@
        "**Kit \u00b7 50**; \"50 selected, the most a Kit holds.\" stands first on the line and its start is in view; the place follows; the title holds both; \"3 skills added to the Kit. 50 selected, the most a Kit holds.\" is said"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kits.py::test_a_review_made_while_the_server_scan_ran_goes_stale_when_it_ends",
@@ -2731,7 +2731,7 @@
        "**Download** goes; **Review Kit** in the review"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kits.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kits.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_bulk_action_stands_next_to_task",
@@ -2768,7 +2768,7 @@
        "**Share setup\u2026** shows; no Kit action; the head buttons are where they were"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_the_review_shows_what_is_left_out_first",
@@ -2781,7 +2781,7 @@
        "\"49 ready \u00b7 1 left out\"; \"Left out \u00b7 1\" stands over \"In file \u00b7 49\"; the left-out row and its reason are in the panel's view, not scrolled"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_download_stays_in_view_in_a_long_review",
@@ -2810,7 +2810,7 @@
        "It is fully above the foot"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::test_pick_skills_by_task_from_share_setup",
@@ -2839,7 +2839,7 @@
        "**Add 4 to Kit**; \"From atlas \u00b7 Claude Code\": the panel's client is the Kit's"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_an_add_drops_one_sheet_onto_the_stack",
@@ -2864,7 +2864,7 @@
        "One drop runs, not two (L100)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_no_drop_on_removal_clear_kit_rescan_or_reduced_motion",
@@ -2889,7 +2889,7 @@
        "The chip goes; nothing drops"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_the_cue_moves_no_box_keeps_focus_and_shows_the_picks",
@@ -2910,7 +2910,7 @@
        "The chip's shown right edge stays 10 px or more left of \"atlas \u00b7 Claude Code\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_an_added_row_shows_its_tick_at_once",
@@ -2931,7 +2931,7 @@
        "Every added row's tick is whole, the last row's too"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_a_burst_of_adds_carries_one_drop_on",
@@ -2952,7 +2952,7 @@
        "One drop runs, just started"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_the_first_picks_slide_finishes_through_a_second_add",
@@ -2969,7 +2969,7 @@
        "**Kit \u00b7 2**; no step larger than step 1's (plus 1 px); the chip's shown right edge stays 10 px or more left of the words"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_motion.py::test_an_add_after_a_removal_starts_its_own_drop",
@@ -2986,7 +2986,7 @@
        "Both start from the beginning, not where the first drop had got to"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_motion.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_motion.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::TestUseAnotherClient::test_use_another_client_when_the_task_has_no_skill_here",
@@ -3015,7 +3015,7 @@
        "No **Use Cursor**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::TestUseAnotherClient::test_two_clients_are_offered_at_390_px",
@@ -3032,7 +3032,7 @@
        "**From atlas \u00b7 Claude Code** whole in view; no client was chosen"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     },
     {
      "test": "tests/browser/test_kit_draft.py::TestUseAnotherClient::test_the_demo_ends_in_a_kit_file",
@@ -3053,7 +3053,7 @@
        "`kitden-kit-code-review.json` holds one skill: code-review at the sample's repository, commit and folder; Changes is empty before and after"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_kit_draft.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_kit_draft.py"
     }
    ],
    "none": [
@@ -3101,7 +3101,7 @@
        "The settings file is as before; \"The limit was changed after this chat\" is gone; the next-chats tag is gone"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_a_drag_moves_place_by_place_snaps_and_a_release_adds_the_row_with_no_read",
@@ -3134,7 +3134,7 @@
        "**Apply** is gone from the Changes tray"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_a_drag_through_the_first_three_places_releases_on_the_third",
@@ -3163,7 +3163,7 @@
        "**Undo** shows; Claude Code's settings file holds skillListingBudgetFraction 0.012"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_the_hover_words_stay_off_the_tag_after_a_drag_until_the_pointer_comes_back",
@@ -3188,7 +3188,7 @@
        "Hover words say \"Drag the line to set the limit\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_the_hover_words_stay_off_the_tag_after_a_key_move_until_the_pointer_comes_back",
@@ -3209,7 +3209,7 @@
        "Hover words say \"Drag the line to set the limit\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_escape_during_a_drag_changes_nothing",
@@ -3234,7 +3234,7 @@
        "No **Apply** in the Changes tray; the handle reads \"1% now \u00b7 4 of 20 show only a name\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_keys_only_tab_to_the_handle_move_commit_take_back_and_open_details",
@@ -3271,7 +3271,7 @@
        "Focus is back on the handle"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::TestBackToTheDefault::test_the_line_drags_back_to_one_percent_and_apply_takes_the_key_out",
@@ -3296,7 +3296,7 @@
        "**Undo** shows; skillListingBudgetFraction is gone from the settings file"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::TestCounted::test_the_line_drags_to_the_share_that_fits_the_count_and_the_page_after_apply",
@@ -3333,7 +3333,7 @@
        "The settings file is as before; \"The limit was changed after this chat\" is gone"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::TestLowerPlace::test_a_drag_down_to_1_2_percent_applies_and_undo_puts_1_3_back",
@@ -3366,7 +3366,7 @@
        "The settings file is as before, with 0.013"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::TestLowerPlace::test_keys_down_to_1_1_percent_apply_and_undo",
@@ -3395,7 +3395,7 @@
        "The settings file holds 0.013 again"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_context_now.py::test_the_limit_line_counts_the_changes_waiting_in_the_preview",
@@ -3420,7 +3420,7 @@
        "The page says \"4 of 20 skills showed only a name.\"; the handle reads \"1% now \u00b7 4 of 20 show only a name\"; **Apply** is gone from the Changes tray"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_now.py::test_the_handle_stays_when_the_preview_makes_everything_fit_and_the_limit_waits_too",
@@ -3445,7 +3445,7 @@
        "The handle reads \"4% \u00b7 all 20 fit\u2026\"; the verdict says \"every skill would keep its description\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_off.py::TestCodexCounted::test_the_codex_line_is_there_and_said_as_a_count",
@@ -3466,7 +3466,7 @@
        "Details say \"Kitden could not rebuild this chat's list\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_off.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_off.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_a_projects_own_share_is_in_the_lede",
@@ -3483,7 +3483,7 @@
        "The page says \"use 1.5% of the context window\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_nothing_under_the_pointer_moves_when_the_estimate_line_comes_and_goes",
@@ -3504,7 +3504,7 @@
        "The line is gone; the button and the handle are where they were at first"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_drag_steps_are_measured_and_fast",
@@ -3521,7 +3521,7 @@
        "At least 9 drag steps were timed; they average under 50 ms"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_the_handle_glides_to_the_next_place_and_ends_there",
@@ -3542,7 +3542,7 @@
        "Its middle is within 1 px of its place on the bar; no motion is left running on it"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_at_800_px_with_reduced_motion_the_drag_gives_the_same_places",
@@ -3559,7 +3559,7 @@
        "The readout showed \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\" on the way and ends on \"4% \u2026\"; the readout is inside the 800 px window"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_with_reduced_motion_the_line_lands_on_each_place_at_once",
@@ -3576,7 +3576,7 @@
        "The handle reads \"1.1% \u00b7 all 20 fit \u00b7 about 650 more characters per chat\"; nothing on those parts is moving"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::test_at_800_px_the_twelve_places_are_apart_and_each_can_be_had_with_the_pointer",
@@ -3597,7 +3597,7 @@
        "The readout names that place, for all 12"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_limit_line.py::TestCodex::test_the_codex_line_drags_to_500_tokens_applies_and_undo",
@@ -3634,7 +3634,7 @@
        "config.toml is as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_limit_line.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_limit_line.py"
     },
     {
      "test": "tests/browser/test_codex_top_limit.py::test_one_window_one_sentence_and_the_label_of_the_limit_set",
@@ -3663,7 +3663,7 @@
        "config.toml is as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_codex_top_limit.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_codex_top_limit.py"
     },
     {
      "test": "tests/browser/test_context_now.py::TestAdded::test_skills_added_after_the_chat_are_said_and_drawn_as_an_estimate",
@@ -3684,7 +3684,7 @@
        "\"Your skills changed after this list was sent\u2026\" is gone; 22 skills show, all 22 with a description and none name-only"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_now.py::test_a_skill_turned_off_after_the_chat_is_said_at_rest_until_undo",
@@ -3709,7 +3709,7 @@
        "The settings file is as before; \"Your skills changed\u2026\" is gone; the picture is labelled \"Skill list\"; 16 with a description and 4 name-only again"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_now.py::test_after_the_limit_is_raised_the_bar_shows_what_would_fit_now",
@@ -3730,7 +3730,7 @@
        "**Undo** shows; the page says \"The limit was changed after this chat: it is 1.1% now.\" and \"4 of 20 skills showed only a name.\"; the picture is labelled \"Skill list now, estimate\"; no bar piece is over the limit; no \"Over the limit: not sent\" label; 20 skills show a description and 0 only a name"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_now.py::TestCodexAdded::test_codex_skills_added_after_the_chat_are_said_and_drawn_as_an_estimate",
@@ -3751,7 +3751,7 @@
        "Details show each skill; the verdict says \"every skill would keep its full description\"; the handle reads \"\u2026 now \u00b7 all 3 fit\"; 3 skills in full and 0 cut"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_now.py::TestCodexOff::test_a_codex_skill_turned_off_after_the_chat_is_said_at_rest_until_undo",
@@ -3776,7 +3776,7 @@
        "config.toml is as before; \"Your skills changed\u2026\" is gone; the picture is labelled \"Skill list\"; 1 in full and 2 cut again"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_now.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_now.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_a_skill_removed_since_the_chat_is_gone_from_the_count",
@@ -3789,7 +3789,7 @@
        "The **Skill list limit** handle shows; the page says \"Your skills changed after this list was sent.\" and \"3 of 19 skills would show only a name\"; no brandkit skill shows; no \"Skills Kitden cannot place\"; the fix line says \"1.1%: all 19 skills fit\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_a_skill_of_yours_named_like_a_built_in_one_is_a_skill_of_its_own",
@@ -3802,7 +3802,7 @@
        "The **Skill list limit** handle shows; the page says \"Your skills changed after this list was sent.\"; dataviz is in the \"Built into Claude Code\" group and in the \"Your skills\" group"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_each_of_two_skills_of_one_name_opens_its_own_details",
@@ -3831,7 +3831,7 @@
        "The built-in pill is marked as changed, the own one is not; the preview asks to change only Claude Code's built-in dataviz"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_the_estimate_turns_off_only_the_one_of_two_skills_of_one_name",
@@ -3852,7 +3852,7 @@
        "Details show the other skill (\"My own charts.\" or \"Built into\u2026\")"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_a_large_setup_gets_the_largest_share_and_the_cause_in_view",
@@ -3869,7 +3869,7 @@
        "The count of name-only skills (of 60) never goes up from one place to the next"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_counts.py::test_off_for_all_projects_reads_off_and_an_unused_skill_says_not_used",
@@ -3886,7 +3886,7 @@
        "The brandkit pill says \"Off\" and not \"in atlas\"; the release-notes pill says \"not used\"; the superpowers:brainstorming pill does not say \"not used\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_counts.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_counts.py"
     },
     {
      "test": "tests/browser/test_last_tails.py::test_a_picked_project_with_no_chat_shows_its_own_states",
@@ -3907,7 +3907,7 @@
        "poff's tag reads \"Off in atlas\"; woff does not say \"Off\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_last_tails.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_last_tails.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_a_codex_skill_turned_off_stays_struck_through_with_its_switch",
@@ -3924,7 +3924,7 @@
        "Details say \"Off: your next chat does not list it.\" and show an **On** button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_codex_own_skills_have_a_switch",
@@ -3941,7 +3941,7 @@
        "Details show an **Off** button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_codex_nested.py::test_a_codex_skill_inside_another_one_has_a_switch_on_context",
@@ -3970,7 +3970,7 @@
        "Codex's config file is back as it was"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_codex_nested.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_codex_nested.py"
     },
     {
      "test": "tests/browser/test_context_numbers.py::test_a_cut_skills_details_name_the_fix_context_names",
@@ -3987,7 +3987,7 @@
        "Details say \"No room for its description. Set to 1.1% gives it room.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_numbers.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_numbers.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_all_projects_on_context_names_the_last_chats_folder",
@@ -4008,7 +4008,7 @@
        "Details say \"Codex loads it in every project except atlas: atlas's own settings turn it off there.\" and \"On \u00b7 Off in atlas\"; they do not say \"Codex loads it in every project.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_same_actions.py::test_a_codex_skill_that_is_off_turns_on_from_context_and_the_library",
@@ -4033,7 +4033,7 @@
        "1 change is recorded; **Undo** shows; config.toml has code-review with enabled = true"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_same_actions.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_same_actions.py"
     },
     {
      "test": "tests/browser/test_same_actions.py::test_with_a_project_picked_a_plugin_has_the_librarys_switches_on_context",
@@ -4054,7 +4054,7 @@
        "Its switches are the same buttons as in the Library, in the same order, with **Follow all projects\u2026**; no \"no switch here\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_same_actions.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_same_actions.py"
     },
     {
      "test": "tests/browser/test_one_panel.py::test_a_skill_has_one_details_panel_on_context_and_in_the_library",
@@ -4079,7 +4079,7 @@
        "Details show \"brandkit\"; the action buttons are the same, in the same order (leaving out **Show in Context**); they include **Turn off in some projects\u2026**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_panel.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_panel.py"
     },
     {
      "test": "tests/browser/test_one_panel.py::test_a_skill_off_in_the_last_chats_project_says_where",
@@ -4100,7 +4100,7 @@
        "Details say \"On \u00b7 Off in atlas\" and \"every project except atlas\"; no \"no switch here\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_panel.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_panel.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_a_drag_from_a_pill_picks_what_it_crosses_and_opens_no_details",
@@ -4117,7 +4117,7 @@
        "All 3 pills in **Your skills** are picked; the bar says \"3 selected\"; Details are not open; no selection band is left on the page"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_cmd_click_and_shift_click_pick_and_a_plain_click_opens_details",
@@ -4142,7 +4142,7 @@
        "Details open and show \"dataviz\"; still 3 pills picked"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_shift_space_picks_from_the_keyboard_and_escape_lets_go",
@@ -4167,7 +4167,7 @@
        "Details open"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_picking_and_clearing_leave_every_pill_where_it_was",
@@ -4196,7 +4196,7 @@
        "The bar is hidden; every pill is where it was"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_turn_off_two_skills_is_one_apply_and_one_undo",
@@ -4225,7 +4225,7 @@
        "The settings file is back as it was; the one change is \"undone\"; neither pill is drawn off"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_escape_lets_the_pick_go_first_and_then_closes_details",
@@ -4250,7 +4250,7 @@
        "Details close"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_the_whole_group_head_folds_the_group_and_a_badge_is_whole",
@@ -4279,7 +4279,7 @@
        "The group is folded"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_context_pick.py::test_a_pill_reached_by_tab_is_not_under_the_stuck_bar",
@@ -4300,7 +4300,7 @@
        "The whole pill is below the stuck bar"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_pick.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_pick_a_chat_and_go_back",
@@ -4325,7 +4325,7 @@
        "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; the \"Another chat\" line is gone; the verdict starts \"In your last chat on Oct 1, \"; focus is on the label"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_escape_closes_the_menu",
@@ -4346,7 +4346,7 @@
        "The menu is hidden; focus is on the label; the label says its menu is closed"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_back_and_reload_keep_the_pick",
@@ -4375,7 +4375,7 @@
        "The label reads \"Chat \u00b7 Sep 28 \u00b7 in atlas \u00b7 started by an agent\"; the \"Another chat\" line shows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_client_or_project_change_drops_the_pick",
@@ -4412,7 +4412,7 @@
        "The label reads \"Chat \u00b7 Sep 26 \u00b7 in sandbox \u00b7 a scheduled task\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_a_stale_id_in_the_address_shows_the_default",
@@ -4425,7 +4425,7 @@
        "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; no \"Another chat\" line; the chat is dropped from the address"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_the_overview_still_reads_the_default",
@@ -4450,7 +4450,7 @@
        "The card still says \"4 skills appeared by name only in the last chat.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_a_long_label_wraps_on_a_phone",
@@ -4471,7 +4471,7 @@
        "The page had no errors"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_menu.py::test_a_live_rescan_keeps_the_menu_open",
@@ -4500,7 +4500,7 @@
        "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_menu.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_menu.py"
     },
     {
      "test": "tests/browser/test_chat_label.py::test_a_chat_in_a_worktree_is_in_its_project",
@@ -4517,7 +4517,7 @@
        "The label reads \"Last chat \u00b7 Oct 1 \u00b7 in atlas\"; the label is not cut"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_label.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_label.py"
     },
     {
      "test": "tests/browser/test_chat_label.py::test_a_projects_chats_include_its_worktrees",
@@ -4542,7 +4542,7 @@
        "The first row in **Chats** says \"Oct 1\" and \"atlas\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_label.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_label.py"
     },
     {
      "test": "tests/browser/test_chat_label.py::test_a_long_label_ends_in_dots_and_the_title_stays_on_one_line",
@@ -4563,7 +4563,7 @@
        "Its hover text is the whole label"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_label.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_label.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_twenty_then_sixteen_shows_four_changed_and_show_all_the_rest",
@@ -4588,7 +4588,7 @@
        "4 rows; the chat menu still reads \"Last chat \u00b7 Nov 10\" and the address has no chat"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_the_rows_that_could_not_be_checked",
@@ -4609,7 +4609,7 @@
        "2 rows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_open_and_close_by_keyboard_puts_focus_back",
@@ -4634,7 +4634,7 @@
        "Details are gone; focus is on **Compare with\u2026**; the page is scrolled as before; the chat shown is the same"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_a_narrow_screen_shows_stacked_pairs",
@@ -4647,7 +4647,7 @@
        "4 rows; each cell says its side: \"Earlier: Full description\", \"Later: Name only\", under the skill's name; nothing scrolls sideways"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_a_log_gone_since_the_menu_listed_it",
@@ -4668,7 +4668,7 @@
        "Details close; the menu opens again with no row and says \"Needs two Claude Code chats in this project.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_an_answer_after_another_client_is_dropped",
@@ -4685,7 +4685,7 @@
        "No **Compare with\u2026** for Codex here; no comparison opens"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_page_load_sends_no_comparison_and_one_chat_says_what_is_needed",
@@ -4710,7 +4710,7 @@
        "Focus is on **Compare with\u2026**; no comparison was asked since the page opened"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_a_pick_right_after_a_held_refresh_shows_the_comparison",
@@ -4727,7 +4727,7 @@
        "\"4 changed\"; the comparison was asked twice"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_a_slow_comparison_keeps_the_focus_on_compare_with",
@@ -4752,7 +4752,7 @@
        "Focus is on **Compare with\u2026**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_all_projects_compares_in_the_shown_chats_own_project",
@@ -4773,7 +4773,7 @@
        "\"The same skills appeared in the same form.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_back_to_another_chat_closes_the_comparison",
@@ -4794,7 +4794,7 @@
        "The chat menu reads \"Last chat \u00b7 Nov 10\"; Details are gone"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_chat_compare.py::test_on_a_narrow_screen_the_needs_two_note_keeps_its_width",
@@ -4807,7 +4807,7 @@
        "\"Needs two Claude Code chats in this project.\" in at most two lines, inside the screen"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_compare.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_compare.py"
     },
     {
      "test": "tests/browser/test_context_off.py::test_a_plugins_switch_waiting_in_the_preview_counts_in_the_verdict_and_on_the_line",
@@ -4832,7 +4832,7 @@
        "**Apply** in the tray is hidden; the limit handle reads \"1% now \u00b7 4 of 20 show only a name\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_off.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_off.py"
     },
     {
      "test": "tests/browser/test_context_off.py::TestCounted::test_after_apply_the_plugins_skills_are_off_at_once_and_counted",
@@ -4861,7 +4861,7 @@
        "The settings file is back as it was; no pill is off"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_off.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_off.py"
     },
     {
      "test": "tests/browser/test_context_groups.py::test_a_plugin_turned_off_from_its_header_counts_in_the_estimate_at_once",
@@ -4886,7 +4886,7 @@
        "**Apply** in the tray is hidden; the limit handle reads \"1% now \u00b7 4 of 20 show only a name\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_groups.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_groups.py"
     },
     {
      "test": "tests/browser/test_context_groups.py::test_a_header_opens_its_group_with_the_mouse_and_the_keyboard",
@@ -4919,7 +4919,7 @@
        "Focus is on **Turn off superpowers**"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_groups.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_groups.py"
     },
     {
      "test": "tests/browser/test_one_state.py::test_cursor_says_why_its_plugins_skills_are_not_listed",
@@ -4940,7 +4940,7 @@
        "**Cursor** is pressed; the page says \"The skills inside its N plugin(s) are not listed\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_one_state.py::TestPluginOn::test_a_codex_plugin_that_is_on_stays_on_context",
@@ -4957,7 +4957,7 @@
        "**Codex** is pressed; the browser plugin group shows; it says \"after your next Codex chat\"; **Turn off browser** shows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_one_state.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_one_state.py"
     },
     {
      "test": "tests/browser/test_account_plugins.py::test_on_context_its_skill_names_the_plugin_and_offers_its_switch",
@@ -4986,7 +4986,7 @@
        "The change is recorded as undone; settings have no garden@inline entry"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_account_plugins.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_account_plugins.py"
     },
     {
      "test": "tests/browser/test_context.py::test_context_shows_the_last_chat_and_the_skills_that_were_cut",
@@ -5003,7 +5003,7 @@
        "**Codex** is pressed; exactly 5 pills show a full description: api-style, code-review, docker-expert, langfuse, skill-installer, each with its size; the picked card is a \" window, Last chat\" card and says \"All 5 sent in full\"; no pill shows only a name"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context.py"
     },
     {
      "test": "tests/browser/test_context.py::test_a_project_with_no_chat_of_its_own_shows_the_last_chat_there_is",
@@ -5020,7 +5020,7 @@
        "The **Skill list in Claude Code** card shows"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context.py"
     },
     {
      "test": "tests/browser/test_chat_choice.py::test_an_agents_chat_says_so_on_context_and_the_overview",
@@ -5041,7 +5041,7 @@
        "The **Skill list in Claude Code** card says \"That chat was started by an agent.\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_choice.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_choice.py"
     },
     {
      "test": "tests/browser/test_chat_choice.py::test_all_projects_still_shows_your_chat",
@@ -5058,7 +5058,7 @@
        "The window card says \"Last chat \u00b7 Oct 1 \u00b7 in atlas\" and does not say \"agent\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_choice.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_choice.py"
     },
     {
      "test": "tests/browser/test_verdict_link.py::test_the_count_opens_the_groups_of_its_skills_and_focuses_the_first",
@@ -5079,7 +5079,7 @@
        "The 2 groups that hold the skills are open and the other is closed; 4 pills are lit; the first lit pill has focus and is in view"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_verdict_link.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_verdict_link.py"
     },
     {
      "test": "tests/browser/test_verdict_link.py::test_with_reduced_motion_the_link_still_focuses_and_nothing_moves",
@@ -5100,7 +5100,7 @@
        "The first lit pill has focus; it has no animation; the page does not scroll smoothly"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_verdict_link.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_verdict_link.py"
     },
     {
      "test": "tests/browser/test_sample_walk.py::test_the_guides_sample_walk_shows_the_cut_skills_and_cancel_writes_nothing",
@@ -5129,7 +5129,7 @@
        "The row is gone; the verdict is the same; every file of the sample home has its first bytes"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_sample_walk.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_sample_walk.py"
     },
     {
      "test": "tests/browser/test_sample_walk.py::test_the_chats_evidence_comes_before_the_estimate",
@@ -5150,7 +5150,7 @@
        "The verdict's count, then **Set to 1.1%**, then the estimate's card"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_sample_walk.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_sample_walk.py"
     },
     {
      "test": "tests/browser/test_worst_first.py::test_context_shows_the_fix_under_the_problem",
@@ -5171,7 +5171,7 @@
        "The button shows as pressed; the picture keeps the last chat's MCP tools and says \"not measured (system prompt, instruction files, hooks, the chat)\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_worst_first.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_worst_first.py"
     },
     {
      "test": "tests/browser/test_context_tools.py::test_the_fact_opens_the_servers_and_only_claude_code_has_it",
@@ -5196,7 +5196,7 @@
        "No MCP tools button; the strip says \"Rest of the window: not measured (system prompt, MCP tools, instruction files, hooks, the chat)\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_tools.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_tools.py"
     },
     {
      "test": "tests/browser/test_context_tools.py::test_servers_that_did_not_connect_come_first_in_amber",
@@ -5217,7 +5217,7 @@
        "Under the head **Not in your settings**: linear \"Needs sign-in\" and postgres \"Did not answer\", both in amber, then browser, not in amber; kitden is under **Servers**; no row says \"not in your settings\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_tools.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_tools.py"
     },
     {
      "test": "tests/browser/test_context_tools.py::test_a_chat_with_tool_search_off_is_amber_and_on_the_overview",
@@ -5238,7 +5238,7 @@
        "Context opens with **Claude Code** pressed; the MCP tools button reads \"MCP tools: 2 in full \u00b7 N characters \u00b7 tool search off\", in amber"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_context_tools.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_context_tools.py"
     }
    ],
    "none": [
@@ -5280,7 +5280,7 @@
        "Codex is no longer selected; the badge is back to what it was; the stack looks as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_stacks.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_stacks.py"
     },
     {
      "test": "tests/browser/test_same_actions.py::test_a_codex_server_that_is_off_shows_as_off_and_turns_on",
@@ -5309,7 +5309,7 @@
        "1 change is recorded; **Undo** shows; the change is verified; Codex's config.toml has sqlite enabled = true"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_same_actions.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_same_actions.py"
     },
     {
      "test": "tests/browser/test_gateway_pick.py::test_cmd_click_and_a_drag_pick_gateway_tools",
@@ -5334,7 +5334,7 @@
        "The pick bar says \"3 selected\"; a moment later exactly 3 rows are picked and the bar still starts with \"3 selected\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gateway_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_pick.py"
     },
     {
      "test": "tests/browser/test_gateway_pick.py::test_the_first_pick_and_clear_move_no_row",
@@ -5359,7 +5359,7 @@
        "The pick bar is hidden; \"Tools \u00b7 All projects\" shows again; no row moved"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gateway_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_pick.py"
     },
     {
      "test": "tests/browser/test_gateway_pick.py::test_the_bar_stays_in_view_when_the_panel_scrolls",
@@ -5384,7 +5384,7 @@
        "The bar's line sits at the panel's top edge (within 1.5 px); the bar is in view; the last tool row is in view"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gateway_pick.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_pick.py"
     },
     {
      "test": "tests/browser/test_map_drag.py::test_a_server_dragged_onto_the_gateway_is_moved_and_undo_from_the_toast_moves_it_back",
@@ -5409,7 +5409,7 @@
        "Both files are back exactly as before (within 10 seconds)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_map_drag.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_map_drag.py"
     },
     {
      "test": "tests/browser/test_move_all.py::test_move_all_moves_every_server_that_can_move",
@@ -5430,7 +5430,7 @@
        "The n8n row shows as On in the gateway; docs is left outside in 2 rows (Claude Code and Codex)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_move_all.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_move_all.py"
     },
     {
      "test": "tests/browser/test_add_server.py::test_a_server_added_to_cursor_keeps_its_variable",
@@ -5451,7 +5451,7 @@
        "notes is there with the url https://notes.example.test/mcp and header \"Bearer ${env:KITDEN_TEST_TOKEN}\", nothing else; the secret value is not in the file"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_add_server.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_add_server.py"
     },
     {
      "test": "tests/browser/test_add_server.py::test_a_server_added_to_codex_keeps_its_variable",
@@ -5472,7 +5472,7 @@
        "notes is there with the url https://notes.example.test/mcp and bearer_token_env_var = KITDEN_TEST_TOKEN, nothing else; the secret value is not in the file"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_add_server.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_add_server.py"
     },
     {
      "test": "tests/browser/test_remove_server.py::test_a_removed_direct_entry_is_gone_from_claude_codes_file",
@@ -5493,7 +5493,7 @@
        "**Undo** shows; docs is gone from the file; the docs Claude Code row is gone from the page; github stays in the file"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_remove_server.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_remove_server.py"
     },
     {
      "test": "tests/browser/test_gateway_setup.py::test_set_up_adds_kitdens_entry_to_claude_code",
@@ -5514,7 +5514,7 @@
        "**Undo** shows; ~/.claude.json gets a kitden server with command ~/.local/bin/kitden and args [\"mcp\"]; the map shows the **Kitden gateway** block; the empty slot is gone"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gateway_setup.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_setup.py"
     },
     {
      "test": "tests/browser/test_gateway_calls.py::test_the_tools_nobody_calls_turn_off_together",
@@ -5539,7 +5539,36 @@
        "**Undo** shows; the settings turn create_issue off for all projects; its switch is off, its line says \"May write\"; the button is gone"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gateway_calls.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_calls.py"
+    },
+    {
+     "test": "tests/browser/test_gateway_routes.py::test_project_tool_scope_and_cancel",
+     "feature": "A rule in a project",
+     "title": "A project's tool rule says it covers calls through Kitden, and Cancel changes nothing",
+     "why": "A person would read a project's rule as full protection while a client's direct entry for the same server stays as it is.",
+     "steps": [
+      [
+       "Open the Gateway map for the project atlas",
+       "The project picker says \"atlas\""
+      ],
+      [
+       "Click the files server, then press Enter on its write_file tool",
+       "Details say \"can't call this tool through Kitden in atlas\""
+      ],
+      [
+       "Press Escape",
+       "Focus is back on the write_file tool"
+      ],
+      [
+       "Press Enter on the read_file tool and click **Turn off in atlas\u2026**",
+       "The tray names read_file and atlas and says \"Claude Code and Codex: Off through Kitden.\"; the gateway's settings file is unchanged"
+      ],
+      [
+       "Click **Cancel** in the tray",
+       "The tray no longer names read_file; the gateway's settings file is unchanged"
+      ]
+     ],
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gateway_routes.py"
     }
    ],
    "none": [
@@ -5579,7 +5608,7 @@
        "The change is recorded as undone; db-tools@demo-market is not in settings"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_plugins.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_plugins.py"
     },
     {
      "test": "tests/browser/test_catalog_skill.py::test_read_more_shows_a_long_description_once",
@@ -5604,7 +5633,7 @@
        "The description ends with \"\u2026\" again"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_catalog_skill.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_catalog_skill.py"
     },
     {
      "test": "tests/browser/test_catalog_skill.py::test_a_skill_from_the_catalog_is_added_to_claude_code_and_removed",
@@ -5641,7 +5670,7 @@
        "mcp-builder's folder is gone; its row is gone from the list"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_catalog_skill.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_catalog_skill.py"
     },
     {
      "test": "tests/browser/test_catalog_search.py::test_search_shows_more_and_opens_an_items_details",
@@ -5666,7 +5695,7 @@
        "**Item details** show the heading \"weather-65\", \"Weather forecasts, sample server 65.\" and a **Preview** button"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_catalog_search.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_catalog_search.py"
     },
     {
      "test": "tests/browser/test_add_source.py::test_an_added_github_source_is_listed_and_kept",
@@ -5687,7 +5716,7 @@
        "It lists anthropics/claude-plugins-official and anthropics/skills"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_add_source.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_add_source.py"
     }
    ],
    "none": []
@@ -5726,7 +5755,7 @@
        "Only that first Apply was refused in all; the page had no errors"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gone_preview.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gone_preview.py"
     },
     {
      "test": "tests/browser/test_gone_preview.py::test_apply_after_a_restart_with_a_new_link_says_the_link_expired",
@@ -5759,7 +5788,7 @@
        "The page had no errors"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_gone_preview.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_gone_preview.py"
     },
     {
      "test": "tests/browser/test_preview_drift.py::test_settings_changed_under_a_preview_ask_for_a_new_one_and_cancel_writes_nothing",
@@ -5788,7 +5817,7 @@
        "The tray has no buttons; one status message says \"taken out of the preview\"; the review is closed; settings.json and installed_plugins.json are as they were after step 2"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_preview_drift.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_preview_drift.py"
     },
     {
      "test": "tests/browser/test_restart_strip.py::test_done_hides_the_strip_and_a_strip_got_before_stays_hidden",
@@ -5809,7 +5838,7 @@
        "The strip is gone; the browser remembers both notes as got (Codex's, then Claude Code's)"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_restart_strip.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_restart_strip.py"
     },
     {
      "test": "tests/browser/test_flows.py::test_a_preview_shows_the_change_and_writes_nothing",
@@ -5822,7 +5851,7 @@
        "**Apply** shows in the tray; settings.json is unchanged"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_flows.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_flows.py"
     },
     {
      "test": "tests/browser/test_flows.py::test_apply_writes_the_file_and_says_so",
@@ -5839,7 +5868,7 @@
        "**Undo** shows; settings.json has superpowers@demo-market turned off; one change is recorded, verified"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_flows.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_flows.py"
     },
     {
      "test": "tests/browser/test_flows.py::test_undo_puts_the_file_back",
@@ -5856,7 +5885,7 @@
        "The change is recorded as undone; settings.json is byte for byte as before"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_flows.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_flows.py"
     },
     {
      "test": "tests/browser/test_apply_all.py::test_apply_all_writes_both_changes_in_the_tray",
@@ -5877,7 +5906,7 @@
        "The tray says \"Applied 2 changes\"; **Apply all** is hidden; docs is gone from ~/.claude.json and superpowers is off in settings.json"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_apply_all.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_apply_all.py"
     },
     {
      "test": "tests/browser/test_redo.py::test_redo_from_changes_makes_the_undone_change_again",
@@ -5902,7 +5931,7 @@
        "Changes are recorded as verified and undone; settings.json has superpowers off"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_redo.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_redo.py"
     },
     {
      "test": "tests/browser/test_chat_check.py::test_a_later_chat_shows_each_skill_beside_an_unchanged_state",
@@ -5923,7 +5952,7 @@
        "The list **Chats** opened with no row picked; the answer says \"Claude Code \u00b7 \u2026 \u00b7 Opus 5.5\" and has focus; chk-a \"Name only\", chk-b \"Full description\"; the facts and the timeline are as before; one GET request; nothing in the address or storage"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_check.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_check.py"
     },
     {
      "test": "tests/browser/test_chat_check.py::test_an_older_chat_with_newer_activity_says_to_start_a_new_chat",
@@ -5940,7 +5969,7 @@
        "\"No skill list since the change\" and, right under it, \"Start a new chat in this project, then check again.\"; the change still says \"Applied and checked\", with no amber"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_check.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_check.py"
     },
     {
      "test": "tests/browser/test_chat_check.py::test_undo_during_a_check_drops_the_answer",
@@ -5961,7 +5990,7 @@
        "No answer, no **Check a new chat**, no \"Change not in place\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_check.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_check.py"
     },
     {
      "test": "tests/browser/test_chat_check.py::test_the_answer_fits_every_width_and_theme",
@@ -5978,7 +6007,7 @@
        "Two rows, no cell repeats the chat's date; neither the page nor Details scroll sideways"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_chat_check.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_chat_check.py"
     }
    ],
    "none": [
@@ -6019,7 +6048,7 @@
        "The page says \"Updated to 99.0.0\"; \"Kitden 99.0.0\" is shown; the update button is gone; the server's version is 99.0.0; the updated.json marker records 99.0.0 and the launcher ~/.local/bin/kitden"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_update.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_update.py"
     },
     {
      "test": "tests/browser/test_agents_page.py::test_add_and_remove_say_all_they_do_in_one_name",
@@ -6040,7 +6069,7 @@
        "The tray says \"from the gateway\" and \"loses the Kitden gateway's\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_agents_page.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_agents_page.py"
     }
    ],
    "none": [
@@ -6065,7 +6094,7 @@
        "It resolves to the test's dead address that nothing reaches"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_catalog_search.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_catalog_search.py"
     },
     {
      "test": "tests/browser/test_recorder.py::test_filming_keeps_the_pages_own_time",
@@ -6086,7 +6115,7 @@
        "The page's clock moved exactly 1000 ms"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_recorder.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_recorder.py"
     },
     {
      "test": "tests/browser/test_recorder.py::test_a_clock_that_stops_elsewhere_stops_the_recording",
@@ -6103,7 +6132,7 @@
        "Filming stops with the error \"clock paused 60000 ms\""
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_recorder.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_recorder.py"
     },
     {
      "test": "tests/browser/test_recorder.py::test_a_pause_that_comes_too_late_is_asked_again",
@@ -6120,7 +6149,7 @@
        "The pause is asked exactly twice"
       ]
      ],
-     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c26725dc18b8e3d7cddf73ae96b43aa2fc88629b/tests/browser/test_recorder.py"
+     "url": "https://github.com/KonstantinStarovoytov/kitden/blob/c3955e9ff29d78b3a6f2b70bc59c1e2ecd14ad80/tests/browser/test_recorder.py"
     }
    ],
    "none": []
