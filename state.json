@@ -515,11 +515,11 @@
       "Dynamic tool updates": "a07adac2d894ff124359d762dedecae5efc1bde6f8460084aae75dccb263d936",
       "Automatic reconnection": "b248011513ead73d927dc61f92cf4d3ff3e7afbc6f70edb87ee5098e6f777b97",
       "Push messages with channels": "48f185b1abe6744340ac56eb9293a6bdd0dfed3cea4617d511fc2386fb178235",
-      "Time limits on MCP tool calls": "ad600b22ad4eb51b58a6989ccd42d105b1bf202bcf94822cf60a16fc82bb3d33",
-      "Automatic backgrounding of long tool calls": "14c69a064eb1ac27f2e681f5598466589a560062e6a8d4e3063706c6d0090617",
-      "MCP tasks that run on the server": "4cdbe65f602cb07d42626f5f9b51bc2d4e18c15d32c15ddcdcf03fb25a015074",
+      "Time limits on MCP tool calls": "dedcece135dcb9a01ac9ae7e86cce01f3b1dc771088a5e952bb2a0d5cf9526c4",
+      "Automatic backgrounding of long tool calls": "f911761984471c4670cb14cfbef8ebf3cb59222954bfd56ab6b6a962ef3d3522",
+      "MCP tasks that run on the server": "eda69d0c12413d3de36d84a56945594f9700347bb5b98ff946e84884e66eff21",
       "MCP tasks for server authors": "0fd98e9e0c4f1e4a574151d8b54e8f87adf72667b453879bf0d62967757b8031",
-      "Plugin-provided MCP servers": "e7cb1b89b4b9eb0a00e8aa31bbeb5b3572243b3475fc9d7541b0224e2045969d",
+      "Plugin-provided MCP servers": "4b0f06960362eaa79d9d61fe362bdc9c99d4bf2495eb8ea15d5c68bde936c16d",
       "MCP installation scopes": "2604bbdf6d29a79f400eb97c18d18d8c69e837d8e3f117ecea9d6f3ad405dfae",
       "Local scope": "95fe81d4fdbe20cc0a4cf1ec9ed780cdb592eb0ee88c815ca9c48cff14541ece",
       "Project scope": "b66672d7d7f9bb530dd7b4ef712d8e23a9a018f6e2f043f294ee69cb0133c356",
@@ -534,24 +534,24 @@
       "Use a fixed OAuth callback port": "658c24564c9577a5f860a2715afbb55521f22c68f4f5c1bba8cf153a87c9be78",
       "Use pre-configured OAuth credentials": "f0b7850f40979e94b8726af66291a5d75175cdb792f1f4d0aaac6d3b89700946",
       "Override OAuth metadata discovery": "6583c9812ca31fc73612a25c411e922b8ba462659065c7fdce0b0a225c347414",
-      "Restrict OAuth scopes": "a0e3886b0887b84c58a96424c10893adc98075c6f968d8cc8040477c2b0e6727",
+      "Restrict OAuth scopes": "a1aa3fea5fae7b1ef06207c0da114e80a00b077138b92a7af71cad34adea464f",
       "Use OAuth with a server behind an authenticating proxy": "4c5ca7c7566a16261839ebc97bda3b3740b443a725b92fd864b4c586f98ed92b",
       "Use dynamic headers for custom authentication": "4c1f0f6927c74a5e693957837445219f9cdeb4a1c08b9c53bb5ac6daaaedc804",
       "Sign in to an MCP server behind a gateway that requires a header": "ec734b0597732348a9c9173247f9f2ca9512cf0d3e19882d90ca7a63ac156fd1",
       "Add MCP servers from JSON configuration": "3b8b1f6901f3fbdc634052196d8441b2a8667f704f2af06d98b1fa2d0b769b94",
       "Import MCP servers from Claude Desktop": "0df3fb1f983e38bd9282d83b895ff35cec594bd8250732fb1a2bc6e5c2c0beec",
       "Use MCP servers from claude.ai": "49ab11643f98cb5d714c648f2007444dece5b7fb44de09360cef62f4d23f16c7",
-      "How connectors reach Claude Code": "34006c016bf1c53e17574a1d6cf71680e9886cb2810502b473acb9ed7937da3b",
+      "How connectors reach Claude Code": "4bd0e3a2f0485aa132a098416865624d730a0c90a470376aef0b35a2e00d61db",
       "Organization controls on connector tools": "170477b0eea7d92bcc72479641cad61153865cda729ba1fdf733bccbe6b784ea",
-      "Disable claude.ai connectors": "6dd72c1695e55df7824a22a1cc38683b20baa642897eee966b3f8eb4198ed7cc",
+      "Disable claude.ai connectors": "d1dcb19b70270fcfee86a42369386a841077d80e700aaa8c4dec6688df8d158b",
       "Use Claude Code as an MCP server": "2d41fba5f3d138b153c78b3a867ab18576a74e2c8418ca4fcd06565015298fcd",
       "Read a background command's output as an MCP client": "35c637bce741fcdcb514bbf11c654c88e98e66c044cf1686098cf50d2edf723f",
       "MCP output limits and warnings": "b3836ba8ac03cf61d90640bd77f9a6456e6a97af8dc2c44f16c9bca70149ba46",
       "Raise the limit for a specific tool": "0551bba09771695db587d6742f03d0ad777a3d59b34446d949fb9dff4ec1ed17",
       "Images in tool results": "71a62fc77c3c2f4357cd2d168aa0b94f8388e69b43315e01a2c6a35b58f15d15",
       "Tool input schemas with a root-level combinator": "7676be336cdfe99b68a62413f8d8d28b131fc3077e15fcf02decf0083cc59ea6",
-      "Tools with invalid input schemas": "1caec38a65b163c7ad1918ba37eda547ccd931490be33fe4fe3d3b98c3e64065",
-      "Tools whose input schema the API refuses": "62ef30e0d5f1d798b3e10f75a8e2e8e9192c756b582306975a5597cd9ac6ea75",
+      "Tools with invalid input schemas": "a83e032be26d94d6a97936d34775d8cca36fc3dc2ff48cbb21acb2301dbe8895",
+      "Tools whose input schema the API refuses": "1f815e1ebe0feeb29fe8ff28fa2873ab4b385fc6edafa3f87ed8c74f52ba431c",
       "Tools with names longer than 128 characters": "1ae13cc01f7167cb986556a93da8ebc284e5585038f82b8ebc02a0065623eecb",
       "Require approval for a specific tool": "e5432ffc667a141673a0f8c73e0f723b8e434761540a400a97eae67543f95f3c",
       "Mark tools that are safe to call twice": "75f01ddcf7560238cedcf5c00545868e89e68f9f764ad1a43cd2fb2253a0999a",
@@ -568,15 +568,15 @@
       "Use MCP prompts as commands": "d6d515448a7d0fce5f32032945b8e225725a987a47c0a41d3748a93b8980ddcc",
       "Execute MCP prompts": "2c4b0419199e3e1c94a3c7588d2eec8255c50fa881df3fd0cacc518980e45c86",
       "Managed MCP configuration": "bb902aa6694f101f58b9a3ab555b7607d1466ae5566e95c8f8eb0d199da3fb70",
-      "Use skills from MCP servers": "ac370f055565652c0b86b3e099f9d14e2107209ed69a96715f86b6b259a3ce60",
-      "Find and call MCP skills by name": "e9650bbf0228ce46a9841f7a26ea5a9f38b62a0c28f281d86d37cf00f58ea970",
-      "Approvals for MCP skills": "1f6ba0b180fcd4bb6c9a937e2d82c2946b07c4da839fb83afdc8befa93bdd4ad",
-      "Security scanning for MCP skills": "652855eef0c8d3b35c6f9d25b49ad3da5a52d87e10c923ed851316e49cddadea",
-      "MCP skill availability": "b9046dc08f02ae8711d10c9cb1f8693cb1d63bef31b26ab19d90cb18e09fdd89",
-      "MCP skill limitations": "f2398261b015c9c426647026c29df90b012304ccd6b0a745cf1f045bd0e9ffb4",
+      "Use skills from MCP servers": "b00a5ab85e527a36555cc379e9e7f13c730af1ec281c52b713e275d54cfeb8a1",
+      "Find and call MCP skills by name": "2e98bd99ea10674b63517655cb3a16493612cdeba10a464882f94530b0d59556",
+      "Approvals for MCP skills": "1425c5c91ebc202888c220392664582a8fddbf3fbab112bfc1bcd47ceeba9a61",
+      "Security scanning for MCP skills": "b5871f7be3170a5ed65bbf4a7a7de6af6630ae022b9bbfccddce0d32a78eb10a",
+      "MCP skill availability": "f66be9c77fc4e29f3d2c25ad01be9cfbff1774ec114014eca82c1cb45ac4f7ee",
+      "MCP skill limitations": "ad9f427fc523e030bd76e9dcf3cb0c7fd1f7a9fc6c4a0aac0c56dd6ec25bcbfb",
       "Turn on MCP skills for organizations": "a7e9b0a79c97fc108aa5fba331d1471a62ec42a55991cbe7c812c876fa908fa5",
       "Troubleshoot MCP skills": "61c19c38b6835af64bde67096d0daeeebca777a5e948c17011f92c1e093db7f6",
-      "Add a connector from your terminal": "02b1e177e1f4c6dc0758510b2a81e69410621b8f3f28972343be1c9608daf699",
+      "Add a connector from your terminal": "cdb24d3b863b99bcad58361416f81387887a74325a751b6e9670996c419a7e80",
       "Send files to a connector": "7ccb8f8f57755dec9fdddf2ce7bb957d38eb478e7ee79a0ea49ce61cf08c8223",
       "Subscribe to events from an MCP server": "65e4f61fec7873c59efe82cf923486cea33f245bbd87a4e696cc1713c0eb6550"
     },
@@ -1552,9 +1552,9 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "44a0e3ff6e6b8f7e55a3f955a2ae635ca183a3e7640a5bc4a9f4d3251492ab49",
+      "Variables": "43820c93f59968e430b6a231cedbdc0172fa7da6aabffd4625e57b9e55e09a48",
       "What the subprocess environment scrub removes": "1a06a562281ace95731c2fcc6939dd16de201a05c3ab77a3d3e6eabee891c096",
-      "Features that need feature-flag fetching": "c43a99cc93ee4ff0533515d54fe0510cec7571854ffd1fb868bc7c01fd5d2c50",
+      "Features that need feature-flag fetching": "e83f369157cba3befc0b97811fdd4ffb48d82109fb7515361833b2deebeed2a3",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
       "See also": "7f644a410fd4c957ed9648c6a85f4b3f228a9717428e3bba4d6a4766651a4c84"
     },
@@ -1659,7 +1659,7 @@
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Agent SDK reference - TypeScript": "b8f2ccce1f53600629356302303afc7c114471270d78a7a2d59b12a7ee821c8e",
       "Installation": "9d67450a83e1f1a2665b3b583cb8e062dd0fc1281b859d74c470c5f5eda723b8",
-      "Compile to a single executable": "6653623d1f3794dce28970e1297d7688f1576838926e9883e6096f0f2f5417ec",
+      "Compile to a single executable": "23d3dd49095bf3e58e8873e3c951bc01a015129bd610419ccb22ea43d11f5e8c",
       "Import the `/core` entry when you bundle the Agent SDK": "2392491cd599f311f4c7674db4ccdffa87e40e032c3328822eb93771951e36ab",
       "Functions": "98c1a37df1547dd11e360148421cb4611ac36e7aff30d74918b275526c32812c",
       "`query()`": "894f9f698c01f8b9230ddd4be0932231ea0be1caf7439b813abaa847b8df8cdc",
@@ -1695,7 +1695,7 @@
       "`CanUseTool`": "102a586538f0222a00bd6a395c7988faad03ccb75882f9e2506aa244690cd42a",
       "`PermissionResult`": "8163cac60cf15540e3c22b36ddef19bed33cdb345f1b8ab592f2bb476f56d1c6",
       "`ToolConfig`": "b8e8875225010492f2223d3959da1d7a32cf1d94f7739bf347a08c33e766cf94",
-      "`McpServerConfig`": "9023c36cdacaa80b54b3a331d754ea2e50c97a8730cc71cf6f4d7d98aaa51354",
+      "`McpServerConfig`": "48f5bd71d34a970b3a4e9f364d21778693483b01965a0f33bf3230d21aa67eb3",
       "`SdkPluginConfig`": "1ee7946cb5f442a904cb11066e1f92d373255e0dd8278c3747bdf7006632865d",
       "Message Types": "13ef38c1a813479d17fdfca04da9d633d0eadd0bdd7877b3a0994f108a4c1b3a",
       "`SDKMessage`": "205c99ff0326bf5f9eed45d6ca1c4026a86d8211aea81411732318063d54f9be",
@@ -2222,7 +2222,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 23,
+    "https://github.com/openai/codex/pull/39837": 24,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2237,7 +2237,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 10
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 11
   },
   "kept": [
     {
@@ -5065,26 +5065,6 @@
       "sure": false
     },
     {
-      "piece": "https://code.claude.com/docs/en/env-vars#Features that need feature-flag fetching",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/env-vars",
-      "row": "In the terminal, Claude Code 2.1.273 and later downloads the plugins of the Claude account itself, into `~/.claude/plugins/synced/`, as `<name>@synced`; `\"<name>@synced\": false` turns one off. Kitden does not read that folder: no plugin was seen in it (2026-11-26)",
-      "files": [
-        "src/kitden/clients/claude_account.py",
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Terminal sync of account plugins needs feature-flag fetching",
-      "changed": "Terminal sync of claude.ai account plugins and skills does not run when feature-flag fetching is off; with only DISABLE_TELEMETRY or DO_NOT_TRACK it still syncs on v2.1.341 or later.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden still does not list synced plugins, as before; the row's folder and condition are unchanged, only an extra condition for when sync runs is stated.",
-      "systems": "not checked",
-      "why": "The change only adds a condition (feature-flag fetching) under which the terminal sync runs. The path, the `@\u2060synced` id and the code in account_plugins() are unaffected, and Kitden already ignored that folder.",
-      "fix": "Optionally add to the row and to the claude_account.py docstring that terminal sync needs feature-flag fetching on (or v2.1.341+ with only DISABLE_TELEMETRY or DO_NOT_TRACK).",
-      "sure": true
-    },
-    {
       "piece": "claude-code-changelog#2.1.349",
       "client": "claude-code",
       "title": "Mentions `CLAUDE_CONFIG_DIR`",
@@ -5388,6 +5368,82 @@
       "why": "`_approval` already limits approval to the user file in an untrusted folder and treats the home folder as trusted, which matches the new note. The note adds the pre-2.1.207 local-file behaviour and the managed and --settings sources, which Kitden documents as not read, so the row and comments are slightly out of date.",
       "fix": "Update the row and the comment above `_approval` in `src/kitden/clients/claude_code.py` to mention that the local settings file applies without trust before v2.1.207, and that managed and --settings approvals also count in an untrusted folder.",
       "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/env-vars#Features that need feature-flag fetching",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/env-vars",
+      "row": "In the terminal, Claude Code 2.1.273 and later downloads the plugins of the Claude account itself, into `~/.claude/plugins/synced/`, as `<name>@synced`; `\"<name>@synced\": false` turns one off. Kitden does not read that folder: no plugin was seen in it (2026-11-26)",
+      "files": [
+        "src/kitden/clients/claude_account.py"
+      ],
+      "title": "Terminal account plugin sync now depends on feature-flag fetching",
+      "changed": "Terminal download of account plugins into the synced folder does not happen when feature-flag fetching is off; only DISABLE_TELEMETRY/DO_NOT_TRACK still allow sync from v2.1.341.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still shows only app-provided @\u2060inline account plugins, as before; the row's note that no plugin was seen in the synced folder is not confirmed by this change.",
+      "systems": "not checked",
+      "why": "The change only adds a condition on when terminal sync happens. account_plugins() never read the synced folder, so Kitden was already missing any synced plugins before this change. The row stays valid, but it does not mention the new feature-flag condition.",
+      "fix": "Optionally add the feature-flag fetching condition (and the v2.1.341 DISABLE_TELEMETRY/DO_NOT_TRACK exception) to the row and to the docstring in src/kitden/clients/claude_account.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/mcp#Disable claude.ai connectors",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/mcp",
+      "row": "Not read: settings given for one session, by `--settings`, a key's own flag or an environment variable; Kitden shows what the settings files say (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "ENABLE_CLAUDEAI_MCP_SERVERS env var turns off claude.ai connectors for a session",
+      "changed": "A session-level env variable turns off claude.ai connectors, a session-only setting Kitden does not read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden keeps showing settings-file state, which a session environment variable can override. This matches the row's stated limitation, so nothing new is wrong.",
+      "systems": "not checked",
+      "why": "The row already says environment-variable settings are not read, and this is one more such variable. In the visible code (_approval, _apply_org, ACCOUNT_ROW) I find nothing that reads the variable or shows connectors as on or off from it, so no wrong value can be pointed at.",
+      "fix": "Optionally add ENABLE_CLAUDEAI_MCP_SERVERS to the list of unread session overrides in the row and in the comments in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`McpServerConfig`",
+      "client": "claude-code",
+      "title": "Mentions `mcpServers`",
+      "hint": true,
+      "changed": "The text of this page has the word `mcpServers`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "User servers live in `~/.claude.json` under `mcpServers`; local servers under `projects.<path>.mcpServers`; Claude Code rewrites the file in normal use",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#`McpServerConfig`",
+      "client": "claude-code",
+      "title": "Mentions `/plugin`",
+      "hint": true,
+      "changed": "The text of this page has the word `/plugin`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "Not handled: the same setting from a `--settings` file or managed settings; under `managed-only` Claude Code also leaves out project and user `CLAUDE.md` at launch, which Kitden still lists. An `AGENTS.md` that a `CLAUDE.md` imports (`@AGENTS.md`) or is a symlink to is loaded through it, but Kitden does not list it for Claude Code. Claude Code before 2.1.277 does not read `AGENTS.md`, but Kitden lists it. The same when the built-in plugin is turned off with `/plugin` (2026-12-01)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -5407,8 +5463,8 @@
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "b4864f01a0e2a8c13e72005657058d4e7e0a1cd8aa421f24b9557acca4dad531",
-      "changed": "2026-12-19",
+      "hash": "6d990e44321fdc0dcfbbc3db3aedf75adfa229aab3ecaae6b844b93548fcb5ff",
+      "changed": "2026-12-20",
       "unstable": false
     },
     "https://code.claude.com/docs/en/claude-directory": {
@@ -5442,8 +5498,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "642e12ff68b485ae6a113302efccf6fe81110d332e026711d142996671cd09e8",
-      "changed": "2026-12-19",
+      "hash": "4d6bfd9b0049f2e093e45d0ae3cc3a3b9714b20052cb79925110b5789e076c9b",
+      "changed": "2026-12-20",
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings": {
@@ -5492,8 +5548,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "f4fbae3b9e31a45d6d4d7275170555f7644bb46dc92cbdc033ff7d096f971fca",
-      "changed": "2026-12-18",
+      "hash": "b7b962ab223f00f86baa16e57ed51ae94bc9e98e07041e181413dc43b1f94f5a",
+      "changed": "2026-12-20",
       "unstable": false
     },
     "https://code.claude.com/docs/en/sessions": {
@@ -5567,13 +5623,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "13af8735f173eeb883a75ffe58e183d9803f22ad85691f098975e01232e4d101",
-      "changed": "2026-12-19",
+      "hash": "347cfe33327b7885814f8056e1b83e3889e1b3406f46ef82699a3f8213b59a32",
+      "changed": "2026-12-20",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "0d4dc8787f5b348e8450890b4c4526eb9b9cf2f4cfe66c8b3c4fdb65673720df",
-      "changed": "2026-12-19",
+      "hash": "1194375982d51d4a256377c6692758257efbf01822d89126749522d0cff1556f",
+      "changed": "2026-12-20",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -5669,7 +5725,7 @@
   },
   "stale_week": "2026-W51",
   "feed": {
-    "day": "2026-12-18",
+    "day": "2026-12-19",
     "wait": [
       {
         "day": "2026-12-17",
@@ -5679,14 +5735,15 @@
         "sections": []
       },
       {
-        "day": "2026-12-17",
+        "day": "2026-12-19",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/errors.md",
         "product": "claude-code",
         "sections": [
           "Claude Code needs a recent sign-in",
           "The connection to Claude Code ended",
-          "`Sign in again to continue` in the Code tab"
+          "`Sign in again to continue` in the Code tab",
+          "Auto mode needs a newer version of Claude Code"
         ]
       },
       {
@@ -5812,18 +5869,6 @@
         ]
       },
       {
-        "day": "2026-12-05",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/environments/network-file-systems.md",
-        "product": "codex",
-        "sections": [
-          "1. Stop Codex on every host",
-          "2. Exit the helpers and migrate on one host",
-          "Resume a conversation",
-          "Run without the daemon"
-        ]
-      },
-      {
         "day": "2026-12-06",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/github-enterprise-server.md",
@@ -5840,13 +5885,14 @@
         "sections": []
       },
       {
-        "day": "2026-12-18",
+        "day": "2026-12-19",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
         "product": "claude-code",
         "sections": [
           "Stop approval prompts behind a gateway",
-          "Find classifier requests in your usage data"
+          "Find classifier requests in your usage data",
+          "When Claude Code's own classifier requests end"
         ]
       },
       {
@@ -5957,7 +6003,7 @@
         ]
       },
       {
-        "day": "2026-12-18",
+        "day": "2026-12-19",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/dots/channels.md",
         "product": "codex",
@@ -5966,7 +6012,8 @@
           "Use your dot on Apple Watch",
           "Set up your watch",
           "Add your dot to your watch face",
-          "Notifications"
+          "Notifications",
+          "Use your dot from the Mac menu bar"
         ]
       },
       {
@@ -6258,14 +6305,15 @@
         ]
       },
       {
-        "day": "2026-12-15",
+        "day": "2026-12-19",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/browser.md",
         "product": "codex",
         "sections": [
           "Complete tasks on the web",
           "How the cloud browser works",
-          "Start a browser task"
+          "Start a browser task",
+          "Sign in with 1Password"
         ]
       },
       {
@@ -6617,33 +6665,157 @@
         "sections": [
           "Limit GitHub repository access"
         ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-data.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-reference.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "added",
+        "url": "https://code.claude.com/docs/en/self-hosted-agent-proxy.md",
+        "product": "claude-code",
+        "sections": []
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/amazon-bedrock.md",
+        "product": "claude-code",
+        "sections": [
+          "Auto mode checks",
+          "Auto mode checks for subagents"
+        ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/approvals-troubleshooting.md",
+        "product": "claude-code",
+        "sections": [
+          "Ask an Owner or Claude Ship admin to check your Claude organization"
+        ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed.md",
+        "product": "claude-code",
+        "sections": [
+          "Auto mode checks"
+        ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/claude-ship.md",
+        "product": "claude-code",
+        "sections": [
+          "Delegate Claude Ship administration"
+        ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/scheduled-tasks.md",
+        "product": "claude-code",
+        "sections": [
+          "When a recurring task expires"
+        ]
+      },
+      {
+        "day": "2026-12-19",
+        "kind": "changed",
+        "url": "https://learn.chatgpt.com/docs/dots/computers-and-apps.md",
+        "product": "codex",
+        "sections": [
+          "Use Contacts, Reminders, Apple Home, and Alarms on iPhone"
+        ]
       }
     ],
-    "dropped": 42,
-    "held": 100,
+    "dropped": 43,
+    "held": 115,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://docs.grok.com/build/agents-window/help/ai-features/android-app",
-      "https://docs.grok.com/build/agents-window/origin/cli/reference/commands",
-      "https://learn.chatgpt.com/docs/security/daybreak-red-team",
-      "https://code.claude.com/docs/en/approvals-policy",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-credentials",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-data",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-deploy",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-hooks",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-reference",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-setup",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy-troubleshooting",
+      "https://code.claude.com/docs/en/self-hosted-agent-proxy",
+      "https://docs.grok.com/build/agents-window/agent-sdk/guides/linear",
+      "https://docs.grok.com/build/agents-window/cloud-agent/macos",
+      "https://docs.grok.com/build/agents-window/cloud-agent/mobile-development",
+      "https://docs.grok.com/build/agents-window/origin/ci",
+      "https://docs.grok.com/build/agents-window/origin/ci/caching-and-outputs",
+      "https://docs.grok.com/build/agents-window/origin/ci/choosing-jobs",
+      "https://docs.grok.com/build/agents-window/origin/ci/config-reference",
+      "https://docs.grok.com/build/agents-window/origin/ci/getting-started",
+      "https://docs.grok.com/build/agents-window/origin/ci/job-environment",
+      "https://docs.grok.com/build/agents-window/origin/ci/limits",
+      "https://docs.grok.com/build/agents-window/origin/ci/network-access",
+      "https://docs.grok.com/build/agents-window/origin/ci/oidc",
+      "https://docs.grok.com/build/agents-window/origin/ci/results-and-reruns",
+      "https://code.claude.com/docs/en/amazon-bedrock",
+      "https://code.claude.com/docs/en/approvals-troubleshooting",
       "https://code.claude.com/docs/en/auto-mode-classifier-billing",
-      "https://code.claude.com/docs/en/claude-apps-gateway-deploy",
-      "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits",
-      "https://code.claude.com/docs/en/cloud-environments",
-      "https://code.claude.com/docs/en/desktop-ios-simulator",
-      "https://code.claude.com/docs/en/desktop-ssh-troubleshooting",
-      "https://code.claude.com/docs/en/desktop-ssh",
-      "https://code.claude.com/docs/en/desktop",
-      "https://code.claude.com/docs/en/fast-mode",
-      "https://code.claude.com/docs/en/network-config",
-      "https://code.claude.com/docs/en/sandbox-admin-config",
-      "https://docs.grok.com/build/agents-window/cloud-agent/mobile",
-      "https://docs.grok.com/build/agents-window/help/ai-features/mobile-app",
+      "https://code.claude.com/docs/en/claude-models-on-google-cloud-anthropic-managed",
+      "https://code.claude.com/docs/en/claude-ship",
+      "https://code.claude.com/docs/en/errors",
+      "https://code.claude.com/docs/en/scheduled-tasks",
+      "https://docs.grok.com/build/agents-window/cloud-agent/windows",
+      "https://docs.grok.com/build/agents-window/enterprise/custom-roles",
+      "https://learn.chatgpt.com/docs/browser",
       "https://learn.chatgpt.com/docs/dots/channels",
-      "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway",
-      "https://learn.chatgpt.com/docs/environments/cloud-environments"
+      "https://learn.chatgpt.com/docs/dots/computers-and-apps"
     ]
   }
 }
