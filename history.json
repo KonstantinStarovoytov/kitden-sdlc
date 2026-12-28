@@ -876,26 +876,6 @@
   ]
  },
  {
-  "id": 43715240651,
-  "attempt": 1,
-  "unread_logs": 0,
-  "tries": 0,
-  "workflow": "latest-deps.yml",
-  "night": "2026-11-15",
-  "sha": "bcc5547a084f0d17b0188b29bc9569b3a345a9ee",
-  "version": "0.9.2",
-  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/43715240651",
-  "jobs": [
-   {
-    "name": "test",
-    "state": "green",
-    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/43715240651/job/132815231351",
-    "failed_step": null,
-    "startup": null
-   }
-  ]
- },
- {
   "id": 43845837169,
   "attempt": 1,
   "unread_logs": 0,
@@ -13615,6 +13595,26 @@
     "name": "use-store",
     "state": "green",
     "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/52288012042/job/161711278786",
+    "failed_step": null,
+    "startup": null
+   }
+  ]
+ },
+ {
+  "id": 52312106270,
+  "attempt": 1,
+  "unread_logs": 0,
+  "tries": 0,
+  "workflow": "latest-deps.yml",
+  "night": "2026-12-28",
+  "sha": "c3a7d95be3b6efb28fcad2328bb9695d0369c6fb",
+  "version": "2.2.0",
+  "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/52312106270",
+  "jobs": [
+   {
+    "name": "test",
+    "state": "grey",
+    "url": "https://github.com/KonstantinStarovoytov/kitden/actions/runs/52312106270/job/161785017213",
     "failed_step": null,
     "startup": null
    }
