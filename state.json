@@ -508,7 +508,7 @@
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Connect Claude Code to tools via MCP": "ac194e65b216df7546f333c88b03a96c64a1628af2ca6af0f52725fe7fb67587",
       "What you can do with MCP": "a5abf38fc32e54295f2a0374d35ad8d5a6eb4baff32eabca69e16b0d74d3b884",
-      "Find and build MCP servers": "bf82e089d593d911d269d392e0e950b443d38bb005e4f546bba6b99ef8f7989d",
+      "Find and build MCP servers": "808258f4a2b0d3e944d853ad67e61c54caa23891fd54c169912de9304363df41",
       "Installing MCP servers": "ed655b1767528334dffed967ea35065169b5cda4689f3a97ce102aad11b3d210",
       "Option 1: Add a remote HTTP server": "2a644d68aea3c82adac69bd9bf5cb79917fb66fd6d67d7faf981b8a848582619",
       "Option 2: Add a remote SSE server": "fb7fe4a7b5765a1ab94228e93a071f8a96c17b668604c350bfc5d41c0ec23160",
@@ -580,7 +580,7 @@
       "Security scanning for MCP skills": "b5871f7be3170a5ed65bbf4a7a7de6af6630ae022b9bbfccddce0d32a78eb10a",
       "MCP skill availability": "f66be9c77fc4e29f3d2c25ad01be9cfbff1774ec114014eca82c1cb45ac4f7ee",
       "MCP skill limitations": "ad9f427fc523e030bd76e9dcf3cb0c7fd1f7a9fc6c4a0aac0c56dd6ec25bcbfb",
-      "Turn on MCP skills for organizations": "9120e38cafaa1fd6cc9c374a37f4aed421b2be4e74d449f7eecc2477d1ae84ec",
+      "Turn on MCP skills for organizations": "9dc76aa4bab7fbc04c05c4ea2d81837ed90286880cdad63cb1139b734aeb52d4",
       "Troubleshoot MCP skills": "8cea50038bedcf13583671f6047bbc6fd816abedb6c7d45c0729497eba1fdc1c",
       "Add a connector from your terminal": "cdb24d3b863b99bcad58361416f81387887a74325a751b6e9670996c419a7e80",
       "Send files to a connector": "7ccb8f8f57755dec9fdddf2ce7bb957d38eb478e7ee79a0ea49ce61cf08c8223",
@@ -621,22 +621,22 @@
       "Plugin commands reference": "6caeffbaf2e8b7c61140c8bd5635a1fea09c74fb9e019e1d52bb57e7027e6927",
       "claude plugin commands": "e8ea1c3c3448936a3ba3cced35ee6d0a31bf02d4bf3e880151f7a6c7f111b01b",
       "plugin init": "7e53272a3e0424091db8b35a197b50dc393ee43bc2aa93361bde7147dbe6cdc1",
-      "plugin install": "6b6e87f92df8efd41a3d60a51cc3b39bd4e49f3ea5a288c1498440eab14bd858",
+      "plugin install": "d548160103a70a94e2a1ba4105d654e60022c47ad2abcca35a634742145c8a98",
       "plugin uninstall": "d76c5adfd6814a6a274f58d95cb53a0f6e528e9ef9d3d6b487bdb044fa2c086f",
-      "plugin enable": "1442a69fd69168f241a81fe28c6686d6df24e80e3c61dc65cb1109ddd1d52183",
+      "plugin enable": "ed47dc159f4d026f6b193c58b721e0e546958fd17b744876946b569399842966",
       "plugin disable": "b55dca8ccfa208d4b80bcfe287f39cfd9121f7b10a5f4be1993a30e7ca512608",
       "plugin update": "1b53c9739bb076b35732c5c6859036e2ebdbd98fe3a784a3746a72e5ea5088b2",
-      "plugin list": "02e9710985348e105f27168931960b8736d5e57d8f2f741e5d63770928ac83aa",
-      "plugin details": "5fe5cd1f0625929fe44bb58cb2f5bc49c6235515908730e91fb91b2ac013b891",
+      "plugin list": "9fdcdb6075de41afb7534f909b216fc7729a12b575091051bccd73d754c0633f",
+      "plugin details": "c9e18e102e5a527c0fe41dcbba06955682503d7ca124eef3dacdeac69094717e",
       "plugin configure": "c9b3c545e5ecf153d7800be80427891e8bcfaaddc964e5d50fbf5f2e54ee4bae",
       "plugin prune": "b597f6d1b858e77ff5cdb383830e408a282230f727ee9ee3b1d02dc8acf84b2e",
       "plugin eval": "6088f65ffdf811e5e881c228ae2b257bdaa4aeddde6e637cfc17bf9b10d66c17",
       "plugin eval init": "26fc13cd04238deaab9bde98971d8d04accf9049f53afb54ba2dbd3d8c8a5372",
-      "plugin tag": "e7033452d7a150a2eea484ddc7e338b689b16d5959a6b2be8b869099a73e1c64",
+      "plugin tag": "eddea8567f9fea7c6c494b9e62b801eea653a105065d77abd405df014e679276",
       "plugin test": "adbf1ee3ed38539acd146bf0a22d43bc6287fd30ac8f0508972a80974750df47",
       "plugin validate": "2e0050ebbc0ddfe9f26f535ac06cb9d9ca86634ef2cf35dd1bc8a572f2fbff01",
       "claude plugin marketplace commands": "4ecccaaa478bd541c8075a32f5c5b85d1dedb1329cf8d0e73655e6694efb8c7c",
-      "plugin marketplace add": "a4963f770fd4e85940d68d1ab3fc2bdcea6198113a5031681e5ae51a11903f41",
+      "plugin marketplace add": "bf2b9bcf60d998e37ba208e9f3fa8fa05af7d40381c25a170346a383fd5ee85d",
       "plugin marketplace list": "aec80c36820ab0d86c875b4b5afa7042020c23c2a87b365edba823de5b8933df",
       "plugin marketplace remove": "abfabd68282529e178a2d41d91f848f535496cabd37ec3eeddf4e47ac9ed1945",
       "plugin marketplace update": "6ccfb6922a5cfc801e8c81d62060611a7013bc699a8b2bd925287d9742b97107",
@@ -759,7 +759,7 @@
       "Set up a project CLAUDE.md": "ca5ddb2b88fefd27ea1a358c7217eca1241597213aedbf7e2ad2fb2a157758ab",
       "Write effective instructions": "913ea975a60702d2467cfe59044de3305f26460b64f276715fb1f69207b6664e",
       "Import additional files": "fa85b0d9e01e98947025a800523cf8f5ca6b0bc6223f94268418988f3c8f477c",
-      "How CLAUDE.md files load": "e029e3ccfa50aa4b69b510409a617d4364e6d29137013f42eb80f365988496d7",
+      "How CLAUDE.md files load": "b84ecbad5ec7e05147f19ad8680175b03708c0031cf2678fe5076a8c41ffd6bf",
       "Organize rules with `.claude/rules/`": "000c6d629d4c9ee53008d7ac23cbd6992855d5d9c4e2943eca7dd87253e3eb7b",
       "Manage CLAUDE.md for large teams": "9994d9d0fc11345ddafa088f00498a3fd56a31a0cc4622bc5277a6906c8108c1",
       "AGENTS.md": "314b3969e58854bea8d331872eedecc777885c750303a7b938952807e857a471",
@@ -769,7 +769,7 @@
       "Where AGENTS.md differs from CLAUDE.md": "d4937c9a60769be0f8fd5c24af441988d761d2f209a7d255311c081f0b75bd01",
       "Remove an earlier AGENTS.md workaround": "b09d3ad174c519ff40600493b47cd71e0b54ecb6c1a65712c2becfef84c7bae5",
       "Share one file with other coding tools": "f1250f453e222f7a2939557cd1269bd8361f33ab31d15ddcbb446b74a9acfb06",
-      "Migrate instructions from other tools": "95300d07bc99b1a050c2270337062da352474fefbc3b2769109708ea6fbcf3a3",
+      "Migrate instructions from other tools": "97dfe99bd7c667408123d6b30b059c21489bb6f7c87ed0879a11e52384d997fe",
       "Auto memory": "d3b3876342240fc4bdbefe474832577754a861032f86cce01c5583bfd66ec37a",
       "Enable or disable auto memory": "88399f118f8cb7debf13a03a9a010bd656edebb97bddb075353f92dd59626b41",
       "Storage location": "c8895bddaad1970e2fa92d755ea267490c89a7d2f0e23cd97874ced65f7566d1",
@@ -971,7 +971,7 @@
       "How hooks work": "664c3f621a708b11294d4188e9f8b9d48791c15f7f1d54a549a89d4a37eb36a8",
       "Combine results from multiple hooks": "dbd58ec2a58343e8f5aef78527731371bf586f79f2aee48c80b4b3c308c54de8",
       "Read input and return output": "7445611cdb64f49185f715a69124536e056006275206fc9a727994c530974a6b",
-      "Filter hooks with matchers": "0364acc032c0bd1a4a39d0c05963cdabd96275c2232ab3405666bd9c855ecdbb",
+      "Filter hooks with matchers": "8e11a81126afbb313c3b76f640c7cefe89f4b7ee5c21d18bd7a3e1fd878e6b8b",
       "Configure hook location": "54946e1e69a747224dd894564021f1ea71e811bcad346607c4e0d193f4f6e16a",
       "Prompt-based hooks": "f0f556b95a5da2d11f8fd76b90bdc3299ef3da026a34873dd1712100307cd0d4",
       "Agent-based hooks": "b852193290738675801f51ea38a933df15f0bf80530c7d13a43c087e2588c126",
@@ -1231,7 +1231,7 @@
       "CwdChanged": "97b4de00503a9b112b2b3275ba2bc12dfbc4680c0441a06f1d4cd432caeddf72",
       "DirectoryAdded": "f2f1d04df49cdb03011f33575f323c05095a2228757bb6e9aeabfac82f10a00b",
       "FileChanged": "6f95204fb5b0ceb6553fde99156e5c80b6ac84606ca2fce2650f3be1f86d47fd",
-      "WorktreeCreate": "0193fadc3b48319fcc35742d78ac8daaa8714fc127dddbaa60e658977a84b86d",
+      "WorktreeCreate": "2fe38dcde44dd053e84a7376fd15d8321cb3be6b150f18183d595fe62479e62b",
       "WorktreeRemove": "6f82d782235cf044e91595f89dcee991891358618c5274b13d92e39b722b6cbd",
       "PreCompact": "88b5b413ac307f1e99c6c961eec944fc0f284c71f2a570ceb43061315cddb22d",
       "PostCompact": "89521d7e9aaa5974f57230bf0e8b610d955c4207612d7f24e6be1824e7931070",
@@ -1542,15 +1542,15 @@
       "Explore the .claude directory": "b816208de3f88857a8cf49612dfa0f24aedd813a4f09f156b0f483d0f632a3fd",
       "Explore the directory": "f444753c8d110ef9453e88ee069b76959e5a042eb08c6c41e8fd6ff3ae3ab829",
       "What's not shown": "4512b8970e92803eda696bd8193230a82c9faeeebad456725761a6d85363ec28",
-      "Choose the right file": "fc11a392b844e942636f61049ba39c4b5775a6f4bffe276f879506298333cbe2",
+      "Choose the right file": "7602613021a19e75c196f4f573604599fab53e5800ca69027985830e03a98878",
       "File reference": "b6fa93da2b1320945489706109a9c93c20dd5062148f9bfd9a3e424f2e3d103e",
       "Frontmatter fields by file": "8cf4977ee85ec9a99f357b086284456e911565ac98c8cd52b4bebbdf237b78ca",
       "Troubleshoot configuration": "a0b0313317d3a4412f3ad704e73aaf1d3402d5e6c8c7a73d5ba1a914689997d6",
       "Application data": "ee405109bd9a2f266f5392de5e51a06885e43d659605bcf69b62bbfe929b6b25",
-      "Cleaned up automatically": "7102632fde93defb37034c732a11dd4fdd94e864c61ae2208725dd632a325f71",
+      "Cleaned up automatically": "c8aade18e118c944c45ca29029819ecb9f0d37ff4361e73162a830aa9841d92d",
       "Session scratchpad directory": "36ef4afd957ad8e65756f841ab431bf9f8cfb3bb7f9f8cfcb564fc21012b07ea",
       "Kept until you delete them": "20f1aca7738d06697aaf84374d592fa24c29159d6b003cf457ecbbf0b75af2af",
-      "Plaintext storage": "e8dad244599829dbeedb61a9d1209d455e26f1456ae525b7c1fc5278cc700cf7",
+      "Plaintext storage": "905209e0ff33a1ad4189cf413cb5c9856593296c0bf344d6f3b4bfa7b7aba7d2",
       "Clear local data": "bfb1d2d925c646e1fe81a9f4f2e10bae8fc228ee6aa51e6df0878ca138802590",
       "Related resources": "5cf7f16e5ef2a4fd7a2d2845c9f406ecb9720d001a94bcf2089be62de37125cf",
       "Directory locations": "505c901b589778c47cf34ecae2335a343c07137781c4db1c892fae27b59c009c"
@@ -1562,9 +1562,9 @@
       "Set variables in your shell": "db43086669f4dd264d4c4e0732725b67b292dd459f48562f7a4f87c7e79e98fb",
       "Set variables in settings files": "c322d7fa9dc1904c3a68f7ec08e38a041bdc409a8523e24ed95077ce3c662d8c",
       "Precedence": "ab01a6e5661f5007ec9273a74b9fb31a1c136a29fc3df53374cebc7c3f9bf90e",
-      "Variables": "c481b574cdd4484b94f8cdb630a50b5dc709d84df014efe957f339fc236f7152",
+      "Variables": "4569189a1bf81a42236987fff2392c9d2ca358296e9321a9247feadcd9d9b985",
       "What the subprocess environment scrub removes": "1a06a562281ace95731c2fcc6939dd16de201a05c3ab77a3d3e6eabee891c096",
-      "Features that need feature-flag fetching": "8eceaece2f50ddceb69fa11670f0a64cfed6c48c78410e3057d8c03bcf0c126b",
+      "Features that need feature-flag fetching": "5d91ae85c030d034eed21af4909c7264eeb832e65707c9ae7906fec33901023c",
       "First session after an install or upgrade": "8152122130570ea26bcc4696969ebf96eaa45443025eeb529ab36a89a98d00b4",
       "See also": "7f644a410fd4c957ed9648c6a85f4b3f228a9717428e3bba4d6a4766651a4c84"
     },
@@ -1871,7 +1871,7 @@
       "`SandboxFilesystemConfig`": "947479b64332e36831651cb6fff61cf2a1bb4eda8f7b212da2c13fa3930d5522",
       "Permissions Fallback for Unsandboxed Commands": "7c853ea81dfc814e2343014d643c64ba58651e597bc898fdb68e89ca9a044db4",
       "See also": "f7cfc6f802a91bace02b8def3dd70921b56cb99433a0f909870ba64f9307bbe7",
-      "Alpha functions for session forks, Remote Control, and usage stats": "9a2fe084bb2122286aab8486cd3cc9e63635eb7de6dadb8fa005f1fbb72c130a"
+      "Alpha functions for session forks, Remote Control, and usage stats": "414fe5fe24fb89315d4bdf707724b1175a43a7826a08750193f9d08add418f8b"
     },
     "https://code.claude.com/docs/en/sessions": {
       "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
@@ -1975,7 +1975,7 @@
     "https://code.claude.com/docs/en/permissions": {
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Configure permissions": "8a1a7ecae4585cea9dc778c8ea836cec37d8a9e8979b14071d5994572b6ca0ac",
-      "Permission system": "d4598d2810ed31af322a07a7ee605411c4ca4ad1be25dae80424cb6c909df40f",
+      "Permission system": "557f45d81651e2e71e3a3db499935f7ac5c2ccdbf19f0cb3170bc433ee1d1410",
       "Add a comment when you answer a permission prompt": "d10f4cb0615abab1f769cd628ad49f1d8fb94b6428775f723dfeea5ecae8d266",
       "Manage permissions": "13a154cc0d25d4828ba62935393efd0240f6dfd629e858315bb9fc45ac858ea3",
       "Permission modes": "d9e6f50239b01331b0ade034a16339b6ddc824908c16554c0b7003cba820ec91",
@@ -1988,7 +1988,7 @@
       "Tool-specific permission rules": "df4d698fa4f8791d768d008deb1333afa313b81465e676281e941208737120a9",
       "Bash": "f992b4b74d1301c2a1574ac7d4af6ec2f7631760878d0b8f1baa4a494944cb59",
       "PowerShell": "eaacc853da291cc1e3b6ac9a4b7079420bfde70b21b976fa968612f7a9cd0c8f",
-      "Read and Edit": "7dd4b426bb68301df025e16029a074e9b5ba52413705c9e7fb5e20a0848e07ce",
+      "Read and Edit": "addbe20f14d9b4e7c8e400f9f153337217a00cf59cd4bdbcab3c7597f62a51d3",
       "WebFetch": "80cb1821951eb4b37d5e4bd23a53bfea35f2eb8fd534a9be5b2b68febb0f63d8",
       "MCP": "d663804463d6ccb77a722a7933050b2b32b5a6e30beacaaf225e08c3507a5fae",
       "Agent (subagents)": "d5e7fc0fd0c013d8302ade88cd570ab0dc811e5c62e6cac86448e736fe31e2a1",
@@ -2182,7 +2182,7 @@
   },
   "fails": {
     "claude-code-changelog": 0,
-    "codex-releases": 1,
+    "codex-releases": 0,
     "cursor-changelog": 0,
     "https://code.claude.com/docs/en/mcp": 0,
     "https://code.claude.com/docs/en/plugins/install": 0,
@@ -2234,7 +2234,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 32,
+    "https://github.com/openai/codex/pull/39837": 33,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2249,7 +2249,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 19
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 20
   },
   "kept": [
     {
@@ -2941,25 +2941,6 @@
       "systems": "not checked",
       "why": "_apply_org treats managed-mcp.json as the only source of loading servers and does not read the allowlist or denylist. The quote does not say whether those checks apply to managed servers in a way that changes the outcome, so the impact is unclear.",
       "fix": "",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/memory#How CLAUDE.md files load",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/memory",
-      "row": "Instruction files: `CLAUDE.md`, `CLAUDE.local.md` at the project root, `rules/*.md`, `commands/*.md`, `agents/*.md` in `.claude`, sub-folders too (2026-10-22)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "CLAUDE.md files load from parent directories of the working directory",
-      "changed": "Docs say CLAUDE.md and CLAUDE.local.md load from the working directory and parents (skipping filesystem root), and from subdirectories lazily when files there are touched.",
-      "effect": "unknown",
-      "severity": "minor",
-      "user_gets": "Kitden may not list a CLAUDE.md in a parent folder of the project, though the quote says Claude Code loads it.",
-      "systems": "not checked",
-      "why": "The quote describes parent-directory loading, but the shown file only has _instruction_files for a single .claude folder. The project-root and scan code that decides which CLAUDE.md files are found is not in the files given, and parent-directory loading may predate this version, so I cannot name what Kitden gets wrong.",
-      "fix": "Check the scan code in base.py that finds project-root CLAUDE.md and CLAUDE.local.md, and make it also read parent directories (skipping the filesystem root) if it does not already.",
       "sure": false
     },
     {
@@ -5145,25 +5126,6 @@
       "sure": true
     },
     {
-      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin list",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
-      "row": "Not handled: a relative-path plugin of a marketplace added from a local path loads in place from its folder in the marketplace, not from `installPath`; Kitden lists the skills and servers in `installPath` (2026-12-07)",
-      "files": [
-        "src/kitden/clients/claude_code.py"
-      ],
-      "title": "Claude Code reports readFromFolder for plugins loaded in place",
-      "changed": "Claude Code reports readFromFolder, the plugin's source directory inside the marketplace folder, for plugins loaded in place; Kitden does not read it.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Nothing new. The skills and servers of in-place plugins may already be read from the wrong folder, as the row says. The new field gives Kitden a way to read the right one.",
-      "systems": "not checked",
-      "why": "The row already records that in-place plugins load from the marketplace folder and not from `installPath`. This change names the field that holds that folder, so the row's wording is stale but Kitden's output is no more wrong than before.",
-      "fix": "Update the row to say Claude Code reports `readFromFolder` (v2.1.289+). Optionally read it for in-place plugins in the plugin scan in `src/kitden/clients/claude_code.py`, falling back to `installPath`.",
-      "sure": false
-    },
-    {
       "piece": "https://code.claude.com/docs/en/plugins/install#Plugins from your claude.ai account",
       "client": "claude-code",
       "version": "",
@@ -5334,6 +5296,140 @@
       "why": "No row covers a per-server `discoveryCache` field.",
       "fix": "Read the `discoveryCache` field of each server entry in `~/.claude.json` and `.mcp.json`.",
       "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/claude-directory#Cleaned up automatically",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/claude-directory",
+      "row": "A chat's log is `~/.claude/projects/<project>/<session-id>.jsonl`: its file name is the session id and holds no folder. Context's chat menu uses it as the chat's id in the page's address, and finds the log again by that name only (2026-11-30)",
+      "files": [
+        "src/kitden/context/claude_log.py"
+      ],
+      "title": "Claude Code keeps set-aside orphaned and superseded transcript files next to session logs",
+      "changed": "Other files beside <session>.jsonl hold a previous transcript; the row says a log's file name is the session id, and these have extra suffixes.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "A set-aside orphaned transcript can show up as a chat, or as the user's last chat, with a skill list that is not the live session's, so the user may believe the client sent that list.",
+      "systems": "not checked",
+      "why": "last_claude_list globs projects/*/*.jsonl with no filter for the orphaned suffix, and _read_chat sets chat=path.stem. Orphaned files match the glob and are read as chats. Whether the orphaned file holds skill_listing lines and ranks newest is a guess.",
+      "fix": "In src/kitden/context/claude_log.py, skip files whose name contains '.orphaned-' (or require a session-id-shaped stem via chat_id_ok without dots) in the glob used by last_claude_list and earlier_descriptions.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/memory#How CLAUDE.md files load",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/memory",
+      "row": "Instruction files: `CLAUDE.md`, `CLAUDE.local.md` at the project root, `rules/*.md`, `commands/*.md`, `agents/*.md` in `.claude`, sub-folders too (2026-10-22)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "CLAUDE.md files load from parent directories",
+      "changed": "Docs say CLAUDE.md and CLAUDE.local.md load from the working folder and every folder above it (not the filesystem root), and subfolder files load on demand; the row lists them only at the project root.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user may not see a parent-directory CLAUDE.md that Claude Code is loading, so they believe fewer instructions apply than actually do.",
+      "systems": "not checked",
+      "why": "`_instruction_files` and the row cover only one project folder; the docs describe loading from parent directories too. The code that gathers project-root files is not in the excerpt, so whether it walks up the tree is a guess.",
+      "fix": "In the scan code in `src/kitden/clients/claude_code.py`, also list CLAUDE.md and CLAUDE.local.md in each parent directory of the project, stopping before the filesystem root, and update the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/permissions#Permission system",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/permissions",
+      "row": "Project and user settings files `.claude/settings.json` and `.claude/settings.local.json`",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/changes/actions.py"
+      ],
+      "title": "Don't-ask-again rules saved at git root, resolved through worktrees",
+      "changed": "The \"don't ask again\" rule is written to .claude/settings.local.json at the git repository root, resolved to the main checkout through worktrees, which bears on where the local settings file is.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden still reads the repository-root local settings file, so what it shows stays right; only the code comment about permission checks and worktrees may be stale.",
+      "systems": "not checked",
+      "why": "local_files() and git_root() already resolve the local file to the git root, and the quote only says where permission rules are saved. Worktree resolution is a known gap in the git_root comment, and Kitden was already wrong there before this change.",
+      "fix": "Optionally update the git_root comment in `src/kitden/clients/claude_code.py` to note that Claude Code resolves worktrees to the main checkout for the saved rule.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin list",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "row": "`~/.claude/plugins/installed_plugins.json` (`plugins.<id>[].installPath`) and `known_marketplaces.json` (`source`, `installLocation`)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code plugin installPath is not the load directory for in-place plugins",
+      "changed": "The doc says installPath is not where in-place plugins load from; readFromFolder gives their source directory in the marketplace folder, relating to installed_plugins.json installPath.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Possibly a wrong plugin folder path for in-place plugins, if another Kitden file uses installPath as the load directory; this cannot be confirmed from the shown file.",
+      "systems": "not checked",
+      "why": "marketplace_sources reads only the source of known_marketplaces.json, which the change does not touch. No code in the shown file uses installPath, so no wrong output can be named.",
+      "fix": "Check the Kitden code that reads installed_plugins.json installPath (outside claude_code.py), and if it treats installPath as the load directory, use the marketplace folder for in-place plugins.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin list",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "row": "Not handled: a relative-path plugin of a marketplace added from a local path loads in place from its folder in the marketplace, not from `installPath`; Kitden lists the skills and servers in `installPath` (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude Code plugin list reports readFromFolder for in-place plugins",
+      "changed": "Claude Code reports readFromFolder in plugin list --json for plugins loaded in place from the marketplace folder.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "No change for the user; Kitden's known gap for in-place plugins stays, but the client now exposes the folder Kitden could read.",
+      "systems": "not checked",
+      "why": "Kitden was already wrong in the same way before this version, since the row records it as not handled. The change adds a field that could fix the gap but does not alter current behaviour. No code in the shown file reads the field.",
+      "fix": "Update the row to say Claude Code reports readFromFolder (v2.1.289+). Optionally read readFromFolder in the plugin-listing code, in place of installPath, for in-place plugins.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/agent-sdk/typescript#Alpha functions for session forks, Remote Control, and usage stats",
+      "client": "claude-code",
+      "title": "Mentions `.claude`",
+      "hint": true,
+      "changed": "The text of this page has the word `.claude`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/agent-sdk/typescript",
+      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/claude-directory#Choose the right file",
+      "client": "claude-code",
+      "title": "Mentions `CLAUDE.md`",
+      "hint": true,
+      "changed": "The text of this page has the word `CLAUDE.md`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/claude-directory",
+      "row": "With `CLAUDE_CONFIG_DIR` set, `.claude.json` and every `~/.claude` path, such as `CLAUDE.md`, `rules`, `skills`, `commands` and `agents`, are in that folder. A project's own `.claude` does not move (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -5353,23 +5449,23 @@
   "rule_skips": {},
   "fact_pages": {
     "https://code.claude.com/docs/en/env-vars": {
-      "hash": "f24d29c5289777d3787c50838893b3e7a465e163328bfb60c1b78574b75a06bd",
-      "changed": "2026-12-23",
+      "hash": "c466191adbfb61c2465087f16fa1e7a681333b92438276a44699c0a11ccd869c",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/claude-directory": {
-      "hash": "c06da4f71a8dab97e95f0ee090657e2c3be8cc3edbc909dc9eed843ddd4adaf9",
-      "changed": "2026-12-28",
+      "hash": "1a0c8cd2806182723168a2f3dc83faaa39397c3062c8a7989cbcd6e54f13aee0",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/loading": {
-      "hash": "91223a3bf60dcf66fd0126920b29700232f349f0baf48323d41af212315384fc",
-      "changed": "2026-12-26",
+      "hash": "1b4a999765ae8f2da7304e63db4a956a84d6f7f7d95716b5744f203c793963b9",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/mcp": {
-      "hash": "877a692632adeb64eb2ffddfbe0917cf093d7ee1a3a9e84acb07f99117c1635c",
-      "changed": "2026-12-28",
+      "hash": "104751428e29dc8dd2770295b83771e3ea6b3a38bfa21c74624f1c79ca3dc061",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/install": {
@@ -5378,18 +5474,18 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins/cli-reference": {
-      "hash": "22c59a162cd9d4b25eb870b02a69c57e4d87e65a3b98487ce73024359bd6b453",
-      "changed": "2026-12-28",
+      "hash": "5b110844f85af88438b1cfdb4961a90b071b2347f97d2c5edf9695ee1cee55d8",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/worktrees": {
-      "hash": "57eaf4bcbec4becce3b3720c0f9a34177f984eab52a5fe5674c2019d45637c8e",
-      "changed": "2026-12-26",
+      "hash": "2a79c82fbabca390fd3e9f30c5c8cabff88423b3cef45e8f37a7f91361b12b4a",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "407ba02c53c64b98ec202ec0c0d0883399ce748c8250ca782a422118da9f4249",
-      "changed": "2026-12-23",
+      "hash": "97e59dde03239438553f8ccc44b065b55e2c9418f74485869436d66a09da615e",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings": {
@@ -5403,23 +5499,23 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/memory": {
-      "hash": "01718ce3246d7c5b3328bee22831330a489b29fbe0266946e04809daa5004fbe",
-      "changed": "2026-12-24",
+      "hash": "2a4e479e56dbd1db1784b0d5b0401b9d11b4d93814d5a81f3556d682cab0984f",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/permissions": {
-      "hash": "8a287f03d9a55ca59df1a9ab0f982f7785d6e6a3abe2a270b88f2e6ba8c9f4b5",
-      "changed": "2026-12-26",
+      "hash": "33a1a3f4edfd83c56c02ed53f5c064897c361614be6eb9675273c1e45e2c13a1",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks-guide": {
-      "hash": "a05b690d8e5c434f3603794bf15c2cfb5270441f40feaddde579aec4b31db743",
-      "changed": "2026-12-28",
+      "hash": "7d412f1df8c0879486a1de854cfabe964f88f3bf5ffffdda6b115aa7943f9415",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/hooks": {
-      "hash": "181c9a1a8115a62532c1a9aff215f3abd75463c0b5308072780588420b628888",
-      "changed": "2026-12-28",
+      "hash": "23d564a5acebb78d02ed6b5f2e77748b1ebca0ad7c30bb9efec4317a390fff76",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/managed-settings": {
@@ -5438,13 +5534,13 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/agent-sdk/typescript": {
-      "hash": "3bf416c1bf0c6a7f057c76cec3d1fb64bc1577d1b1470ab4f3a038ae22dc61c4",
-      "changed": "2026-12-28",
+      "hash": "bac5a9cd261a31e0843bbf83ea394b739902a7a17a3a50b7ada6541ac791d96c",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/sessions": {
-      "hash": "7e5a418040655db2f22cdaae042ea989a257e0b781b4814b0853f67b8f2ee5d2",
-      "changed": "2026-12-28",
+      "hash": "b41485e675a7de9efc4d8956cb1e627811074ad3332475b194b275d4d3de4639",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://learn.chatgpt.com/docs/extend/mcp": {
@@ -5513,18 +5609,18 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "78416ae729bd692f84d586f830e143317e24d13caaac042e755d5cd3f698f6f9",
-      "changed": "2026-12-28",
+      "hash": "393fb6c7d233ad85da4b126814cc636a861ece42a99cb1db4ef7d1efd05dfc90",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "46b5d1485ead5eef5cf6993934e4f2d94f08327cfaa614cc28ffddf4e3bbdafb",
-      "changed": "2026-12-28",
+      "hash": "ce8e905a1d25ea16a7b58ed9c95ad71f7e48b2aa01a2995fd644fc11d7069126",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
-      "hash": "fb2a8944cf38bf226a0d9a1adedde1be488246f17a5eebce514d54e697b7c6da",
-      "changed": "2026-12-22",
+      "hash": "f13831798efabcc677b6d0d0a4e1a65790f228158445523b04599dca10961ee8",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json": {
@@ -5593,8 +5689,8 @@
       "unstable": false
     },
     "https://docs.brew.sh/Language-Specific-Formulae": {
-      "hash": "72fae68b61fd85e89e9db2cbafb26d95a86825c75893b031e7eb6308f925a0e1",
-      "changed": "2026-11-19",
+      "hash": "f7c1d3ec38e46e08d32a258aa31a7e339770b82bb0bc52d065aecfa6ddacaccc",
+      "changed": "2026-12-29",
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx": {
@@ -5615,7 +5711,7 @@
   },
   "stale_week": "2026-W53",
   "feed": {
-    "day": "2026-12-27",
+    "day": "2026-12-28",
     "wait": [
       {
         "day": "2026-12-17",
@@ -6148,12 +6244,13 @@
         ]
       },
       {
-        "day": "2026-12-17",
+        "day": "2026-12-28",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/monitoring-usage.md",
         "product": "claude-code",
         "sections": [
-          "Interpret higher request and token counts after upgrading Claude Code"
+          "Interpret higher request and token counts after upgrading Claude Code",
+          "Set custom attributes in Desktop local sessions"
         ]
       },
       {
@@ -6508,12 +6605,17 @@
         ]
       },
       {
-        "day": "2026-12-22",
+        "day": "2026-12-28",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/tools-reference.md",
         "product": "claude-code",
         "sections": [
-          "Read-only commands on Windows"
+          "Read-only commands on Windows",
+          "Glob permission checks",
+          "Read images",
+          "Read PDFs",
+          "Read Jupyter notebooks",
+          "Binary files that Read refuses"
         ]
       },
       {
@@ -6557,6 +6659,9 @@
     "held": 127,
     "gone": 0,
     "failed": 0,
-    "taken": []
+    "taken": [
+      "https://code.claude.com/docs/en/monitoring-usage",
+      "https://code.claude.com/docs/en/tools-reference"
+    ]
   }
 }
