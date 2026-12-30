@@ -36,8 +36,11 @@ that is true:
 - `unknown`: Kitden cannot read the new value and says so (unknown, worked out) instead of
   showing a wrong one.
 - `outdated`: Kitden stays right, but the row or a code comment is no longer true.
-- `none`: the change does not touch what the code relies on. A fix or a speed-up inside the
-  client, with the same files, keys, commands and numbers as before, is `none`.
+- `none`: the change does not touch what the code relies on: the client reads, writes, loads
+  and accepts the same files, keys, values, commands and numbers as before. A speed-up, a
+  crash that no longer happens or a reworded message is `none`. The word "Fixed" decides
+  nothing: a fix after which the client reads, accepts, saves or loads something it did not
+  before is a change like any other.
 
 A row that starts with `Not read` or `Not handled` states a limit Kitden
 already tells its users about. A change inside that limit (one more value, a new behaviour of
@@ -45,9 +48,13 @@ what Kitden does not read) is `none`. It is `outdated` only when the row's own s
 longer true: the key or file was renamed or removed, or the row says something the client no
 longer does.
 
-Judge the code as it is now, and only what this change causes: if the code already handles
-the new behaviour, or Kitden was wrong in the same way before this client version, the answer
-is `outdated` or `none`, not `wrong-data`.
+Judge the code as it is now, and only what this change causes. Compare one computer before
+and after the client update: if what Kitden shows matched the client before and does not
+match it now, the change causes that, even when the code that falls short is old. The answer
+is `outdated` or `none`, not `wrong-data`, only when the code gives the right result for the
+new behaviour, or when Kitden showed the same wrong thing with the old client version too. A
+comment or a row that names the gap does not handle it: while the code shows the wrong
+thing, the effect is `wrong-data`.
 
 Then the severity, for a user who trusts what Kitden shows. Stop at the first that holds:
 
