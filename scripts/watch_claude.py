@@ -4,7 +4,7 @@ Claude caches only what a request marks. Each call puts its long, unchanging sta
 marks it: the prompt and the list for `screen`; the Kitden files for `assess` and `refute`,
 which repeat while the rows of one file are judged. What changes (the piece, the change, the
 finding) comes after the mark. Thinking stays on, as these models require; WATCH_EFFORT sets
-how much they think and is always sent, since Sonnet 5.5 and Opus 5.5 differ in their default.
+how much they think and is always sent, since the models differ in their default.
 A refusal or a cut answer fails the call, so the piece is not judged by a model it did not
 name.
 """
@@ -17,9 +17,10 @@ import watch_trace
 from watch_judge import Assessed, Refuted, Screened, _prompt, _seconds, named, screen_messages
 
 MAX_TOKENS = 16000
-# Dollars for a million tokens, checked 2026-11-12: input, cache write (5 minutes), cache read,
-# output.
+# Dollars for a million tokens, checked 2026-11-12 (Sonnet 5.6: 2026-12-30): input, cache write
+# (5 minutes), cache read, output.
 PRICES = {
+    "claude-sonnet-5-6": (2.0, 2.5, 0.10, 10.0),
     "claude-sonnet-5-5": (2.0, 2.5, 0.10, 10.0),
     "claude-opus-5-5": (4.0, 5.0, 0.20, 20.0),
 }

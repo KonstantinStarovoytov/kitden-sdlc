@@ -31,8 +31,8 @@ on:
       model:
         description: "Eval only: the model"
         type: choice
-        options: [claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, claude-opus-5-5]
-        default: claude-sonnet-5-5
+        options: [claude-sonnet-5-6, claude-sonnet-5-5, gpt-6-luna, gpt-6.1-terra, claude-opus-5-5]
+        default: claude-sonnet-5-6
       effort:
         description: "Eval only: how hard the model thinks (default: the model's own)"
         type: choice
@@ -52,7 +52,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  WATCH_MODEL: claude-sonnet-5-5
+  WATCH_MODEL: claude-sonnet-5-6
 
 jobs:
   fetch:
