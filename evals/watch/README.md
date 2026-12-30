@@ -36,7 +36,9 @@ its backticks. The pieces are fetched with the watcher's own code from the sourc
 config.
 
 One piece is a whole version, so it can touch more than the row named here; the row is the one
-that matters most. A gap task only needs one finding with the effect `gap`.
+that matters most. A gap task only needs one finding with the effect `gap`. When one line of
+the note touches two rows, the judge keeps one finding for both; the runner asks it for the
+rows of both, and the task is found when its row is one of them.
 
 The vendors' text is not in git (the owner's answer to questions 6 and 11 of the Agent Docs
 design); older commits still hold it. It is in the Langfuse dataset `watch-eval`, and

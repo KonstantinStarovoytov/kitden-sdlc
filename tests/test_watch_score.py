@@ -109,6 +109,15 @@ def test_a_row_matches_without_backticks_and_a_gap_needs_a_gap_finding():
     assert (s["grave_found"], s["touched_found"]) == (1, 2)
 
 
+def test_a_finding_that_stands_for_two_rows_answers_a_task_on_either():
+    r = good()
+    r["a"] = result(finding(OTHER, _rows=[OTHER, ROW.replace("`", "")]))
+    s = score(tasks(), r)
+    assert (s["grave_found"], s["touched_found"], s["severity_right"]) == (1, 3, 3)
+    assert s["other_findings"] == 0
+    assert task_scores(tasks()[0], r["a"])["found"] == 1
+
+
 def test_a_task_the_judge_did_not_finish_is_a_failure():
     r = good()
     r["d"] = {"judged": [], "findings": [], "failed": ["p"]}
