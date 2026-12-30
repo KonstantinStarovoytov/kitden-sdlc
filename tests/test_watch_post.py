@@ -7,6 +7,7 @@ from bot_issues import LABELS
 from tests.fakes import FakeIssues, issue
 from watch_post import (
     AGENT,
+    FULL_MAX,
     PAUSED_MEANS,
     SUMMARY_MAX,
     render_summary,
@@ -85,9 +86,9 @@ def test_quiet_day_opens_nothing_but_saves_state(tmp_path):
 
 
 def test_monday_summary_is_one_issue_with_two_labels(tmp_path):
-    kept = [{"title": f"t{n}", "effect": "minor", "client": "codex", "sure": True,
-             "changed": "c", "row": "", "files": [], "user_gets": "u", "systems": "",
-             "why": "w", "fix": ""} for n in range(2)]
+    kept = [{"title": f"t{n}", "effect": "gap", "severity": "minor", "client": "codex",
+             "sure": True, "changed": "c", "row": "", "files": [], "user_gets": "u",
+             "systems": "", "why": "w", "fix": ""} for n in range(2)]
     state = {**STATE, "kept": kept}
     gh = FakeIssues()
     run(inp(0, state=state), None, gh, tmp_path, MON)
@@ -101,7 +102,7 @@ def test_monday_summary_is_one_issue_with_two_labels(tmp_path):
     assert body.count('alt="risk: low"') == 2 and body.count('alt="client: Codex"') == 2
     row = body.splitlines()[2]
     assert row.startswith("| 1 | <picture>") and row.count("<picture>") == 3 and "| t0 |" in row
-    assert "### 1. Codex: t0\n\nOnly Kitden's own notes are out of date. u\n" in body
+    assert "### 1. Codex: t0\n\nKitden does not show this yet. u\n" in body
 
 
 def test_release_not_checked_when_a_file_differs():
@@ -110,18 +111,18 @@ def test_release_not_checked_when_a_file_differs():
 
 
 def test_summary_item_without_piece_url_or_version():
-    item = {"title": "t", "effect": "minor", "client": "codex", "sure": True}
+    item = {"title": "t", "effect": "gap", "client": "codex", "sure": True}
     _, body, _ = render_summary([item], MON)
     assert "### 1. t" in body and 'alt="client: Codex"' in body and 'alt="risk: low"' in body
 
 
 def test_summary_item_with_no_client_says_agent_docs():
-    item = {"title": "Cannot read agent-docs-manifest for 3 days", "effect": "unknown",
+    item = {"title": "2 doc pages were not read", "effect": "unknown",
             "severity": "medium", "client": "", "sure": True}
-    other = {"title": "t", "effect": "minor", "client": "codex", "sure": True}
+    other = {"title": "t", "effect": "gap", "client": "codex", "sure": True}
     _, body, _ = render_summary([item, other], MON)
     assert 'alt="client: Agent Docs"' in body and "Unknown" not in body
-    assert "### 1. Agent Docs: Cannot read agent-docs-manifest for 3 days" in body
+    assert "### 1. Agent Docs: 2 doc pages were not read" in body
 
 
 def test_archive_has_a_line_per_finding_and_per_quiet_piece(tmp_path):
@@ -192,7 +193,7 @@ def test_the_checklist_follows_the_type():
 
 
 def test_a_summary_names_the_checks_once_at_the_end():
-    items = [finding(n) for n in range(3)]
+    items = [finding(n, row="") for n in range(3)]
     _, body, _ = render_summary(items, MON, inp())
     assert body.count("**When you fix one:**") == 1
     assert body.count("sandbox home") == 1 and "- [ ]" not in body
@@ -206,26 +207,125 @@ def test_an_issue_says_confirmed_keeps_it_open():
 
 
 def long_items(n):
-    return [{"title": f"t{i}", "effect": "minor", "client": "codex", "sure": True,
+    return [{"title": f"t{i}", "effect": "gap", "client": "codex", "sure": True,
              "why": "w" * 600, "changed": "c" * 600, "user_gets": "u" * 600, "row": "",
              "files": [], "systems": "", "fix": ""} for i in range(n)]
 
 
-def test_long_summary_is_cut_with_a_count_of_the_rest():
+def lines_of(body):
+    """The one-line items of a summary."""
+    if "<details>" not in body:
+        return []
+    inside = body.split("<details>")[1].split("</details>")[0]
+    return [line for line in inside.splitlines() if line.startswith("- ")]
+
+
+def test_items_past_the_size_of_the_full_part_become_lines():
     items = long_items(100)
-    _, body, rest = render_summary(items, MON)
-    assert len(body) <= SUMMARY_MAX
+    _, body, full = render_summary(items, MON)
     shown = body.count("\n### ")
-    assert 0 < shown < 100 and rest == items[shown:]
-    assert f"…and {100 - shown} more items in the next summary" in body
+    assert 0 < shown < 100 and full == items[:shown]
+    assert len(body.split("<details>")[0]) <= FULL_MAX + 1000
+    assert len(lines_of(body)) == 100 - shown and lines_of(body)[0].endswith(f" t{shown}")
 
 
-def test_items_cut_from_the_summary_are_kept_for_the_next_one(tmp_path):
-    gh = FakeIssues()
-    run(inp(0, state={**STATE, "kept": long_items(100)}), None, gh, tmp_path, MON)
-    shown = gh.created[0][1].count("\n### ")
+def test_lines_that_do_not_fit_are_counted():
+    items = [{**i, "title": f"{n:04d}" + "t" * 90} for n, i in enumerate(long_items(900))]
+    _, body, full = render_summary(items, MON)
+    lines = lines_of(body)
+    assert SUMMARY_MAX - 500 < len(body) <= SUMMARY_MAX
+    assert lines[-1] == f"- and {900 - len(full) - len(lines) + 1} more, not shown"
+    assert "> [!NOTE]" in body.split("</details>")[1]
+
+
+def test_nothing_is_carried_to_the_next_summary(tmp_path):
+    run(inp(0, state={**STATE, "kept": long_items(900)}), None, FakeIssues(), tmp_path, MON)
+    assert json.loads((tmp_path / "state.json").read_text())["kept"] == []
+
+
+def small(title="small", **kw):
+    return finding(title=title, **{"effect": "outdated", "severity": "minor", "row": "", **kw})
+
+
+def test_a_small_item_or_a_repeat_is_one_line():
+    old = {k: v for k, v in small("old", effect="minor").items() if k != "severity"}
+    items = [small("a", sure=False, row="the `skillOverrides` key"), old,
+             small("u", effect="unknown"), finding(title="again", row="", repeat=True)]
+    _, body, full = render_summary(items, MON, inp())
+    assert "### " not in body and "| # |" not in body and full == []
+    assert lines_of(body) == [
+        f"- Claude Code · outdated · unsure · a ([source]({URL})) · CC-01",
+        f"- Claude Code · outdated · old ([source]({URL}))",
+        f"- Claude Code · unknown · u ([source]({URL}))",
+        f"- Claude Code · breaks · again ([source]({URL}))"]
+    assert "Update the row in `docs/clients.md`" in body
+
+
+def test_a_medium_unknown_and_a_minor_gap_are_full_items():
+    items = [finding(title="m", effect="unknown", severity="medium", row=""),
+             finding(title="g", effect="gap", severity="minor", row="")]
+    _, body, full = render_summary(items, MON, inp())
+    assert full == items and lines_of(body) == []
+
+
+def test_findings_on_one_row_are_one_full_item():
+    items = [finding(title="grave"), small("s1", row=finding()["row"]),
+             small("s2", row=finding()["row"]), small("other client", row=finding()["row"],
+                                                      client="codex")]
+    _, body, full = render_summary(items, MON, inp())
+    assert body.count("### ") == 1 and "**Also on this row:** s1; s2\n" in body
+    assert len(lines_of(body)) == 1 and "other client" in lines_of(body)[0]
+    assert full == items[:3]  # their titles were all shown
+
+
+def test_findings_on_one_row_are_one_line():
+    row = finding()["row"]
+    _, body, _ = render_summary([small(t, row=row) for t in "abc"], MON, inp())
+    assert lines_of(body) == [
+        f"- Claude Code · outdated · a ([source]({URL})) · CC-01 (+2 more on this row)"]
+
+
+def test_a_repeat_does_not_hide_a_new_finding_on_its_row():
+    items = [finding(title="again", sure=False, repeat=True), finding(title="new")]
+    _, body, _ = render_summary(items, MON, inp())
+    assert "### 1. new" in body and "**Also on this row:** again" in body
+
+
+def test_pages_that_cannot_be_read_are_one_line_by_site():
+    def page(url, **kw):
+        return {"title": f"Cannot read {url} for 3 days", "effect": "unknown",
+                "severity": "medium", "sure": True, "client": "cursor", "row": "", "url": url, **kw}
+    items = [page("https://a.example/docs/x", unread=True), page("https://b.example/p"),
+             page("https://a.example/docs/y", unread=True),
+             page("", title="Cannot read some/rule for 3 days", unread=True)]
+    _, body, full = render_summary(items, MON)
+    assert ("**Could not read for 3 days:** a.example: /docs/x, /docs/y; b.example: /p; "
+            "some/rule\n") in body
+    assert "### " not in body and lines_of(body) == [] and full == []
+
+
+def test_a_finding_of_the_model_named_cannot_read_stays_an_item():
+    _, body, _ = render_summary([finding(title="Cannot read skills")], MON, inp())
+    assert "### 1. Cannot read skills" in body
+
+
+def test_the_memory_keeps_what_a_summary_showed_in_full(tmp_path):
+    kept = [finding(title="full", effect="gap", severity="medium"), small("line")]
+    earlier = {"title": "e", "client": "codex", "row": "", "grade": 2, "week": "2026-W45"}
+    state = {**STATE, "kept": kept, "shown": [earlier]}
+    run(inp(0, state=state), None, FakeIssues(), tmp_path, MON)
+    after = json.loads((tmp_path / "state.json").read_text())
+    assert after["shown"][0] == earlier
+    [new] = after["shown"][1:]
+    assert {k: new[k] for k in ("title", "client", "row", "week")} == {
+        "title": "full", "client": "claude-code", "row": "the `skillOverrides` key",
+        "week": "2026-W46"}
+
+
+def test_the_memory_keeps_an_urgent_issue(tmp_path):
+    run(inp(1), one(), FakeIssues(), tmp_path, WED)
     state = json.loads((tmp_path / "state.json").read_text())
-    assert [k["title"] for k in state["kept"]] == [f"t{i}" for i in range(shown, 100)]
+    assert [s["title"] for s in state["shown"]] == ["skillOverrides renamed"]
 
 
 def test_no_stray_space_when_the_version_is_empty():
@@ -266,6 +366,7 @@ def test_a_paused_watcher_opens_nothing_and_keeps_what_it_found(tmp_path):
     assert gh.created == []
     assert [k["title"] for k in state["kept"]] == ["skillOverrides renamed"]
     assert state["urgent"]["count"] == 0 and "summary_week" not in state
+    assert state["shown"] == []  # nothing was posted
 
 
 def test_a_paused_day_writes_the_log_and_archive_with_nothing_posted(tmp_path, capsys):
@@ -282,9 +383,9 @@ def test_a_paused_day_writes_the_log_and_archive_with_nothing_posted(tmp_path, c
 
 
 def test_a_paused_monday_keeps_the_summary_for_after_the_pause(tmp_path, capsys):
-    kept = [{"title": f"t{n}", "effect": "minor", "client": "codex", "sure": True,
-             "changed": "c", "row": "", "files": [], "user_gets": "u", "systems": "",
-             "why": "w", "fix": ""} for n in range(2)]
+    kept = [{"title": f"t{n}", "effect": "gap", "severity": "minor", "client": "codex",
+             "sure": True, "changed": "c", "row": "", "files": [], "user_gets": "u",
+             "systems": "", "why": "w", "fix": ""} for n in range(2)]
     gh = FakeIssues([paused()])
     run(inp(1, state={**STATE, "kept": kept, "summary_week": "2026-W45"}), one(), gh,
         tmp_path, MON)

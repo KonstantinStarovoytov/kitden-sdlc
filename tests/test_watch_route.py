@@ -7,6 +7,7 @@ import pytest
 
 from tests.fakes import KEY_TAIL
 from watch_route import (
+    SHOWN_WEEKS,
     TEXT_MAX,
     TITLE_MAX,
     TRIES_MAX,
@@ -15,6 +16,7 @@ from watch_route import (
     check,
     client_name,
     labels,
+    remembered,
     route,
     week_of,
     word_hits,
@@ -509,3 +511,64 @@ def test_a_word_hit_gives_way_to_a_finding_of_the_same_piece_and_row():
     assert [k["title"] for k in plan.state["kept"]] == ["real"]
     plan = route([hit], base_state(kept=[real]), [DOC], doc_inp(), NOW)
     assert [k["title"] for k in plan.state["kept"]] == ["real"]
+
+
+# What a summary or an urgent issue showed in the last weeks
+
+ROW = "the `skillOverrides` key"
+
+
+def shown(week="2026-W45", **kw):
+    return base_state(shown=[remembered(finding(title="shown", **kw), week)])
+
+
+def test_a_row_shown_lately_makes_a_finding_no_graver_a_repeat():
+    for new in (finding(effect="gap", severity="medium"), finding(effect="outdated")):
+        [kept] = route([new], shown(effect="gap", severity="medium"), JUDGED, INP,
+                       NOW).state["kept"]
+        assert kept["repeat"] is True
+
+
+def test_another_row_client_or_no_row_is_no_repeat():
+    state = shown(effect="gap", severity="medium")
+    state["shown"] += [{**state["shown"][0], "row": ""}, {**state["shown"][0], "client": "codex",
+                                                          "row": "x"}]
+    new = [finding(title="a", row=""), finding(title="b", row="x")]
+    assert not any(k.get("repeat") for k in route(new, state, JUDGED, INP, NOW).state["kept"])
+
+
+def test_a_graver_finding_on_a_shown_row_is_handled_as_new():
+    state = shown(effect="outdated")
+    [kept] = route([finding(effect="gap", severity="medium")], state, JUDGED, INP,
+                   NOW).state["kept"]
+    assert "repeat" not in kept
+    assert len(route([finding(effect="breaks")], state, JUDGED, INP, NOW).urgent) == 1
+
+
+def test_a_sure_break_is_graver_than_the_unsure_one_shown_before():
+    state = shown(effect="breaks", sure=False)
+    assert len(route([finding(effect="breaks")], state, JUDGED, INP, NOW).urgent) == 1
+
+
+def test_a_sure_major_break_is_never_a_repeat():
+    # Two real breaks can hit one row within a month: the second is urgent too.
+    plan = route([finding(effect="breaks")], shown(effect="breaks"), JUDGED, INP, NOW)
+    assert len(plan.urgent) == 1 and "repeat" not in plan.urgent[0]
+
+
+def test_a_title_shown_lately_is_dropped():
+    assert route([finding(title="shown", row="")], shown(), JUDGED, INP, NOW).state["kept"] == []
+
+
+def test_what_was_shown_is_forgotten_after_four_weeks():
+    assert SHOWN_WEEKS == 4
+    plan = route([finding(title="shown")], shown("2026-W42"), JUDGED, INP, NOW)
+    assert len(plan.state["shown"]) == 1 and plan.state["kept"] == []
+    plan = route([finding(title="shown")], shown("2026-W41"), JUDGED, INP, NOW)
+    assert plan.state["shown"] == [] and "repeat" not in plan.state["kept"][0]
+
+
+def test_a_word_hit_is_never_a_repeat():
+    hit = finding(title="Mentions `x`", hint=True, effect="unknown")
+    [kept] = route([hit], shown(effect="gap"), JUDGED, INP, NOW).state["kept"]
+    assert "repeat" not in kept

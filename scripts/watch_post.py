@@ -2,12 +2,14 @@
 
 import argparse
 import json
+import urllib.parse
 from datetime import date, timedelta
 from pathlib import Path
 
 import bot_style as style
 from bot_issues import GhIssues, ensure_labels, pause
 from watch_feed import COUNTS, MODES
+from watch_list import row_ids
 from watch_route import (
     VERSION_MAX,
     BadFindings,
@@ -17,13 +19,15 @@ from watch_route import (
     check,
     client_name,
     labels,
+    remembered,
     route,
+    week_of,
     word_hits,
 )
 from watch_stale import RULES_CLIENT
 
 SUMMARY_MAX = 60000
-ROOM = 3000  # kept for what follows the items: the mentions, the checklist, the box
+FULL_MAX = 40000  # the full items stop here; the rest of the room is for the one-line items
 AGENT = "The client watcher"  # its pause issue is "The client watcher is paused"
 PAUSED_MEANS = ("That includes its weekly summary: what it finds is kept for its first summary "
                 "after this issue is closed.")
@@ -86,6 +90,20 @@ def _hint(item: dict) -> bool:
     return bool(item.get("hint")) or item.get("title", "").startswith("Mentions `")
 
 
+def _unread(item: dict) -> bool:
+    """A page that could not be read. Items kept before `unread` have only the title; the
+    model's findings, whose titles may say anything, always name a piece."""
+    return bool(item.get("unread")) or (
+        "piece" not in item and item.get("title", "").startswith("Cannot read "))
+
+
+def _is_line(item: dict) -> bool:
+    """Whether the summary gives the item one line: a small note, or a row shown lately."""
+    effect, severity = _kind(item)
+    return bool(item.get("repeat")) or (effect in ("outdated", "unknown")
+                                        and severity == "minor")
+
+
 def _who(item: dict) -> str:
     return " ".join(x for x in (client_name(item), _version(item)) if x)
 
@@ -144,9 +162,9 @@ def _files(item: dict) -> str:
     return "**Files:** " + ", ".join(f"`{f}`" for f in files) if files else ""
 
 
-def _item(item: dict, inp: dict, badges: bool = True) -> str:
+def _item(item: dict, inp: dict, others: list[dict], badges: bool = True) -> str:
     """One item of the summary: the badges (unless a table above has them), the lead line,
-    the problem, the fix, the files."""
+    the problem, the fix, the files, the titles of the other findings on its row."""
     lines = [*([_badges(item), ""] if badges else []), _lead(item), ""]
     if _problem(item):
         lines.append(f"**Problem:** {_problem(item)}")
@@ -154,6 +172,8 @@ def _item(item: dict, inp: dict, badges: bool = True) -> str:
         lines.append(f"**Fix:** {_flat(item['fix'])}")
     if _files(item):
         lines.append(_files(item))
+    if others:
+        lines.append(f"**Also on this row:** {'; '.join(_flat(o['title']) for o in others)}")
     return "\n".join([*lines, "", _foot(item, inp)])  # GitHub keeps each line on its own
 
 
@@ -184,17 +204,67 @@ def _hints(items: list[dict]) -> str:
             "rows and saw no change; look only if you want to.")
 
 
+def _unread_line(items: list[dict]) -> str:
+    """The pages that could not be read, by site. A page with no address to show is named as
+    its title names it."""
+    sites: dict[str, list[str]] = {}
+    for i in items:
+        parts = urllib.parse.urlsplit(i.get("url") or "")
+        name = i["title"].removeprefix("Cannot read ").removesuffix(" for 3 days")
+        paths = sites.setdefault(parts.netloc or name, [])
+        if parts.netloc and parts.path not in paths:
+            paths.append(parts.path)
+    return "**Could not read for 3 days:** " + "; ".join(
+        f"{site}: {', '.join(paths)}" if paths else site for site, paths in sites.items())
+
+
+def _by_row(items: list[dict]) -> list[list[dict]]:
+    """The findings on one row of the list together, the one that stands for them first: the
+    gravest, as the items come gravest first, but a repeat only when all are repeats."""
+    groups: dict = {}
+    for n, i in enumerate(sorted(items, key=lambda i: bool(i.get("repeat")))):
+        key = (i.get("client"), i["row"]) if i.get("row") else n
+        groups.setdefault(key, []).append(i)
+    return list(groups.values())
+
+
+def _lines(groups: list[list[dict]], inp: dict, room: int) -> str:
+    """The one-line items, folded, in at most `room` characters; what does not fit is
+    counted."""
+    ids = {place: row_id for row_id, place in row_ids(inp["list"]).items()}
+    head = "<details>\n<summary>Smaller changes, one line each</summary>\n\n"
+    foot = "\n\n</details>"
+    room -= len(head) + len(foot) + 40  # 40: the line that counts the rest
+    out: list[str] = []
+    for n, (i, *others) in enumerate(groups):
+        source = f" ([source]({i['url']}))" if i.get("url") else ""
+        row = ids.get((i.get("client"), i.get("row")), "")
+        more = f"(+{len(others)} more on this row)" if others else ""
+        parts = (client_name(i), _kind(i)[0], "" if i.get("sure") else "unsure",
+                 _flat(i["title"]) + source, " ".join(x for x in (row, more) if x))
+        line = "- " + " · ".join(p for p in parts if p)
+        if len(line) + 1 > room:
+            out.append(f"- and {len(groups) - n} more, not shown")
+            break
+        room -= len(line) + 1
+        out.append(line)
+    return head + "\n".join(out) + foot
+
+
 def render_summary(items: list[dict], today: date,
                    inp: dict | None = None) -> tuple[str, str, list[dict]]:
-    """Return the title, the body and the items that did not fit, for the next summary."""
-    inp = inp or {"files": {}, "release": "the latest release"}
+    """Return the title, the body and the findings shown in full, for the memory."""
+    inp = inp or {"files": {}, "release": "the latest release", "list": ""}
     monday = today - timedelta(days=today.weekday())
-    real = [i for i in items if not _hint(i)]
     hints = [i for i in items if _hint(i)]
+    unread = [i for i in items if _unread(i)]
+    real = [i for i in items if not _hint(i) and not _unread(i)]
+    groups = _by_row(real)
+    full = [g for g in groups if not _is_line(g[0])]
     # With several items a table on top holds the badges of each; one item has its own.
-    table = len(real) > 1
-    rows, blocks, rest, size = [], [], [], 0
-    for n, i in enumerate(real, 1):
+    table = len(full) > 1
+    rows, blocks, size = [], [], 0
+    for n, (i, *others) in enumerate(full, 1):
         title = _flat(i["title"])
         row = ""
         if table:
@@ -202,9 +272,8 @@ def render_summary(items: list[dict], today: date,
             change = _quiet(title, 80).replace("|", "\\|")
             row = f"| {n} | {client} | {change} | {risk} | {sure} |"
         head = f"### {n}. {_who(i)}: {title}" if table else f"### {n}. {title}"
-        block = f"{head}\n\n{_item(i, inp, badges=not table)}"
-        if size + len(row) + len(block) + ROOM > SUMMARY_MAX:
-            rest = real[n - 1:]
+        block = f"{head}\n\n{_item(i, inp, others, badges=not table)}"
+        if size + len(row) + len(block) > FULL_MAX:
             break
         rows.append(row)
         blocks.append(block)
@@ -213,18 +282,23 @@ def render_summary(items: list[dict], today: date,
     if table and rows:
         parts.append(TABLE_HEAD + "\n".join(rows))
     parts += blocks
-    if rest:
-        parts.append(f"…and {len(rest)} more items in the next summary")
-    body = "\n\n".join(parts)
+    end = []
+    if unread:
+        end.append(_unread_line(unread))
     if hints:
-        body += "\n\n" + _hints(hints)
-    shown = [i for i in real if i not in rest]
-    rules = ["store-rules"] if any(i.get("client") == RULES_CLIENT for i in shown) else []
-    todo = dont_forget([_kind(i)[0] for i in shown] + rules, boxes=False)
+        end.append(_hints(hints))
+    rules = ["store-rules"] if any(i.get("client") == RULES_CLIENT for i in real) else []
+    todo = dont_forget([_kind(i)[0] for i in real] + rules, boxes=False)
     if todo:
-        body += f"\n\n**When you fix one:**\n{todo}"
-    body += f"\n\n{style.box('NOTE', NEXT_SUMMARY)}\n\n{style.small(HOW)}"
-    return f"Client changes, week of {monday}", body.strip() + "\n", rest
+        end.append(f"**When you fix one:**\n{todo}")
+    end += [style.box("NOTE", NEXT_SUMMARY), style.small(HOW)]
+    lines = full[len(blocks):] + [g for g in groups if _is_line(g[0])]
+    if lines:
+        room = SUMMARY_MAX - len("\n\n".join([*parts, *end])) - 3  # 3: the joins, the last \n
+        parts.append(_lines(lines, inp, room))
+    body = "\n\n".join([*parts, *end]) + "\n"
+    shown = [i for g in full[:len(blocks)] for i in g]
+    return f"Client changes, week of {monday}", body, shown
 
 
 def _append(path: Path, lines: list[dict]) -> None:
@@ -276,10 +350,12 @@ def run(inp: dict, findings: dict | None, gh: GhIssues, memory: Path, today: dat
               "kept for its first summary after the pause.")
 
     posts = [(*render_urgent(f, inp), labels(f)) for f in plan.urgent]
+    shown = [*plan.urgent]
     if plan.summary:
-        title, body, rest = render_summary(plan.summary, today, inp)
+        title, body, full = render_summary(plan.summary, today, inp)
         posts.append((title, body, ["automated", "client-change", "summary"]))
-        plan.state["kept"] = rest + plan.state["kept"]
+        shown += full
+    plan.state["shown"] += [remembered(f, week_of(today)) for f in shown]
     addresses = [gh.create(*post) for post in posts]
     opened = {f["title"]: address for f, address in zip(plan.urgent, addresses, strict=False)}
 
