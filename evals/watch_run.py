@@ -69,7 +69,8 @@ def _input_at(piece: dict, kitden, commit: str) -> dict:
 
 def run_task(task: dict, kitden, out, model, max_calls: int) -> dict:
     start = time.monotonic()
-    found = judge(build_task_input(task["piece"], kitden, task.get("kitden")), model, max_calls)
+    found = judge(build_task_input(task["piece"], kitden, task.get("kitden")), model, max_calls,
+                  merged_rows=True)
     folder = Path(out) / task["id"]
     folder.mkdir(parents=True, exist_ok=True)
     (folder / "findings.json").write_text(json.dumps(found, indent=1), encoding="utf-8")

@@ -24,7 +24,8 @@ def _row(label) -> str:
 
 
 def _match(task: dict, result: dict | None) -> dict | None:
-    """The first finding that answers a touched task: its row, or any gap finding for a gap."""
+    """The first finding that answers a touched task: its row, or any gap finding for a gap.
+    A finding that stands for several rows of one change answers a task on any of them."""
     if not result:
         return None
     expect = task["expect"]
@@ -32,7 +33,7 @@ def _match(task: dict, result: dict | None) -> dict | None:
         if expect["row"] == "gap":
             if f.get("effect") == "gap":
                 return f
-        elif _row(f.get("row")) == _row(expect["row"]):
+        elif _row(expect["row"]) in {_row(r) for r in [f.get("row"), *f.get("_rows", [])]}:
             return f
     return None
 

@@ -488,6 +488,31 @@ def test_one_change_that_touches_two_rows_is_one_finding():
     assert check(out, inp) == out["findings"]
 
 
+def test_the_eval_can_ask_which_rows_a_merged_finding_stands_for():
+    # Task 025 of the eval: the judge found the row the task expects, the merge kept the
+    # other row of the same line, and the count called the task missed.
+    def screen():
+        return [{"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB are now skipped",
+                 "title": "a", "changed": "c"},
+                {"row": FILES_ROW, "quote": "Skills, commands and agents whose frontmatter",
+                 "title": "b", "changed": "c"}]
+    by_row = {SKILLS_ROW: {"title": "a"}, FILES_ROW: {"title": "b"}}
+    inp = inp_340()
+    out = judge(inp, ByRow(screen(), by_row), merged_rows=True)
+    (f,) = out["findings"]
+    assert f["row"] == SKILLS_ROW and f[watch_judge.ROWS] == [SKILLS_ROW, FILES_ROW]
+    # The daily run does not ask: its findings keep the keys the router accepts.
+    plain = judge(inp, ByRow(screen(), by_row))
+    assert set(plain["findings"][0]) == KEYS and check(plain, inp) == plain["findings"]
+
+
+def test_a_finding_that_stands_alone_names_no_other_rows():
+    screen = [{"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB", "title": "a",
+               "changed": "c"}]
+    out = judge(inp_340(), ByRow(screen, {SKILLS_ROW: {"title": "a"}}), merged_rows=True)
+    assert set(out["findings"][0]) == KEYS
+
+
 def test_two_changes_on_two_lines_stay_two_findings():
     screen = [
         {"row": SKILLS_ROW, "quote": "frontmatter is over 64 KB are now skipped",

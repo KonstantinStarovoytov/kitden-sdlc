@@ -27,6 +27,7 @@ DISAGREED = " A second look disagreed."
 GRAVE = ("breaks", "wrong-data")
 EFFECTS = ("breaks", "wrong-data", "unknown", "outdated", "gap")  # the gravest first
 LINE = "_line"  # the lines of the piece a finding rests on; it never leaves the judge
+ROWS = "_rows"  # the rows of the findings merged into one; only the eval gets it
 SEVERITIES = ("major", "medium", "minor")  # docs/watch-effects.md
 NOTHING = {"", "nothing", "none", "n/a", "-"}
 MARKS = str.maketrans({c: None for c in "`'\"\u2018\u2019\u201c\u201d"})
@@ -179,7 +180,8 @@ def one_per_change(findings: list[dict]) -> list[dict]:
             continue
         best, other = sorted((out[n], f), key=_rank)
         files = list(dict.fromkeys([*best["files"], *other["files"]]))
-        out[n] = {**best, "files": files}
+        rows = list(dict.fromkeys([*out[n].get(ROWS, [out[n]["row"]]), f["row"]]))
+        out[n] = {**best, "files": files, ROWS: rows}
     return [{k: v for k, v in f.items() if k != LINE} for f in out]
 
 
@@ -280,7 +282,8 @@ def _seconds(name: str, default: int) -> int:
 
 
 def judge(inp: dict, model: Model, max_calls: int = MAX_MODEL_CALLS,
-          deadline: float | None = None, clock=time.monotonic) -> dict:
+          deadline: float | None = None, clock=time.monotonic, merged_rows: bool = False) -> dict:
+    """`merged_rows` leaves ROWS on a finding that stands for several; only the eval asks."""
     # WATCH_DEADLINE_SECONDS gives a slow setting (a high effort) more time than the default.
     if deadline is None:
         deadline = _seconds("WATCH_DEADLINE_SECONDS", DEADLINE_SECONDS)
@@ -290,7 +293,10 @@ def judge(inp: dict, model: Model, max_calls: int = MAX_MODEL_CALLS,
              "failed": [], "findings": []}
     graph = build_graph(model, lambda: clock() > end_at)
     end = graph.invoke(start, config={"recursion_limit": max_calls + 10})
-    return {"judged": end["judged"], "findings": end["findings"], "failed": end["failed"]}
+    findings = end["findings"]
+    if not merged_rows:
+        findings = [{k: v for k, v in f.items() if k != ROWS} for f in findings]
+    return {"judged": end["judged"], "findings": findings, "failed": end["failed"]}
 
 
 def _prompt(name: str) -> str:
