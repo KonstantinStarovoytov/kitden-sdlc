@@ -48,11 +48,13 @@ what Kitden does not read) is `none`. It is `outdated` only when the row's own s
 longer true: the key or file was renamed or removed, or the row says something the client no
 longer does.
 
-Judge the code as it is now, and only what this change causes. Compare one computer before
-and after the client update: if what Kitden shows matched the client before and does not
-match it now, the change causes that, even when the code that falls short is old. The answer
-is `outdated` or `none`, not `wrong-data`, only when the code gives the right result for the
-new behaviour, or when Kitden showed the same wrong thing with the old client version too. A
+Judge the code as it is now, and only what this change causes. Take the exact case the quote
+names (this file, this key, this form of a value) on one computer, before and after the
+client update. If what Kitden shows for that case matched the client before and does not
+match it now, the change causes that, even when the code that falls short is old, and even
+when Kitden was already wrong about a case next to it. The answer is `outdated` or `none`,
+not `wrong-data`, only when the code gives the right result for the new behaviour, or when
+Kitden showed the same wrong thing for that same case with the old client version too. A
 comment or a row that names the gap does not handle it: while the code shows the wrong
 thing, the effect is `wrong-data`.
 
@@ -74,7 +76,8 @@ when it fails with an error and changes nothing. `outdated` is always `minor`; `
 Fill them in this order: first what you read, then the verdict.
 
 - `kitden_reads`: what the code reads or does for this row, naming the function or constant.
-- `client_now`: what the client does after the change, as the quote says it.
+- `client_now`: what the client did with the case the quote names before the change, and
+  what it does after, as the quote says it.
 - `shown_wrong`: what Kitden now shows or does wrong, as a plain fact ("lists the skills of
   one folder, the client now loads two"; "uses 200,000 for a model whose window is
   1,000,000"). Empty when Kitden stays right.
