@@ -39,6 +39,12 @@ that is true:
 - `none`: the change does not touch what the code relies on. A fix or a speed-up inside the
   client, with the same files, keys, commands and numbers as before, is `none`.
 
+A row that starts with `Not read` or `Not handled` states a limit Kitden
+already tells its users about. A change inside that limit (one more value, a new behaviour of
+what Kitden does not read) is `none`. It is `outdated` only when the row's own sentence is no
+longer true: the key or file was renamed or removed, or the row says something the client no
+longer does.
+
 Judge the code as it is now, and only what this change causes: if the code already handles
 the new behaviour, or Kitden was wrong in the same way before this client version, the answer
 is `outdated` or `none`, not `wrong-data`.
