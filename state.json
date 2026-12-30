@@ -598,23 +598,28 @@
       "JetBrains, non-interactive runs, and the Agent SDK": "91fad7e92cd6db6d8675be94ae7e80bf523c4927903acf1fe4e2dc91552e147d",
       "Plugins from your claude.ai account": "7331b2690095046a2d8041ce5491fca37b680894569530621a5eb473487652f6",
       "Install from your shell": "7940935e701e513bee35cd396f5f64560aa1614c0c1393f847f192a4c09e9e55",
-      "Add a marketplace": "4d26eabeec91a2ade168e5d722c4dcc9114f61a4c6b691dc18e304d0f9aed314",
-      "Add a marketplace and install in one command": "1b604a3930239162db1caa57d645ce9b456a84634377ac0e050868efb0329c45",
+      "Add a marketplace": "9a5154f63a1f6c359574c32176fcf80e988748b0d58a661f6e37bba071693cfd",
+      "Add a marketplace and install in one command": "817ec1a4787b0704b86f86e0ca242653ae84360191ffe9c976a8098cc719b9d8",
       "Add a private marketplace": "d235c3c2f8f8065bf985041078ff42fabb52daf4545e7f4bc49480687188a615",
       "Add a marketplace from claude.ai": "31513274ac8e913b2c1b386f14a0ab28ccf90c5321baeb5549765fbfcdf46d9e",
-      "Manage installed plugins": "78f2ae3982355f521fc938dbec34a2da47253ec8d8a34c52dfd8bdd7971cd0ca",
-      "Manage plugins synced from claude.ai": "636676c701a6eae311530f7ed91a4136cf56a75ed4811cb40370a7a65b83007b",
+      "Manage installed plugins": "ae334912cb93d2db630d2e4db046b28475b4c358874ade59a28b9a4d8630b55c",
+      "Manage plugins synced from claude.ai": "cefe6ea16ac4d9f597913397c65d08e6c85383518633390999417b90cc04ae4b",
       "Uninstall a plugin the project enables": "9dee59bf20182ce22bbad3c95e5790ea3e56c1e6aa6077bca20f340187122bc8",
       "See what an installed plugin adds to your sessions": "120d1e441ef16135347164242134ca760f7e8e290f1ef152f66b462a768679b9",
-      "Find plugins you no longer use": "5b4e733cd0a42c3345c2703620d14f70f06f8d9472189189148d39506828bea4",
+      "Find plugins you no longer use": "ce22483c9cb5dbff562148f580bfbc8de4a6e7b4b95fd9555ba935d8e39380b2",
       "Plugins with dependencies": "15b0f2580102c621df8acf0d149a7567644a47f00fe5ca7df19bd4c4e2d3ce4d",
       "Manage plugins from your shell": "8aa5ab6b41c7e4ccff7d22c129b210d5bd198ef230cfb89b7ea80e93e0e6bd53",
-      "Keep plugins updated": "4a940ed26b09ce84c95b327bd6ad63e796a451ffd848201eff6174ff64cec719",
+      "Keep plugins updated": "20195b61d886dbfded948dc87a1a153cf8a559c322a03bb9c9b4019e05b54cc3",
       "Turn auto-update on or off for a marketplace": "50efb0bc9409cdd1ca70372419c027827e31fc44cbef3a6a219e413902a503a8",
       "Update plugins now": "8edc2789afb826fb8529db90e41f53d2c0914e6d0d7f5b3d35f6099157a02d7b",
       "Auto-update from a private marketplace": "02d60e43cf09f807d01946eb9540fc86d69fb4c379f527b44253dd7adb58c54e",
-      "Manage marketplaces": "8f4bcdf7e7a2b3ed79a7f2e80cf5a4aaac0d3f14610b5cab530acf7e49f893f2",
-      "Next steps": "2c1537cac275f51b9326fc592c9df42bd8c24f5552f5c51d62b7720f83c170a5"
+      "Manage marketplaces": "e636b0654199e988c59dfdea73ae47c905674103f99d45233e67d5d4b8205408",
+      "Next steps": "30b7bbdc39fa733612f4aae316795edeb6e3a592e37392ed45218433381f452b",
+      "Install from a git address": "3cac0c76efd7d5df6e94cbfc7a95038fe596569cf5ba07f286635aae303a41d8",
+      "Manage plugins in VS Code": "726346e588908c052d500d292b0c7f77a4a073b5d57e41a6dd6868a6ac86d997",
+      "Configure a plugin in VS Code": "30b3155266801567ea3a80c7ebfa6405d103b9c4d2506d25389d16f70f5f50db",
+      "Turn off or uninstall a plugin in VS Code": "a16292028c79e7b81c274da773de168564e077d3b12ea1ffcd9a3198f65de344",
+      "Manage marketplaces in VS Code": "9d5b3ab933a1fd003d2e811ddfa7bb4cc0b71ea4915141a056526b3a80983b73"
     },
     "https://code.claude.com/docs/en/plugins/cli-reference": {
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
@@ -638,24 +643,24 @@
       "claude plugin marketplace commands": "4ecccaaa478bd541c8075a32f5c5b85d1dedb1329cf8d0e73655e6694efb8c7c",
       "plugin marketplace add": "bf2b9bcf60d998e37ba208e9f3fa8fa05af7d40381c25a170346a383fd5ee85d",
       "plugin marketplace list": "aec80c36820ab0d86c875b4b5afa7042020c23c2a87b365edba823de5b8933df",
-      "plugin marketplace remove": "abfabd68282529e178a2d41d91f848f535496cabd37ec3eeddf4e47ac9ed1945",
-      "plugin marketplace update": "6ccfb6922a5cfc801e8c81d62060611a7013bc699a8b2bd925287d9742b97107",
-      "/plugin in a session": "73538bb1b0f5d73a93b296ae87498825cdad8b17f3a5358b1b583231cb6345b4",
+      "plugin marketplace remove": "afd986ebdd71ad33485876cd92d167238c5b05cc3f5957ebf840a1d72837289a",
+      "plugin marketplace update": "4441eb7e73c9dde11e5bd544a2e07332d0b1cf52215a745261d38eb603f56c6e",
+      "/plugin in a session": "c626d5a5a42a0204897349292aba08c9bb179b7997ae6ae6506bf304b74ee3ad",
       "/reload-plugins": "c4d295ab33032836c7ed059c985246701cf170ae24b77d3c303a21fbaf445a3c",
       "Reload summary": "0c43b4112e8674d06851e0397bf4085622b00cf29f7b48f1981d63a58d507027",
       "Reloads that change MCP tools": "1e36b0c205c21848b5536ae78cd61cf8ab465261048e72f88be41a6249dedc58",
       "Sessions without an interactive terminal": "f364231119b21d12223f7079bde287999b279684624efa608983169838892317",
-      "Flags that load a plugin for one session": "19e08dad50c037c79f2b3c384caf710c36afdb9f44137af1e482a8d9cc488407",
+      "Flags that load a plugin for one session": "1ffb4b5404c4ffb42dd4bc65222865fb226ee38f99d1b320e131c1f1ffaa2570",
       "Next steps": "cfdc9319ccdaaa4d73a3d14b5299183cd40411a7fbb5576b1d20f8a546197bde",
       "Dependencies installed during a reload": "05d5b3b623898d1534e5531734e016c4c1bb6721ada4782efec1c98031060775",
       "plugin restore-set-aside": "8f2c899720d2a8f2cae4b4174abe6ef2a08e300b7dadb7ad98ebf3d04d95a1e1"
     },
     "https://code.claude.com/docs/en/plugins/loading": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Plugin loading reference": "f573856929394a88944c710dac7ad66c277c65fa1b1cb2b5dcadb3f72ee09ad6",
       "Check which stage a plugin reached": "61b6872a748d207b33eb6358e54fb9427f4b3458eb34e07791b42aa96073703f",
-      "Plugins and marketplaces that aren't on disk at session start": "af6de3ff70296a147651d06f59a60120edae05688114a338442a0514d5009c66",
-      "Find where a plugin came from": "83e2ec5e14df73894121ff0b001a70b981116c6ef36370de3e9cc24e7de3de58",
+      "Plugins and marketplaces that aren't on disk at session start": "1696c3d6c36c94275b2bd0a909269a15180443172e375d5332f2b562edb5c46f",
+      "Find where a plugin came from": "ce72bb5c151847af41c34500c07a71ad785209eefcc7311137e9c547219843b3",
       "Entry name and manifest name": "de1a3034d7609f78939d553b101f2f7ad01a0ef10b940aa5a6dacd73d8e37da3",
       "Plugins shared through a repository": "8879b2775ea73b98ab737616ce6f299a72cf0d2c9360da333a368f13871dec4e",
       "Skills-directory plugins blocked by managed settings": "fdc77724bc5cd93b5ba5f4644516df0b39e771162751c2303e4aebba7314a084",
@@ -2234,7 +2239,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 33,
+    "https://github.com/openai/codex/pull/39837": 34,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2249,7 +2254,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 20
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 21
   },
   "kept": [
     {
@@ -5430,6 +5435,63 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin marketplace remove",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "row": "`claude plugin marketplace add <source>` and `remove <name>`; the source is recorded under `extraKnownMarketplaces` in `~/.claude/settings.json` (2026-10-19, version 2.1.283)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "marketplace remove spans all scopes and uninstalls plugins",
+      "changed": "`plugin marketplace remove` takes `--scope` (user, project, local) and `--json`, removes the declaration from every scope without it, and on the last scope also deletes the cache and uninstalls its plugins.",
+      "effect": "breaks",
+      "severity": "major",
+      "user_gets": "Undoing a marketplace add could remove the marketplace from other scopes and uninstall its plugins, which the user did not ask for.",
+      "systems": "not checked",
+      "why": "marketplace_add_step sets undo_command to `claude plugin marketplace remove <name>` without --scope, so the new all-scope and cascading behavior applies. The quote does not itself state the cascade, and whether Kitden's file check hides it is unverified.",
+      "fix": "In `src/kitden/clients/claude_code.py`, add `--scope user` to the undo_command in `marketplace_add_step` so only the user-scope declaration is removed.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin marketplace remove",
+      "client": "claude-code",
+      "title": "Mentions `<name>`",
+      "hint": true,
+      "changed": "The text of this page has the word `<name>`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "row": "`claude mcp add-json -s user <name> '<json>'` takes the entry as an argument, no stdin or file",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/cli-reference#plugin marketplace remove",
+      "client": "claude-code",
+      "title": "Mentions `<scope>`",
+      "hint": true,
+      "changed": "The text of this page has the word `<scope>`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/cli-reference",
+      "row": "`claude mcp remove -s <scope> <name>`",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -5484,8 +5546,8 @@
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "hash": "97e59dde03239438553f8ccc44b065b55e2c9418f74485869436d66a09da615e",
-      "changed": "2026-12-29",
+      "hash": "2f25051cb7feb0c6ac9d08ab2e3aec6428bb9fa6bf970633426027a2108f6952",
+      "changed": "2026-12-30",
       "unstable": false
     },
     "https://code.claude.com/docs/en/settings": {
@@ -5609,13 +5671,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "393fb6c7d233ad85da4b126814cc636a861ece42a99cb1db4ef7d1efd05dfc90",
-      "changed": "2026-12-29",
+      "hash": "bcc96a3f5f19b0fd42f233ecaa039e0e6fd3d97b4e4565cf90823e4fdbd7e251",
+      "changed": "2026-12-30",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "ce8e905a1d25ea16a7b58ed9c95ad71f7e48b2aa01a2995fd644fc11d7069126",
-      "changed": "2026-12-29",
+      "hash": "7173e4a941adb009d0effeeb1bbba7490a0c22be4b100dc5c54c715e25157b65",
+      "changed": "2026-12-30",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -5694,8 +5756,8 @@
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx": {
-      "hash": "2e194fce3ba3ceefa452bdf1afbe768a341ba3cd7850543199aa52af113178bc",
-      "changed": "2026-12-14",
+      "hash": "98f40534365b09f6403f4858fc5f48f3477eefd21becdab5b293293c42f4eda0",
+      "changed": "2026-12-30",
       "unstable": false
     },
     "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows": {
@@ -5711,7 +5773,7 @@
   },
   "stale_week": "2026-W53",
   "feed": {
-    "day": "2026-12-28",
+    "day": "2026-12-29",
     "wait": [
       {
         "day": "2026-12-17",
@@ -5838,7 +5900,7 @@
         ]
       },
       {
-        "day": "2026-12-22",
+        "day": "2026-12-29",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/approvals-policy.md",
         "product": "claude-code",
@@ -5849,7 +5911,8 @@
           "Change or turn off an organization policy",
           "Name people on more than one GitHub host",
           "Stop reusing approvals after a protected file changes",
-          "Pull request size limits"
+          "Pull request size limits",
+          "Policy file syntax"
         ]
       },
       {
@@ -5881,7 +5944,7 @@
         "sections": []
       },
       {
-        "day": "2026-12-18",
+        "day": "2026-12-29",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/cloud-environments.md",
         "product": "claude-code",
@@ -5890,40 +5953,8 @@
           "Network access with the unified HIPAA configuration",
           "Fix blocked Claude API calls",
           "Set up an environment with Claude",
-          "Use an API key in a setup script"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/code-review-local.md",
-        "product": "claude-code",
-        "sections": [
-          "Measure reviews with `/eval-builder`",
-          "Show nits and pre-existing bugs"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "added",
-        "url": "https://learn.chatgpt.com/docs/features/skydive.md",
-        "product": "codex",
-        "sections": []
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "added",
-        "url": "https://learn.chatgpt.com/docs/get-started-with-chatgpt.md",
-        "product": "codex",
-        "sections": []
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/artifacts.md",
-        "product": "claude-code",
-        "sections": [
-          "Sync to a design system that moved from standalone Claude Design"
+          "Use an API key in a setup script",
+          "Fix a Go module that fails to download"
         ]
       },
       {
@@ -5940,15 +5971,6 @@
           "Turn on cloud sessions and Remote Control",
           "What developers see in cloud sessions",
           "Restrict what Claude Code can reach from a developer's computer"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/plugins/anthropic-marketplaces.md",
-        "product": "claude-code",
-        "sections": [
-          "Deprecated `claude-community` marketplace"
         ]
       },
       {
@@ -5971,34 +5993,6 @@
         ]
       },
       {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/pr-steward-troubleshooting.md",
-        "product": "claude-code",
-        "sections": [
-          "PR Steward didn't start on a pull request from a bot",
-          "Comments PR Steward posts on a pull request from a bot"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/workflows.md",
-        "product": "claude-code",
-        "sections": [
-          "Resume a run"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/amazon-bedrock.md",
-        "product": "codex",
-        "sections": [
-          "Use ChatGPT and Codex with Amazon Bedrock"
-        ]
-      },
-      {
         "day": "2026-12-19",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/browser.md",
@@ -6011,51 +6005,6 @@
         ]
       },
       {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/dots.md",
-        "product": "codex",
-        "sections": [
-          "When to use ChatGPT, Codex, or a dot"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/admin-plugin.md",
-        "product": "codex",
-        "sections": [
-          "Using the Admin plugin in ChatGPT"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-cloud-security.md",
-        "product": "codex",
-        "sections": [
-          "ChatGPT cloud security"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-local-security.md",
-        "product": "codex",
-        "sections": [
-          "ChatGPT local security"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-overview.md",
-        "product": "codex",
-        "sections": [
-          "ChatGPT task overview"
-        ]
-      },
-      {
         "day": "2026-12-16",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost.md",
@@ -6063,93 +6012,6 @@
         "sections": [
           "ChatGPT usage and cost",
           "Explain usage in the combined composer"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/compliance-api.md",
-        "product": "codex",
-        "sections": [
-          "Verify your first agent trace"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/usage-insights.md",
-        "product": "codex",
-        "sections": [
-          "Usage insights for ChatGPT and Codex"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/work-admin-faq.md",
-        "product": "codex",
-        "sections": [
-          "ChatGPT admin FAQ",
-          "How does ChatGPT access data and context?",
-          "How does ChatGPT support enterprise privacy and data commitments?",
-          "How does ChatGPT usage translate into spend over time?"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/personalize.md",
-        "product": "codex",
-        "sections": [
-          "Match your writing style"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/projects.md",
-        "product": "codex",
-        "sections": [
-          "Ask a quick question in ChatGPT"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/prompting.md",
-        "product": "codex",
-        "sections": [
-          "Ask for a quick answer",
-          "Give ChatGPT a multi-step task",
-          "Scope the task"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/web-search.md",
-        "product": "codex",
-        "sections": [
-          "Research a topic with deep research"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/web.md",
-        "product": "codex",
-        "sections": [
-          "2. Start a chat or choose a project",
-          "3. Adjust reasoning if needed"
-        ]
-      },
-      {
-        "day": "2026-12-15",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/working-with-agents.md",
-        "product": "codex",
-        "sections": [
-          "Give ChatGPT a task"
         ]
       },
       {
@@ -6541,12 +6403,16 @@
         ]
       },
       {
-        "day": "2026-12-22",
+        "day": "2026-12-29",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/claude-code-on-the-web.md",
         "product": "claude-code",
         "sections": [
-          "Find high-value work with `/big-bets`"
+          "Find high-value work with `/big-bets`",
+          "Run `/big-bets`",
+          "Start a job from the `/big-bets` results",
+          "Your organization doesn't allow this upload",
+          "`Sign in again to load this session` in a cloud session"
         ]
       },
       {
@@ -6653,15 +6519,28 @@
         "sections": [
           "Review a personal dot\u2019s memory summary"
         ]
+      },
+      {
+        "day": "2026-12-29",
+        "kind": "changed",
+        "url": "https://code.claude.com/docs/en/code-review-costs.md",
+        "product": "claude-code",
+        "sections": [
+          "Set a monthly spend limit for a repository"
+        ]
       }
     ],
-    "dropped": 73,
-    "held": 127,
+    "dropped": 95,
+    "held": 129,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/monitoring-usage",
-      "https://code.claude.com/docs/en/tools-reference"
+      "https://code.claude.com/docs/en/approvals-policy",
+      "https://code.claude.com/docs/en/claude-code-on-the-web",
+      "https://code.claude.com/docs/en/cloud-environments",
+      "https://code.claude.com/docs/en/code-review-costs",
+      "https://docs.grok.com/build/agents-window/cloud-agent/settings",
+      "https://docs.grok.com/build/agents-window/security/api-keys"
     ]
   }
 }
