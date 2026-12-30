@@ -66,8 +66,8 @@ an MCP server that keeps the clients' official docs searchable and refreshes the
 [how](docs/agents.md#how-the-watcher-reads-the-docs).
 
 <p align="center">
-  <img src="docs/images/watcher-light.svg#gh-light-mode-only" width="720" alt="Client watcher, every day, 05:17 UTC. The steps in order, with who does each. Fetch: new release notes, docs of 3 AI clients; Claude Sonnet 5.5: checks every row of Kitden's list, with a quote; Reads Kitden's code: type and severity: major, medium, minor; A second look: at a sure break or wrong data; Lantern: sure major: an issue now; others: Monday's summary; You: confirm it, or close it as a false alarm.">
-  <img src="docs/images/watcher-dark.svg#gh-dark-mode-only" width="720" alt="Client watcher, every day, 05:17 UTC. The steps in order, with who does each. Fetch: new release notes, docs of 3 AI clients; Claude Sonnet 5.5: checks every row of Kitden's list, with a quote; Reads Kitden's code: type and severity: major, medium, minor; A second look: at a sure break or wrong data; Lantern: sure major: an issue now; others: Monday's summary; You: confirm it, or close it as a false alarm.">
+  <img src="docs/images/watcher-light.svg#gh-light-mode-only" width="720" alt="Client watcher, every day, 05:17 UTC. The steps in order, with who does each. Fetch: new release notes, docs of 3 AI clients; Claude Sonnet 5.6: checks every row of Kitden's list, with a quote; Reads Kitden's code: type and severity: major, medium, minor; A second look: at a sure break or wrong data; Lantern: sure major: an issue now; others: Monday's summary; You: confirm it, or close it as a false alarm.">
+  <img src="docs/images/watcher-dark.svg#gh-dark-mode-only" width="720" alt="Client watcher, every day, 05:17 UTC. The steps in order, with who does each. Fetch: new release notes, docs of 3 AI clients; Claude Sonnet 5.6: checks every row of Kitden's list, with a quote; Reads Kitden's code: type and severity: major, medium, minor; A second look: at a sure break or wrong data; Lantern: sure major: an issue now; others: Monday's summary; You: confirm it, or close it as a false alarm.">
 </p>
 
 ### Ships the release
