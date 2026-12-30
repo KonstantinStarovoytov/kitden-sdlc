@@ -286,7 +286,10 @@ change to client settings; the row in `docs/clients.md` and its date; `ROADMAP.m
 contributor works on a false alarm. Only a sure major break or wrong data gets an issue of its
 own at once, two a week at most; the rest waits for Monday's summary. The summary lists its
 items the same way in short and one checklist at the end. With several items a table on top
-holds each one's badges, so the items under it do not repeat them; words of a row that the note mentions but the model found nothing for go into one line at the end.
+holds each one's badges, so the items under it do not repeat them. Small notes and what was
+shown in the last four weeks get one folded line each, and nothing is carried to the next
+summary. Two lines near the end name the pages that could not be read, and the words of a row
+that a note mentions but the model found nothing for.
 
 | Label | Meaning |
 |---|---|

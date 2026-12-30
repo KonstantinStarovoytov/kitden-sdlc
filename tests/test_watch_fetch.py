@@ -28,6 +28,7 @@ from watch_fetch import (
     read_or_none,
 )
 from watch_pages import Section, sections
+from watch_route import week_of
 
 META = {"s": {"client": "codex", "kind": "release", "url": "https://x/s"}}
 EMPTY = {"fails": {}, "kept": [], "urgent": {"week": "", "count": 0}, "doc_format": DOC_FORMAT}
@@ -98,6 +99,7 @@ def test_third_failed_day_is_kept_once():
     item = state["kept"][0]
     assert item["title"] == "Cannot read s for 3 days"
     assert (item["effect"], item["severity"], item["sure"]) == ("unknown", "medium", True)
+    assert item["unread"] is True  # one line of the summary names it, by its site
     _, again = plan_run(state, {"s": None}, META)
     assert len(again["kept"]) == 1
 
@@ -121,6 +123,12 @@ def test_build_input_reads_files_and_titles(tmp_path):
     assert out["files"] == {"src/a.py": {"text": "hello", "same_in_release": True}}
     assert out["known_titles"] == ["t1", "k"] and out["release"] == "v1"
     json.dumps(out)
+
+
+def test_build_input_knows_the_titles_a_summary_showed(tmp_path):
+    state = {"kept": [{"title": "k"}], "shown": [{"title": "s"}]}
+    out = build_input([], tmp_path, "LIST", [], bool, "v1", ["t1"], state)
+    assert out["known_titles"] == ["t1", "k", "s"]
 
 
 def test_failed_source_says_its_id_and_error_type_only(capsys):
@@ -359,11 +367,11 @@ def test_plan_moved_does_not_change_its_input():
 def test_an_item_of_each_verdict_renders_in_the_summary():
     from datetime import date
 
-    from watch_post import WHAT, render_summary
+    from watch_post import render_summary
 
     state = plan_moved(week_state(), MANIFEST, PAGES, HOSTS, locate, WEEK)
-    _, body, rest = render_summary(state["kept"], date(2026, 11, 16))
-    assert rest == [] and body.count(WHAT["outdated"]) == 3
+    _, body, full = render_summary(state["kept"], date(2026, 11, 16))
+    assert full == [] and body.count("· outdated ·") == 3
     for item in state["kept"]:
         assert item["title"] in body
     assert "Update the row in `docs/clients.md`" in body
@@ -723,8 +731,8 @@ def test_the_grouped_item_renders_in_the_summary():
     pages = {"https://d/a": "codex", "https://d/b": "cursor"}
     state = old({}, skips=dict.fromkeys(pages, 2))
     kept = watch_fetch.plan_skips(state, pages, 0)["kept"]
-    _, body, rest = render_summary(kept, date(2026, 11, 16))
-    assert rest == [] and out_of_time(2) in body and "`https://d/b`" in body
+    _, body, full = render_summary(kept, date(2026, 11, 16))
+    assert full == kept and out_of_time(2) in body and "`https://d/b`" in body
 
 
 def test_a_page_that_left_the_list_is_forgotten_from_skips():
@@ -2267,8 +2275,8 @@ def test_the_stale_and_unstable_items_render_in_the_summary_and_are_never_urgent
     inp = {"pieces": [], "known_titles": [], "list": "", "files": {}}
     plan = route([], kept, [], inp, DAY_ONE)
     assert plan.urgent == [] and len(plan.summary) == 2
-    _, body, rest = render_summary(plan.summary, DAY_ONE)
-    assert rest == [] and unstable_title(STORE[1]) in body
+    _, body, full = render_summary(plan.summary, DAY_ONE)
+    assert full == [] and unstable_title(STORE[1]) in body
     assert f"{STORE[0]} changed after its facts were checked" in body
 
 
@@ -2521,3 +2529,12 @@ def test_the_summary_names_the_rules_file_when_it_holds_a_store_rule_item():
     _, body, _ = render_summary([list_item], DAY_ONE)
     footer = body.split("**When you fix one:**")[1]
     assert "`docs/clients.md`" in footer and "platform-rules.md" not in footer
+
+
+def test_a_title_shown_over_four_weeks_ago_is_no_longer_known(tmp_path, monkeypatch, capsys):
+    today = watch_fetch.date.today()
+    shown = [{"title": f"w{n}", "client": "codex", "row": "", "grade": 2,
+              "week": week_of(today - timedelta(weeks=n))} for n in (4, 5)]
+    out, *_ = fetch_run(tmp_path, monkeypatch, capsys, rules=rules_md(*STORE[:1]),
+                        state={**rule_state(), "shown": shown})
+    assert "w4" in out["known_titles"] and "w5" not in out["known_titles"]

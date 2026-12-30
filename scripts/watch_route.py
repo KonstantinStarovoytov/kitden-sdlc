@@ -3,7 +3,7 @@
 import copy
 import json
 from dataclasses import dataclass
-from datetime import date
+from datetime import date, timedelta
 
 from post_findings import MENTION, SECRET_LIKE, WORD_JOINER
 from secret_filter import in_text, unknown_runs
@@ -15,6 +15,7 @@ TRIES_MAX = 3
 TITLE_MAX = 100
 TEXT_MAX = 600
 VERSION_MAX = 100
+SHOWN_WEEKS = 4  # how long the memory keeps what a summary or an urgent issue showed
 # The type and the severity of a finding: docs/watch-effects.md.
 EFFECTS = ("breaks", "wrong-data", "unknown", "outdated", "gap")
 SEVERITIES = ("major", "medium", "minor")
@@ -110,6 +111,31 @@ def _grade(f: dict) -> int:
     return 2 + 10 * SEVERITIES.index(severity) + EFFECTS.index(effect)
 
 
+def _urgent(f: dict) -> bool:
+    return f["effect"] in ("breaks", "wrong-data") and f["sure"] and f.get("severity") == "major"
+
+
+def remembered(f: dict, week: str) -> dict:
+    """What the memory keeps of a finding a summary or an urgent issue showed."""
+    return {"title": f["title"], "client": f.get("client", ""), "row": f.get("row", ""),
+            "grade": _grade(f), "week": week}
+
+
+def lately_shown(state: dict, today: date) -> list[dict]:
+    """What was shown in the last SHOWN_WEEKS weeks."""
+    first = week_of(today - timedelta(weeks=SHOWN_WEEKS))
+    return [s for s in state.get("shown", []) if s["week"] >= first]
+
+
+def _repeats(f: dict, shown: list[dict]) -> bool:
+    """Whether the row of `f` was shown lately with something at least as grave. A sure, major
+    break or wrong data is never a repeat: two real breaks can hit one row in a month, and a
+    missed one costs more than a second issue."""
+    return bool(f["row"]) and not f.get("hint") and not _urgent(f) and any(
+        (s["client"], s["row"]) == (f["client"], f["row"]) and s["grade"] <= _grade(f)
+        for s in shown)
+
+
 def _place(f: dict) -> tuple[str, str] | None:
     """The piece and the row of a finding. A doc section changed on two days is judged on
     both, and the second finding about the same row is the same change under another title.
@@ -135,13 +161,16 @@ def route(findings: list[dict], state: dict, judged: list[str], inp: dict, today
     this_week = week_of(today)
     if new["urgent"]["week"] != this_week:
         new["urgent"] = {"week": this_week, "count": 0}
-    titles = set(inp["known_titles"]) | {k["title"] for k in new["kept"]}
+    new["shown"] = lately_shown(new, today)
+    titles = set(inp["known_titles"]) | {k["title"] for k in new["kept"] + new["shown"]}
     urgent, grave_rows = [], set()
     earlier = {_place(k): k for k in new["kept"] if _place(k)}
     for f in copy.deepcopy(findings):
         if f["title"] in titles or f"{client_name(f)}: {f['title']}" in titles:
             continue
         titles.add(f["title"])
+        if _repeats(f, new["shown"]):
+            f["repeat"] = True  # one line of the summary
         old = earlier.pop(_place(f), None)
         if old is not None:  # one change seen on two days: the graver stays, else the newer;
             # a word hit gives way to what the model found
@@ -149,7 +178,7 @@ def route(findings: list[dict], state: dict, judged: list[str], inp: dict, today
             if (bool(old.get("hint")), _grade(old)) < (bool(f.get("hint")), _grade(f)):
                 new["kept"].append(old)
                 continue
-        if f["effect"] in ("breaks", "wrong-data") and f["sure"] and f["severity"] == "major":
+        if _urgent(f):
             first = (f["client"], f["row"]) not in grave_rows
             grave_rows.add((f["client"], f["row"]))
             if first and new["urgent"]["count"] < URGENT_PER_WEEK:

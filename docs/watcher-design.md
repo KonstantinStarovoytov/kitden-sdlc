@@ -175,8 +175,9 @@ Three jobs, in the shape the reviewers use.
    say what the user gets; for something the list has no row for, decide whether it is a gap.
    A gap is a new kind, place or setting of the things Kitden shows: MCP servers, skills,
    plugins, hooks, marketplaces and instruction files. Any other new client feature is not
-   reported (call). It also gets the titles of the open watcher issues, of this week's kept items
-   and of what it found earlier in the run, and skips what is already there. Findings of one
+   reported (call). It also gets the titles of the open watcher issues, of this week's kept items,
+   of what was shown in the last four weeks (part 5) and of what it found earlier in the run,
+   and skips what is already there. Findings of one
    piece that rest on the same lines of it are one change: the surest and gravest stays, with
    the files of all. A finding with the piece and row of an item kept from an earlier run (a doc
    section changed on two days) takes its place, or gives way when that item is graver. A
@@ -206,7 +207,14 @@ to the top of the summary (call). A change that would be urgent but the watcher 
 about also goes to the top of the summary, marked as such (call).
 
 **The weekly summary** is one issue in the first run of the week, normally Monday, with
-everything else kept since the last one, the gravest first. No items means no issue.
+everything else kept since the last one, the gravest first. No items means no issue. Findings on
+one row of the list are one item. A minor `outdated` or `unknown` item, a repeat (below) and what
+does not fit in the full part get one line each, folded; pages that could not be read are one
+line, by site. Nothing is carried over to the next summary: lines that do not fit are counted.
+
+The memory keeps for four weeks what an urgent issue or a full item of a summary said. A finding
+with the same title is dropped. One on the same row that is no graver is a repeat: one line. A
+graver one is handled as new, and so is every sure major break or wrong data.
 
 **The pause issue**, "The client watcher is paused", is opened by a script, not a model, when
 more than half of the watcher's last 10 issues with a verdict are `false-alarm`; while it is
@@ -251,7 +259,8 @@ items show the same words in their text.
 
 A branch `watch` in `kitden-sdlc`, the same way the weekly numbers have theirs (call). It
 holds the last version seen per source, the section hashes of each doc page, the items kept for
-the next summary, the number of urgent issues this week, the week of the last summary, how
+the next summary, what was shown in the last four weeks (`shown`: title, client, row, how grave,
+week), the number of urgent issues this week, the week of the last summary, how
 many runs failed on each piece, the format the doc page hashes were made in (`doc_format`), the
 week of the last moved check with each address already said to be maybe or not found and
 where it may be (`moved`), the place in the sorted doc pages where the next run starts reading

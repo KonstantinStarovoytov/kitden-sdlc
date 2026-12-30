@@ -40,7 +40,7 @@ from watch_feed import (
 from watch_list import doc_pages, parse_list, terms
 from watch_moved import manifest_addresses, moved
 from watch_pages import GONE, Section, get, get_doc, load_sources, pick, releases, sections
-from watch_route import TEXT_MAX, TITLE_MAX, _quiet, week_of
+from watch_route import TEXT_MAX, TITLE_MAX, _quiet, lately_shown, week_of
 from watch_stale import (
     RULES_CLIENT,
     Fact,
@@ -225,7 +225,8 @@ def plan_run(state, fetched, meta):
         if found is None:
             new["fails"][sid] = new["fails"].get(sid, 0) + 1
             unreadable = _rule_unreadable if meta[sid]["kind"] == "rule-page" else _unreadable
-            item = unreadable(meta[sid], sid)
+            # `unread`: the summary names these pages in one line, not as items.
+            item = {**unreadable(meta[sid], sid), "unread": True}
             if new["fails"][sid] == FAIL_DAYS and all(
                 k["title"] != item["title"] for k in new["kept"]
             ):
@@ -679,9 +680,9 @@ def build_input(pieces, kitden, list_text, file_names, same, release, titles, ne
         path = Path(kitden) / name
         if path.is_file():
             files[name] = {"text": path.read_text(encoding="utf-8"), "same_in_release": same(name)}
-    kept = [k["title"] for k in new_state.get("kept", [])]
+    known = [k["title"] for k in new_state.get("kept", []) + new_state.get("shown", [])]
     return {"pieces": pieces, "list": list_text, "files": files, "release": release,
-            "known_titles": titles + kept, "state": new_state}
+            "known_titles": titles + known, "state": new_state}
 
 
 def _git(kitden, *args):
@@ -950,6 +951,7 @@ def main(argv=None, clock=time.monotonic):
         return _git(a.kitden, "diff", "--quiet", release, "HEAD", "--", name).returncode == 0
 
     titles = json.loads(Path(a.titles).read_text())
+    new_state["shown"] = lately_shown(new_state, today)
     out = build_input(pieces, a.kitden, list_text, names, same, release, titles,
                       new_state)
     # The Kitden commit the pieces are judged at: the archive keeps it, so a harvested task is
