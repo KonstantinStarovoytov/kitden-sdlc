@@ -204,3 +204,12 @@ Problems found while building the reviewers, and what changed because of each.
   Kept by: `tests/test_watch_judge.py::test_one_change_that_touches_two_rows_is_one_finding`,
   `::test_two_changes_on_two_lines_stay_two_findings`
   and `tests/test_watch_route.py::test_a_piece_and_row_kept_from_an_earlier_run_is_one_item`.
+
+## 2026-12-30
+
+- **The eval called a found task missed.** One note line touched two rows of the list. The
+  judge found both, kept one finding for the line, and the count looked for the other row:
+  task 025 was "missed" in every run. The judge now keeps the rows of the findings it merges
+  and gives them to the eval only; the daily run's findings are unchanged.
+  Kept by: `tests/test_watch_judge.py::test_the_eval_can_ask_which_rows_a_merged_finding_stands_for`
+  and `tests/test_watch_score.py::test_a_finding_that_stands_for_two_rows_answers_a_task_on_either`.

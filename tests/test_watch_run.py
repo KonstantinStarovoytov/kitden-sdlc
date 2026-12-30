@@ -141,6 +141,19 @@ def fake_langfuse(monkeypatch, client):
     watch_trace._handler.cache_clear()
 
 
+def test_the_eval_asks_the_judge_for_the_rows_of_a_merged_finding(tmp_path, monkeypatch):
+    asked = {}
+
+    def judge(inp, model, max_calls, **kw):
+        asked.update(kw)
+        return {"judged": ["s#1"], "findings": [], "failed": []}
+
+    monkeypatch.setattr(watch_run, "judge", judge)
+    monkeypatch.setattr(watch_run, "build_task_input", lambda *a: {})
+    watch_run.run_task({"id": "001-a", "piece": PIECE}, tmp_path, tmp_path / "out", None, 10)
+    assert asked == {"merged_rows": True}
+
+
 def test_dataset_items_come_from_the_task_files(tmp_path):
     _, folder, _ = setup(tmp_path, TOUCHED, UNTOUCHED)
     items = dataset_items(load_tasks(folder))
