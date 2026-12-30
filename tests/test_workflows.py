@@ -148,6 +148,17 @@ def test_the_desk_does_not_stop_when_the_watchers_log_is_missing():
     assert len(memory) == 1 and memory[0]["continue-on-error"] is True
 
 
+def test_every_claude_model_of_the_watcher_has_a_price_and_the_daily_one_is_a_choice():
+    # A model with no price would print a cost of $0.00, which reads as free.
+    from watch_claude import PRICES
+
+    doc = yaml.safe_load((ROOT / ".github/workflows/watch.yml").read_text())
+    models = doc[True]["workflow_dispatch"]["inputs"]["model"]
+    daily = doc["env"]["WATCH_MODEL"]
+    assert daily == models["default"] == "claude-sonnet-5-6" and daily in models["options"]
+    assert all(m in PRICES for m in models["options"] if m.startswith("claude-"))
+
+
 def test_the_watcher_knows_only_the_bots_own_issues_as_known_titles():
     doc = yaml.safe_load((ROOT / ".github/workflows/watch.yml").read_text())
     steps = doc["jobs"]["fetch"]["steps"]

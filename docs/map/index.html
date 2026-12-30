@@ -423,6 +423,7 @@ const REPO = {
   t:{name:'homebrew-tap', url:'https://github.com/konstantinstarovoytov/homebrew-tap'}
 };
 const SONNET = 'Claude Sonnet 5.5';
+const SONNET_WATCH = 'Claude Sonnet 5.6';
 /* A step is 'what it does|why': the part after | is the second, smaller line. A job's `about`,
    shown under its name, says what its steps have in common when they are of different kinds. */
 const HOSTS = 'Harden-Runner records every web address the job connects to|it only records for now: a connection nobody expected would show';
@@ -695,7 +696,7 @@ const WF = [
    {n:'fetch', tags:['holds no secret'], when:'the switches `AGENTS_ENABLED` (all agents) and `WATCH_LIVE` (the watcher) are on',
     steps:['Read what is new from Claude Code, Codex and Cursor|their release notes, and the doc pages Kitden’s list names',
      'Cut what is new into pieces and keep them in `input.json`|with Kitden’s list and the files it names, for the judge']},
-   {n:'judge', tags:['model:'+SONNET,'harden','langfuse'], when:'fetch found something new',
+   {n:'judge', tags:['model:'+SONNET_WATCH,'harden','langfuse'], when:'fetch found something new',
     steps:[HOSTS,
      'Claude judges each piece: does it touch what Kitden reads or shows?|it compares the change with Kitden’s list and reads the files named',
      'At most 60 model calls in a run|what does not fit waits for the next day',
@@ -1051,7 +1052,7 @@ $('hold').addEventListener('click', ev => { const b = ev.target.closest('.blk');
 /* ================= tools ================= */
 const TOOLS = [
   ['Yours', [['kitden','Kitden','the product'],['sdlc','kitden-sdlc','the automation'],['lantern','Lantern','comments and issues'],['beacon','Beacon','releases'],['kettle','Kettle','the Homebrew tap']]],
-  ['Models', [['claude','Claude Sonnet 5.5','review, watcher, release'],['openai','GPT-6 Luna','second reviewer']]],
+  ['Models', [['claude','Claude Sonnet 5.5','review, release'],['claude','Claude Sonnet 5.6','watcher'],['openai','GPT-6 Luna','second reviewer']]],
   ['Checks', [['ruff','ruff','code slips and style'],['python','pyright','type errors'],['pytest','pytest','tests'],['nodedotjs','Node','page tests'],['zizmor','zizmor','unsafe workflow settings'],['lint','actionlint','broken workflow files'],['lint','agnix','broken agent files'],['pypi','pip-audit','known vulnerabilities'],['shield','macOS Keychain','real secret tests'],['shield','GNOME Keyring','real secret tests']]],
   ['Build and ship', [['githubactions','GitHub Actions','runs it all'],['uv','uv','install and build'],['python','Python','the code'],['pypi','PyPI','the package'],['github','GitHub Releases','files and notes'],['modelcontextprotocol','MCP Registry','the server list'],['homebrew','Homebrew','brew install'],['playwright','Playwright','README pictures, browser tests'],['ffmpeg','ffmpeg','README pictures']]],
   ['Guards', [['stepsecurity','Harden-Runner','logs each web address a job reaches'],['shield','OpenSSF Scorecard','rates how Kitden is kept safe'],['shield','CodeQL','finds unsafe code'],['langfuse','Langfuse','a record of each model call']]],
@@ -1060,7 +1061,7 @@ const TOOLS = [
 const USED = {
   'Kitden':'Every workflow in kitden', 'kitden-sdlc':'Every workflow in kitden-sdlc',
   'Lantern':['s-review','s-watch','s-release-watch','s-desk'], 'Beacon':['k-release','s-release-prep','s-publish'], 'Kettle':['t-autobump'],
-  'Claude Sonnet 5.5':['s-review','s-watch','s-release-prep'], 'GPT-6 Luna':['s-review'],
+  'Claude Sonnet 5.5':['s-review','s-release-prep'], 'Claude Sonnet 5.6':['s-watch'], 'GPT-6 Luna':['s-review'],
   'ruff':['k-release','s-checks'], 'pyright':['k-release'], 'pytest':['k-release','k-latest-deps','k-nightly','s-checks','s-release-prep'], 'Node':['k-release','k-nightly'],
   'zizmor':['k-release','s-check','s-checks'], 'actionlint':['s-check','s-checks'], 'agnix':['s-agent-files','s-checks'], 'pip-audit':['k-release'], 'macOS Keychain':['k-nightly'], 'GNOME Keyring':['k-release','k-nightly'],
   'GitHub Actions':'All 27 workflows', 'uv':'Every workflow in kitden and kitden-sdlc', 'Python':'Every workflow in kitden and kitden-sdlc',

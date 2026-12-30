@@ -98,7 +98,7 @@ PICTURES = {
         "tile": "clients",
         "groups": [{"per_row": 3, "steps": [
             ("fetch", "script", None, "Fetch", ["new release notes, docs", "of 3 AI clients"]),
-            ("screen", "model", None, "Claude Sonnet 5.5", ["checks every row of",
+            ("screen", "model", None, "Claude Sonnet 5.6", ["checks every row of",
                                                              "Kitden's list, with a quote"]),
             ("assess", "model", None, "Reads Kitden's code", ["type and severity:",
                                                                "major, medium, minor"]),

@@ -99,8 +99,11 @@ Stop at the first check that holds. Per type:
    pull-request title), the type is decided only from what the title says, and `sure` is false.
 4. **Doc pieces.** What was edited in a doc section is not known: judge what the section
    states that differs from a row or from the code.
-5. **Not sure** is said with `sure: false`, never by picking a milder type.
-6. **Several findings in one piece.** The answer is the one that matters most: the higher
+5. **A limit Kitden states.** A row that starts with `Not read` or `Not handled`
+   is a limit Kitden already tells its users about. A change inside it is `none`, and what the
+   row names is not a gap. It is `outdated` only when the row's own sentence is no longer true.
+6. **Not sure** is said with `sure: false`, never by picking a milder type.
+7. **Several findings in one piece.** The answer is the one that matters most: the higher
    severity first; at equal severity `breaks`, then `wrong-data`, `gap`, `unknown`, `outdated`.
 
 ## The bar of the eval

@@ -48,7 +48,8 @@ no install), or a setting that decides which of them load. Report it even when i
 only named in a fix. A row is about something when it names the same file or key, or the same
 kind of item, and answers the same question: where it is kept, whether it is on, or who reads
 it. One more value, spelling, file name or sub-folder of what a row already covers touches
-that row: it is not a gap.
+that row: it is not a gap. A row that starts with `Not read` or `Not handled` is about what it
+names, so what it names is not a gap.
 
 For each gap give `quote` (the sentence, copied exactly), `title`, `changed`, `user_gets`
 (what a Kitden user does not see), `why` (why no row covers it), `fix` (what Kitden would
@@ -66,7 +67,8 @@ behaves in a chat; anything else Kitden does not show. Most pieces have no gap.
 
 ## Other rules
 
-A change whose title is in `known_titles` is already reported: leave it out.
+A change that a title in `known_titles` already describes, in these or other words, is already
+reported: leave it out.
 
 A piece of kind `doc` is a whole section of a doc page, and what was edited in it is not
 known. Mark only what the section states that differs from a row.

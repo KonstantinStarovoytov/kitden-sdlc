@@ -220,3 +220,17 @@ Problems found while building the reviewers, and what changed because of each.
   `::test_pages_that_cannot_be_read_are_one_line_by_site`
   and `tests/test_watch_route.py::test_a_row_shown_lately_makes_a_finding_no_graver_a_repeat`,
   `::test_a_sure_major_break_is_never_a_repeat`.
+- **The eval called a found task missed.** One note line touched two rows of the list. The
+  judge found both, kept one finding for the line, and the count looked for the other row:
+  task 025 was "missed" in every run. The judge now keeps the rows of the findings it merges
+  and gives them to the eval only; the daily run's findings are unchanged.
+  Kept by: `tests/test_watch_judge.py::test_the_eval_can_ask_which_rows_a_merged_finding_stands_for`
+  and `tests/test_watch_score.py::test_a_finding_that_stands_for_two_rows_answers_a_task_on_either`.
+- **Sonnet 5.6 read two sentences of the assess prompt to the letter.** "A fix or a speed-up
+  inside the client ... is `none`" and "Kitden was wrong in the same way before" made it
+  answer `none` on tasks 001 and 018, which Sonnet 5.5 found: the note line starts with
+  "Fixed", the gap in Kitden is old, a code comment names it. The two sentences now say that
+  a fix can be a change, that the test is one computer before and after the update, and that
+  a comment naming a gap does not handle it. Found in 5 of 6 passes after, 1 of 6 before.
+  Sonnet 5.6 still loses 018 in about one pass of three, so it does not pass the bar yet.
+  Kept by: the tables in `evals/watch/results/2026-12-30.md`; a prompt has no unit test.

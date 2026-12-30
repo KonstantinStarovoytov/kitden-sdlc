@@ -169,8 +169,8 @@ Three jobs, in the shape the reviewers use.
    checked into the kept items (part 3).
 2. **Judge**, the model. It holds the model's key and nothing else, and has no write permission
    and no tools: text in, a findings file out, in a fixed schema. A small LangGraph graph on
-   Claude Sonnet 5.5 at effort medium (owner, 2026-11-12; GPT-6 Luna until then, which did not
-   pass the eval) with these steps for each new piece: split it into separate
+   Claude Sonnet 5.6 at effort medium (owner, 2026-12-30; Sonnet 5.5 from 2026-11-12, and GPT-6
+   Luna before it, which did not pass the eval) with these steps for each new piece: split it into separate
    changes; match each against the list; for a match, read the Kitden files the list names and
    say what the user gets; for something the list has no row for, decide whether it is a gap.
    A gap is a new kind, place or setting of the things Kitden shows: MCP servers, skills,
