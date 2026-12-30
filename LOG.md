@@ -207,6 +207,19 @@ Problems found while building the reviewers, and what changed because of each.
 
 ## 2026-12-30
 
+- **The weekly summary grew, and most of it was not new.** In Kitden issues 394 and 425, 34
+  items held 4 new findings: 11 repeated each other or the week before, 9 were on rows that
+  start with "Not read" or "Not handled", and 6 were pages that could not be read. A summary
+  showed about 18 items and carried the rest over, so the memory held 177 findings, and 122
+  small ones never reached the top. A posted item was forgotten, so the same change came back
+  the next week under another title. Now a small note or a repeat is one folded line, findings
+  on one row are one item, unread pages are one line by site, nothing is carried over, and the
+  memory keeps for four weeks what was shown. No prompt or model changed.
+  Kept by: `tests/test_watch_post.py::test_nothing_is_carried_to_the_next_summary`,
+  `::test_a_small_item_or_a_repeat_is_one_line`, `::test_findings_on_one_row_are_one_full_item`,
+  `::test_pages_that_cannot_be_read_are_one_line_by_site`
+  and `tests/test_watch_route.py::test_a_row_shown_lately_makes_a_finding_no_graver_a_repeat`,
+  `::test_a_sure_major_break_is_never_a_repeat`.
 - **The eval called a found task missed.** One note line touched two rows of the list. The
   judge found both, kept one finding for the line, and the count looked for the other row:
   task 025 was "missed" in every run. The judge now keeps the rows of the findings it merges
