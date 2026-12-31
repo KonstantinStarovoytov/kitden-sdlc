@@ -662,24 +662,24 @@
       "Plugins and marketplaces that aren't on disk at session start": "1696c3d6c36c94275b2bd0a909269a15180443172e375d5332f2b562edb5c46f",
       "Find where a plugin came from": "ce72bb5c151847af41c34500c07a71ad785209eefcc7311137e9c547219843b3",
       "Entry name and manifest name": "de1a3034d7609f78939d553b101f2f7ad01a0ef10b940aa5a6dacd73d8e37da3",
-      "Plugins shared through a repository": "8879b2775ea73b98ab737616ce6f299a72cf0d2c9360da333a368f13871dec4e",
-      "Skills-directory plugins blocked by managed settings": "fdc77724bc5cd93b5ba5f4644516df0b39e771162751c2303e4aebba7314a084",
-      "Plugins synced from claude.ai": "b5d12481fad4c72a24906535e9fa40834289d4750064ce7ea76dfc182e31dcc1",
+      "Plugins shared through a repository": "c724eca346171fbe9b0b057d71423b9c2ecb3beba459b16b24b547b6c8a0b7cd",
+      "Skills-directory plugins blocked by managed settings": "325b59a5c6952e54db3aecbd932fba1f6be36012aa300960f0b0994d5af16e29",
+      "Plugins synced from claude.ai": "92f59a34b98f95b46e6eece8977c92032b0aaefe8781a518d4c755b94c36415c",
       "Find where a plugin is enabled": "03f24d0285fa687540ea8fca5cafaf2f8931bc367c9c18cf4424f799ac92d67f",
       "Disabled in user settings but still loads": "1702fda6754bac5e36b54871b309a13f8656ea553c9eb71cd30fda3f072ef973",
       "Enabled in an `--add-dir` directory but not loaded": "173a99a615911d292587c7a92ed3fc566ee1c52cad2ef33e888859fbcd4fc075",
       "Enabled in project settings but not installed": "3fe1ccb621ac965a82bcb9991802b79c8974c11f9cbd6578481f38541928a9ca",
-      "Find plugins on disk": "7a2ba85dd6afa03d8b384d8c9478a292d9fcc84b7783a3eff180e2bf637ed6f2",
-      "In-place and copied plugins": "f077027f032eddf5d4e67a41b9dc1662976fb21cb057b4e559058152bdd56e3c",
+      "Find plugins on disk": "f2bd9a8c3946818b1a93741f7e555b5385550506c8f64be93433388e1af8cc12",
+      "In-place and copied plugins": "01982ae96991d77226489a9ed20dfc9227d5a9909ad02cf9231eac042c876df8",
       "Paths that escape the plugin directory": "d0941d1de6e4e358bde4972452733c76d24f3dde3426515406a7bb7108143908",
-      "Cleanup of previous versions": "4f7e0ff4f6056e75bbd254a28b111d9e1ac57b828163e7ac4af1080634d48b6a",
+      "Cleanup of previous versions": "52faec9185d2d7c865914b1cd634059e788bbf95a89ff4694e0b9d12a2db318e",
       "Node.js package dependencies": "72dd11548f27bff8c53f6f642a25efaa658ba143e7636cdb31e56a9e894fdf81",
       "Versions and updates": "2ee0af51b0d7b729e251b80005fc885cd185b9a31e064a9e24c457ffa5b4c87d",
       "How Claude Code computes the version": "5dca15bfb23d9891c87fd592cb1b1bd04253e908ec44e5c330be5b5e0a17332e",
       "When Claude Code refreshes a marketplace before an install": "af847bad778842d4d37a2000160db9b08a6aa6ee9626d431c5ed694242fe2dca",
-      "When auto-update runs": "87fc5192d033468f4344fa648f061c36de71743c3f901782c78d97c313be3f78",
-      "When a command source re-runs": "937a656d5985f55744cba3a893069e882d123501c91db185bd65c2a2de70b16a",
-      "Name conflicts": "a1e9f35e749fccda1cfbbb4508b6e736f26dfb0e48cf24cd56a282ea32c7b0e9",
+      "When auto-update runs": "d2d7ca2c609ce436723a2adfaa57b573a04256dab75f2b8c01034607f5499830",
+      "When a command source re-runs": "2df7a2512615668775e90ad9f2b7a666f684ade3e73d52fe5bafb20a7f616c77",
+      "Name conflicts": "37251f2ef70e8df1833fb21cfd88953fe7f13fe4366944fba445b7c29884a335",
       "Hooks when two enabled plugins share a name": "ed685f71f15192835b6bf02054d35b852c965d4f0ca07214d7c82dc19fff9404",
       "Keep a session-only plugin from loading": "21b9307bd8ead307b385d60979f95eef0be7f956e6aaed44837b52f68358e91a",
       "Next steps": "907b98852797b41b9f1ac4529f024a05c114e705e454af5d386da0a68ab0ac34"
@@ -1879,7 +1879,7 @@
       "Alpha functions for session forks, Remote Control, and usage stats": "414fe5fe24fb89315d4bdf707724b1175a43a7826a08750193f9d08add418f8b"
     },
     "https://code.claude.com/docs/en/sessions": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Manage sessions": "ccc21c5b86d365b637963bc9871a67228c27a3e3dab6b985f8aec7a695504f17",
       "Resume a session": "8b03bf6c3d7be8936df9fd8e6916e6ba2bbe91d6f30fa507e0da1971dc5fb0f2",
       "Resume a running background session": "53004e909b1c7d6f97ab9b50b46ba2b0d300e7a1359c93b5d146fb5be7746730",
@@ -1950,31 +1950,31 @@
       "See also": "942a4b30019adaa92f3cbccee429ec4ab308af02b29971ab6d985b01c009ab0d"
     },
     "https://code.claude.com/docs/en/plugins/org": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
-      "Manage Claude Code plugins for your organization": "0872919675fbcad7c77fb5782e7940053012d31229cc209acb8bfad423acce7a",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
+      "Manage Claude Code plugins for your organization": "7e84b2e23a6b0fba944f78401a47a662bb60bfa5638ffdedf485146da7dec2db",
       "Pre-install and require plugins": "4da754700d16043a09ebd398cbca72becce63a1b78c9ba36f9842ed0688d86c7",
-      "Choose a delivery mechanism": "71ca2c2de2d172e48c40c92d8e4ffb2959fff14e08b4d1de0c19a02ae0d2f56e",
+      "Choose a delivery mechanism": "776b7a4de52108b59a00f0da0d887dcd30da10ca9d5515ff01dee3ece042c93e",
       "Require a marketplace and its plugins": "c7a380c3e098cb4cd26c460b9a35dda2662199470deee3cc3d9de69079d5452e",
       "Require plugins per repository": "e16bf0f99d499d2a20b6d626d28f930572ba5deb53d3aab4b1be6bad2b65feef",
       "When each surface applies the plugin keys": "16fa5212c2cef58a015b4bfc603bc550a452817c609d4909d7e709b9e68bcb43",
       "Confirm the rollout": "a90ebb8e55d72818c0199b38e21df321493ee6820b83717f34da02829d95ca19",
       "Seed containers and CI": "1c5d1fdb70e578706ab1e915d3ec9aae9e1731b2e7f79403521fac2a747002d7",
-      "Restrict what users can install": "f9fcfd24591a2fd141da723c10962028fa4a67a67d6b300cb226386ef65f8791",
-      "Control matrix": "e6a874d3b2273bed9943b898b4e9a1d3e1c2394f4c51572565430538c8b852c5",
-      "Allowlist with `strictKnownMarketplaces`": "bf72fdbe8883fb49ec77150f0a64f61b0f1d42422ab7da0a6cea7f66407c1681",
+      "Restrict what users can install": "d63d3d6442d21557a4c2fd8f6750cf8b1a59df86668443d9100593466c8de22a",
+      "Control matrix": "b151a3c396fa57cd530a94f1bcec3107c8e1a239fd1b3daee74c7e26393381a9",
+      "Allowlist with `strictKnownMarketplaces`": "93d1ae385020faa00b6779f44786406e75248d2d1ec9c393bd04546e404bc12d",
       "Blocklist with `blockedMarketplaces`": "1c21778f9c94e198575db4ab42310a8bee632c1d630126b281aef81d5d6fe6ec",
       "Allow the official marketplace and your own": "54d2b8085538d75b3132e5247b127d70ae79ee4252fd0d3a2af0337b2500e8e5",
       "Exempt plugin `allowed-tools` frontmatter from managed-only rules": "ba42d3e115946172e172cbfd0552e9ad02dccfe7139bf2bf78a9a762af0abf42",
       "Set update policy": "5b18424b09d557a61d214d54ab077a6de796da02cb4808e04c3d6bc7ca029533",
       "Turn auto-update on or off per marketplace": "8a44e156eedbad988b07f46cd62d62c3527f5285f91dacefc9f6f2fa6c91a4eb",
       "Turn updates off for the whole fleet": "1cf933db36eedeb02e9099696ddd2288192a188f60674115a8b6926e7d7b4707",
-      "Assign release channels to user groups": "3c4fb79258675851fd4a0c633a8cb1d160945a66bb53251c085afc6706b5789a",
+      "Assign release channels to user groups": "2e00cbe1b98762c7391bd093c5f2bf050cda09308e7bcb18f3c1211e7d26ce63",
       "Recommend plugins": "4d9f12392f8e31fcb550e949a173d9189e868a1334d572bdc6915fa79800e444",
       "Audit and review": "52cf7bc7b527f8c429426edeeb9721e504820323de6f066ea81200009a8c2495",
       "OpenTelemetry events": "49461be5da5ed984a999d04e6b0d5a7d60670848d1d08b5f0d90aa45d6d1a541",
       "Analytics API": "198d0a40d76317ca707d26b4c809fea047c33d6d6bfe1e8c88f5f96bd04a477d",
-      "Plan for what managed settings can't enforce": "9969f0c9587854265b93746d818a4ff8e7d1a7551696bd8eb6e6392d93ffac51",
-      "Troubleshoot policy": "60f3b3e73e86d944b1907c9a349b1d55eec9f01a9beb0dcdbc4d2d887e44cc7c",
+      "Plan for what managed settings can't enforce": "3a17d7e20feefafe3d3934cfb6ee9e54faae8897474666c5c153ebf52282431c",
+      "Troubleshoot policy": "56e6eec316d49ded209135ba56d04af60e83440bbd58aba3db469ca19d65a7ec",
       "Next steps": "d95f99633b3f5d6138a76d52e787547e4de3dc0be5051843d706d80f2b5b5d31"
     },
     "https://code.claude.com/docs/en/permissions": {
@@ -2239,7 +2239,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 34,
+    "https://github.com/openai/codex/pull/39837": 35,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2254,7 +2254,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 21
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 22
   },
   "kept": [
     {
@@ -4173,25 +4173,6 @@
       "client": "claude-code",
       "version": "",
       "url": "https://code.claude.com/docs/en/plugins/loading",
-      "row": "In the terminal, Claude Code 2.1.273 and later downloads the plugins of the Claude account itself, into `~/.claude/plugins/synced/`, as `<name>@synced`; `\"<name>@synced\": false` turns one off. Kitden does not read that folder: no plugin was seen in it (2026-11-26)",
-      "files": [
-        "src/kitden/clients/claude_account.py"
-      ],
-      "title": "Terminal plugin sync and syncClaudeAiPlugins opt-out documented",
-      "changed": "Doc describes terminal sync at each start, downloading and removing plugins, from v2.1.273; row states the download and that Kitden does not read the folder.\nWith syncClaudeAiPlugins false, already synced plugins in the plugins folder are moved to ~/.claude/plugins/.trash/ at next start and stop loading.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Kitden still shows only app-given @\u2060inline plugins and may miss terminal-synced plugins, as it already did before this change; the note adds only the opt-out setting and trash move.",
-      "systems": "not checked",
-      "why": "The quote repeats the already-recorded behaviour (terminal sync into the synced folder, which Kitden does not read) and adds the syncClaudeAiPlugins opt-out. Nothing in account_plugins() is newly made wrong by this change; the docstring and row stay a guess about what the folder holds.",
-      "fix": "Optionally update the docstring in src/kitden/clients/claude_account.py to mention syncClaudeAiPlugins and the .trash move; reading plugins/synced would be a separate fix.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/plugins/loading#Plugins synced from claude.ai",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/plugins/loading",
       "row": "`enabledPlugins` in user, project and local settings; local wins over project over user; set false in the local file to opt out (2026-10-26). Three more sources have rows below: the organization's settings, a folder added with `--add-dir`, and settings given for one session",
       "files": [
         "src/kitden/clients/claude_code.py"
@@ -5492,6 +5473,272 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Skills-directory plugins blocked by managed settings",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "A folder in the skills folder with `.claude-plugin/plugin.json` is the plugin `<name>@skills-dir`, `<name>` from the manifest; a settings key turns it on or off, else the manifest's `defaultEnabled`. Kitden lists the user's, with their skills and servers; a project's are listed only when a settings file names them. Of two with the same name, the user's loads (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Locked skills-dir plugin still loads its root SKILL.md as a plain skill",
+      "changed": "When a skills-dir plugin is skipped under a lock, its root SKILL.md still loads as a plain skill unless skills are locked; also marketplace policy (strictKnownMarketplaces/blockedMarketplaces) can skip such plugins.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user is told the skills-dir plugin is off by the organization, while its root SKILL.md skill still loads and works as /<name>.",
+      "systems": "not checked",
+      "why": "_apply_org turns off a skills-dir plugin and its parts whenever `bool(locks)` is true, with no exception for locks that leave out skills; the root SKILL.md of such a plugin still loads as a plain skill per the note. Whether the skill item itself is marked off depends on code beyond the excerpt, so this is uncertain.",
+      "fix": "In `_apply_org` in `src/kitden/clients/claude_code.py`, when the locks do not include \"skills\", keep the root SKILL.md of a skills-dir plugin on as a plain skill instead of turning it off with the plugin.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Skills-directory plugins blocked by managed settings",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "Under the lock a plugin's own skills, agents, hooks and servers stay on, except a `@skills-dir` plugin, which any lock skips whole. The docs only: the install showed only a plugin's server staying on under `mcp` (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Docs confirm any lock skips a skills-dir plugin whole",
+      "changed": "Now documented: a @\u2060skills-dir plugin is skipped whole under any lock kind, including its hooks and MCP servers.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden already shows @\u2060skills-dir plugins and their parts as off under any lock; only the row's note that this was docs-only is now stale.",
+      "systems": "not checked",
+      "why": "_apply_org already handles @\u2060skills-dir plugins with `bool(locks)` for both the plugin and its parts, so the new documentation confirms the existing behaviour. The row's 'docs only' caveat is no longer accurate.",
+      "fix": "Update the row and the comment above ORG_OFF in src/kitden/clients/claude_code.py to say the docs now state a @\u2060skills-dir plugin is skipped whole under any lock.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Skills-directory plugins blocked by managed settings",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "Not handled: `strictKnownMarketplaces` and `blockedMarketplaces`, which can stop `@skills-dir` plugins; under the `hooks` lock, the frontmatter hooks of skills, commands and agents from blocked sources stop (the item itself still loads); skills from `--add-dir` folders and from MCP servers under the `skills` lock (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Marketplace restrictions make Claude Code skip skills-dir plugins",
+      "changed": "strictKnownMarketplaces without a skills-dir source entry, or blockedMarketplaces with one, makes Claude Code skip skills-dir plugin folders.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees a skills-dir plugin and its skills as active when the organization's marketplace restriction means Claude Code does not load them.",
+      "systems": "not checked",
+      "why": "_skills_dir_plugins and _apply_org never read strictKnownMarketplaces or blockedMarketplaces. The row records that gap, and the quote adds this skills-dir case to it. Kitden was already wrong in this way before the change, and the quote does not say which client version introduced the behaviour.",
+      "fix": "In src/kitden/clients/claude_code.py, read strictKnownMarketplaces and blockedMarketplaces from the managed settings in _apply_org. Turn the @\u2060skills-dir plugins and their parts off with ORG_OFF when the allowlist has no skills-dir entry or the blocklist has one.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Plugins synced from claude.ai",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "In the terminal, Claude Code 2.1.273 and later downloads the plugins of the Claude account itself, into `~/.claude/plugins/synced/`, as `<name>@synced`; `\"<name>@synced\": false` turns one off. Kitden does not read that folder: no plugin was seen in it (2026-11-26)",
+      "files": [
+        "src/kitden/clients/claude_account.py"
+      ],
+      "title": "Terminal plugin sync removes synced plugins to .trash when turned off",
+      "changed": "Terminal sync runs each start, downloading and removing @\u2060synced plugins; relates to the synced plugins storage that Kitden does not read.\nWith syncClaudeAiPlugins false, already-synced plugins are moved from the synced folder to `~/.claude/plugins/.trash/` at next start.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "The user sees no change from this note; the known gap of unlisted @\u2060synced plugins stays as the row already says, and the row's claim that no plugin was seen is now a weaker basis.",
+      "systems": "not checked",
+      "why": "The quote describes the sync and trash behaviour of the synced folder, which account_plugins() never reads. Kitden was already missing these plugins before this change, and the row and docstring already say so, so the change adds no new wrong output.",
+      "fix": "Optionally update the row and the docstring in src/kitden/clients/claude_account.py to mention the .trash move and the syncClaudeAiPlugins setting, and consider reading ~/.claude/plugins/synced.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Plugins synced from claude.ai",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "`\"<name>@inline\": false` in `enabledPlugins` of the user, project or local settings keeps a plugin the app gives out of the session, local over project over user, and plugin.json's `defaultEnabled: false` keeps it off until a file says `true`. `\"<name>@synced\": false` does not touch it. `claude plugin enable <name>@inline` after a disable also writes `\"<name>@synced\": false`, so Kitden writes the one key itself. By the program file, `@inline: false` also turns off the terminal's `@synced` copy, unless a `@synced` key is in the same or a higher file (2026-11-26, version 2.1.330 and 2.1.311, macOS, sandbox home)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Project settings can opt a synced plugin out of terminal sessions",
+      "changed": "The `\"<name>@\u2060synced\": false` key can be set in a project's committed `.claude/settings.json` to keep a synced plugin out of that project's terminal sessions.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "Possibly a synced plugin shown as on in a project whose committed settings turn it off; not confirmed from the code shown.",
+      "systems": "not checked",
+      "why": "The files show _account_plugin_step writing only the user-level key, which still works; the state reading is in claude_account.py, which is not shown, so no wrong output can be pointed at.",
+      "fix": "Check account_plugins in src/kitden/clients/claude_account.py and make it honour a `<name>@\u2060synced: false` key in the project's .claude/settings.json when showing the plugin's state for that project.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Find plugins on disk",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "`~/.claude/plugins/installed_plugins.json` (`plugins.<id>[].installPath`) and `known_marketplaces.json` (`source`, `installLocation`)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Claude.ai-hosted marketplaces recorded in known_marketplaces_claudeai.json",
+      "changed": "Records sit under the plugins root; a marketplace hosted on claude.ai is recorded in `known_marketplaces_claudeai.json`, and a local directory marketplace's installLocation is the given path.",
+      "effect": "wrong-data",
+      "severity": "minor",
+      "user_gets": "Marketplaces added from claude.ai may be missing from Kitden's marketplace sources list.",
+      "systems": "not checked",
+      "why": "marketplace_sources reads only known_marketplaces.json and settings extraKnownMarketplaces; the quote says claude.ai marketplaces are in a separate file. The claude.ai marketplaces may never have been in the old file either, and the rest of the code is cut off, so this is a guess.",
+      "fix": "In marketplace_sources in src/kitden/clients/claude_code.py, also read known_marketplaces_claudeai.json from self.folder.plugins and merge its entries into the sources.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Name conflicts",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "A folder in the skills folder with `.claude-plugin/plugin.json` is the plugin `<name>@skills-dir`, `<name>` from the manifest; a settings key turns it on or off, else the manifest's `defaultEnabled`. Kitden lists the user's, with their skills and servers; a project's are listed only when a settings file names them. Of two with the same name, the user's loads (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Skills-directory plugin shadowing reported by client",
+      "changed": "A skills-directory plugin is replaced by a same-named installed or session-only plugin, and between two the user copy wins.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's row already says the user's copy loads over the project's; the note only adds that the client shows a row naming the shadowing path.",
+      "systems": "not checked",
+      "why": "The quote restates the user-over-project rule already in the row, and the new part is a display row in the client. Kitden's _skills_dir_plugins does not read this, so the row text is incomplete rather than wrong. The change also says a same-named installed or session-only plugin replaces it, which the visible code does not model, so I cannot name a concrete wrong output.",
+      "fix": "Optionally update the row in claude_code.py comments to mention that the client reports the shadowed path and that an installed or inline plugin of the same name replaces a skills-dir plugin.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Choose a delivery mechanism",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "",
+      "files": [],
+      "title": "managedSourcesBehavior setting decides which managed sources apply",
+      "changed": "A managed setting merge makes every managed source (server, MDM, file) apply instead of only the first.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show that managed file items may be ignored or applied depending on this setting.",
+      "systems": "not checked",
+      "why": "No row covers a setting that decides which managed sources load.",
+      "fix": "Read managedSourcesBehavior from the managed settings and apply the source precedence to managed-settings.json items.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Choose a delivery mechanism",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py",
+        "src/kitden/views/commands.py"
+      ],
+      "title": "Managed-file plugin keys ignored when server-managed settings deliver a policy key",
+      "changed": "strictPluginOnlyCustomization in the managed file may not apply when a higher source delivers any policy key.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "Items Claude Code actually loads appear as Off by the organization's settings, so the user believes they do not run.",
+      "systems": "not checked",
+      "why": "_locks and _apply_org apply the managed file's strictPluginOnlyCustomization unconditionally. They do not check whether a higher source (server-managed settings) delivered a policy key, which would make Claude Code ignore the file. Kitden cannot see server-managed settings, so whether the case arises on a given machine is a guess.",
+      "fix": "In src/kitden/clients/claude_code.py, treat the managed file's strictPluginOnlyCustomization and enabledPlugins as unknown (not Off) when server-managed settings may apply, or note the limit. Alternatively detect server-managed delivery if a local cache of it can be read.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Restrict what users can install",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "Not handled: `strictKnownMarketplaces` and `blockedMarketplaces`, which can stop `@skills-dir` plugins; under the `hooks` lock, the frontmatter hooks of skills, commands and agents from blocked sources stop (the item itself still loads); skills from `--add-dir` folders and from MCP servers under the `skills` lock (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Marketplace policy stops plugins whose marketplace is not found",
+      "changed": "Row says strictKnownMarketplaces and blockedMarketplaces are not handled; the doc states they also stop plugins whose marketplace is not found from loading.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "The known gap stays as before: under a marketplace policy, a plugin with an unfound marketplace may be shown as enabled though it does not load.",
+      "systems": "not checked",
+      "why": "The code never read strictKnownMarketplaces or blockedMarketplaces, and the row already says they are not handled. The change only adds another case the row does not name.",
+      "fix": "Extend the row in the claude_code.py notes to say that, under a marketplace allowlist or blocklist, plugins whose marketplace is not found do not load.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Control matrix",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "syncClaudeAiPlugins documented as settable in user or local settings",
+      "changed": "The doc says each user can set syncClaudeAiPlugins in their own user or local settings; the row says it is read only from user or organization settings and not from a project's local file.",
+      "effect": "unknown",
+      "severity": "minor",
+      "user_gets": "If a user sets syncClaudeAiPlugins false in local settings, Kitden may still show @\u2060synced plugins as on, but the quote does not say clearly that the client honors this.",
+      "systems": "not checked",
+      "why": "NO_SYNC_KEY is defined in claude_code.py, but the code that reads it is cut off. The quote says 'user or local settings' without saying that a project's .claude/settings.local.json is honored, so I cannot name what Kitden gets wrong.",
+      "fix": "Check the settings reference for the scope of syncClaudeAiPlugins. If the project's local file is honored, read it where NO_SYNC_KEY is used in src/kitden/clients/claude_code.py and update the row.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Allowlist with `strictKnownMarketplaces`",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "A folder in the skills folder with `.claude-plugin/plugin.json` is the plugin `<name>@skills-dir`, `<name>` from the manifest; a settings key turns it on or off, else the manifest's `defaultEnabled`. Kitden lists the user's, with their skills and servers; a project's are listed only when a settings file names them. Of two with the same name, the user's loads (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Skills-dir plugins stop loading under an allowlist without a skills-dir entry",
+      "changed": "Skills-directory plugins (folders with .claude-plugin/plugin.json) stop loading when any strictKnownMarketplaces allowlist lacks a skills-dir entry, or under any strictPluginOnlyCustomization lock.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees skills-dir plugins, and their skills and servers, as on when Claude Code has stopped loading them.",
+      "systems": "not checked",
+      "why": "_apply_org handles the strictPluginOnlyCustomization lock for @\u2060skills-dir plugins, but nothing in claude_code.py reads strictKnownMarketplaces, so the new allowlist rule is not applied. The allowlist may be set in a file other than the managed one that Kitden reads, so this is partly a guess.",
+      "fix": "In src/kitden/clients/claude_code.py, read strictKnownMarketplaces from the managed settings and, when it is set without a { \"source\": \"skills-dir\" } entry, mark @\u2060skills-dir plugins and their parts off in _apply_org with the organization's hint.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/org#Allowlist with `strictKnownMarketplaces`",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/org",
+      "row": "Not handled: `strictKnownMarketplaces` and `blockedMarketplaces`, which can stop `@skills-dir` plugins; under the `hooks` lock, the frontmatter hooks of skills, commands and agents from blocked sources stop (the item itself still loads); skills from `--add-dir` folders and from MCP servers under the `skills` lock (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "strictKnownMarketplaces documents skills-dir source and claude.ai host matching",
+      "changed": "strictKnownMarketplaces allowlist semantics now documented, including a skills-dir source entry that keeps @\u2060skills-dir plugins loading, plus owner wildcards and match rules.\nstrictKnownMarketplaces and blockedMarketplaces can match claude.ai-hosted marketplaces by hostPattern; the row says these settings are not handled.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's gap was already known; @\u2060skills-dir plugins may still show as on when an allowlist stops them, as before this note.",
+      "systems": "not checked",
+      "why": "The row already says strictKnownMarketplaces and blockedMarketplaces are not handled and can stop @\u2060skills-dir plugins; the quote documents this behaviour in more detail (skills-dir source entry, claude.ai hostPattern) but does not change it. Kitden was wrong in the same way before, so this is not a new wrong-data case.",
+      "fix": "Optionally update the row in the client table to mention the skills-dir source entry and the claude.ai hostPattern match; no code change needed unless Kitden starts reading these keys in _apply_org.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/plugins/loading#Plugins shared through a repository",
+      "client": "claude-code",
+      "title": "Mentions `~/.claude`",
+      "hint": true,
+      "changed": "The text of this page has the word `~/.claude`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/plugins/loading",
+      "row": "`CLAUDE_CONFIG_DIR` replaces `~/.claude`: settings, plugins and chats; not set, or empty, the folder is `~/.claude`. Wherever this table says `~/.claude` or `~/.claude.json` for Claude Code, Kitden uses that folder. It reads the variable only from its own environment, not from the `env` of a settings file (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_folder.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -5560,13 +5807,13 @@
       "changed": "2026-12-22",
       "unstable": false
     },
-    "https://code.claude.com/docs/en/memory": {
-      "hash": "2a4e479e56dbd1db1784b0d5b0401b9d11b4d93814d5a81f3556d682cab0984f",
+    "https://code.claude.com/docs/en/permissions": {
+      "hash": "33a1a3f4edfd83c56c02ed53f5c064897c361614be6eb9675273c1e45e2c13a1",
       "changed": "2026-12-29",
       "unstable": false
     },
-    "https://code.claude.com/docs/en/permissions": {
-      "hash": "33a1a3f4edfd83c56c02ed53f5c064897c361614be6eb9675273c1e45e2c13a1",
+    "https://code.claude.com/docs/en/memory": {
+      "hash": "2a4e479e56dbd1db1784b0d5b0401b9d11b4d93814d5a81f3556d682cab0984f",
       "changed": "2026-12-29",
       "unstable": false
     },
@@ -5671,13 +5918,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "bcc96a3f5f19b0fd42f233ecaa039e0e6fd3d97b4e4565cf90823e4fdbd7e251",
-      "changed": "2026-12-30",
+      "hash": "c865ed05a47fa9c98ee96367890c8cffbe4dc3da4ae0ff6826ad3a4c51758f0d",
+      "changed": "2026-12-31",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "7173e4a941adb009d0effeeb1bbba7490a0c22be4b100dc5c54c715e25157b65",
-      "changed": "2026-12-30",
+      "hash": "ca24821d5c3eaf5deb17e1d25c63bf26048d0741cac13646b716900b5514bafd",
+      "changed": "2026-12-31",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -5773,7 +6020,7 @@
   },
   "stale_week": "2026-W53",
   "feed": {
-    "day": "2026-12-29",
+    "day": "2026-12-30",
     "wait": [
       {
         "day": "2026-12-17",
@@ -5926,17 +6173,6 @@
         ]
       },
       {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/self-hosted-environments-deploy.md",
-        "product": "claude-code",
-        "sections": [
-          "Check whether auto mode's server-side review reaches your sessions",
-          "Prepare your runners for a Claude Code update",
-          "Update runners for auto mode"
-        ]
-      },
-      {
         "day": "2026-12-18",
         "kind": "added",
         "url": "https://code.claude.com/docs/en/sandbox-admin-config.md",
@@ -6005,16 +6241,6 @@
         ]
       },
       {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/chatgpt-work-usage-and-cost.md",
-        "product": "codex",
-        "sections": [
-          "ChatGPT usage and cost",
-          "Explain usage in the combined composer"
-        ]
-      },
-      {
         "day": "2026-12-22",
         "kind": "added",
         "url": "https://code.claude.com/docs/en/desktop-ssh-admin.md",
@@ -6036,16 +6262,6 @@
         "sections": []
       },
       {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/claude-apps-gateway-config.md",
-        "product": "claude-code",
-        "sections": [
-          "Connect Claude Desktop to a Claude apps gateway",
-          "Set gateway sign-in keys in a managed source"
-        ]
-      },
-      {
         "day": "2026-12-21",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/enterprise/admin-setup.md",
@@ -6053,38 +6269,6 @@
         "sections": [
           "Model defaults when Chat and Work come together",
           "Manage the Unified Chat and Work preview"
-        ]
-      },
-      {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/workspace-analytics.md",
-        "product": "codex",
-        "sections": [
-          "Read Chat and Work usage in the combined view"
-        ]
-      },
-      {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/commands.md",
-        "product": "claude-code",
-        "sections": [
-          "First session in a repo",
-          "During a task",
-          "Run work in parallel",
-          "Before you ship",
-          "Between sessions",
-          "When something is wrong"
-        ]
-      },
-      {
-        "day": "2026-12-16",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/ultrareview.md",
-        "product": "claude-code",
-        "sections": [
-          "Requirements"
         ]
       },
       {
@@ -6530,17 +6714,13 @@
         ]
       }
     ],
-    "dropped": 95,
-    "held": 129,
+    "dropped": 101,
+    "held": 130,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://code.claude.com/docs/en/approvals-policy",
-      "https://code.claude.com/docs/en/claude-code-on-the-web",
-      "https://code.claude.com/docs/en/cloud-environments",
-      "https://code.claude.com/docs/en/code-review-costs",
-      "https://docs.grok.com/build/agents-window/cloud-agent/settings",
-      "https://docs.grok.com/build/agents-window/security/api-keys"
+      "https://docs.grok.com/build/agents-window/api/origin/grants-api"
     ]
-  }
+  },
+  "shown": []
 }
