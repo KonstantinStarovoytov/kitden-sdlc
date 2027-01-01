@@ -685,13 +685,13 @@
       "Next steps": "907b98852797b41b9f1ac4529f024a05c114e705e454af5d386da0a68ab0ac34"
     },
     "https://code.claude.com/docs/en/settings": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "Settings files and precedence": "dc7e6c58306951f086ed4582bc4be4f5f3c22b33fb89afd31a01f9fd706c1a66",
       "Settings files and who they affect": "3acea0d2216b9e8bac98a1a8ad0e3468284de79e71a1787e2bab5919e3f712e3",
       "Compare the scope of each settings file": "ae6150420afd778f4509bc79c7e231b67af900a7535b70e38207da5a51b50913",
       "Find or create your settings files": "5f5d4aea1dafcb84320e6dc8c6f2eef5ead20bfbd0cd8366109a252ba028b6e8",
       "Share settings with your team": "5c08e5402031f0e69dcfd02d40d4c291b57555fb4eea6b043b624f26358beb3c",
-      "Keep personal settings out of a repository": "3362de4d1becf713da98869766d07d0864759460f570c8def0e2af8f5d8f484b",
+      "Keep personal settings out of a repository": "d5bf6f95477ec24fabdd3855e5242676c966936620c9289aa63a5d1dfb55d314",
       "Check what your organization enforces": "c60ec264eaf3d8e50c750f4cebfc4247798c3bc99598e140409b8853777b49de",
       "Change a setting": "147baa8edaf31e68c70f4f8c12f30f1ae08fb6c65a7b5a8857e9d3ff4f93d591",
       "Use the /config menu": "e4e992b9ef6a25c03a61637b131c53dea47e7549e89b58b7429936b788486534",
@@ -703,9 +703,9 @@
       "Settings precedence": "dbbce25e77f9d90d4e41033014847755f24bc7207c22ad1083cc34ab562bcc0f",
       "Lists merge instead of overriding": "dff3d560085986e94aaa3cd6d7a4e8f8cd09830ca505d95f9bb1f7ec85823b06",
       "Precedence examples": "9118f286d5f8bdc01af990a00cf1519327f4d207171efcd21627d45a672baaf8",
-      "Troubleshoot a setting that doesn't apply": "26fd540f28a09c28797d17e62238750bd7f4cf7c321685f6642b48975e407d6a",
-      "Exceptions to managed settings precedence": "d88fca08aeacd1c99ea339deb49875832830094fa2563ff0a183847365bf6ca4",
-      "Settings in cloud sessions": "3e78057dd373ad091af31f527c40683b2c1f8a4fabb8b110219cd1aa4bea08da",
+      "Troubleshoot a setting that doesn't apply": "be1d04771c2a0d89514354329444d0c59c0b073d63fcee402211bc392d5b5978",
+      "Exceptions to managed settings precedence": "3f864a2badce15fba446d75aa595d4ed65d31f84863f914f69a25b401e33325b",
+      "Settings in cloud sessions": "7a6837c0232ef41f704f8dffba9e2fc76d8bba2357c17128c1e7e69f4a2439d3",
       "What's next": "b1181eb20d36d4e7e4715f75aa22ebec8f974fdd3f53a81b0c765b1206bfc762"
     },
     "https://code.claude.com/docs/en/skills": {
@@ -1269,17 +1269,17 @@
       "Interrupt": "b86789ab5ef2c2e31c12d86d67631408dc46ba8afc0983827e7ffd4402b11348"
     },
     "https://code.claude.com/docs/en/settings-reference": {
-      "": "01a733b4887c0ee9901460b6a03dfb280d76816a338522640f4d3ffd49b51ff2",
+      "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
       "All settings": "58ea232efdc6942723acaedbc5d89070a5dc82a575bd7d0dd71e57a90fd82c41",
-      "Settings index": "b43557bc24b565fdfce3e9397258032e18f46bb565ec865aa288c874dd9ce5fa",
+      "Settings index": "c62a1e444ff68f33df161712cf283fcec68a5f4e2095276d0013317978502100",
       "Model and responses": "eba0f4791159f903aa666b137b27d753104981e53b11dbb8d042a805eb767527",
-      "`advisorModel`": "d9618bf4805ac2252d0c0f35465426cf3b3cbce64de90973f4870a27bd92d9ba",
+      "`advisorModel`": "51c2146888da3a28d10b2315e5c2311ca7c66940487a5bf63fbb97c3f4725d87",
       "`alwaysThinkingEnabled`": "5ac9cc23d3b736a84e144e1a6f2d6a21493cd68714242a40497d213365cea648",
-      "`availableModels`": "5e142f708333f358f7da98f01f13f87d21ba6237b2e68f7e4ca244cbd88c7bd3",
+      "`availableModels`": "d51bfe8a54860a193595d1fe9c728a7f520760af0c6eb9890ff7c2f45b7bfe08",
       "`availableModelsMatch`": "e9f26958de1f1ef58eab8302c3e3110b7a9e91082860504d5bdec440b42fc11f",
       "`deniedModels`": "20f909f1b8148c1882934c8fa095445188725d094efd91c35bd621fc0d2183a7",
       "`effortLevel`": "48f9ba2ff421adb89454a646142461dc4d9aa892684d24738602efeb981b4ccc",
-      "`enforceAvailableModels`": "503ac0fd353ab6fbf3ea62c2d3f5314707c4ae75adb46b9c42f3f0e06f888777",
+      "`enforceAvailableModels`": "dab67d16d526fe6a8dd1c432719d1784374e3447dd3fc9b3c0fa88d74cbb5e41",
       "`fallbackModel`": "fab12dd79f8825ffe7c75973997f9c592188acec9ce79be07e120e83f3e3e4e5",
       "`fastMode`": "a75eaec59e1e00767af42dcbac8260b796ec3c585ad757934f036e077f26b9fb",
       "`fastModePerSessionOptIn`": "f2eccc1fe7df5773fa3b958afb85a9717e58636a20de2debad60165365e3c188",
@@ -1880,22 +1880,23 @@
     },
     "https://code.claude.com/docs/en/sessions": {
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
-      "Manage sessions": "ccc21c5b86d365b637963bc9871a67228c27a3e3dab6b985f8aec7a695504f17",
+      "Manage sessions": "490087e0ffe508a14e58029f147466bcfaf05e916bb142a6fe681c36111288d5",
       "Resume a session": "8b03bf6c3d7be8936df9fd8e6916e6ba2bbe91d6f30fa507e0da1971dc5fb0f2",
       "Resume a running background session": "53004e909b1c7d6f97ab9b50b46ba2b0d300e7a1359c93b5d146fb5be7746730",
-      "What a resumed session restores": "a38d4e0451fe95f9cd9d3c0fbabe6fdf3d0638f9a9a9485101dc45854f263690",
-      "The \"Resume this conversation?\" dialog": "d11b55813633468cc5fce830bdf05c2cc97baa5270ad77186e146f5edcc249fb",
-      "Where the session picker looks": "332d710cff475da41e55835b06601d7aa8da053cd07ef4681fe86b7c61f2cfac",
-      "Name your sessions": "9ce0b8d74bf2e7ab0d4eea4e02723071a69bed4d71f6520775f4ea004c7c2eb6",
-      "Use the session picker": "38bd8701180c88adcf0dfa16a29f02601b4b95ba6f7b4bb41020f7b4f80349e5",
+      "What a resumed session restores": "77fe205cef441e3f9741596dd180a0e0b7994841e1f35773b759466321ab4376",
+      "The \"Resume this conversation?\" dialog": "dcfadb0cbb4565683af98d095f8d1b73037a18eea955f987e337ab00930157ca",
+      "Where the session picker looks": "464a22d8007528b6b38e7c4e2fc3be1cfb8c8d38eb545e2af596fa43334f3dd4",
+      "Name your sessions": "a63b7089ae6e64a0b84957498663d3c2a2eb0fe54e0da670df8465a578492b6c",
+      "Use the session picker": "f1cedeb301ef64457745ead0ad35848eb10b79341261031fe7ca74de1a315325",
       "Branch a session": "36bc64b3a6ebced68759eeb7642846ebf5217c94fc317a13f0cc7f0a0f6e4510",
-      "Manage context within a session": "a6ee32735cf835dd267480bc3ec52971adbf5d373594ac868875e49fd6b2a207",
+      "Manage context within a session": "8b7fb60f9836883f9f2edcdfc9d74c2bd45dfb67e55bf6c48a03e3e0af6d6a3b",
       "Export and locate session data": "4be0c008f63088ef2aad97d71d2189ef13b4d064ad74621767c8a89503363826",
       "Access conversations from scripts": "d3d99dae026639f6a7bd131b8bf7faba4514ddc57c200b8ae3ef9329225c5642",
-      "Where transcripts are stored": "6a4caa192ab0205cdee787f53961e2713ccbe04f217ef437129269e80bfd6f45",
+      "Where transcripts are stored": "6be79b91d234c6c67dbc750cef7719b8293b978d5ca9d6b531b9f8a054b1988b",
       "Delete session data": "e911daa5d2445eed729c40b613667e11cdc52478e6908b539d8ba06ac107e1e8",
-      "Name the project directory yourself": "4ca0d9d21732dcbe1334082b75c15910daa677b5a35812a77ee2cc768a469453",
-      "See also": "03f1f883d1054ea3a510aaefda03b6435674885561b7168b83c45f338c066af3"
+      "Name the project directory yourself": "15c71f1b7c2ccf73ac486c6200935696d92a424ae2c1b15624568f1354b8cd74",
+      "See also": "03f1f883d1054ea3a510aaefda03b6435674885561b7168b83c45f338c066af3",
+      "Archive a session": "e9b5f7a95c59169016dc4035b5cf78e82f8890082f76489a28e1e5327874c8fb"
     },
     "https://code.claude.com/docs/en/managed-mcp": {
       "": "8cadb3794622303d989c92d4487e7cf44c3dd4f8e1c2637b806adc622ddabe8a",
@@ -2239,7 +2240,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 35,
+    "https://github.com/openai/codex/pull/39837": 36,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2254,7 +2255,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 22
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 23
   },
   "kept": [
     {
@@ -3392,26 +3393,6 @@
       "systems": "not checked",
       "why": "`_outside` and `_group` assume any `prefix:name` with no item is a plugin or the Claude app. Kitden can't tell an MCP server prefix apart, so the row's `<plugin>:<command>` description is no longer the only form.",
       "fix": "In `src/kitden/views/context_view.py`, update the row and the comments to say that `prefix:name` may also be an MCP server skill. Optionally word the note in `_outside` and `_group` so it doesn't claim the prefix is always a plugin.",
-      "sure": false
-    },
-    {
-      "piece": "https://code.claude.com/docs/en/settings#Keep personal settings out of a repository",
-      "client": "claude-code",
-      "version": "",
-      "url": "https://code.claude.com/docs/en/settings",
-      "row": "Since 2.1.211 the local file is at the repository root when Claude Code starts in a subfolder (2026-10-27)",
-      "files": [
-        "src/kitden/clients/claude_code.py",
-        "src/kitden/changes/actions.py"
-      ],
-      "title": "After /cd, Claude Code reads both project settings files from the new directory",
-      "changed": "The local file is at the repository root from a subfolder, but stays with .claude/settings.json outside git, when the root is home, on Windows, or when ownership differs; worktrees use the main checkout's root; an older file in the starting directory is still read alongside, with the root's value winning on the same key.\nAfter /cd, both project settings files (shared and local) are read from the new directory, with the local file placed by the same rules; this needs v2.1.246 or later.",
-      "effect": "outdated",
-      "severity": "minor",
-      "user_gets": "Nothing visibly wrong; the only new behaviour is the /cd case, which Kitden's row and comments do not mention.",
-      "systems": "not checked",
-      "why": "git_root() and local_files() already implement the root rule, the legacy file in the starting folder and the exceptions (home, ownership, worktree gap), so the quote only adds the /cd case, which Kitden does not model. Kitden models a project by its starting folder, so it cannot see a session moved by /cd, and the quote does not show a concrete wrong output.",
-      "fix": "Update the row and the comments above git_root() in src/kitden/clients/claude_code.py to mention that after /cd (v2.1.246+) both project files are read from the new directory, with the local file placed by the same rules.",
       "sure": false
     },
     {
@@ -5739,6 +5720,120 @@
       "user_gets": "not checked",
       "systems": "not checked",
       "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings#Keep personal settings out of a repository",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings",
+      "row": "Project servers in `<project>/.mcp.json`, approved by `enabledMcpjsonServers` and `enableAllProjectMcpServers` and rejected by `disabledMcpjsonServers`, settings keys of any settings file; a rejection in any file wins; a folder not trusted takes approval only from `~/.claude/settings.json`. Trust is `hasTrustDialogAccepted` under `projects.<path>` in `~/.claude.json`, of the folder or, in a git repository, a folder above it up to the root. Earlier versions kept the three keys there under `projects.<path>`; 2.1.311 moves them to `.claude/settings.local.json` the next time it starts in the folder, so Kitden reads both (2026-11-15, version 2.1.311, macOS). In the home folder, and in a folder whose `.claude` is `CLAUDE_CONFIG_DIR`, the local settings file approves without trust (2026-11-25)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "Local settings file read at repository root",
+      "changed": "The local settings file is read at the repository root (worktrees use the main checkout's root), with exceptions when the root is home, on Windows or not owned by the user; this touches where .claude/settings.local.json is read.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Nothing visible changes; Kitden already reads the repository-root local settings file for MCP approvals.",
+      "systems": "not checked",
+      "why": "The quote restates repo-root behaviour that local_files() and git_root() in claude_code.py already implement (noted 2026-10-27, v2.1.211), so the code is already correct. The note only adds the worktree/main checkout detail that the code comments already list as a known gap.",
+      "fix": "No code change needed; optionally update the row or comment to cite the new docs wording on repository-root and worktree handling.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings#Keep personal settings out of a repository",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings",
+      "row": "Since 2.1.211 the local file is at the repository root when Claude Code starts in a subfolder (2026-10-27)",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/changes/actions.py"
+      ],
+      "title": "Claude Code reads project settings from the new directory after /cd",
+      "changed": "Adds that a file left in the starting directory is still read alongside the root file, with root winning on single-value keys, and lists exceptions (home, Windows, ownership).\nAfter `/cd`, both project settings files (shared and local) are read from the new directory, with the local file placed by the same rules.",
+      "effect": "outdated",
+      "severity": "minor",
+      "user_gets": "Kitden's project view is probably right for a session started in the project. The row and comments do not mention that /cd moves where the settings files are read from.",
+      "systems": "not checked",
+      "why": "local_files() already reads both the starting-folder file and the root file, with the root last, so the old-file note changes nothing. The /cd behaviour is new, but Kitden does not model sessions, so it cannot be shown wrong from the code, only incomplete in the row.",
+      "fix": "Add the /cd behaviour (both project files read from the new directory, needs v2.1.246) to the row and to the comment above git_root() in src/kitden/clients/claude_code.py.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings#Exceptions to managed settings precedence",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings",
+      "row": "",
+      "files": [],
+      "title": "syncClaudeAiSkills setting decides whether account skills sync",
+      "changed": "A settings key syncClaudeAiSkills, honored as false from managed, --settings, user or local settings, stops claude.ai skills from syncing into Claude Code.",
+      "effect": "gap",
+      "severity": "medium",
+      "user_gets": "Kitden does not show that synced account skills are turned off by this setting.",
+      "systems": "not checked",
+      "why": "No row covers syncClaudeAiSkills; CC-37 is only about syncClaudeAiPlugins and the @\u2060synced plugins, and CC-99 covers the skill files but not this switch.",
+      "fix": "Read syncClaudeAiSkills from the managed, user and local settings files and show synced skills Off when it is false.",
+      "sure": true
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/settings#Exceptions to managed settings precedence",
+      "client": "claude-code",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/settings",
+      "row": "`syncClaudeAiPlugins: false` in the user's or the organization's settings stops loading the `@synced` plugins; Kitden shows them Off with the reason. Not read: the same key in a project's local file or a `--settings` file (2026-12-07)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "title": "syncClaudeAiPlugins false honored from local and all managed sources",
+      "changed": "A false value of syncClaudeAiPlugins is honored from any managed source, --settings, user settings or local settings, even when managed sets true; project settings.json is ignored.",
+      "effect": "wrong-data",
+      "severity": "major",
+      "user_gets": "The user sees synced Claude account plugins as on when Claude Code does not load them, because false is set in a local settings file or a non-winning managed source.",
+      "systems": "not checked",
+      "why": "NO_SYNC_KEY is read only from user and organization settings, per the row. The change adds the local file, --settings and every managed source as places where false is honored. The scan code that reads the key is not in the excerpt, so the exact gap is a guess.",
+      "fix": "In src/kitden/clients/claude_code.py, read syncClaudeAiPlugins from the project's local settings files and from every managed source, so any false turns @\u2060synced plugins Off. Keep ignoring a false in .claude/settings.json.",
+      "sure": false
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/sessions#Manage sessions",
+      "client": "claude-code",
+      "title": "Mentions `claude-code`",
+      "hint": true,
+      "changed": "The text of this page has the word `claude-code`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/sessions",
+      "row": "Claude Desktop Code tab: `claude_desktop_config.json` with `mcpServers`, and bundled versions in a `claude-code` folder",
+      "files": [
+        "src/kitden/clients/claude_code.py",
+        "src/kitden/system.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
+    },
+    {
+      "piece": "https://code.claude.com/docs/en/sessions#Manage sessions",
+      "client": "claude-code",
+      "title": "Mentions `settings.`",
+      "hint": true,
+      "changed": "The text of this page has the word `settings.`.",
+      "version": "",
+      "url": "https://code.claude.com/docs/en/sessions",
+      "row": "`strictPluginOnlyCustomization` in the organization's settings turns off the user's and projects' own items: `skills` the skills and the `commands` folders, `agents` the agents, `hooks` the hooks of settings files, `mcp` the servers of `~/.claude.json` and `.mcp.json`. Kitden shows them Off with the reason `Off: your organization's settings.` and no switch. Only `mcp` was also seen on an install, version 2.1.334 on Linux; the other three are from the docs only (2026-12-02)",
+      "files": [
+        "src/kitden/clients/claude_code.py"
+      ],
+      "effect": "unknown",
+      "severity": "minor",
+      "sure": false,
+      "user_gets": "not checked",
+      "systems": "not checked",
+      "why": "The word is in the text; the model reported nothing for this row."
     }
   ],
   "urgent": {
@@ -5918,13 +6013,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "c865ed05a47fa9c98ee96367890c8cffbe4dc3da4ae0ff6826ad3a4c51758f0d",
-      "changed": "2026-12-31",
+      "hash": "b139bcf099d834a9e45500d8f0a7bfff3d4f27c7712c57e69cfe4e8e57784e8f",
+      "changed": "2027-01-01",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "ca24821d5c3eaf5deb17e1d25c63bf26048d0741cac13646b716900b5514bafd",
-      "changed": "2026-12-31",
+      "hash": "4ea1c8d96badbb32c84a2800f2827d3f6a17bced28565fdd8c2e1c0168fa4922",
+      "changed": "2027-01-01",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -6020,15 +6115,8 @@
   },
   "stale_week": "2026-W53",
   "feed": {
-    "day": "2026-12-30",
+    "day": "2026-12-31",
     "wait": [
-      {
-        "day": "2026-12-17",
-        "kind": "added",
-        "url": "https://code.claude.com/docs/en/ship-command-troubleshooting.md",
-        "product": "claude-code",
-        "sections": []
-      },
       {
         "day": "2026-12-19",
         "kind": "changed",
@@ -6085,19 +6173,6 @@
         ]
       },
       {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/llm-gateway-protocol.md",
-        "product": "claude-code",
-        "sections": [
-          "`fallback_check` in `metadata.user_id`",
-          "`cc_entrypoint` in `metadata.user_id`",
-          "Debug auto mode checks",
-          "Compare a logged auto mode request",
-          "Update Claude Code for custom model names"
-        ]
-      },
-      {
         "day": "2026-12-18",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway.md",
@@ -6118,18 +6193,6 @@
           "Plan in a sidebar",
           "Permission prompts in plan mode from February 16, 2027",
           "Have Claude ask before using a connector tool"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/remote-control.md",
-        "product": "claude-code",
-        "sections": [
-          "\"Trusted devices now required \u2014 run /remote-control to start a new session\"",
-          "Remote Control availability",
-          "Device-bound sign-ins",
-          "Start a new session from your phone or browser"
         ]
       },
       {
@@ -6191,22 +6254,6 @@
           "Set up an environment with Claude",
           "Use an API key in a setup script",
           "Fix a Go module that fails to download"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/hipaa-setup.md",
-        "product": "claude-code",
-        "sections": [
-          "Set up Claude Code for a HIPAA-ready organization",
-          "Back up local work",
-          "Cloud sessions and Remote Control under the HIPAA configuration",
-          "Check which configuration is applied",
-          "What applying the unified configuration changes",
-          "Turn on cloud sessions and Remote Control",
-          "What developers see in cloud sessions",
-          "Restrict what Claude Code can reach from a developer's computer"
         ]
       },
       {
@@ -6272,24 +6319,6 @@
         ]
       },
       {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/agent-sdk/secure-deployment.md",
-        "product": "claude-code",
-        "sections": [
-          "Working directories you don't trust"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/agent-sdk/subagents.md",
-        "product": "claude-code",
-        "sections": [
-          "Subagent reports"
-        ]
-      },
-      {
         "day": "2026-12-28",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/monitoring-usage.md",
@@ -6307,51 +6336,6 @@
         "sections": [
           "Network variables in cloud and Claude Desktop sessions",
           "Set a proxy or `NO_PROXY` for Claude Desktop local sessions"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/plugins/mods/create.md",
-        "product": "claude-code",
-        "sections": [
-          "Add a namespace to the mods API"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/plugins/security.md",
-        "product": "claude-code",
-        "sections": [
-          "Permissions warning after you install"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/self-hosted-environments-quickstart.md",
-        "product": "claude-code",
-        "sections": [
-          "Replace the environment secret"
-        ]
-      },
-      {
-        "day": "2026-12-17",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/ship-command.md",
-        "product": "claude-code",
-        "sections": [
-          "Set up /ship and /steward",
-          "Get your change ready",
-          "Sign in to your code host",
-          "Connect a self-hosted server",
-          "What differs by code host",
-          "Open a pull request yourself",
-          "Run /ship in VS Code or the Desktop app",
-          "Add a reviewer or a review bot",
-          "Whose comments to trust",
-          "Where your GitLab, Bitbucket, or Azure DevOps token goes"
         ]
       },
       {
@@ -6714,12 +6698,18 @@
         ]
       }
     ],
-    "dropped": 101,
-    "held": 130,
+    "dropped": 111,
+    "held": 137,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://docs.grok.com/build/agents-window/api/origin/grants-api"
+      "https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api",
+      "https://docs.grok.com/build/agents-window/account/teams/admin-api",
+      "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
+      "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
+      "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
+      "https://docs.grok.com/build/agents-window/sdk/python",
+      "https://docs.grok.com/build/agents-window/sdk/typescript"
     ]
   },
   "shown": []
