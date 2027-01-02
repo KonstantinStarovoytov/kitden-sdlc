@@ -1280,45 +1280,45 @@
       "`deniedModels`": "20f909f1b8148c1882934c8fa095445188725d094efd91c35bd621fc0d2183a7",
       "`effortLevel`": "48f9ba2ff421adb89454a646142461dc4d9aa892684d24738602efeb981b4ccc",
       "`enforceAvailableModels`": "dab67d16d526fe6a8dd1c432719d1784374e3447dd3fc9b3c0fa88d74cbb5e41",
-      "`fallbackModel`": "fab12dd79f8825ffe7c75973997f9c592188acec9ce79be07e120e83f3e3e4e5",
-      "`fastMode`": "a75eaec59e1e00767af42dcbac8260b796ec3c585ad757934f036e077f26b9fb",
+      "`fallbackModel`": "2591b4a3efab15c81a9aaee39cd2a972615d101f3d122e01607a0aca9b555e44",
+      "`fastMode`": "d421cc3c1b731a41b87a99fdc7e816600aed658ef842406004ec665a05157bd8",
       "`fastModePerSessionOptIn`": "f2eccc1fe7df5773fa3b958afb85a9717e58636a20de2debad60165365e3c188",
       "`language`": "83e7730d43956d0bff7fd44dfbb90968e43092e5577ce0e86f4927efd45e88fb",
-      "`maxEffortLevel`": "f471217256055e4f575326714f28755862fd031a953bafacda1f780cd4d6a7a9",
+      "`maxEffortLevel`": "73f1303c21abb7e64d043d5a34e6da11659a09c28ae136824f2a0301ace2bd90",
       "`model`": "cdc3a16253c8768d65d4256377f9aab7354e0a7ed04deb58c0ce14586d50b6ec",
       "`modelOverrides`": "0206806f0a724bb8bb35bd9171d07f0972dda904acf893bf1dc9ebb6859f5e17",
       "`modelPicker`": "19b53715cea1ef69d30ef48a1e57bb922e0c30653b28d4b9b7cab46e93f2c9db",
-      "`modelPricing`": "c1c70d52011e1ffe75b768247d206d79fe4f572728c2b429504a5519b5cca128",
+      "`modelPricing`": "095c7e3617415a22ad13ca9fff40df462fbd90d99e65853be55883c3d1e1341a",
       "`modelSettings`": "65f5837a7d96946eb0c0f96a196e4a1913f393628b17d072ac2461f8a1d021bb",
-      "`outputStyle`": "8263b13e8953c8f4423fee4b5beba74c4e5a0116f89f98c23a1862b77715c2fb",
+      "`outputStyle`": "f05d4a271ed59f3d008465fe05ebcde041897d4adaee677a2723b462580167fc",
       "`promptCacheTtl`": "f96c5836fac5e97bf8c759fa14c750cfa21f4313589789dde97e61f1939f16d3",
       "`showThinkingSummaries`": "cf593ed8b693ecfeb38e8f631fa607dfb9d92584f31c0ea52073d8107e865b28",
       "`subagentPromptCacheTtl`": "387927b929b6ef74d46728ff977bba800e8401de453c593ff14bf00ab3e2ea4d",
       "`switchModelsOnFlag`": "e5712006baff9eee4e25a55425d0c71f8dab74b2e823ead530f4a08e1dd91fe7",
       "`ultracode`": "5894a79f6caebfec4170653d1b5b99d45ada04041f8a33df8da28432b5a451d0",
       "Permission settings": "86ce2bd73a7d5b9d1ac4a06ded42872b91c4da5144104cd4436899b4d525e89e",
-      "`allowManagedPermissionRulesOnly`": "7af5286438ca1d4ce36db7c94700cada5ce448cc9f1f4c82bbd9942237708f9a",
+      "`allowManagedPermissionRulesOnly`": "3a03566c1dc4878e43fef754ae3e81f8e8804dcdfdca38d8880cea8e04ae7343",
       "`autoMode`": "d68d3dfac65cc09a022a71f9cf7b862f1c5d7096e8d463aeaf3cd32e7256d5c9",
       "`autoMode.classifyAllShell`": "3fb9a427f49da2eb9d53af96e0d096cc604b0a067a512f6949bb5043e470638d",
       "`disableAutoMode`": "3b43b79f467583347406fc8d0d899d2c8b8d572801ec938325bf51efcd712e24",
-      "`permissions`": "fa8ca5faeb48a5c12a442e5df85c82f945e247e3fbba550bc7df0671eba7f6d7",
-      "`useAutoModeDuringPlan`": "b2f8a4b48a7119c855846e91e81bfefe04c14a2903d03453f982f8b5002ad30b",
-      "`permissions.allow`": "41b44b86d486fa075790020570c75c5b3a330edd6cfdc308e1afef8f43836b36",
+      "`permissions`": "b483492dca2fc34f8c0cb1e1f226e4261b7dcc4402c14890a4a713a3fa6092ea",
+      "`useAutoModeDuringPlan`": "d34782092382249a9ce9bdf343a8896f47acd9494c59635353df91c3c3a4a86f",
+      "`permissions.allow`": "a8af0045955f45397f5c8e4340a5ab00f0a24db3a47b2b88e6385e054d1ca67f",
       "`permissions.ask`": "98b4ccec17538b90f411c97970003b799f7874403355645b5ab5aad51d249ef9",
-      "`permissions.deny`": "459ec218cfb8ca3d4680b2f1e52096ebf205fcc0719445c642ae6fb110229a6f",
-      "`permissions.additionalDirectories`": "efbc15a73d6f62a315f354868335085403e7907184835cf66d55f26d68953e21",
-      "`permissions.blockReadsOutsideWorkingDirectories`": "e949e7cbaf6fb976ea13123cc5db5bd1ff98424f14e9b660d904e6bafcc89b69",
+      "`permissions.deny`": "3f247bbbdc4994e55b4933698639737174c83b36ff5fe09705a4c7ac59b0ac12",
+      "`permissions.additionalDirectories`": "6da9599b804ca8f64b5a8df6c494092dae9c87f6863a34183e840f6c84eb951e",
+      "`permissions.blockReadsOutsideWorkingDirectories`": "910edac0dc582c6ca23d524013bafae23d0d2384bcef31ad6c0cc06885c05093",
       "`permissions.blockWritesOutsideWorkingDirectories`": "6fbc72c0bbd495929687a6c1c4c501ad2eeead9e1543c7a20f9db99b39e86e5a",
-      "`permissions.defaultMode`": "425b782d5bcf515ab1f3e8b53d9edc3a78abcc50a6d9584a836b0d30346d2519",
-      "`permissions.denyInsteadOfPrompting`": "8b2a3d75b6ac065da27d867fdc375fcafcc1b204bf0fca39bb9b0144710b069b",
-      "`permissions.disableBypassPermissionsMode`": "6e9cd58163b526d03eac0f2731f9221ce9bcdc40b9b29cc3c785c6dc1ac3cb05",
-      "`skipAutoPermissionPrompt`": "addddca0cfdb67951836c89456ca0615df2b8d4780b529bd1a33e419f9d113f9",
+      "`permissions.defaultMode`": "6be1df6720e5fd72a8a1ea54567cbd3558c9a7f82372a525a5a5f95f16cbd7fd",
+      "`permissions.denyInsteadOfPrompting`": "cb0532b6497784e922d05186aa8a96da49e1dbd900f1e09d4aaf16e376376a87",
+      "`permissions.disableBypassPermissionsMode`": "b632afd065a0477023e77ea06ffa8d4638a864bd1fb5f6b7db94ce39b989f000",
+      "`skipAutoPermissionPrompt`": "aa624a0f7cd92c2d28277bda00be888b35f425fdc9ef4204df62cb638cd36300",
       "`skipDangerousModePermissionPrompt`": "e73dea42695aa39697a965fb5c3fc6ac9d5170f8dd2bf4cc010e3bad0188fc27",
       "Sandbox settings": "3ca038ae3648b167495823ea2fc537a48897360edfb5fb9cdcec97f66ff4588c",
-      "`sandbox`": "72caabbdfb8a875c4d12da150976f67bf4b3be0d12c0754bb1d103c63dfb77d0",
-      "`sandbox.enabled`": "a62805fabe5fe55bd0e28b7b6a55902cdb83f94e7e70d572ce3a977282a0db98",
-      "`sandbox.failIfUnavailable`": "8205b498880d9916889c3c0f73be53047333c04038540e52457b0ce1ed677b0b",
-      "`sandbox.autoAllowBashIfSandboxed`": "bcbfc087d788e1f38bc78d2d98f9e11a7a5f38e9f0034334c38562cd656b2bfd",
+      "`sandbox`": "25722c822504c48c402233624e6428290e2853ef2a8920f348234eb1cd52a907",
+      "`sandbox.enabled`": "d2ba725d8ef63e62b86ccb9dcfe39dc16df9e6dc8f5f37efd2a8e34594203f97",
+      "`sandbox.failIfUnavailable`": "e8c7f94d7f834759042c4de62301edad5a34357db1f613671659045c7ed27e8e",
+      "`sandbox.autoAllowBashIfSandboxed`": "05d3a8eb097edc0c82813bfe2e368f2cfe51ef87e1c9880c372815c3b54823e7",
       "`sandbox.excludedCommands`": "b83fd8238bb84ff78a4ad8ded9a7b5e1ff987bc1712ac362a231f5fd8cad6a36",
       "`sandbox.allowUnsandboxedCommands`": "11df878b8cc7fca876eb18f81a88521589f0f60b5d7827e0220cc9f42a1e6bc8",
       "`sandbox.filesystem`": "ab5032bfe9ac823c055c85d79e5e3d31046c7f67cb10f40fd00a0f28d571bf8d",
@@ -2240,7 +2240,7 @@
     "https://code.claude.com/docs/en/claude-directory": 0,
     "https://code.claude.com/docs/en/env-vars": 0,
     "https://code.claude.com/docs/en/worktrees": 0,
-    "https://github.com/openai/codex/pull/39837": 36,
+    "https://github.com/openai/codex/pull/39837": 37,
     "https://cursor.com/docs/subagents": 0,
     "https://learn.chatgpt.com/docs/enterprise/plugin-management": 0,
     "https://code.claude.com/docs/en/agent-sdk/typescript": 0,
@@ -2255,7 +2255,7 @@
     "https://docs.grok.com/build/agents-window/plugins": 0,
     "https://docs.grok.com/build/agents-window/rules": 0,
     "https://docs.grok.com/build/agents-window/skills": 0,
-    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 23
+    "https://raw.githubusercontent.com/anthropics/claude-code/main/CHANGELOG.md": 24
   },
   "kept": [
     {
@@ -6013,13 +6013,13 @@
       "unstable": false
     },
     "https://claude.com/docs/plugins/submit": {
-      "hash": "b139bcf099d834a9e45500d8f0a7bfff3d4f27c7712c57e69cfe4e8e57784e8f",
-      "changed": "2027-01-01",
+      "hash": "1cdd23c7b29379078d5ad63b69b5b6d96d42c0de1b87e4600825eec6907c8aac",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://claude.com/docs/plugins/pre-submission-checklist": {
-      "hash": "4ea1c8d96badbb32c84a2800f2827d3f6a17bced28565fdd8c2e1c0168fa4922",
-      "changed": "2027-01-01",
+      "hash": "9bae904e2a95ab0edbdb4e4dc90476aa50ad5df141f83c9182b8149478dd0b7f",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://code.claude.com/docs/en/plugins-reference": {
@@ -6043,8 +6043,8 @@
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/moderation-policy.mdx": {
-      "hash": "1d57dcc200c2029c2eeabfbe4db7cf1566577c06e9aacec1a71e48bbd883d51d",
-      "changed": "",
+      "hash": "a90b2ff155b366622624e3e83e5115bb321128e04d3e4c785f1944d74280eb8f",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://glama.ai/mcp/schemas/server.json": {
@@ -6078,13 +6078,13 @@
       "unstable": false
     },
     "https://github.com/Homebrew/brew/blob/HEAD/Library/Homebrew/rubocops/shared/desc_helper.rb": {
-      "hash": "c835fbb783efb5b593b477ddf04e454e6cdf0e2548965aeb0ced073b7549178b",
-      "changed": "2026-12-28",
+      "hash": "cab9e3f32c267ea188131d1551eae7c22c3a04838e84b1efce918c6024aaff3b",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://docs.brew.sh/Formula-Cookbook": {
-      "hash": "5dc6a686b964e07208078c569a00e0e69428d90279d7367a3b9a3960fed01b48",
-      "changed": "2026-12-23",
+      "hash": "6ba178bf0ba60e4814ca5864be34bb15eab62901ea19f0228b05260531723434",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://docs.brew.sh/Description-Guidelines": {
@@ -6098,8 +6098,8 @@
       "unstable": false
     },
     "https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/github-actions.mdx": {
-      "hash": "98f40534365b09f6403f4858fc5f48f3477eefd21becdab5b293293c42f4eda0",
-      "changed": "2026-12-30",
+      "hash": "b3676459d115a4279f2e847fca59f1622770cccac5df0b29d3ccb13a19ff35c6",
+      "changed": "2027-01-02",
       "unstable": false
     },
     "https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows": {
@@ -6115,7 +6115,7 @@
   },
   "stale_week": "2026-W53",
   "feed": {
-    "day": "2026-12-31",
+    "day": "2027-01-01",
     "wait": [
       {
         "day": "2026-12-19",
@@ -6145,23 +6145,6 @@
         ]
       },
       {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/desktop-ios-simulator.md",
-        "product": "claude-code",
-        "sections": [
-          "When Claude asks to export Xcode agent skills",
-          "Use a device without giving Claude access",
-          "Test a tvOS or visionOS app",
-          "Control an Apple TV",
-          "Control an Apple Vision Pro",
-          "When every running simulator is in use",
-          "When simulators shut down",
-          "Test your app with strict sandbox mode on",
-          "Keep simulator tools on with a required sandbox"
-        ]
-      },
-      {
         "day": "2026-12-19",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/auto-mode-classifier-billing.md",
@@ -6170,16 +6153,6 @@
           "Stop approval prompts behind a gateway",
           "Find classifier requests in your usage data",
           "When Claude Code's own classifier requests end"
-        ]
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/enterprise/connect-to-a-gateway.md",
-        "product": "codex",
-        "sections": [
-          "Sign in with ChatGPT through a gateway",
-          "Configure how credentials are sent to the gateway"
         ]
       },
       {
@@ -6236,13 +6209,6 @@
         ]
       },
       {
-        "day": "2026-12-18",
-        "kind": "added",
-        "url": "https://code.claude.com/docs/en/sandbox-admin-config.md",
-        "product": "claude-code",
-        "sections": []
-      },
-      {
         "day": "2026-12-29",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/cloud-environments.md",
@@ -6295,20 +6261,6 @@
         "sections": []
       },
       {
-        "day": "2026-12-18",
-        "kind": "added",
-        "url": "https://code.claude.com/docs/en/desktop-ssh-troubleshooting.md",
-        "product": "claude-code",
-        "sections": []
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "added",
-        "url": "https://code.claude.com/docs/en/desktop-ssh.md",
-        "product": "claude-code",
-        "sections": []
-      },
-      {
         "day": "2026-12-21",
         "kind": "changed",
         "url": "https://learn.chatgpt.com/docs/enterprise/admin-setup.md",
@@ -6329,52 +6281,6 @@
         ]
       },
       {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/network-config.md",
-        "product": "claude-code",
-        "sections": [
-          "Network variables in cloud and Claude Desktop sessions",
-          "Set a proxy or `NO_PROXY` for Claude Desktop local sessions"
-        ]
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "added",
-        "url": "https://learn.chatgpt.com/docs/security/daybreak-red-team.md",
-        "product": "codex",
-        "sections": []
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/claude-apps-gateway-deploy.md",
-        "product": "claude-code",
-        "sections": [
-          "Configure Okta",
-          "Configure Microsoft Entra ID",
-          "Configure Google Workspace",
-          "Renew sessions with refresh tokens",
-          "Configure your load balancer or ingress",
-          "Login and startup errors",
-          "Boot and database errors",
-          "Sign-in callback and session errors",
-          "Scope, browser, and redirect errors",
-          "Inference and telemetry errors",
-          "Certificate errors"
-        ]
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://code.claude.com/docs/en/claude-apps-gateway-spend-limits.md",
-        "product": "claude-code",
-        "sections": [
-          "Log spend by group",
-          "Fix spend missing from a group's total"
-        ]
-      },
-      {
         "day": "2026-12-22",
         "kind": "changed",
         "url": "https://code.claude.com/docs/en/fast-mode.md",
@@ -6382,15 +6288,6 @@
         "sections": [
           "Use fast mode on Claude Models on Google Cloud (Anthropic managed)",
           "Opus 5.6 and fast mode"
-        ]
-      },
-      {
-        "day": "2026-12-18",
-        "kind": "changed",
-        "url": "https://learn.chatgpt.com/docs/environments/cloud-environments.md",
-        "product": "codex",
-        "sections": [
-          "Limit GitHub repository access"
         ]
       },
       {
@@ -6698,18 +6595,18 @@
         ]
       }
     ],
-    "dropped": 111,
-    "held": 137,
+    "dropped": 121,
+    "held": 144,
     "gone": 0,
     "failed": 0,
     "taken": [
-      "https://docs.grok.com/build/agents-window/account/organizations/organization-admin-api",
-      "https://docs.grok.com/build/agents-window/account/teams/admin-api",
-      "https://docs.grok.com/build/agents-window/api/origin/mcp/tools",
-      "https://docs.grok.com/build/agents-window/cloud-agent/api/endpoints",
-      "https://docs.grok.com/build/agents-window/enterprise/privacy-and-data-governance",
-      "https://docs.grok.com/build/agents-window/sdk/python",
-      "https://docs.grok.com/build/agents-window/sdk/typescript"
+      "https://docs.grok.com/build/agents-window/agent-sdk/reference/agent-config",
+      "https://docs.grok.com/build/agents-window/agent-sdk/reference/cli",
+      "https://docs.grok.com/build/agents-window/agent-sdk/reference/limits",
+      "https://docs.grok.com/build/agents-window/agent-sdk/reference/schedules",
+      "https://docs.grok.com/build/agents-window/models/grok-5-beta",
+      "https://docs.grok.com/build/agents-window/agent-sdk/deployment",
+      "https://docs.grok.com/build/agents-window/cloud-agent/apps"
     ]
   },
   "shown": []
